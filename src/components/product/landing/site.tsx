@@ -145,6 +145,9 @@ export function SiteFooter({ base = "" }: { base?: string }) {
           © {new Date().getFullYear()} SmartDayZ
         </p>
       </div>
+      <p className="px-4 pb-6 text-center text-sm">
+        <a href="https://www.instagram.com/wanessa.ribeiroo/" target="_blank" rel="noopener noreferrer" className="text-white/85 underline underline-offset-4 hover:text-orange">Feito por Wanessa Ribeiro</a>
+      </p>
     </footer>
   );
 }
