@@ -16,6 +16,17 @@ export const RENOVACAO_ENCERRADA = new Set([
   "SUBSCRIPTION_INACTIVATED",
   "CANCELADO_PELO_CLIENTE",
 ]);
+/** Cobrança recusada ou vencida: o acesso segue por uma folga curta, depois corta. */
+export const EVENTOS_DE_RECUSA = new Set(["PAYMENT_OVERDUE", "PAYMENT_CREDIT_CARD_CAPTURE_REFUSED"]);
+/** Folga depois de uma cobrança recusada, contada a partir do fim do mês pago. */
+export const DIAS_DE_FOLGA = 3;
+const DIA_MS = 86_400_000;
+
+/** Até quando vai o acesso depois de uma recusa: a folga vale a partir do fim atual (ou de agora). */
+export function fimDaFolga(fimAtual: Date | null | undefined, agora: Date): Date {
+  const base = fimAtual ?? agora;
+  return new Date(base.getTime() + DIAS_DE_FOLGA * DIA_MS);
+}
 
 export type EventoAsaas = {
   id?: string;
@@ -41,7 +52,8 @@ export function usuarioDaRef(ref: string | null | undefined): string | null {
 }
 
 export type Acao =
-  | { tipo: "liberar"; userId: string; eventoId: string; pagamentoId?: string; venda: boolean }
+  | { tipo: "liberar"; userId: string; eventoId: string; pagamentoId?: string; venda: boolean; recorrente?: boolean }
+  | { tipo: "atrasar"; userId: string; eventoId: string; pagamentoId: string }
   | { tipo: "cortar"; userId: string }
   | { tipo: "cortar_se_vencido"; userId: string }
   | { tipo: "guardar_assinatura"; userId: string; eventoId: string; assinaturaId: string; pagamentoId?: string }
@@ -50,6 +62,8 @@ export type Acao =
 export type DecisaoDeps = {
   /** Referência (smartdayz:<userId>) de uma assinatura, quando o aviso não traz. */
   refDaAssinatura: (assinaturaId: string) => Promise<string | null>;
+  /** Essa cobrança da assinatura já liberou o acesso? (confirmação e recebimento são o mesmo pagamento). */
+  pagamentoJaLiberou?: (pagamentoId: string) => Promise<boolean>;
 };
 
 /**
@@ -81,9 +95,20 @@ export async function decidirAviso(evento: EventoAsaas, deps: DecisaoDeps): Prom
     return null;
   };
 
+  if (EVENTOS_DE_RECUSA.has(tipo) && pagamento) {
+    if (!pagamento.subscription) {
+      return [{ tipo: "ignorar", motivo: "cobrança avulsa recusada não muda o acesso" }];
+    }
+    const userId = usuarioDaRef(await refDaVez());
+    if (!userId) return [{ tipo: "ignorar", motivo: "cobrança recusada sem a referência do SmartDayZ" }];
+    return [{ tipo: "atrasar", userId, eventoId, pagamentoId: pagamento.id }];
+  }
+
   if (EVENTOS_DE_PAGAMENTO.has(tipo) && pagamento) {
-    if (pagamento.subscription && tipo === "PAYMENT_RECEIVED") {
-      return [{ tipo: "ignorar", motivo: "recebimento de cobrança do cartão: a confirmação já liberou" }];
+    // Confirmação e recebimento da mesma cobrança do cartão: só o primeiro libera. Uma cobrança
+    // recusada que é paga depois (troca de cartão) também libera, pelo mesmo caminho.
+    if (pagamento.subscription && (await (deps.pagamentoJaLiberou?.(pagamento.id) ?? false))) {
+      return [{ tipo: "ignorar", motivo: "cobrança já liberou o acesso (confirmação ou recebimento)" }];
     }
     if ((pagamento.value ?? 0) * 100 < PRO_VALOR_CENTAVOS) {
       return [{ tipo: "ignorar", motivo: "valor menor que o do Pro" }];
@@ -91,7 +116,14 @@ export async function decidirAviso(evento: EventoAsaas, deps: DecisaoDeps): Prom
     const userId = usuarioDaRef(await refDaVez());
     if (!userId) return [{ tipo: "ignorar", motivo: "pagamento sem a referência do SmartDayZ" }];
     const acoes: Acao[] = [
-      { tipo: "liberar", userId, eventoId, pagamentoId: pagamento.id, venda: !pagamento.subscription },
+      {
+        tipo: "liberar",
+        userId,
+        eventoId,
+        pagamentoId: pagamento.id,
+        venda: !pagamento.subscription,
+        ...(pagamento.subscription ? { recorrente: true } : {}),
+      },
     ];
     if (assinaturaId) {
       acoes.push({ tipo: "guardar_assinatura", userId, eventoId, assinaturaId, pagamentoId: pagamento.id });

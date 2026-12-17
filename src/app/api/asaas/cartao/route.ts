@@ -1,12 +1,14 @@
 import { getSessionAccess } from "@/factory/access";
-import { asaasLigado } from "@/lib/asaas/api";
+import { asaasConfigurado } from "@/lib/asaas/api";
 import { criarLinkDoCartao } from "@/lib/asaas/pro";
 
 export const runtime = "nodejs";
 
 /** Página de pagamento do cartão no Asaas (assinatura mensal) para quem está logado. */
 export async function POST() {
-  if (!asaasLigado()) return Response.json({ erro: "Assinatura no cartão indisponível agora." }, { status: 404 });
+  if (!asaasConfigurado()) {
+    return Response.json({ erro: "O pagamento no cartão está sendo configurado. Tente mais tarde." }, { status: 503 });
+  }
   const ctx = await getSessionAccess();
   if (!ctx) return Response.json({ erro: "Entre na sua conta para assinar." }, { status: 401 });
   const base = (process.env.BETTER_AUTH_URL ?? "https://smartdayz.com").replace(/\/$/, "");

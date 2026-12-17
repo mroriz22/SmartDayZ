@@ -1,12 +1,14 @@
 import { getSessionAccess } from "@/factory/access";
-import { asaasLigado } from "@/lib/asaas/api";
+import { asaasConfigurado } from "@/lib/asaas/api";
 import { criarPixDoPro } from "@/lib/asaas/pro";
 
 export const runtime = "nodejs";
 
 /** Gera o Pix do mês do Pro (QR e código copia e cola) para quem está logado. */
 export async function POST(req: Request) {
-  if (!asaasLigado()) return Response.json({ erro: "Pagamento pelo Pix indisponível agora." }, { status: 404 });
+  if (!asaasConfigurado()) {
+    return Response.json({ erro: "O pagamento pelo Pix está sendo configurado. Tente mais tarde." }, { status: 503 });
+  }
   const ctx = await getSessionAccess();
   if (!ctx) return Response.json({ erro: "Entre na sua conta para pagar." }, { status: 401 });
 

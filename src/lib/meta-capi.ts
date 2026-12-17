@@ -3,8 +3,8 @@ import { createHash } from "node:crypto";
 /**
  * Aviso de venda do servidor pro Meta (API de Conversões).
  *
- * Por que isso existe: a compra acontece na Quack, fora do nosso site, e o checkout da Quack
- * não tem campo de pixel. O pixel vive no navegador da pessoa e nunca vê esse pagamento, então
+ * Por que isso existe: a compra acontece no Asaas (e nas assinaturas antigas, na Quack), fora
+ * do nosso site, e esses checkouts não têm campo de pixel. O pixel vive no navegador da pessoa e nunca vê esse pagamento, então
  * sem este arquivo o anúncio jamais saberia que alguém comprou.
  *
  * A ponte entre o clique no anúncio e a venda é o e-mail, enviado embaralhado (SHA-256, que é
@@ -18,7 +18,7 @@ const PIXEL = process.env.NEXT_PUBLIC_META_PIXEL_ID;
 const TOKEN = process.env.META_CAPI_TOKEN;
 const VERSAO_API = "v21.0";
 
-/** Pro mensal, R$ 14,90: usado quando o aviso da Quack não traz o valor. */
+/** Pro mensal, R$ 14,90: usado quando o aviso não traz o valor. */
 const VALOR_PRO = 14.9;
 
 function embaralhar(valor: string) {

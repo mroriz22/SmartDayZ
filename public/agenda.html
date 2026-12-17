@@ -440,6 +440,7 @@
   .ac-meta .mk-ai { flex-shrink: 0; }
   .ai-resolve-btn { width: 100%; margin-top: 0.55rem; }
   .ai-resolve-btn[disabled] { opacity: 0.6; cursor: progress; }
+  .btn[disabled] { opacity: 0.6; cursor: default; }
   .ai-result { max-height: 50vh; overflow-y: auto; white-space: pre-wrap; word-break: break-word; background: var(--bg-0); border: 1px solid var(--line); border-radius: 10px; padding: 0.85rem; font-size: 0.9rem; line-height: 1.5; color: var(--txt); }
   .ai-result.loading, .ai-result.err { color: var(--muted); }
   .ai-result.err { color: #fecaca; }
@@ -976,7 +977,7 @@
       <button class="ctx-delete-btn" id="pwApagar2" style="margin-top:0.35rem">Apagar minha conta</button>
     </div>
 
-    <!-- Pro pelo Asaas: só aparece quando o servidor tem PAGAMENTO_DO_PRO=asaas -->
+    <!-- Pro pelo Asaas: aparece quando o servidor tem a chave e o token do Asaas -->
     <div id="asaasBloco" style="display:none">
       <div id="asaasOferta">
         <button class="btn" id="asaasCartao" style="width:100%;margin-top:0.5rem">Assinar no cartão · R$ 14,90 por mês</button>
@@ -998,6 +999,10 @@
       <div id="asaasCancelarBox" style="display:none;margin-top:0.75rem">
         <p class="theme-sub" id="asaasAte"></p>
         <button class="ctx-delete-btn" id="asaasCancelar">Cancelar a renovação</button>
+      </div>
+      <div id="asaasRecusaBox" style="display:none;margin-top:0.75rem">
+        <p class="theme-sub" id="asaasRecusaMsg"></p>
+        <a class="btn" id="asaasTrocarCartao" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin-top:0.5rem">Trocar o cartão</a>
       </div>
     </div>
 
@@ -1292,30 +1297,44 @@
     const ms = new Date(authAccess.trialEndsAt).getTime() - Date.now();
     return ms > 0 ? Math.ceil(ms / 86400000) : 0;
   }
-  function checkoutUrl() { return (authAccess && authAccess.checkoutUrl) || ""; }
-
   // sincroniza estado da sessão -> UI. Chamado no boot e a cada mudança de auth.
-  // ---------- Pro pelo Asaas (só com PAGAMENTO_DO_PRO=asaas no servidor) ----------
-  let asaasEstado = { ligado: false };
+  // ---------- Pagamento do Pro pelo Asaas (configurado pela chave e pelo token no servidor) ----------
+  let asaasEstado = { configurado: false };
   async function refreshAsaas() {
     try {
       const r = await fetch("/api/asaas/estado", { credentials: "same-origin" });
-      asaasEstado = r.ok ? await r.json() : { ligado: false };
-    } catch (e) { asaasEstado = { ligado: false }; }
+      asaasEstado = r.ok ? await r.json() : { configurado: false };
+    } catch (e) { asaasEstado = { configurado: false }; }
   }
-  function asaasOn() { return !!(asaasEstado && asaasEstado.ligado && authUser); }
+  function asaasOn() { return !!(asaasEstado && asaasEstado.configurado && authUser); }
+  // Sem o Asaas configurado, o assinar aparece desligado: o pagamento ainda está sendo configurado.
+  function botaoSendoConfigurado(botao) { botao.disabled = true; botao.textContent = "Pagamento sendo configurado"; }
   // Mostra só o que cabe ao estado da conta: oferta (sem Pro ou em teste), cancelar (Pro no cartão).
   function pintarAsaas() {
     const on = asaasOn();
     const pro = isPro();
     const emTeste = trialDaysLeft() !== null;
-    $("#pwSubscribe").style.display = (!on && checkoutUrl()) ? "" : "none";
-    $("#pwSubscribeTrial").style.display = (!on && emTeste && checkoutUrl()) ? "" : "none";
+    $("#pwSubscribe").style.display = on ? "none" : "";
+    if (!on) botaoSendoConfigurado($("#pwSubscribe"));
+    $("#pwSubscribeTrial").style.display = (!on && emTeste) ? "" : "none";
+    if (!on && emTeste) botaoSendoConfigurado($("#pwSubscribeTrial"));
     $("#asaasBloco").style.display = on ? "" : "none";
     $("#asaasOferta").style.display = (on && (!pro || emTeste)) ? "" : "none";
     const cancelar = on && pro && !emTeste && !!asaasEstado.renovaNoCartao;
     $("#asaasCancelarBox").style.display = cancelar ? "" : "none";
     $("#asaasAte").textContent = asaasEstado.ateQuando ? "Pro pago até " + asaasEstado.ateQuando + ". Depois disso a agenda volta para o plano grátis." : "";
+    // Cobrança recusada: a folga vale até a data mostrada; o link leva à página do Asaas para pagar com outro cartão.
+    const recusado = on && !!asaasEstado.recusado;
+    $("#asaasRecusaBox").style.display = recusado ? "" : "none";
+    if (recusado) {
+      const partes = (asaasEstado.ateQuando || "").split("-");
+      const ate = partes.length === 3 ? " até " + partes[2] + "/" + partes[1] + "/" + partes[0] : "";
+      const link = $("#asaasTrocarCartao");
+      $("#asaasRecusaMsg").textContent = "O cartão não passou na última cobrança. Troque o cartão" + ate + " para manter o Pro.";
+      link.style.display = asaasEstado.trocarCartaoUrl ? "" : "none";
+      if (asaasEstado.trocarCartaoUrl) link.href = asaasEstado.trocarCartaoUrl;
+      else $("#asaasRecusaMsg").textContent += " A página de troca não abriu agora; tente de novo em instantes.";
+    }
   }
   let asaasPixTimer = null, asaasPixTentativas = 0;
   function pararPollingPix() { if (asaasPixTimer) { clearInterval(asaasPixTimer); asaasPixTimer = null; } }
@@ -2342,15 +2361,11 @@
     if (logged) {
       $("#pwUserEmail").textContent = authUser.email;
       const left = trialDaysLeft();
-      const url = checkoutUrl();
-      $("#pwSubscribe").style.display = url ? "" : "none";
       if (left !== null) {
         $("#pwActiveMsg").innerHTML = "Teste grátis do Pro rodando na conta <b>" + escapeHTML(authUser.email) + "</b>. " +
           (left <= 1 ? "Termina hoje." : "Faltam " + left + " dias.");
-        $("#pwSubscribeTrial").style.display = url ? "" : "none";
       } else {
         $("#pwActiveMsg").innerHTML = "Pro <b>ativo</b> na conta <b>" + escapeHTML(authUser.email) + "</b>. Obrigado por apoiar o app.";
-        $("#pwSubscribeTrial").style.display = "none";
       }
     }
     else { setAuthMode("signin"); $("#pwPass").value = ""; }
@@ -2994,14 +3009,6 @@
   $("#themeOverlay").addEventListener("click", (e) => { if (e.target === $("#themeOverlay")) closeThemeModal(); });
   // upsell
   $("#upsellClose").addEventListener("click", () => $("#upsellOverlay").classList.remove("open"));
-  function goCheckout() {
-    const u = checkoutUrl();
-    if (!u) return;
-    medir("checkout_iniciado", { plano: "pro", valor: 14.9 });
-    location.href = u;
-  }
-  $("#pwSubscribe").addEventListener("click", goCheckout);
-  $("#pwSubscribeTrial").addEventListener("click", goCheckout);
   $("#asaasCartao").addEventListener("click", assinarNoCartao);
   $("#asaasPixAbrir").addEventListener("click", () => { $("#asaasPix").style.display = ""; $("#asaasCpf").focus(); });
   $("#asaasPixGerar").addEventListener("click", gerarPix);

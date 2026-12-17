@@ -1,4 +1,4 @@
-import { desc, eq } from "drizzle-orm";
+import { and, desc, eq, inArray } from "drizzle-orm";
 import { randomUUID } from "node:crypto";
 import { activatePaid, getEntitlement, markCanceled } from "@/factory/billing";
 import { analytics } from "@/factory/analytics";
@@ -7,9 +7,10 @@ import { enviarCompraMeta } from "@/lib/meta-capi";
 import { enviarEmail } from "@/lib/email";
 import { emailProLiberado } from "@/lib/mensagens";
 import {
-  asaasLigado,
+  asaasConfigurado,
   cancelarAssinaturaNoAsaas,
   consultarAssinatura,
+  consultarPagamento,
   criarCheckoutNoCartao,
   criarCobrancaPix,
   diaEmBrasilia,
@@ -23,6 +24,7 @@ import {
   PRO_VALOR_CENTAVOS,
   RENOVACAO_ENCERRADA,
   decidirAviso,
+  fimDaFolga,
   refDoUsuario,
   type Acao,
   type EventoAsaas,
@@ -52,6 +54,10 @@ export async function aplicarAcoes(acoes: Acao[]): Promise<void> {
         totalCents: PRO_VALOR_CENTAVOS,
         periodEnd,
       });
+      // A cobrança paga fica marcada: o recebimento dela depois não libera de novo.
+      if (acao.pagamentoId) {
+        await gravarEvento(acao.userId, `asaas:pago:${acao.pagamentoId}`, "PAGO", { paymentId: acao.pagamentoId });
+      }
       if (acao.venda) {
         const usuario = await d.query.user.findFirst({ where: eq(schema.user.id, acao.userId) });
         if (usuario?.email) {
@@ -72,6 +78,20 @@ export async function aplicarAcoes(acoes: Acao[]): Promise<void> {
           eventType: "asaas",
         });
       }
+    } else if (acao.tipo === "atrasar") {
+      // A mesma recusa pode chegar de novo, ou depois que a cobrança já foi paga: a folga vale uma vez.
+      if (await eventoJaRecebido(`asaas:pago:${acao.pagamentoId}`)) continue;
+      if (await eventoJaRecebido(`asaas:atraso:${acao.pagamentoId}`)) continue;
+      const atual = await getEntitlement(acao.userId);
+      if (atual?.status === "active") {
+        await d
+          .update(schema.entitlement)
+          .set({ currentPeriodEnd: fimDaFolga(atual.currentPeriodEnd, new Date()), updatedAt: new Date() })
+          .where(eq(schema.entitlement.userId, acao.userId));
+      }
+      await gravarEvento(acao.userId, `asaas:atraso:${acao.pagamentoId}`, "PAYMENT_OVERDUE", {
+        paymentId: acao.pagamentoId,
+      });
     } else if (acao.tipo === "cortar") {
       await markCanceled(acao.userId);
     } else if (acao.tipo === "cortar_se_vencido") {
@@ -106,6 +126,7 @@ export async function receberAviso(evento: EventoAsaas): Promise<{ resultado: st
   const eventoId = evento.id ?? `${evento.event}:${evento.payment?.id ?? evento.subscription?.id ?? "?"}`;
   if (await eventoJaRecebido(`asaas:${eventoId}`)) return { resultado: "repetido" };
   const acoes = await decidirAviso(evento, {
+    pagamentoJaLiberou: (id) => eventoJaRecebido(`asaas:pago:${id}`),
     refDaAssinatura: async (id) => {
       try {
         const sub = await consultarAssinatura(id);
@@ -137,7 +158,6 @@ export async function criarPixDoPro(args: {
   email: string;
   cpf: string;
 }): Promise<{ id: string; imagem: string | null; codigo: string | null; expira: string | null }> {
-  if (!asaasLigado()) throw new Error("pagamento pelo Asaas desligado");
   const cpf = soDigitos(args.cpf);
   if (cpf.length !== 11) throw new Error("CPF com 11 números");
   const referencia = refDoUsuario(args.userId);
@@ -159,7 +179,6 @@ export async function criarPixDoPro(args: {
 }
 
 export function criarLinkDoCartao(args: { userId: string; base: string }): Promise<{ url: string }> {
-  if (!asaasLigado()) throw new Error("pagamento pelo Asaas desligado");
   const agora = new Date();
   return criarCheckoutNoCartao({
     referencia: refDoUsuario(args.userId),
@@ -193,26 +212,52 @@ async function renovacaoNoCartao(userId: string): Promise<string | null> {
   return null;
 }
 
+/** Cobrança recusada que ainda não foi paga (a última entre pagamentos e recusas), ou null. */
+async function pagamentoRecusado(userId: string): Promise<string | null> {
+  const [ultimo] = await db()
+    .select()
+    .from(schema.billingEvent)
+    .where(and(eq(schema.billingEvent.userId, userId), inArray(schema.billingEvent.type, ["PAGO", "PAYMENT_OVERDUE"])))
+    .orderBy(desc(schema.billingEvent.createdAt))
+    .limit(1);
+  if (!ultimo || ultimo.type !== "PAYMENT_OVERDUE") return null;
+  const paymentId = (ultimo.payload as { paymentId?: string } | null)?.paymentId;
+  return paymentId ?? null;
+}
+
+/** Página do Asaas onde a pessoa paga a cobrança recusada com outro cartão. */
+async function faturaDaCobranca(pagamentoId: string): Promise<string | null> {
+  try {
+    return (await consultarPagamento(pagamentoId)).invoiceUrl ?? null;
+  } catch (error) {
+    console.error("[asaas] fatura da cobrança recusada", error instanceof Error ? error.message : error);
+    return null;
+  }
+}
+
 /** Estado do Pro para a tela da conta. */
 export async function estadoDoPro(userId: string): Promise<{
   ativo: boolean;
   ateQuando: string | null;
   renovaNoCartao: boolean;
+  recusado: boolean;
+  trocarCartaoUrl: string | null;
 }> {
-  if (!asaasLigado()) return { ativo: false, ateQuando: null, renovaNoCartao: false };
   const atual = await getEntitlement(userId);
   const assinatura = await renovacaoNoCartao(userId);
+  const recusadoEm = await pagamentoRecusado(userId);
   return {
     ativo: Boolean(atual && atual.status === "active" && (atual.currentPeriodEnd?.getTime() ?? 0) > Date.now()),
     ateQuando: atual?.currentPeriodEnd ? diaEmBrasilia(atual.currentPeriodEnd) : null,
     renovaNoCartao: Boolean(assinatura),
+    recusado: Boolean(recusadoEm),
+    trocarCartaoUrl: recusadoEm ? await faturaDaCobranca(recusadoEm) : null,
   };
 }
 
 export async function cancelarRenovacao(
   userId: string,
 ): Promise<{ ok: boolean; mensagem: string; semRenovacao?: boolean }> {
-  if (!asaasLigado()) return { ok: false, mensagem: "Assinatura pelo Asaas não está ligada.", semRenovacao: true };
   const assinaturaId = await renovacaoNoCartao(userId);
   if (!assinaturaId) {
     return {
@@ -220,6 +265,9 @@ export async function cancelarRenovacao(
       semRenovacao: true,
       mensagem: "Seu Pro não renova sozinho por aqui (foi pago por Pix). Ele vale até o fim do mês pago.",
     };
+  }
+  if (!asaasConfigurado()) {
+    return { ok: false, mensagem: "O pagamento ainda está sendo configurado. Tente de novo mais tarde." };
   }
   const erro = await cancelarAssinaturaNoAsaas(assinaturaId);
   if (erro) {

@@ -1,13 +1,14 @@
 /**
- * Chamadas à API do Asaas (https://docs.asaas.com) para o Pro do SmartDayZ.
+ * Chamadas à API do Asaas (https://docs.asaas.com) para o Pro do SmartDayZ. O Asaas é a única
+ * forma de cobrança do app.
  *
  * Variáveis:
- * - PAGAMENTO_DO_PRO=asaas: liga esta forma de pagamento. Sem ela, o Pro segue pela Quack.
  * - ASAAS_API_KEY: chave da API. Começa com "$aact_prod_" na produção; qualquer outra vai
  *   para o sandbox.
+ * - ASAAS_WEBHOOK_TOKEN: token que o roteador de avisos manda no cabeçalho asaas-access-token.
  * - ASAAS_API_URL: opcional, troca o endereço (teste com um Asaas de mentira).
- * - ASAAS_WEBHOOK_TOKEN: token que o Asaas manda no cabeçalho asaas-access-token.
  *
+ * Sem a chave e o token, a agenda mostra que o pagamento está sendo configurado e nada é cobrado.
  * A chave nunca vai para o log nem para a resposta.
  */
 
@@ -28,9 +29,12 @@ export class AsaasRecusou extends Error {
   }
 }
 
-/** O Pro do SmartDayZ é ligado por esta variável. Sem ela, nada muda para quem compra. */
-export function asaasLigado(): boolean {
-  return process.env.PAGAMENTO_DO_PRO?.trim().toLowerCase() === "asaas";
+/**
+ * O Pro só é cobrado com a chave da API e o token dos avisos. Sem os dois, não há cobrança:
+ * sem o token ninguém libera o acesso depois de pagar.
+ */
+export function asaasConfigurado(): boolean {
+  return Boolean(process.env.ASAAS_API_KEY?.trim()) && Boolean(process.env.ASAAS_WEBHOOK_TOKEN?.trim());
 }
 
 function chave(): string {
@@ -174,6 +178,11 @@ export type PixAsaas = { encodedImage?: string; payload?: string; expirationDate
 
 export function pixDaCobranca(id: string) {
   return asaas<PixAsaas>(`/payments/${encodeURIComponent(id)}/pixQrCode`);
+}
+
+/** A cobrança, com a página (fatura) do Asaas onde a pessoa paga de novo com outro cartão. */
+export function consultarPagamento(id: string) {
+  return asaas<PagamentoAsaas & { invoiceUrl?: string | null }>(`/payments/${encodeURIComponent(id)}`);
 }
 
 // ------------------------------------------------- assinatura e checkout

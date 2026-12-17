@@ -41,7 +41,7 @@ export default function PrivacidadePage() {
           </li>
           <li>
             <strong>Pagamento, quando houver:</strong> status da assinatura,
-            plano e datas de cobrança, informados pela Quack (AmploPay). Os
+            plano e datas de cobrança, informados pelo Asaas. Os
             dados do cartão ficam com o processador de pagamento e nunca passam
             pelo SmartDayZ.
           </li>
@@ -118,8 +118,8 @@ export default function PrivacidadePage() {
             avisos da conta e respostas de suporte.
           </li>
           <li>
-            <strong>Pagamento:</strong> a Quack (AmploPay), que processa a
-            assinatura quando você assina.
+            <strong>Pagamento:</strong> o Asaas, que processa o Pix e a
+            assinatura no cartão quando você assina.
           </li>
           <li>
             <strong>IA:</strong> quando você pede uma sugestão, o texto das

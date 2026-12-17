@@ -1,5 +1,4 @@
 import { getSessionAccess } from "@/factory/access";
-import { asaasLigado } from "@/lib/asaas/api";
 import { cancelarRenovacao } from "@/lib/asaas/pro";
 import { apagarConta } from "@/lib/conta";
 
@@ -21,11 +20,9 @@ export async function POST(req: Request) {
   if (confirmacao.trim().toUpperCase() !== "APAGAR") {
     return Response.json({ erro: 'Para confirmar, digite APAGAR.' }, { status: 400 });
   }
-  if (asaasLigado()) {
-    const renovacao = await cancelarRenovacao(ctx.user.id);
-    if (!renovacao.ok && !renovacao.semRenovacao) {
-      return Response.json({ erro: renovacao.mensagem }, { status: 409 });
-    }
+  const renovacao = await cancelarRenovacao(ctx.user.id);
+  if (!renovacao.ok && !renovacao.semRenovacao) {
+    return Response.json({ erro: renovacao.mensagem }, { status: 409 });
   }
   await apagarConta(ctx.user.id);
   return Response.json({ ok: true });

@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { factoryConfig } from "@/factory/config";
-import { asaasLigado } from "@/lib/asaas/api";
 import { CtaMedido } from "@/components/cta-medido";
 
 export const metadata = {
@@ -18,8 +17,6 @@ const INCLUI = [
 ];
 
 export default function PricingPage() {
-  // Com o Pro pelo Asaas, o assinar fica dentro da agenda (o link da Quack não vale mais).
-  const url = asaasLigado() ? "" : factoryConfig.checkoutUrl;
   return (
     <main className="mx-auto flex min-h-full w-full max-w-lg flex-col gap-6 px-6 py-16">
       <Link href="/" className="text-sm text-slate hover:underline">
@@ -53,8 +50,7 @@ export default function PricingPage() {
           ))}
         </ul>
 
-        {/* O teste grátis é sempre o caminho principal, como a página promete. Assinar
-            direto fica como segunda opção, só quando o link do checkout existe. */}
+        {/* O teste grátis é o caminho da página. Assinar já fica dentro da agenda. */}
         <CtaMedido
           href="/login"
           className="mt-6 inline-flex w-full justify-center rounded-btn bg-signal px-4 py-3 text-sm font-medium text-white hover:opacity-90"
@@ -65,20 +61,6 @@ export default function PricingPage() {
         <p className="mt-3 text-center text-xs text-slate">
           Cancele quando quiser, direto na sua conta.
         </p>
-
-        {url ? (
-          <p className="mt-4 border-t border-hairline pt-4 text-center text-sm text-slate">
-            Prefere assinar já?{" "}
-            <CtaMedido
-              href={url}
-              evento="checkout_iniciado"
-              dados={{ plano: "pro", valor: 14.9 }}
-              className="font-medium text-ink underline hover:opacity-80"
-            >
-              Assinar o Pro por R$14,90/mês
-            </CtaMedido>
-          </p>
-        ) : null}
       </div>
 
       <p className="text-sm text-slate">

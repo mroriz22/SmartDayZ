@@ -46,10 +46,10 @@ test("cartão: confirmação libera e guarda a assinatura; recebimento depois n�
       event: "PAYMENT_RECEIVED",
       payment: { id: "pay_2", value: 14.9, externalReference: "smartdayz:u2", subscription: "sub_ABC" },
     },
-    semAssinatura,
+    { ...semAssinatura, pagamentoJaLiberou: async () => true },
   );
   assert.deepEqual(recebido, [
-    { tipo: "ignorar", motivo: "recebimento de cobrança do cartão: a confirmação já liberou" },
+    { tipo: "ignorar", motivo: "cobrança já liberou o acesso (confirmação ou recebimento)" },
   ]);
 });
 
@@ -136,6 +136,121 @@ test("aviso que não muda acesso vira ignorado", async () => {
   assert.equal(acoes[0].tipo, "ignorar");
 });
 
+// ------------------------------------- recorrência no cartão (cenários com o Asaas simulado)
+// O banco marca as cobranças já liberadas; aqui um conjunto faz esse papel.
+const liberados = new Set();
+const comMarca = { ...semAssinatura, pagamentoJaLiberou: async (id) => liberados.has(id) };
+
+test("cenário 1, primeira cobrança: checkout pago conta a venda; a primeira parcela confirmada só renova", async () => {
+  const checkout = await decidir.decidirAviso(
+    { id: "evt_p1", event: "CHECKOUT_PAID", checkout: { id: "chk_1", externalReference: "smartdayz:u20" } },
+    comMarca,
+  );
+  assert.equal(checkout[0].venda, true);
+  const primeira = await decidir.decidirAviso(
+    {
+      id: "evt_p2",
+      event: "PAYMENT_CONFIRMED",
+      payment: { id: "pay_p1", value: 14.9, externalReference: "smartdayz:u20", subscription: "sub_NOVA" },
+    },
+    comMarca,
+  );
+  assert.equal(primeira[0].tipo, "liberar");
+  assert.equal(primeira[0].recorrente, true);
+  assert.equal(primeira[0].venda, false, "a venda já foi contada pelo checkout");
+  assert.equal(primeira[1].assinaturaId, "sub_NOVA");
+});
+
+test("cenário 2, renovação paga: a cobrança nova da mesma assinatura libera de novo, sem venda", async () => {
+  const renovacao = await decidir.decidirAviso(
+    {
+      id: "evt_r1",
+      event: "PAYMENT_CONFIRMED",
+      payment: { id: "pay_r1", value: 14.9, externalReference: "smartdayz:u21", subscription: "sub_ABC" },
+    },
+    comMarca,
+  );
+  assert.deepEqual(renovacao[0], {
+    tipo: "liberar",
+    userId: "u21",
+    eventoId: "evt_r1",
+    pagamentoId: "pay_r1",
+    venda: false,
+    recorrente: true,
+  });
+});
+
+test("cenário 3, renovação recusada: vira atraso da cobrança (cartão recusado na captura também)", async () => {
+  const vencida = await decidir.decidirAviso(
+    {
+      id: "evt_f1",
+      event: "PAYMENT_OVERDUE",
+      payment: { id: "pay_f1", value: 14.9, externalReference: "smartdayz:u22", subscription: "sub_ABC" },
+    },
+    comMarca,
+  );
+  assert.deepEqual(vencida, [{ tipo: "atrasar", userId: "u22", eventoId: "evt_f1", pagamentoId: "pay_f1" }]);
+  const recusada = await decidir.decidirAviso(
+    {
+      id: "evt_f2",
+      event: "PAYMENT_CREDIT_CARD_CAPTURE_REFUSED",
+      payment: { id: "pay_f2", value: 14.9, externalReference: "smartdayz:u22", subscription: "sub_ABC" },
+    },
+    comMarca,
+  );
+  assert.equal(recusada[0].tipo, "atrasar");
+});
+
+test("cobrança avulsa (Pix) vencida não muda o acesso", async () => {
+  const pix = await decidir.decidirAviso(
+    { id: "evt_f3", event: "PAYMENT_OVERDUE", payment: { id: "pay_f3", value: 14.9, externalReference: "smartdayz:u23" } },
+    comMarca,
+  );
+  assert.equal(pix[0].tipo, "ignorar");
+});
+
+test("cenário 4, troca de cartão: a recusada paga depois libera; o recebimento dela não libera de novo", async () => {
+  const recusada = await decidir.decidirAviso(
+    {
+      id: "evt_t0",
+      event: "PAYMENT_OVERDUE",
+      payment: { id: "pay_t1", value: 14.9, externalReference: "smartdayz:u24", subscription: "sub_ABC" },
+    },
+    comMarca,
+  );
+  assert.equal(recusada[0].tipo, "atrasar");
+  const pagaDepois = await decidir.decidirAviso(
+    {
+      id: "evt_t1",
+      event: "PAYMENT_CONFIRMED",
+      payment: { id: "pay_t1", value: 14.9, externalReference: "smartdayz:u24", subscription: "sub_ABC" },
+    },
+    comMarca,
+  );
+  assert.equal(pagaDepois[0].tipo, "liberar");
+  liberados.add("pay_t1"); // o aplicador grava a marca depois de liberar
+  const recebimento = await decidir.decidirAviso(
+    {
+      id: "evt_t2",
+      event: "PAYMENT_RECEIVED",
+      payment: { id: "pay_t1", value: 14.9, externalReference: "smartdayz:u24", subscription: "sub_ABC" },
+    },
+    comMarca,
+  );
+  assert.deepEqual(recebimento, [
+    { tipo: "ignorar", motivo: "cobrança já liberou o acesso (confirmação ou recebimento)" },
+  ]);
+});
+
+test("folga de 3 dias a partir do fim do mês pago; sem período, a partir de agora", () => {
+  const fim = new Date("2026-12-20T12:00:00Z");
+  assert.equal(decidir.fimDaFolga(fim, new Date("2026-12-19T00:00:00Z")).toISOString(), "2026-12-23T12:00:00.000Z");
+  assert.equal(
+    decidir.fimDaFolga(null, new Date("2026-12-19T00:00:00Z")).toISOString(),
+    "2026-12-22T00:00:00.000Z",
+  );
+});
+
 test("reais() e centavos: R$ 14,90 sai como 14.9", () => {
   assert.equal(api.reais(1490), 14.9);
   assert.equal(api.reais(1), 0.01);
@@ -188,6 +303,9 @@ const servidor = createServer((req, res) => {
     }
     if (req.method === "POST" && recurso === "checkouts") {
       return responder(200, { id: "chk_1", link: "https://sandbox.asaas.com/c/abc" });
+    }
+    if (req.method === "GET" && recurso === "payments" && id && !sub) {
+      return responder(200, { id, status: "OVERDUE", invoiceUrl: `https://sandbox.asaas.com/i/${id}` });
     }
     if (req.method === "DELETE" && recurso === "subscriptions") {
       if (!assinaturas.has(id)) return responder(404, { errors: [{ description: "assinatura não encontrada" }] });
@@ -259,12 +377,34 @@ test("Asaas fora do ar vira AsaasIndisponivel, não falha silenciosa", async () 
   process.env.ASAAS_API_URL = `http://127.0.0.1:${porta}/v3`;
 });
 
-test("liga só com PAGAMENTO_DO_PRO=asaas", () => {
-  delete process.env.PAGAMENTO_DO_PRO;
-  assert.equal(api.asaasLigado(), false);
-  process.env.PAGAMENTO_DO_PRO = "Asaas";
-  assert.equal(api.asaasLigado(), true);
-  delete process.env.PAGAMENTO_DO_PRO;
+test("configurado só com a chave e o token dos avisos", () => {
+  const guardado = { chave: process.env.ASAAS_API_KEY, token: process.env.ASAAS_WEBHOOK_TOKEN };
+  delete process.env.ASAAS_API_KEY;
+  delete process.env.ASAAS_WEBHOOK_TOKEN;
+  assert.equal(api.asaasConfigurado(), false);
+  process.env.ASAAS_API_KEY = "chave_de_teste";
+  assert.equal(api.asaasConfigurado(), false, "sem o token não cobra: ninguém liberaria o acesso");
+  process.env.ASAAS_WEBHOOK_TOKEN = "token_de_teste";
+  assert.equal(api.asaasConfigurado(), true);
+  process.env.ASAAS_API_KEY = guardado.chave ?? "";
+  process.env.ASAAS_WEBHOOK_TOKEN = guardado.token ?? "";
+});
+
+test("cenário 4, troca de cartão: a página da fatura da cobrança recusada vem do Asaas", async () => {
+  const cobranca = await api.consultarPagamento("pay_recusado");
+  assert.equal(cobranca.invoiceUrl, "https://sandbox.asaas.com/i/pay_recusado");
+});
+
+test("cenário 5, cancelar: a assinatura é apagada no Asaas e a renovação não volta", async () => {
+  assinaturas.set("sub_c5", { id: "sub_c5", status: "ACTIVE" });
+  assert.equal(await api.cancelarAssinaturaNoAsaas("sub_c5"), null);
+  assert.equal(assinaturas.has("sub_c5"), false);
+  // Depois de apagada, o Asaas avisa SUBSCRIPTION_DELETED: o acesso só corta quando o mês pago acaba.
+  const aviso = await decidir.decidirAviso(
+    { id: "evt_c1", event: "SUBSCRIPTION_DELETED", subscription: { id: "sub_c5", externalReference: "smartdayz:u30" } },
+    comMarca,
+  );
+  assert.deepEqual(aviso, [{ tipo: "cortar_se_vencido", userId: "u30" }]);
 });
 
 test.after(() => servidor.close());

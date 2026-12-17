@@ -7,7 +7,7 @@ OS da **fábrica de SaaS** — multi-repo, Next only.
 | App        | Next.js (App Router)                |
 | Auth       | Better Auth                         |
 | DB / cache | Postgres + Drizzle · Redis          |
-| Billing    | Quack Checkout + trial + paywall    |
+| Billing    | Asaas (Pix e cartão) + trial + paywall |
 | Analytics  | → [`saas-control`](../saas-control) |
 | Deploy     | Coolify / VPS BR                    |
 
@@ -60,8 +60,8 @@ cd ../saas-control && pnpm dev
 ```
 signup → trial (TRIAL_DAYS)
        → <RequireAccess> libera app
-       → trial expira → PaywallScreen → QUACK_CHECKOUT_URL
-       → order.paid webhook → status active
+       → trial expira → agenda (/app) com o Pro pelo Asaas (Pix ou cartão)
+       → aviso do Asaas em /api/asaas/aviso → status active
        → eventos → saas-control
 ```
 
@@ -71,7 +71,8 @@ signup → trial (TRIAL_DAYS)
 | -------------------------- | ----------------------------- |
 | `GET /api/factory/me`      | session + access snapshot     |
 | `POST /api/factory/track`  | analytics (proxy pro control) |
-| `POST /api/webhooks/quack` | entrega Quack (HMAC)          |
+| `POST /api/webhooks/quack` | assinantes antigos da Quack (HMAC) |
+| `POST /api/asaas/aviso`    | aviso do Asaas (`asaas-access-token`) |
 
 ```ts
 import {
@@ -91,9 +92,8 @@ A lista completa está em [`.env.example`](./.env.example), com um comentário p
 | `DATABASE_URL`                               | sim          | Postgres do app, drizzle e `/api/product/setup`     |
 | `BETTER_AUTH_URL`                            | sim          | URL pública do app (baseURL do auth)                |
 | `BETTER_AUTH_SECRET`                         | sim          | segredo de sessão (`openssl rand -base64 32`)       |
-| `QUACK_WEBHOOK_SECRET`                       | em produção  | HMAC do `POST /api/webhooks/quack`                  |
-| `QUACK_CHECKOUT_URL`                         | em produção  | CTA do paywall                                      |
-| `QUACK_PRODUCT_ID`                           | não          | product ID principal na Quack                       |
+| `ASAAS_API_KEY` + `ASAAS_WEBHOOK_TOKEN`      | para cobrar  | Pro pelo Asaas; sem as duas, a agenda mostra "sendo configurado" |
+| `QUACK_WEBHOOK_SECRET`                       | não          | só para os assinantes antigos da Quack              |
 | `APP_NAME`                                   | não          | nome exibido no app                                 |
 | `SAAS_SLUG`                                  | não          | id estável no admin                                 |
 | `NODE_ENV`                                   | não          | ambiente (o Next define sozinho)                    |

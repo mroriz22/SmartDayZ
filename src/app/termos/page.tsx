@@ -56,7 +56,7 @@ export default function TermosPage() {
           <li>
             Depois do teste, o uso continua com a assinatura do plano descrito
             em <Link href="/pricing">Planos</Link>. O pagamento é processado
-            pela Quack (AmploPay). O SmartDayZ não recebe nem guarda o número do
+            pelo Asaas. O SmartDayZ não recebe nem guarda o número do
             seu cartão.
           </li>
           <li>

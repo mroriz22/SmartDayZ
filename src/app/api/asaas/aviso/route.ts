@@ -1,5 +1,4 @@
 import { timingSafeEqual } from "node:crypto";
-import { asaasLigado } from "@/lib/asaas/api";
 import type { EventoAsaas } from "@/lib/asaas/decidir";
 import { receberAviso } from "@/lib/asaas/pro";
 
@@ -22,9 +21,6 @@ function mesmoTexto(a: string, b: string): boolean {
  * Um erro de processamento fica no log do servidor.
  */
 export async function POST(req: Request) {
-  // Asaas desligado: nada a fazer. 200 para o Asaas não ficar tentando de novo.
-  if (!asaasLigado()) return Response.json({ ignorado: "pagamento pelo Asaas desligado" });
-
   const esperado = (process.env.ASAAS_WEBHOOK_TOKEN ?? "").trim();
   if (!esperado) {
     return Response.json({ erro: "ASAAS_WEBHOOK_TOKEN não configurado" }, { status: 500 });
