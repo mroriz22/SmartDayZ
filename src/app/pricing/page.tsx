@@ -1,45 +1,41 @@
 import Link from "next/link";
 import { factoryConfig } from "@/factory/config";
-import { asaasLigado } from "@/lib/asaas/api";
 import { CtaMedido } from "@/components/cta-medido";
 
 export const metadata = {
-  title: "Planos · SmartDayZ",
+  title: "Pricing · SmartDayZ",
   description:
-    "SmartDayZ Pro: agenda, matriz do dia e aproveitamento do seu pico de energia, com sincronia entre aparelhos. 7 dias de teste, sem cartão.",
+    "SmartDayZ Pro: your planner, daily matrix and energy peak, synced across devices. Start with a free trial, no card needed.",
 };
 
 const INCLUI = [
-  "Agenda e tarefas ilimitadas, com a matriz de cada dia",
-  "Aproveitamento do seu pico de energia, no horário em que você rende",
-  "Relatório do dia, da semana e dos últimos 30 dias",
-  "Sincronia entre computador e celular",
-  "Agendas separadas: pessoal e trabalho",
+  "Unlimited planner and tasks, with a matrix for every day",
+  "Plan around your energy peak, at the hours you do your best work",
+  "Daily, weekly and 30-day reports",
+  "Sync between computer and phone",
+  "Separate planners for personal and work",
 ];
 
+// O preço em dólar ainda não foi decidido (17/12/2026): a página não mostra valor e o assinar
+// fica dentro da agenda, quando um provedor de pagamento estiver ligado (src/lib/billing).
 export default function PricingPage() {
-  // Com o Pro pelo Asaas, o assinar fica dentro da agenda (o link da Quack não vale mais).
-  const url = asaasLigado() ? "" : factoryConfig.checkoutUrl;
   return (
     <main className="mx-auto flex min-h-full w-full max-w-lg flex-col gap-6 px-6 py-16">
       <Link href="/" className="text-sm text-slate hover:underline">
-        ← voltar
+        ← back
       </Link>
 
       <div className="space-y-2">
-        <h1 className="text-3xl font-semibold tracking-tight">Um plano, o dia inteiro no lugar</h1>
+        <h1 className="text-3xl font-semibold tracking-tight">One plan, your whole day in place</h1>
         <p className="text-slate">
-          São {factoryConfig.trialDays} dias de teste sem cartão. Se não fizer sentido, é só não continuar.
+          Try it free for {factoryConfig.trialDays} days, no card needed. If it doesn&apos;t fit, just don&apos;t continue.
         </p>
       </div>
 
       <div className="rounded-card border border-hairline p-6">
         <h2 className="text-lg font-semibold">SmartDayZ Pro</h2>
-        <p className="mt-2 text-3xl font-semibold tracking-tight text-ink">
-          R$14,90<span className="text-base font-medium text-slate">/mês</span>
-        </p>
         <p className="mt-1 text-sm text-slate">
-          Grátis por {factoryConfig.trialDays} dias, sem cartão. Depois R$14,90/mês.
+          Free for {factoryConfig.trialDays} days, no card needed. Monthly pricing will be shown here before any charge.
         </p>
 
         <ul className="mt-5 space-y-2.5">
@@ -53,38 +49,20 @@ export default function PricingPage() {
           ))}
         </ul>
 
-        {/* O teste grátis é sempre o caminho principal, como a página promete. Assinar
-            direto fica como segunda opção, só quando o link do checkout existe. */}
         <CtaMedido
           href="/login"
           className="mt-6 inline-flex w-full justify-center rounded-btn bg-signal px-4 py-3 text-sm font-medium text-white hover:opacity-90"
         >
-          Começar o teste de {factoryConfig.trialDays} dias
+          Start your {factoryConfig.trialDays}-day free trial
         </CtaMedido>
 
-        <p className="mt-3 text-center text-xs text-slate">
-          Cancele quando quiser, direto na sua conta.
-        </p>
-
-        {url ? (
-          <p className="mt-4 border-t border-hairline pt-4 text-center text-sm text-slate">
-            Prefere assinar já?{" "}
-            <CtaMedido
-              href={url}
-              evento="checkout_iniciado"
-              dados={{ plano: "pro", valor: 14.9 }}
-              className="font-medium text-ink underline hover:opacity-80"
-            >
-              Assinar o Pro por R$14,90/mês
-            </CtaMedido>
-          </p>
-        ) : null}
+        <p className="mt-3 text-center text-xs text-slate">Cancel anytime from your account.</p>
       </div>
 
       <p className="text-sm text-slate">
-        Já usa o SmartDayZ?{" "}
+        Already using SmartDayZ?{" "}
         <Link href="/login" className="underline hover:text-ink">
-          Entrar na sua conta
+          Sign in to your account
         </Link>
       </p>
     </main>

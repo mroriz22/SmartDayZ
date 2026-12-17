@@ -35,7 +35,7 @@ export async function pedirRedefinicaoDeSenha(email: string, base: string): Prom
       createdAt: agora,
       updatedAt: agora,
     });
-  const link = `${base.replace(/\/$/, "")}/redefinir?token=${encodeURIComponent(token)}`;
+  const link = `${base.replace(/\/$/, "")}/reset-password?token=${encodeURIComponent(token)}`;
   await enviarEmail({ para: usuario.email, ...emailDeSenha(link) });
 }
 
@@ -48,7 +48,7 @@ export async function redefinirSenha(token: string, senhaNova: string): Promise<
   const achado = await d.query.verification.findFirst({
     where: and(eq(schema.verification.identifier, marca), gt(schema.verification.expiresAt, new Date())),
   });
-  if (!achado) throw new LinkInvalido("Esse link não vale mais. Peça outro na tela de entrar.");
+  if (!achado) throw new LinkInvalido("This link has expired. Request a new one from the sign-in page.");
   const userId = achado.value;
   const hash = await hashPassword(senhaNova);
   const trocou = await d

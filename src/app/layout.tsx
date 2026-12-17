@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Manrope } from "next/font/google";
 import "./globals.css";
-import { SuporteWhatsApp } from "@/factory/SuporteWhatsApp";
+import { SuporteWhatsAppEn } from "@/components/suporte-whatsapp-en";
 import { Medicao } from "@/components/medicao";
 import { GuardarOrigem } from "@/components/guardar-origem";
 
@@ -19,9 +19,9 @@ const inter = Inter({
 
 const appName = process.env.APP_NAME ?? "SmartDayZ";
 
-const title = `${appName}: seu dia, com direção`;
+const title = `${appName}: plan your day with direction`;
 const description =
-  "Organize tarefas, enxergue urgência e importância e monte o dia com a matriz de Eisenhower e o seu pico de energia. A decisão final é sempre sua.";
+  "Organize your tasks, see what's urgent and what's important, and plan your day around the Eisenhower matrix and your energy peak. You always make the final call.";
 
 export const metadata: Metadata = {
   // Domínio de produção fixo: og:image precisa de URL absoluta que abra fora do servidor.
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   description,
   openGraph: {
     type: "website",
-    locale: "pt_BR",
+    locale: "en_US",
     url: "/",
     siteName: appName,
     title,
@@ -57,12 +57,12 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="pt-BR"
+      lang="en"
       className={`${manrope.variable} ${inter.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         {children}
-        <SuporteWhatsApp produto={appName} />
+        <SuporteWhatsAppEn produto={appName} />
         <Medicao />
         <GuardarOrigem />
       </body>

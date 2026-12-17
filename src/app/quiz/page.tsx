@@ -3,9 +3,9 @@ import { factoryConfig } from "@/factory/config";
 import { OnboardingFlow } from "@/components/product/onboarding/onboarding-flow";
 
 export const metadata: Metadata = {
-  title: "Monte seu primeiro dia — SmartDayZ",
+  title: "Build your first day — SmartDayZ",
   description:
-    "Quatro passos curtos: seu horário, seu contexto e a primeira tarefa na matriz. Sem cartão.",
+    "Four short steps: your hours, your planner, and your first task in the daily matrix. No card needed.",
   robots: { index: true },
 };
 

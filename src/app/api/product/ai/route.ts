@@ -5,17 +5,17 @@ export const runtime = "nodejs";
 const MODEL = process.env.AI_MODEL ?? "gemini-2.0-flash";
 
 const PROMPT_RESOLVE = [
-  "Você ajuda alguém a resolver rápido uma tarefa da agenda dela.",
-  "Responda em português do Brasil, direto, sem enrolação e sem travessão.",
-  "Entregue a resposta pronta para usar: se for e-mail, escreva o e-mail;",
-  "se for decisão, dê a recomendação; se for pesquisa, dê o resumo.",
-  "No máximo 200 palavras.",
+  "You help someone quickly get a task from their planner done.",
+  "Always reply in US English, plain and to the point, with no filler and no em dashes.",
+  "Give a ready-to-use answer: if it is an email, write the email;",
+  "if it is a decision, give your recommendation; if it is research, give the summary.",
+  "200 words at most.",
 ].join(" ");
 
 const PROMPT_TIP = [
-  "Você é um conselheiro de gestão do tempo baseado em cronobiologia.",
-  "Recebe o resumo de um período da agenda de alguém e devolve UMA dica prática.",
-  "Português do Brasil, no máximo 120 palavras, sem travessão, sem repetir o que já foi apontado.",
+  "You are a time management advisor grounded in chronobiology.",
+  "You get a summary of a period from someone's planner and return ONE practical tip.",
+  "Always reply in US English, 120 words at most, no em dashes, without repeating what the summary already points out.",
 ].join(" ");
 
 function json(body: unknown, status = 200) {
@@ -24,17 +24,17 @@ function json(body: unknown, status = 200) {
 
 export async function POST(req: Request) {
   const ctx = await getSessionAccess();
-  if (!ctx) return json({ error: "Faça login para usar a IA." }, 401);
-  if (!ctx.access.allowed) return json({ error: "A IA é do Pro." }, 402);
+  if (!ctx) return json({ error: "Sign in to use AI." }, 401);
+  if (!ctx.access.allowed) return json({ error: "AI is part of Pro." }, 402);
 
   const key = process.env.GEMINI_API_KEY;
-  if (!key) return json({ error: "A IA ainda não está configurada." }, 503);
+  if (!key) return json({ error: "AI isn't set up yet." }, 503);
 
   let body: { mode?: string; title?: string; note?: string; summary?: string };
   try {
     body = await req.json();
   } catch {
-    return json({ error: "corpo inválido" }, 400);
+    return json({ error: "invalid request body" }, 400);
   }
 
   const tip = body.mode === "tip";
@@ -44,7 +44,7 @@ export async function POST(req: Request) {
         .filter(Boolean)
         .join("\n");
 
-  if (!userText.trim()) return json({ error: "nada para enviar" }, 400);
+  if (!userText.trim()) return json({ error: "nothing to send" }, 400);
 
   const res = await fetch(
     `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`,
@@ -60,7 +60,7 @@ export async function POST(req: Request) {
   );
 
   if (!res.ok) {
-    return json({ error: "A IA não respondeu agora. Tente de novo." }, 502);
+    return json({ error: "AI didn't respond right now. Please try again." }, 502);
   }
 
   const data = (await res.json()) as {

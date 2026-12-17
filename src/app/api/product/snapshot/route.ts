@@ -37,19 +37,19 @@ export async function POST(req: Request) {
   const ctx = await getSessionAccess();
   if (!ctx) return json({ error: "unauthenticated" }, 401);
   if (!ctx.access.allowed) {
-    return json({ error: "A sincronização na nuvem é do Pro." }, 402);
+    return json({ error: "Cloud sync is part of Pro." }, 402);
   }
 
   let body: { data?: unknown; device?: unknown };
   try {
     body = await req.json();
   } catch {
-    return json({ error: "corpo inválido" }, 400);
+    return json({ error: "invalid request body" }, 400);
   }
 
   const data = body?.data;
   if (!data || typeof data !== "object" || Array.isArray(data)) {
-    return json({ error: "snapshot inválido" }, 400);
+    return json({ error: "invalid snapshot" }, 400);
   }
 
   const device = typeof body.device === "string" ? body.device.slice(0, 40) : null;

@@ -1,5 +1,5 @@
 // Testes do envio de e-mail (SMTP sem biblioteca) e das mensagens da conta.
-// Rodar: node --test --no-warnings scripts/teste-asaas/conta.test.mjs
+// Rodar: node --test --no-warnings scripts/testes/conta.test.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createServer as smtpServer } from "node:net";
@@ -73,7 +73,7 @@ test("manda pela conversa SMTP com login e a mensagem em base64 (assunto e corpo
   process.env.SMTP_USER = "lab2appz@gmail.com";
   process.env.SMTP_PASS = "senha-de-app";
   process.env.SMTP_FROM = "SmartDayZ <lab2appz@gmail.com>";
-  const msg = mensagens.emailDeSenha("https://smartdayz.com/redefinir?token=abc");
+  const msg = mensagens.emailDeSenha("https://smartdayz.com/reset-password?token=abc");
   await email.enviarEmail({ para: "ana@x.com", ...msg });
   assert.ok(recebidos.includes("MAIL FROM:<lab2appz@gmail.com>"));
   assert.ok(recebidos.includes("RCPT TO:<ana@x.com>"));
@@ -84,13 +84,13 @@ test("manda pela conversa SMTP com login e a mensagem em base64 (assunto e corpo
   const partes = dados.split(/\n--smartdayz-[^\n]*\n/);
   const html = partes.map((p) => p.split("\n\n")[1] ?? "").join("");
   const decodificado = Buffer.from(html.replace(/\s+/g, ""), "base64").toString("utf8");
-  assert.match(decodificado, /https:\/\/smartdayz\.com\/redefinir\?token=abc/);
-  assert.match(decodificado, /Feito por Wanessa Ribeiro/);
+  assert.match(decodificado, /https:\/\/smartdayz\.com\/reset-password\?token=abc/);
+  assert.match(decodificado, /Made by Wanessa Ribeiro/);
 });
 
 test("mensagem de senha: link de uma hora e marca de Feito por", () => {
-  const m = mensagens.emailDeSenha("https://smartdayz.com/redefinir?token=t");
-  assert.match(m.texto, /vale por 1 hora/);
+  const m = mensagens.emailDeSenha("https://smartdayz.com/reset-password?token=t");
+  assert.match(m.texto, /valid for 1 hour/);
   assert.match(m.html, /background:#fb7915/);
   assert.match(m.html, /icons\/icon-192\.png/);
 });
@@ -98,7 +98,7 @@ test("mensagem de senha: link de uma hora e marca de Feito por", () => {
 test("mensagem de Pro liberado tem o nome e o link da agenda", () => {
   const m = mensagens.emailProLiberado({ nome: "Ana Paula", app: "https://smartdayz.com/app" });
   assert.match(m.assunto, /Pro/);
-  assert.match(m.texto, /Pro liberado, Ana/);
+  assert.match(m.texto, /Pro is on, Ana/);
   assert.match(m.texto, /https:\/\/smartdayz\.com\/app/);
 });
 

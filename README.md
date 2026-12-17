@@ -92,7 +92,8 @@ A lista completa está em [`.env.example`](./.env.example), com um comentário p
 | `BETTER_AUTH_URL`                            | sim          | URL pública do app (baseURL do auth)                |
 | `BETTER_AUTH_SECRET`                         | sim          | segredo de sessão (`openssl rand -base64 32`)       |
 | `QUACK_WEBHOOK_SECRET`                       | em produção  | HMAC do `POST /api/webhooks/quack`                  |
-| `QUACK_CHECKOUT_URL`                         | em produção  | CTA do paywall                                      |
+| `QUACK_CHECKOUT_URL`                         | não          | só assinantes antigos da Quack (telas não usam mais) |
+| `BILLING_PROVIDER`                           | não          | provedor do Pro em USD (vazio = venda desligada; ver `docs/cobranca.md`) |
 | `QUACK_PRODUCT_ID`                           | não          | product ID principal na Quack                       |
 | `APP_NAME`                                   | não          | nome exibido no app                                 |
 | `SAAS_SLUG`                                  | não          | id estável no admin                                 |

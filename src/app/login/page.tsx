@@ -6,19 +6,19 @@ import { useEffect, useId, useRef, useState } from "react";
 import { lerRespostas } from "@/lib/product/onboarding";
 import { authClient } from "@/lib/auth-client";
 import { eventoMedicao, jornada } from "@/lib/medicao";
-import { COMO_CONHECEU, guardarResposta } from "@/lib/origem";
+import { COMO_CONHECEU, ROTULO_COMO_CONHECEU, guardarResposta } from "@/lib/origem";
 
 /** Traduz o recado técnico do Better Auth pra uma frase que a pessoa entende. */
 function recado(bruto: string, modo: "login" | "signup") {
   const t = bruto.toLowerCase();
-  if (t.includes("invalid") && t.includes("password")) return "E-mail ou senha não conferem.";
-  if (t.includes("invalid email") || t.includes("user not found")) return "E-mail ou senha não conferem.";
-  if (t.includes("already") || t.includes("exists")) return "Já existe uma conta com esse e-mail. Tente entrar.";
-  if (t.includes("password") && t.includes("short")) return "A senha precisa de pelo menos 8 caracteres.";
-  if (t.includes("network") || t.includes("fetch")) return "Não deu pra falar com o servidor. Confira a internet e tente de novo.";
+  if (t.includes("invalid") && t.includes("password")) return "Email or password is incorrect.";
+  if (t.includes("invalid email") || t.includes("user not found")) return "Email or password is incorrect.";
+  if (t.includes("already") || t.includes("exists")) return "An account with this email already exists. Try signing in.";
+  if (t.includes("password") && t.includes("short")) return "Your password needs at least 8 characters.";
+  if (t.includes("network") || t.includes("fetch")) return "We couldn't reach the server. Check your connection and try again.";
   return modo === "login"
-    ? "Não consegui entrar agora. Tente de novo em instantes."
-    : "Não consegui criar a conta agora. Tente de novo em instantes.";
+    ? "We couldn't sign you in right now. Please try again in a moment."
+    : "We couldn't create your account right now. Please try again in a moment.";
 }
 
 export default function LoginPage() {
@@ -98,15 +98,15 @@ export default function LoginPage() {
     <main className="mx-auto flex min-h-full w-full max-w-md flex-col justify-center gap-6 px-6 py-16">
       <div className="space-y-1">
         <Link href="/" className="text-sm text-slate hover:text-ink">
-          ← voltar
+          ← back
         </Link>
         <h1 className="text-2xl font-semibold tracking-tight text-ink">
-          {mode === "login" ? "Entrar no SmartDayZ" : "Criar sua conta"}
+          {mode === "login" ? "Sign in to SmartDayZ" : "Create your account"}
         </h1>
         <p className="text-sm text-slate">
           {mode === "login"
-            ? "Sua agenda, a matriz do dia e o aproveitamento do seu pico de energia."
-            : "São 7 dias de teste, sem cartão. Depois você decide se continua."}
+            ? "Your planner, your daily matrix and the most out of your energy peak."
+            : "7-day free trial, no card needed. Then you decide if you want to keep going."}
         </p>
       </div>
 
@@ -114,7 +114,7 @@ export default function LoginPage() {
         {mode === "signup" && (
           <div className="space-y-1.5">
             <label className={rotulo} htmlFor={`${id}-nome`}>
-              Como quer ser chamada
+              What should we call you?
             </label>
             <input
               id={`${id}-nome`}
@@ -128,7 +128,7 @@ export default function LoginPage() {
 
         <div className="space-y-1.5">
           <label className={rotulo} htmlFor={`${id}-email`}>
-            E-mail
+            Email
           </label>
           <input
             id={`${id}-email`}
@@ -143,7 +143,7 @@ export default function LoginPage() {
 
         <div className="space-y-1.5">
           <label className={rotulo} htmlFor={`${id}-senha`}>
-            Senha
+            Password
           </label>
           <div className="relative">
             <input
@@ -163,18 +163,18 @@ export default function LoginPage() {
               aria-pressed={verSenha}
               className="absolute right-2 top-1/2 -translate-y-1/2 rounded px-2 py-1 text-xs font-medium text-slate hover:text-ink"
             >
-              {verSenha ? "ocultar" : "ver"}
+              {verSenha ? "hide" : "show"}
             </button>
           </div>
           {mode === "signup" && (
             <p id={`${id}-regra`} className="text-xs text-slate">
-              Pelo menos 8 caracteres.
+              At least 8 characters.
             </p>
           )}
           {mode === "login" && (
             <p className="text-right text-xs">
-              <Link href="/esqueci" className="text-slate underline hover:text-ink">
-                Esqueci a senha
+              <Link href="/forgot-password" className="text-slate underline hover:text-ink">
+                Forgot password?
               </Link>
             </p>
           )}
@@ -183,8 +183,8 @@ export default function LoginPage() {
         {mode === "signup" && (
           <div className="space-y-1.5">
             <label className={rotulo} htmlFor={`${id}-conheceu`}>
-              Como você conheceu o SmartDayZ?{" "}
-              <span className="font-normal text-slate">(opcional)</span>
+              How did you hear about SmartDayZ?{" "}
+              <span className="font-normal text-slate">(optional)</span>
             </label>
             <select
               id={`${id}-conheceu`}
@@ -192,10 +192,10 @@ export default function LoginPage() {
               value={comoConheceu}
               onChange={(e) => setComoConheceu(e.target.value)}
             >
-              <option value="">Escolha uma opção</option>
+              <option value="">Choose an option</option>
               {COMO_CONHECEU.map((o) => (
                 <option key={o} value={o}>
-                  {o}
+                  {ROTULO_COMO_CONHECEU[o]}
                 </option>
               ))}
             </select>
@@ -213,7 +213,7 @@ export default function LoginPage() {
           disabled={loading}
           className="w-full rounded-btn bg-signal py-2.5 text-sm font-medium text-white hover:opacity-90 disabled:opacity-50"
         >
-          {loading ? "Um instante…" : mode === "login" ? "Entrar" : "Criar conta e começar o teste"}
+          {loading ? "One moment…" : mode === "login" ? "Sign in" : "Create account and start trial"}
         </button>
       </form>
 
@@ -225,7 +225,7 @@ export default function LoginPage() {
           setError(null);
         }}
       >
-        {mode === "login" ? "Não tem conta? Criar agora" : "Já tem conta? Entrar"}
+        {mode === "login" ? "No account yet? Create one" : "Already have an account? Sign in"}
       </button>
     </main>
   );

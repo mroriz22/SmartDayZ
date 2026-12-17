@@ -6,7 +6,7 @@ import { useId, useState } from "react";
 const campo = "w-full rounded-btn border border-hairline bg-transparent px-3 py-2.5 text-sm outline-none focus:border-signal";
 const rotulo = "block text-sm font-medium text-ink";
 
-export default function EsqueciPage() {
+export default function ForgotPasswordPage() {
   const id = useId();
   const [email, setEmail] = useState("");
   const [enviando, setEnviando] = useState(false);
@@ -24,10 +24,10 @@ export default function EsqueciPage() {
         body: JSON.stringify({ email }),
       });
       const dados = (await r.json().catch(() => ({}))) as { mensagem?: string; erro?: string };
-      if (!r.ok) setErro(dados.erro ?? "Não consegui enviar agora. Tente de novo em instantes.");
-      else setMensagem(dados.mensagem ?? "Se esse e-mail tiver conta, o link chega em alguns minutos.");
+      if (!r.ok) setErro(dados.erro ?? "We couldn't send it right now. Please try again in a moment.");
+      else setMensagem(dados.mensagem ?? "If this email has an account, the link will arrive in a few minutes.");
     } catch {
-      setErro("Não deu para falar com o servidor. Confira a internet e tente de novo.");
+      setErro("We couldn't reach the server. Check your connection and try again.");
     } finally {
       setEnviando(false);
     }
@@ -36,11 +36,11 @@ export default function EsqueciPage() {
   return (
     <main className="mx-auto flex min-h-full w-full max-w-md flex-col gap-6 px-6 py-16">
       <Link href="/login" className="text-sm text-slate hover:text-ink">
-        ← voltar para entrar
+        ← back to sign in
       </Link>
       <div className="space-y-2">
-        <h1 className="text-2xl font-semibold tracking-tight text-ink">Esqueci a senha</h1>
-        <p className="text-sm text-slate">Digite o e-mail da conta. Mandamos um link para criar uma senha nova.</p>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink">Forgot your password?</h1>
+        <p className="text-sm text-slate">Enter your account email and we'll send you a link to create a new password.</p>
       </div>
 
       {mensagem ? (
@@ -51,7 +51,7 @@ export default function EsqueciPage() {
         <form onSubmit={enviar} className="space-y-4">
           <div className="space-y-1.5">
             <label className={rotulo} htmlFor={`${id}-email`}>
-              E-mail
+              Email
             </label>
             <input
               id={`${id}-email`}
@@ -73,7 +73,7 @@ export default function EsqueciPage() {
             disabled={enviando}
             className="w-full rounded-btn bg-signal px-4 py-3 text-sm font-medium text-white hover:opacity-90 disabled:opacity-60"
           >
-            {enviando ? "Enviando…" : "Enviar o link"}
+            {enviando ? "Sending…" : "Send the link"}
           </button>
         </form>
       )}

@@ -8,10 +8,10 @@
 export type QuadId = "q1" | "q2" | "q3" | "q4";
 
 export const QUADRANTES: Record<QuadId, { nome: string; regra: string }> = {
-  q1: { nome: "Fazer agora", regra: "Urgente + importante" },
-  q2: { nome: "Planejar", regra: "Importante, sem urgência" },
-  q3: { nome: "Delegar ou negociar", regra: "Urgente, não importante" },
-  q4: { nome: "Reavaliar", regra: "Nem urgente, nem importante" },
+  q1: { nome: "Do now", regra: "Urgent + important" },
+  q2: { nome: "Plan", regra: "Important, not urgent" },
+  q3: { nome: "Delegate or negotiate", regra: "Urgent, not important" },
+  q4: { nome: "Reassess", regra: "Neither urgent nor important" },
 };
 
 export const ORDEM_QUADRANTES: QuadId[] = ["q1", "q2", "q3", "q4"];
@@ -37,10 +37,16 @@ export const PICO_PADRAO: Pico = { inicio: 15, fim: 22 };
 const DIA_PADRAO: Dia = { inicio: 7, fim: 23 };
 const HORAS_PICO = 5;
 
-const hora = (h: number) => `${h === 24 ? 24 : h % 24}h`;
+/** Hora em formato US de 12 horas (AM/PM). 0, 24 e 48 são meia-noite; 27 é 3 AM. */
+export function formatarHora(h: number) {
+  const x = ((h % 24) + 24) % 24;
+  const sufixo = x < 12 ? "AM" : "PM";
+  const doze = x % 12 === 0 ? 12 : x % 12;
+  return `${doze} ${sufixo}`;
+}
 
 export function rotuloPico(p: Pico) {
-  return `${hora(p.inicio)}–${hora(p.fim)}`;
+  return `${formatarHora(p.inicio)}–${formatarHora(p.fim)}`;
 }
 
 /** "Não sei" é resposta: as perguntas são obrigatórias, mas ninguém precisa chutar. */
