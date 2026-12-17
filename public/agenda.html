@@ -978,7 +978,6 @@
 
     <!-- Pro: assinatura pelo provedor de pagamento (rotas /api/billing/*, src/lib/billing) -->
     <div id="proBloco" style="display:none">
-      <p class="theme-sub" id="proEmConfiguracao" style="display:none;margin-top:0.5rem">Payments are being set up. Pro will be available soon. Your free trial and the free plan work as usual.</p>
       <div id="proRecusado" style="display:none;margin-top:0.75rem">
         <p class="theme-sub">Your last renewal payment didn't go through. Update your card to keep Pro.</p>
         <button class="btn" id="proTrocarCartao" style="width:100%;margin-top:0.5rem">Update card</button>
@@ -1299,28 +1298,55 @@
     return isNaN(d.getTime()) ? "" : d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
   }
   // Mostra só o que cabe ao estado da conta: assinar (sem Pro ou em teste), trocar o cartão
-  // (renovação recusada), cancelar (Pro pago que renova sozinho) ou o aviso de pagamento em configuração.
+  // (renovação recusada), cancelar (Pro pago que renova sozinho). Sem a Stripe configurada no
+  // servidor, o botão de assinar continua e só avisa que o pagamento está sendo configurado.
   function pintarCobranca() {
     const logado = !!authUser, pro = isPro(), emTeste = trialDaysLeft() !== null;
     const on = !!cobranca.configurado;
-    $("#pwSubscribe").style.display = (logado && on && !pro) ? "" : "none";
-    $("#pwSubscribeTrial").style.display = (logado && on && pro && emTeste) ? "" : "none";
+    const recusado = on && !!cobranca.recusado && !!cobranca.podeTrocarCartao;
+    $("#pwSubscribe").style.display = (logado && !pro && !recusado) ? "" : "none";
+    $("#pwSubscribeTrial").style.display = (logado && pro && emTeste) ? "" : "none";
     $("#proBloco").style.display = logado ? "" : "none";
-    $("#proEmConfiguracao").style.display = (logado && !on && (!pro || emTeste)) ? "" : "none";
-    $("#proRecusado").style.display = (on && cobranca.recusado && cobranca.trocarCartaoUrl) ? "" : "none";
+    $("#proRecusado").style.display = recusado ? "" : "none";
     $("#proCancelarBox").style.display = (on && pro && !emTeste && cobranca.renovaAutomatico) ? "" : "none";
     $("#proAte").textContent = cobranca.ateQuando
       ? "Pro is paid through " + dataEUA(cobranca.ateQuando) + ". After that, your planner goes back to the free plan."
       : "";
   }
   function avisoPwErro(texto) { $("#pwMsg").textContent = texto; $("#pwMsg").className = "pw-msg err"; }
+  const PAGAMENTO_EM_CONFIGURACAO = "Payments are being set up. Pro will be available soon. Your free trial and the free plan work as usual.";
+  function avisoPw(texto) { $("#pwMsg").textContent = texto; $("#pwMsg").className = "pw-msg"; }
   async function assinarPro() {
+    if (!cobranca.configurado) { avisoPw(PAGAMENTO_EM_CONFIGURACAO); return; }
     const r = await API.post("/api/billing/checkout", {});
+    if (r.status === 503) { avisoPw(PAGAMENTO_EM_CONFIGURACAO); return; }
     if (!r.ok || !r.data || !r.data.url) { avisoPwErro((r.data && r.data.erro) || "We couldn't open the payment page right now."); return; }
     medir("checkout_iniciado", { plano: "pro" });
-    location.href = r.data.url;
+    location.href = r.data.url; // Checkout da Stripe: o cartão é digitado só lá
   }
-  function trocarCartao() { if (cobranca.trocarCartaoUrl) window.open(cobranca.trocarCartaoUrl, "_blank", "noopener"); }
+  async function trocarCartao() {
+    const r = await API.post("/api/billing/card", {});
+    if (!r.ok || !r.data || !r.data.url) { avisoPwErro((r.data && r.data.erro) || "We couldn't open the card page right now."); return; }
+    location.href = r.data.url; // Customer Portal da Stripe
+  }
+  // Volta do Checkout da Stripe (?pro=ok / ?pro=cancelado). O aviso da Stripe pode levar uns
+  // segundos: olha a conta de 3 em 3 s, por até 30 s, até o Pro pago aparecer.
+  async function voltaDoCheckout() {
+    const params = new URLSearchParams(location.search);
+    const volta = params.get("pro");
+    if (!volta) return;
+    params.delete("pro");
+    history.replaceState(null, "", location.pathname + (params.toString() ? "?" + params : "") + location.hash);
+    if (volta === "cancelado") { toast("Checkout canceled. Nothing was charged."); return; }
+    if (volta !== "ok") return;
+    toast("Payment received. Turning on Pro…");
+    for (let i = 0; i < 10; i++) {
+      await new Promise((ok) => setTimeout(ok, 3000));
+      await syncAuth();
+      if (authAccess && authAccess.status === "active") { toast("Pro is on. Thanks for subscribing!"); return; }
+    }
+    toast("Your payment is being confirmed. Pro will turn on in a few minutes.");
+  }
   async function cancelarRenovacao() {
     if (!confirm("Cancel Pro renewal? Pro stays on until the end of the period you already paid for.")) return;
     const r = await API.post("/api/billing/cancel", {});
@@ -3010,7 +3036,7 @@
   applyTheme(currentTheme());
 
   // auth: sincroniza a sessão no boot (não bloqueia o boot) e ao voltar pra aba.
-  syncAuth();
+  syncAuth().then(voltaDoCheckout);
   document.addEventListener("visibilitychange", function () { if (!document.hidden) syncAuth(); });
   // medição de anúncio: carrega em segundo plano e nunca segura o boot.
   carregarMedicao();

@@ -7,7 +7,8 @@ import { enviarEmail } from "@/lib/email";
 import { emailProLiberado } from "@/lib/mensagens";
 import { enviarCompraMeta } from "@/lib/meta-capi";
 import { decidir, type Acao, type EventoDeCobranca } from "./nucleo";
-import { provedorAtivo, type ProvedorDeCobranca } from "./provedor";
+import { provedorAtivo } from "./ativo";
+import type { ProvedorDeCobranca } from "./provedor";
 
 /*
  * Efeitos da cobrança no banco, para qualquer provedor. O rastro fica em billing_event com
@@ -145,7 +146,8 @@ export type EstadoDoPro = {
   ateQuando: string | null;
   renovaAutomatico: boolean;
   recusado: boolean;
-  trocarCartaoUrl: string | null;
+  /** Dá para trocar o cartão pela página do provedor (POST /api/billing/card devolve o link). */
+  podeTrocarCartao: boolean;
 };
 
 export async function estadoDoPro(userId: string, prov: ProvedorDeCobranca | null = provedorAtivo()): Promise<EstadoDoPro> {
@@ -153,22 +155,37 @@ export async function estadoDoPro(userId: string, prov: ProvedorDeCobranca | nul
   const fim = atual?.currentPeriodEnd ?? null;
   const ativo = Boolean(atual && atual.status === "active" && atual.plan === "pro" && fim && fim.getTime() > Date.now());
   if (!prov) {
-    return { configurado: false, ativo, ateQuando: fim?.toISOString() ?? null, renovaAutomatico: false, recusado: false, trocarCartaoUrl: null };
+    return { configurado: false, ativo, ateQuando: fim?.toISOString() ?? null, renovaAutomatico: false, recusado: false, podeTrocarCartao: false };
   }
   const assinatura = await assinaturaQueRenova(userId, prov.id);
   const recusado = assinatura ? await renovacaoRecusada(userId, prov.id) : false;
-  let trocarCartaoUrl: string | null = null;
-  if (assinatura && prov.linkDeTrocaDoCartao) {
-    trocarCartaoUrl = await prov.linkDeTrocaDoCartao({ assinaturaId: assinatura, base: base() }).catch(() => null);
-  }
   return {
     configurado: true,
     ativo,
     ateQuando: fim?.toISOString() ?? null,
     renovaAutomatico: Boolean(assinatura),
     recusado,
-    trocarCartaoUrl,
+    podeTrocarCartao: Boolean(assinatura && prov.linkDeTrocaDoCartao),
   };
+}
+
+/** Página do provedor para trocar o cartão da assinatura (Customer Portal, na Stripe). */
+export async function linkParaTrocarCartao(userId: string): Promise<
+  { ok: true; url: string } | { ok: false; status: number; erro: string }
+> {
+  const prov = provedorAtivo();
+  if (!prov) return { ok: false, status: 503, erro: PAGAMENTO_EM_CONFIGURACAO };
+  const assinatura = await assinaturaQueRenova(userId, prov.id);
+  if (!assinatura || !prov.linkDeTrocaDoCartao) {
+    return { ok: false, status: 404, erro: "There's no active subscription to update." };
+  }
+  try {
+    const url = await prov.linkDeTrocaDoCartao({ assinaturaId: assinatura, base: base() });
+    if (url) return { ok: true, url };
+  } catch (e) {
+    console.error(`[billing:${prov.id}] link de troca do cartão`, e instanceof Error ? e.message : e);
+  }
+  return { ok: false, status: 502, erro: "We couldn't open the card page right now. Please try again in a few minutes." };
 }
 
 export const PAGAMENTO_EM_CONFIGURACAO = "Payments are being set up. Pro will be available soon.";

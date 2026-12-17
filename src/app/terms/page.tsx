@@ -58,10 +58,12 @@ export default function TermsPage() {
           <li>
             After the trial, use continues with the subscription for the plan
             described in <Link href="/pricing">Plans</Link>. Payments are
-            processed by a third-party payment provider that will be named on
-            this page before any charge. Card details are entered only on the
-            provider&apos;s page; SmartDayZ never receives or stores your card
-            number.
+            processed by Stripe as a monthly subscription that renews
+            automatically until you cancel. Card details are entered only on
+            Stripe&apos;s page; SmartDayZ never receives or stores your card
+            number. You can update your card or cancel renewal from your
+            account; after canceling, Pro stays on until the end of the period
+            you already paid for.
           </li>
           <li>
             Prices and conditions may change. Any change applies only to the next

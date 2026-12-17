@@ -81,9 +81,9 @@ test("aviso sem conta do SmartDayZ é ignorado", () => {
 });
 
 test("sem BILLING_PROVIDER, ou com none, a venda fica desligada", () => {
-  assert.equal(provedor.provedorAtivo({}), null);
-  assert.equal(provedor.provedorAtivo({ BILLING_PROVIDER: "none" }), null);
-  assert.equal(provedor.provedorAtivo({ BILLING_PROVIDER: "stripe" }), null, "provedor que não existe na lista");
+  assert.equal(provedor.escolherProvedor({}, {}), null);
+  assert.equal(provedor.escolherProvedor({ BILLING_PROVIDER: "none" }, {}), null);
+  assert.equal(provedor.escolherProvedor({ BILLING_PROVIDER: "paddle" }, {}), null, "provedor que não existe na lista");
 });
 
 test("provedor da lista liga só com as chaves no ambiente", () => {
@@ -96,7 +96,7 @@ test("provedor da lista liga só com as chaves no ambiente", () => {
     cancelarRenovacao: async () => {},
     lerAviso: async () => ({ ok: true, eventos: [] }),
   };
-  assert.equal(provedor.provedorAtivo({ BILLING_PROVIDER: "falso" }, { falso }), null);
+  assert.equal(provedor.escolherProvedor({ BILLING_PROVIDER: "falso" }, { falso }), null);
   temChave = true;
-  assert.equal(provedor.provedorAtivo({ BILLING_PROVIDER: " Falso " }, { falso }), falso);
+  assert.equal(provedor.escolherProvedor({ BILLING_PROVIDER: " Falso " }, { falso }), falso);
 });
