@@ -62,7 +62,7 @@ export default function ResetPasswordPage() {
         </div>
       ) : token === "" ? (
         <p role="alert" className="rounded-btn bg-signal/10 px-3 py-2 text-sm text-signal">
-          This link is incomplete. Request a new one from "Forgot password".
+          This link is incomplete. Request a new one from “Forgot password”.
         </p>
       ) : (
         <form onSubmit={trocar} className="space-y-4">

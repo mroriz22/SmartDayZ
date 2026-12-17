@@ -67,7 +67,7 @@ export function Hero() {
             with <span className="text-orange">direction</span>.
           </h1>
           <p className="mt-6 max-w-[38ch] text-lg leading-relaxed text-body sm:text-xl">
-            Organize tasks, see what's urgent and what's important, and get AI
+            Organize tasks, see what’s urgent and what’s important, and get AI
             suggestions to plan your routine. You always make the final call.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -104,7 +104,7 @@ export function Hero() {
               no deadline?
             </p>
             <p className="mt-3 text-[12px] text-white/65">
-              It's just a tip: nothing changes in your planner without you.
+              It’s just a tip: nothing changes in your planner without you.
             </p>
           </div>
         </div>

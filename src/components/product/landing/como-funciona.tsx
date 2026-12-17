@@ -112,7 +112,7 @@ export function ComoFunciona() {
               <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-orange">Suggestion</p>
               <p className="mt-2 text-[15px] leading-relaxed">{DICA[alvo]}</p>
               <p className="mt-2 text-[12px] leading-relaxed text-white/65">
-                Based on: deadline, energy peak, and today's appointments.
+                Based on: deadline, energy peak, and today’s appointments.
                 You decide what changes.
               </p>
             </div>

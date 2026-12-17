@@ -40,7 +40,7 @@ export default function ForgotPasswordPage() {
       </Link>
       <div className="space-y-2">
         <h1 className="text-2xl font-semibold tracking-tight text-ink">Forgot your password?</h1>
-        <p className="text-sm text-slate">Enter your account email and we'll send you a link to create a new password.</p>
+        <p className="text-sm text-slate">Enter your account email and we’ll send you a link to create a new password.</p>
       </div>
 
       {mensagem ? (

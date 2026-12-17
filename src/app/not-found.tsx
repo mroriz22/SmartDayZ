@@ -7,7 +7,7 @@ export default function NaoEncontrada() {
     <main className="mx-auto flex min-h-full w-full max-w-md flex-col justify-center gap-5 px-6 py-24">
       <p className="text-sm font-medium uppercase tracking-widest text-mist">SmartDayZ</p>
       <h1 className="text-3xl font-semibold tracking-tight text-ink">
-        This page doesn't exist
+        This page doesn’t exist
       </h1>
       <p className="text-slate">
         The address may have moved, or the link you followed is missing part of its address.

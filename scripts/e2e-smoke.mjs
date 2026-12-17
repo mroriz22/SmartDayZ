@@ -36,7 +36,7 @@ check("home responde 200", home.status === 200, "status " + home.status);
 check("home fala do SmartDayZ", /SmartDayZ/.test(home.corpo));
 // landing de 23/09: as chamadas levam ao onboarding (/quiz) e o preço fica na própria página
 check("home leva ao onboarding", /href="\/quiz"/.test(home.corpo));
-check("home mostra o preco", /id="planos"/.test(home.corpo) && /R\$ ?14,90/.test(home.corpo));
+check("home mostra os planos sem preco em reais", /id="planos"/.test(home.corpo) && !/R\$/.test(home.corpo));
 check("home nao abre o onboarding de venda", !/onboarding\/sdk\/onboarding\.js/.test(home.corpo));
 check("home leva ao login", /href="\/login"/.test(home.corpo));
 
@@ -71,7 +71,7 @@ check("login exige senha de 8", /minlength="8"|minLength="8"/i.test(login.corpo)
 
 const preco = await pega("/pricing");
 check("pricing responde 200", preco.status === 200, "status " + preco.status);
-check("pricing tem chamada de acao", /Start your \d+-day free trial/.test(preco.corpo));
+check("pricing tem chamada de acao", /Start your (<!-- -->)?\d+(<!-- -->)?-day free trial/.test(preco.corpo));
 check("pricing sem preco em reais", !/R\$/.test(preco.corpo));
 
 // 5. Portas fechadas continuam fechadas

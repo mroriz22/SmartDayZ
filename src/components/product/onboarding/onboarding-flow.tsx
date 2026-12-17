@@ -328,7 +328,7 @@ export function OnboardingFlow({ trialDias }: { trialDias: number }) {
                   </Escolha>
                 ))}
               </div>
-              <p className="mt-6 text-[15px] font-semibold text-navy">And what are your day's hours?</p>
+              <p className="mt-6 text-[15px] font-semibold text-navy">And what are your day’s hours?</p>
               <div className="mt-2.5 grid grid-cols-2 gap-2">
                 <label className="flex flex-col gap-1 text-[13px] font-medium text-navy">
                   My day starts at
@@ -429,7 +429,7 @@ export function OnboardingFlow({ trialDias }: { trialDias: number }) {
                 texto="Urgent means there's a deadline or someone is waiting. Important means it changes something that matters to you. Try it on this example:"
               />
               <div className="mt-6 rounded-[12px] border border-line bg-canvas p-4">
-                <p className="font-semibold text-navy">Study for next month's exam</p>
+                <p className="font-semibold text-navy">Study for next month’s exam</p>
                 <div className="mt-3 flex gap-2">
                   <Marca rotulo="Urgent" ligado={exUrg} aoTrocar={() => setExUrg(!exUrg)} />
                   <Marca rotulo="Important" ligado={exImp} aoTrocar={() => setExImp(!exImp)} />
