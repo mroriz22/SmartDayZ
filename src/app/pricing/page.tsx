@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { factoryConfig } from "@/factory/config";
+import { asaasLigado } from "@/lib/asaas/api";
 import { CtaMedido } from "@/components/cta-medido";
 
 export const metadata = {
@@ -17,7 +18,8 @@ const INCLUI = [
 ];
 
 export default function PricingPage() {
-  const url = factoryConfig.checkoutUrl;
+  // Com o Pro pelo Asaas, o assinar fica dentro da agenda (o link da Quack não vale mais).
+  const url = asaasLigado() ? "" : factoryConfig.checkoutUrl;
   return (
     <main className="mx-auto flex min-h-full w-full max-w-lg flex-col gap-6 px-6 py-16">
       <Link href="/" className="text-sm text-slate hover:underline">
