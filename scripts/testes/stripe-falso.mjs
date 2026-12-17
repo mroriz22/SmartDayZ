@@ -20,6 +20,7 @@ export function assinarAviso(corpo, segredo, t = Math.floor(Date.now() / 1000)) 
 export const PRECO_FALSO = { id: "price_pro_usd", object: "price", unit_amount: 799, currency: "usd", recurring: { interval: "month" } };
 
 let seq = 0;
+const RODADA = Math.random().toString(36).slice(2, 8);
 export function eventoStripe(tipo, objeto) {
   seq += 1;
   return { id: `evt_${Date.now()}_${seq}`, object: "event", type: tipo, data: { object: objeto } };
@@ -75,7 +76,9 @@ export async function iniciarStripeFalso({ chave, porta = 0 } = {}) {
     estado.chamadas.push({ metodo: req.method, caminho: url.pathname, form });
 
     if (req.method === "POST" && url.pathname === "/v1/checkout/sessions") {
-      const n = Object.keys(estado.assinaturas).length + 1;
+      // Prefixo do processo: como na Stripe de verdade, um id nunca se repete, nem entre rodadas
+      // (o banco de teste guarda as marcas das rodadas anteriores).
+      const n = `${RODADA}${Object.keys(estado.assinaturas).length + 1}`;
       const dias = Number(form.subscription_data?.trial_period_days ?? 0);
       const preco = form.line_items?.["0"]?.price;
       const sub = {

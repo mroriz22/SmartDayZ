@@ -74,11 +74,15 @@ async function historicoDeTeste(userId: string): Promise<{ jaTeveTeste: boolean;
   };
 }
 
-/** Teste com cartão rodando agora: a marca mais nova de cobrança é o começo do teste e ele não acabou. */
+/**
+ * Teste com cartão rodando agora: a marca de cobrança mais nova é o começo do teste e ele não acabou.
+ * Uma cobrança depois dele, paga (PAGO) ou recusada (RECUSADO), encerra o teste mesmo antes da data
+ * marcada: a Stripe pode encerrar o teste mais cedo, e aí a conta não pode seguir dizendo "free trial".
+ */
 async function fimDoTesteAtual(userId: string, prov: string): Promise<Date | null> {
   for (const linha of await marcasDaConta(userId)) {
-    if (!linha.id.startsWith(`${prov}:pago:`)) continue;
-    if (linha.type === "PAGO") return null;
+    if (!linha.id.startsWith(`${prov}:pago:`) && !linha.id.startsWith(`${prov}:folga:`)) continue;
+    if (linha.type === "PAGO" || linha.type === "RECUSADO") return null;
     if (linha.type === "TESTE") {
       const fim = new Date(((linha.payload ?? {}) as Payload).fim ?? "");
       return Number.isFinite(fim.getTime()) && fim.getTime() > Date.now() ? fim : null;
