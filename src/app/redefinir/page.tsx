@@ -1,23 +1,24 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useId, useState } from "react";
+import { useId, useState, useSyncExternalStore } from "react";
 
 const campo = "w-full rounded-btn border border-hairline bg-transparent px-3 py-2.5 text-sm outline-none focus:border-signal";
 const rotulo = "block text-sm font-medium text-ink";
 
+// O token vem da URL (?token=...). Não muda na página, então não há o que assinar.
+const semAssinatura = () => () => {};
+const tokenDaUrl = () => new URLSearchParams(window.location.search).get("token") ?? "";
+const tokenNoServidor = () => null;
+
 export default function RedefinirPage() {
   const id = useId();
-  const [token, setToken] = useState<string | null>(null);
+  const token = useSyncExternalStore(semAssinatura, tokenDaUrl, tokenNoServidor);
   const [senha, setSenha] = useState("");
   const [confirma, setConfirma] = useState("");
   const [enviando, setEnviando] = useState(false);
   const [feito, setFeito] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
-
-  useEffect(() => {
-    setToken(new URLSearchParams(window.location.search).get("token") ?? "");
-  }, []);
 
   async function trocar(e: React.FormEvent) {
     e.preventDefault();
