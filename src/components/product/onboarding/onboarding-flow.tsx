@@ -593,7 +593,7 @@ export function OnboardingFlow({ trialDias }: { trialDias: number }) {
               <div className="mt-3 rounded-[14px] border border-line bg-canvas p-5">
                 <div className="flex items-baseline justify-between">
                   <p className="font-bold text-navy">SmartDayZ Pro</p>
-                  <p className="text-xl font-extrabold text-navy">Monthly</p>
+                  <p className="text-xl font-extrabold text-navy">{trialDias > 0 ? `${trialDias} days free` : "Monthly"}</p>
                 </div>
                 <ul className="mt-3 flex flex-col gap-1.5 text-sm text-body">
                   <li className="flex gap-2"><Check />Several planners, each with its own matrix</li>

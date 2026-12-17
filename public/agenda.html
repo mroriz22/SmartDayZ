@@ -90,7 +90,7 @@
   .stat b { font-size: 1.35rem; letter-spacing: -0.02em; display: block; line-height: 1.15; }
   .stat span { font-size: 0.7rem; color: var(--muted); display: block; white-space: nowrap; }
   .stat.warn b { color: var(--amber); }
-  .stat.inbox b { color: var(--accent-2); }
+  .stat.stat-inbox b { color: var(--accent-2); }
 
   /* ---------- TABS ---------- */
   .tabs { display: flex; gap: 4px; background: var(--bg-0); border: 1px solid var(--line); border-radius: 12px; padding: 4px; margin-bottom: 1.5rem; width: fit-content; }
@@ -104,7 +104,8 @@
 
   /* ---------- LAYOUT ---------- */
   .grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 1.25rem; align-items: start; }
-  @media (max-width: 880px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+  /* numa coluna só (celular), o dia e as tarefas vêm antes do calendário do mês */
+  @media (max-width: 880px) { .grid { grid-template-columns: minmax(0, 1fr); } .grid > .cal-panel { order: 2; } }
 
   .panel {
     border: 1px solid var(--line); background: var(--card);
@@ -185,7 +186,12 @@
   .tl-block.norm { background: var(--accent-2); }
 
   /* ---------- DAY PANEL ---------- */
-  .empty { text-align: center; color: var(--faint); font-size: 0.88rem; padding: 1.5rem 0.5rem; }
+  .empty { text-align: center; color: var(--muted); font-size: 0.88rem; padding: 1.5rem 0.5rem; }
+  /* primeira vez sem tarefas: diz o que entra ali e dá o botão na mão */
+  .empty-first { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; padding: 1.25rem 0.75rem 1rem; }
+  .empty-first b { color: var(--txt); font-size: 0.95rem; font-weight: 600; }
+  .empty-first span { max-width: 36ch; line-height: 1.45; }
+  .empty-first .btn-ghost { margin-top: 0.6rem; }
   .empty .big { font-size: 1.6rem; display: block; margin-bottom: 0.4rem; opacity: 0.7; }
 
   .item {
@@ -338,7 +344,27 @@
   .field input:focus, .field textarea:focus { border-color: var(--accent); }
   .field textarea { resize: vertical; min-height: 64px; }
   .row { display: flex; gap: 0.75rem; }
-  .row .field { flex: 1; }
+  .row .field { flex: 1; min-width: 0; }
+  /* para onde o item vai na Matriz, já enquanto a pessoa marca os rótulos */
+  .mark-dest { font-size: 0.75rem; color: var(--muted); margin-top: 0.45rem; min-height: 1.1em; }
+  .mark-dest b { color: var(--txt); font-weight: 600; }
+  /* delegar e SOS são exceção: ficam recolhidos para o formulário caber na tela do celular */
+  .more-opts { border-top: 1px solid var(--line); padding-top: 0.75rem; margin-top: 0.2rem; }
+  .more-opts summary {
+    display: flex; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; cursor: pointer; list-style: none;
+    font-size: 0.82rem; font-weight: 600; color: var(--muted); border-radius: 6px;
+  }
+  .more-opts summary::-webkit-details-marker { display: none; }
+  .more-opts summary::before {
+    content: ""; width: 0.4rem; height: 0.4rem; flex: none; align-self: center;
+    border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+    transform: rotate(-45deg); transition: transform .15s ease-out;
+  }
+  .more-opts[open] summary::before { transform: rotate(45deg); }
+  .more-opts summary:hover { color: var(--txt); }
+  .more-opts summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .more-opts .more-sub { font-weight: 500; font-size: 0.75rem; }
+  .more-opts .ai-btn { margin-top: 0.75rem; }
   .hint { font-size: 0.72rem; color: var(--gold); margin-top: 0.4rem; display: none; }
   .hint.show { display: block; }
   .modal-actions { display: flex; gap: 0.6rem; justify-content: flex-end; margin-top: 1.25rem; }
@@ -660,6 +686,8 @@
 
   /* toast de erro: cartão claro em vez de vinho escuro */
   .toast { background: #f7e7e2; border-color: var(--red); color: #7a241c; box-shadow: 0 12px 30px -10px rgba(60,50,30,0.3); }
+  /* toast de confirmação (onde o item foi parar, conta apagada): marinho da logo, não o vermelho de erro */
+  .toast.ok { background: #0b1a40; border-color: #0b1a40; color: #fff; }
 
   /* marks on-state legíveis no claro */
   .mark-btn#evImpBtn.on, .mark-btn#tkImpBtn.on { background: rgba(44,111,75,0.14); color: #1f5236; }
@@ -728,7 +756,7 @@
     <div class="stats">
       <div class="stat"><b id="statEvents">0</b><span>events today</span></div>
       <div class="stat warn"><b id="statTasks">0</b><span>open tasks</span></div>
-      <div class="stat inbox"><b id="statInbox">0</b><span>to sort</span></div>
+      <div class="stat stat-inbox"><b id="statInbox">0</b><span>to sort</span></div>
       <button class="btn" id="addBtn" style="align-self:stretch">+ New</button>
     </div>
   </header>
@@ -752,7 +780,7 @@
   <!-- =================== AGENDA VIEW =================== -->
   <div id="viewAgenda">
     <div class="grid">
-      <section class="panel">
+      <section class="panel cal-panel">
         <div class="panel-head">
           <div class="cal-nav">
             <button class="icon-btn" id="prevMonth">‹</button>
@@ -768,7 +796,7 @@
       </section>
 
       <section>
-        <div class="panel" style="margin-bottom:1.25rem">
+        <div class="panel" id="dayPanel" style="margin-bottom:1.25rem">
           <div class="panel-head">
             <div>
               <h2 id="dayTitle">Day</h2>
@@ -811,8 +839,8 @@
       </div>
     </div>
     <p class="matrix-intro">
-      Drag (or tap) each item into the right quadrant. <b>Important</b> items (red/green) pull toward your
-      <span style="color:var(--gold)">energy peak <span class="peak-rot">3 PM–10 PM</span></span> — especially the <b>Plan</b> quadrant, where the work that moves the needle lives.
+      Items labeled <b>Important</b> or <b>Urgent</b> land in their quadrant on their own. Anything unlabeled waits in <b>To sort</b>: drag it, or tap ⇢, to place it.
+      Important work pulls toward your <span style="color:var(--gold)">energy peak <span class="peak-rot">3 PM–10 PM</span></span>, especially in <b>Plan</b>, where the work that moves the needle lives.
     </p>
 
     <div class="inbox" id="inbox" data-quad="none">
@@ -846,7 +874,7 @@
 
 <!-- MODAL -->
 <div class="overlay" id="overlay">
-  <div class="modal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <h3 id="modalTitle">New</h3>
     <div class="seg">
       <button data-type="event" class="active">Event</button>
@@ -855,64 +883,74 @@
 
     <div id="formEvent">
       <div class="field">
-        <label>Title</label>
+        <label for="evTitle">Title</label>
         <input type="text" id="evTitle" placeholder="Meeting, call, deep work...">
       </div>
       <div class="row">
-        <div class="field"><label>Date</label><input type="date" id="evDate"></div>
+        <div class="field"><label for="evDate">Date</label><input type="date" id="evDate"></div>
         <div class="field">
-          <label>Time</label><input type="time" id="evTime">
+          <label for="evTime">Time</label><input type="time" id="evTime">
           <div class="hint" id="peakHint"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg> Inside your energy peak (<span class="peak-rot">3 PM–10 PM</span>)</div>
         </div>
       </div>
       <div class="field">
-        <label>Note (optional)</label>
+        <label for="evNote">Note (optional)</label>
         <textarea id="evNote" placeholder="Details, place, link..."></textarea>
       </div>
       <div class="field">
-        <label>Label (pick one, both, or none)</label>
+        <label>Label (optional)</label>
         <div class="mark-row">
           <button type="button" class="mark-btn" id="evImpBtn" data-mark="imp">Important</button>
           <button type="button" class="mark-btn" id="evUrgBtn" data-mark="urg">Urgent</button>
         </div>
+        <div class="mark-dest" id="evMarkDest" aria-live="polite"></div>
       </div>
-      <button type="button" id="evAiBtn" class="ai-btn">Delegate to team/AI</button>
-      <div class="ai-hint">Frees this item up for any quadrant in the Matrix (except Reassess) so it can go to someone else or to AI.</div>
-      <button type="button" id="evResolveBtn" class="btn ai-resolve-btn" style="display:none">Resolve with AI now</button>
-      <button type="button" id="evSosBtn" class="sos-btn">SOS — emergency</button>
-      <div class="sos-hint">Only for an emergency that has to land in your peak (<span class="peak-rot">3 PM–10 PM</span>) on your Personal planner.</div>
+      <details class="more-opts" id="evMore">
+        <summary>More options <span class="more-sub">Delegate to team/AI · SOS</span></summary>
+        <button type="button" id="evAiBtn" class="ai-btn">Delegate to team/AI</button>
+        <div class="ai-hint">Frees this item up for any quadrant in the Matrix (except Reassess) so it can go to someone else or to AI.</div>
+        <button type="button" id="evResolveBtn" class="btn ai-resolve-btn" style="display:none">Resolve with AI now</button>
+        <button type="button" id="evSosBtn" class="sos-btn">SOS — emergency</button>
+        <div class="sos-hint">Only for an emergency that has to land in your peak (<span class="peak-rot">3 PM–10 PM</span>) on your Personal planner.</div>
+      </details>
     </div>
 
     <div id="formTask" style="display:none">
       <div class="field">
-        <label>What needs doing</label>
+        <label for="tkTitle">What needs doing</label>
         <input type="text" id="tkTitle" placeholder="Buy..., reply to..., send...">
       </div>
-      <div class="field">
-        <label>Start</label>
-        <input type="date" id="tkStart">
+      <div class="row">
+        <div class="field">
+          <label for="tkStart">Start</label>
+          <input type="date" id="tkStart">
+        </div>
+        <div class="field">
+          <label for="tkDue">Due date (optional)</label>
+          <input type="date" id="tkDue">
+        </div>
       </div>
       <div class="field">
-        <label>Due date (optional)</label>
-        <input type="date" id="tkDue">
-      </div>
-      <div class="field">
-        <label>Time</label>
+        <label for="tkTime">Time</label>
         <input type="time" id="tkTime">
         <div class="hint" id="tkPeakHint"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg> Inside your energy peak (<span class="peak-rot">3 PM–10 PM</span>)</div>
       </div>
       <div class="field">
-        <label>Label (pick one, both, or none)</label>
+        <label>Label (optional)</label>
         <div class="mark-row">
           <button type="button" class="mark-btn" id="tkImpBtn" data-mark="imp">Important</button>
           <button type="button" class="mark-btn" id="tkUrgBtn" data-mark="urg">Urgent</button>
         </div>
+        <div class="mark-dest" id="tkMarkDest" aria-live="polite"></div>
       </div>
-      <button type="button" id="tkAiBtn" class="ai-btn">Delegate to team/AI</button>
-      <div class="ai-hint">Frees this item up for any quadrant in the Matrix (except Reassess) so it can go to someone else or to AI.</div>
-      <button type="button" id="tkResolveBtn" class="btn ai-resolve-btn" style="display:none">Resolve with AI now</button>
-      <button type="button" id="tkSosBtn" class="sos-btn">SOS — emergency</button>
-      <div class="sos-hint">Only for an emergency that has to land in your peak (<span class="peak-rot">3 PM–10 PM</span>) on your Personal planner.</div>
+      <details class="more-opts" id="tkMore">
+        <summary>More options <span class="more-sub">Delegate to team/AI · SOS</span></summary>
+        <button type="button" id="tkAiBtn" class="ai-btn">Delegate to team/AI</button>
+        <div class="ai-hint">Frees this item up for any quadrant in the Matrix (except Reassess) so it can go to someone else or to AI.</div>
+        <button type="button" id="tkResolveBtn" class="btn ai-resolve-btn" style="display:none">Resolve with AI now</button>
+        <button type="button" id="tkSosBtn" class="sos-btn">SOS — emergency</button>
+        <div class="sos-hint">Only for an emergency that has to land in your peak (<span class="peak-rot">3 PM–10 PM</span>) on your Personal planner.</div>
+      </details>
     </div>
 
     <div class="form-msg" id="formMsg"></div>
@@ -1009,7 +1047,7 @@
   </div>
 </div>
 
-<div id="toast" class="toast"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <!-- MODAL EXPORT -->
 <div class="overlay" id="exportOverlay">
@@ -1137,6 +1175,15 @@
     if (i) return ["q1", "q2"];
     if (u) return ["q1", "q3"];
     return ["q4"];
+  }
+  // quadrante que as marcações já decidem: Importante+Urgente -> Do now, só Importante -> Plan,
+  // só Urgente (ou só Delegar) -> Delegate. Sem marcação nenhuma o item espera em "To sort",
+  // e prazo perto sozinho não escolhe por ninguém.
+  function naturalQuad(item) {
+    if (!markImp(item) && !markUrg(item) && !markAI(item)) return null;
+    const i = markImp(item), u = effUrg(item);
+    const q = i && u ? "q1" : i ? "q2" : "q3";
+    return allowedQuads(item).includes(q) ? q : null;
   }
 
   // ---------- state ----------
@@ -1336,7 +1383,7 @@
     authUser = null; authAccess = null; authPro = false;
     closePaywall();
     await syncAuth();
-    toast("Account deleted. The data on this device is still here.");
+    toast("Account deleted. The data on this device is still here.", "ok");
   }
 
   async function syncAuth() {
@@ -1847,7 +1894,7 @@
           bar.className = "span-bar" + (ds === st ? " is-start" : "") + (ds === span.due ? " is-end" : "");
           el.appendChild(bar);
         }
-        el.addEventListener("click", () => { selected = ds; render(); });
+        el.addEventListener("click", () => { selected = ds; render(); mostrarDiaNoCelular(); });
       }
       days.appendChild(el);
     });
@@ -1989,7 +2036,13 @@
     pending.sort((a, b) => dueRank(a) - dueRank(b));
     done.sort((a, b) => (b.doneAt || 0) - (a.doneAt || 0));
 
-    if (!ctxData().tasks.length) { list.innerHTML = '<div class="empty"><svg class="ico ico-lg" aria-hidden="true"><use href="#i-check-circle"/></svg>' + "No tasks. You're all caught up.</div>"; return; }
+    if (!ctxData().tasks.length) {
+      list.innerHTML = '<div class="empty empty-first"><svg class="ico ico-lg" aria-hidden="true"><use href="#i-check-circle"/></svg>' +
+        "<b>No tasks yet</b><span>Add what’s on your mind. Label it Important or Urgent and it goes straight to the right spot in your Matrix.</span>" +
+        '<button type="button" class="btn-ghost btn-sm" id="emptyAddTask">+ Add your first task</button></div>';
+      $("#emptyAddTask").addEventListener("click", () => openModal("task"));
+      return;
+    }
     list.innerHTML = "";
 
     function row(t) {
@@ -2090,12 +2143,26 @@
     }
     return null;
   }
-  // ao editar, se as novas marcações tornam o quadrante atual proibido, tira da matriz e avisa.
+  // ao editar: se o quadrante atual ainda vale, a escolha da pessoa fica. Se as novas marcações
+  // o proíbem (ou o item esperava em To sort e ganhou marcação), vai para o quadrante que elas
+  // decidem; sem marcação que decida, volta para To sort. Sempre avisa para onde foi.
   function reconcileQuad(it) {
-    if (it.quad && !allowedQuads(it).includes(it.quad)) {
-      delete it.quad;
-      toast("“" + it.title + "” left the matrix: its labels changed which quadrants it can go in. Sort it again.");
+    const antes = it.quad || null;
+    if (antes && allowedQuads(it).includes(antes)) return;
+    const q = naturalQuad(it);
+    if (q) {
+      it.quad = q;
+      if (q !== antes) toast("“" + it.title + "” moved to " + QUAD[q].name + " on your Matrix.", "ok");
+      return;
     }
+    if (antes) {
+      delete it.quad;
+      toast("“" + it.title + "” went back to To sort: its new labels don't fit " + QUAD[antes].name + ".", "ok");
+    }
+  }
+  // confirma onde o item novo caiu, sem precisar abrir a Matriz.
+  function avisarQuadrante(it) {
+    if (it.quad && QUAD[it.quad]) toast("“" + it.title + "” is in " + QUAD[it.quad].name + " on your Matrix.", "ok");
   }
   function moveItemTo(id, kind, quad) {
     const arr = kind === "event" ? ctxData().events : ctxData().tasks;
@@ -2108,10 +2175,19 @@
   }
   function moveTo(quad) { if (drag) moveItemTo(drag.id, drag.kind, quad); }
 
+  // numa coluna só (celular) o dia fica acima do calendário: escolher um dia leva até ele.
+  function mostrarDiaNoCelular() {
+    if (!window.matchMedia("(max-width: 880px)").matches) return;
+    const alvo = $("#dayPanel"); if (!alvo) return;
+    const suave = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    alvo.scrollIntoView({ behavior: suave ? "smooth" : "auto", block: "start" });
+  }
+
   let toastTimer = null;
-  function toast(msg) {
+  // tipo "ok" = confirmação (marinho); sem tipo = aviso/erro (vermelho), como sempre foi.
+  function toast(msg, tipo) {
     const t = $("#toast"); if (!t) return;
-    t.textContent = msg; t.classList.add("show");
+    t.textContent = msg; t.classList.toggle("ok", tipo === "ok"); t.classList.add("show");
     if (toastTimer) clearTimeout(toastTimer);
     toastTimer = setTimeout(() => t.classList.remove("show"), 4500);
   }
@@ -2795,6 +2871,22 @@
     $("#evAiBtn").classList.toggle("on", aiMark); $("#tkAiBtn").classList.toggle("on", aiMark);
     const rd = aiMark ? "" : "none";
     $("#evResolveBtn").style.display = rd; $("#tkResolveBtn").style.display = rd;
+    pintarDestino();
+  }
+  // diz no formulário para onde o item vai na Matriz com os rótulos de agora (mesma regra do salvar).
+  function pintarDestino() {
+    const alvo = $(formType === "event" ? "#evMarkDest" : "#tkMarkDest"); if (!alvo) return;
+    const rascunho = { imp: impMark, urg: urgMark, ai: aiMark };
+    if (formType === "task") rascunho.due = $("#tkDue").value || null;
+    let atual = null;
+    if (editing) {
+      const arr = editing.kind === "event" ? ctxData().events : ctxData().tasks;
+      const it = arr.find(x => x.id === editing.id);
+      if (it) { atual = it.quad || null; if (it.entrega) { rascunho.entrega = true; rascunho.due = it.due; } }
+    }
+    if (atual && QUAD[atual] && allowedQuads(rascunho).includes(atual)) { alvo.innerHTML = "Stays in <b>" + QUAD[atual].name + "</b> on your Matrix."; return; }
+    const q = naturalQuad(rascunho);
+    alvo.innerHTML = q ? "Goes to <b>" + QUAD[q].name + "</b> on your Matrix." : "No label: it waits in <b>To sort</b>.";
   }
   function openModal(type) {
     editing = null;
@@ -2804,6 +2896,7 @@
     $("#tkTitle").value = ""; $("#tkStart").value = selected; $("#tkDue").value = ""; $("#tkTime").value = ""; $("#peakHint").classList.remove("show"); $("#tkPeakHint").classList.remove("show");
     sosFlag = false; $("#evSosBtn").classList.remove("on"); $("#tkSosBtn").classList.remove("on");
     impMark = false; urgMark = false; aiMark = false; syncMarkBtns();
+    $("#evMore").open = false; $("#tkMore").open = false;
     $("#formMsg").textContent = "";
     $("#overlay").classList.add("open");
     setTimeout(() => (type === "event" ? $("#evTitle") : $("#tkTitle")).focus(), 50);
@@ -2821,6 +2914,7 @@
     }
     sosFlag = !!item.sos; $("#" + (kind === "event" ? "evSosBtn" : "tkSosBtn")).classList.toggle("on", sosFlag);
     impMark = markImp(item); urgMark = markUrg(item); aiMark = markAI(item); syncMarkBtns();
+    if (aiMark || sosFlag) $(kind === "event" ? "#evMore" : "#tkMore").open = true;
     document.querySelectorAll("[data-type]").forEach(b => b.disabled = b.dataset.type !== kind);
     $("#modalTitle").textContent = kind === "event" ? "Edit event" : "Edit task";
     setTimeout(() => (kind === "event" ? $("#evTitle") : $("#tkTitle")).focus(), 50);
@@ -2852,13 +2946,17 @@
       // A ÚNICA quebra é a emergência (SOS) — day off não libera mais o pico.
       if (isPersonalCtx() && store.contexts.length > 1 && time && inPeak(time) && !sosFlag) {
         $("#formMsg").textContent = "On the Personal planner, your " + PEAK_LABEL + " peak is reserved for work that moves the needle. Pick another time — or mark it SOS if it's an emergency.";
+        $(formType === "event" ? "#evMore" : "#tkMore").open = true; // o SOS fica à vista
         return;
       }
       if (editing && editing.kind === "event") {
         const it = ctxData().events.find(x => x.id === editing.id);
         if (it) { Object.assign(it, { title, date, time, note: $("#evNote").value.trim(), sos: !!sosFlag, imp: impMark, urg: urgMark, ai: aiMark }); reconcileQuad(it); }
       } else {
-        ctxData().events.push({ id: uid(), title, date, time, note: $("#evNote").value.trim(), quad: null, done: false, doneAt: null, sos: !!sosFlag, imp: impMark, urg: urgMark, ai: aiMark });
+        const ev = { id: uid(), title, date, time, note: $("#evNote").value.trim(), quad: null, done: false, doneAt: null, sos: !!sosFlag, imp: impMark, urg: urgMark, ai: aiMark };
+        ev.quad = naturalQuad(ev);
+        ctxData().events.push(ev);
+        avisarQuadrante(ev);
       }
       selected = date; viewMonth = parseISO(date); viewMonth.setDate(1);
     } else {
@@ -2875,6 +2973,7 @@
       // mesma regra do pico dos compromissos: na Pessoal (com +1 agenda), pico só com SOS.
       if (isPersonalCtx() && store.contexts.length > 1 && time && inPeak(time) && !sosFlag) {
         $("#formMsg").textContent = "On the Personal planner, your " + PEAK_LABEL + " peak is reserved for work that moves the needle. Pick another time — or mark it SOS if it's an emergency.";
+        $(formType === "event" ? "#evMore" : "#tkMore").open = true; // o SOS fica à vista
         return;
       }
       if (editing && editing.kind === "task") {
@@ -2883,15 +2982,21 @@
       } else {
         // start = dia em que a tarefa inicia (é onde ela vive na matriz).
         const parentId = uid();
-        ctxData().tasks.push({ id: parentId, title, start, due, time: time || "", done: false, doneAt: null, quad: null, sos: !!sosFlag, imp: impMark, urg: urgMark, ai: aiMark });
+        const tk = { id: parentId, title, start, due, time: time || "", done: false, doneAt: null, quad: null, sos: !!sosFlag, imp: impMark, urg: urgMark, ai: aiMark };
+        tk.quad = naturalQuad(tk);
+        ctxData().tasks.push(tk);
         // prazo depois do início gera automaticamente uma tarefa de ENTREGA no dia do prazo (herda hora e marcações).
         if (due && due > start) {
-          ctxData().tasks.push({ id: uid(), title: "Due — " + title, start: due, due, time: time || "", done: false, doneAt: null, quad: null, entrega: true, parentId, sos: !!sosFlag, imp: impMark, urg: urgMark, ai: aiMark });
+          const entrega = { id: uid(), title: "Due — " + title, start: due, due, time: time || "", done: false, doneAt: null, quad: null, entrega: true, parentId, sos: !!sosFlag, imp: impMark, urg: urgMark, ai: aiMark };
+          entrega.quad = naturalQuad(entrega);
+          ctxData().tasks.push(entrega);
         }
+        avisarQuadrante(tk);
       }
       // leva o calendário pro dia de início, pra você ver a tarefa cair na matriz dele.
       selected = start; viewMonth = parseISO(start); viewMonth.setDate(1);
     }
+    if (!editing) { try { localStorage.setItem("smartdayz:ultimoTipo", formType); } catch (e) {} }
     save(); closeModal(); render();
   }
 
@@ -2901,8 +3006,13 @@
     viewMonth.setMonth(viewMonth.getMonth() - 1); renderCalendar();
   });
   $("#nextMonth").addEventListener("click", () => { viewMonth.setMonth(viewMonth.getMonth() + 1); renderCalendar(); });
-  $("#todayBtn").addEventListener("click", () => { selected = todayISO; viewMonth = new Date(); viewMonth.setDate(1); render(); });
-  $("#addBtn").addEventListener("click", () => openModal("event"));
+  $("#todayBtn").addEventListener("click", () => { selected = todayISO; viewMonth = new Date(); viewMonth.setDate(1); render(); mostrarDiaNoCelular(); });
+  // "+ New" abre o último tipo que a pessoa criou; na primeira vez, tarefa (o que o quiz ensina).
+  $("#addBtn").addEventListener("click", () => {
+    let tipo = "task";
+    try { if (localStorage.getItem("smartdayz:ultimoTipo") === "event") tipo = "event"; } catch (e) {}
+    openModal(tipo);
+  });
   $("#addEventBtn").addEventListener("click", () => openModal("event"));
   $("#addTaskBtn").addEventListener("click", () => openModal("task"));
   $("#dayOffBtn").addEventListener("click", () => toggleDayOff(selected));
@@ -2910,6 +3020,7 @@
   $("#saveBtn").addEventListener("click", saveItem);
   $("#evTime").addEventListener("input", (e) => { $("#peakHint").classList.toggle("show", inPeak(e.target.value)); });
   $("#tkTime").addEventListener("input", (e) => { $("#tkPeakHint").classList.toggle("show", inPeak(e.target.value)); });
+  $("#tkDue").addEventListener("input", pintarDestino); // prazo perto conta como urgente
   $("#evSosBtn").addEventListener("click", () => { sosFlag = !sosFlag; $("#evSosBtn").classList.toggle("on", sosFlag); $("#formMsg").textContent = ""; });
   $("#tkSosBtn").addEventListener("click", () => { sosFlag = !sosFlag; $("#tkSosBtn").classList.toggle("on", sosFlag); $("#formMsg").textContent = ""; });
   $("#evImpBtn").addEventListener("click", () => { impMark = !impMark; syncMarkBtns(); });

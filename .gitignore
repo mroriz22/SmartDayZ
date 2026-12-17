@@ -12,6 +12,9 @@
 
 # testing
 /coverage
+/e2e-resultados/
+/e2e-relatorio/
+/e2e-servidor.log
 
 # next.js
 /.next/

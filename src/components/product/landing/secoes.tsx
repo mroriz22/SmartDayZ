@@ -120,9 +120,11 @@ export function Planos({ trialDias }: { trialDias: number }) {
 
           <div className="flex flex-col rounded-[16px] bg-navy p-6 text-white sm:p-8">
             <p className="font-semibold text-orange">SmartDayZ Pro</p>
-            <p className="mt-4 text-[44px] font-extrabold leading-none tracking-[-0.03em]">Monthly</p>
+            <p className="mt-4 text-[44px] font-extrabold leading-none tracking-[-0.03em]">
+              {trialDias > 0 ? `${trialDias} days free` : "Monthly"}
+            </p>
             <p className="mt-3 text-sm text-white/70">
-              {trialDias > 0 ? `${trialDias}-day free trial, no card needed · ` : ""}billed monthly · cancel anytime
+              {trialDias > 0 ? "Then billed monthly · cancel anytime" : "Billed monthly · cancel anytime"}
             </p>
             <ul className="mt-6 flex flex-col gap-2.5">
               {PRO.map((i) => (

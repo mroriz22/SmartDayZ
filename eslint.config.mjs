@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Relatório e rastros que o teste de ponta a ponta gera (pnpm test:e2e:local).
+    "e2e-relatorio/**",
+    "e2e-resultados/**",
   ]),
 ]);
 
