@@ -229,7 +229,8 @@ export function OnboardingFlow({ trialDias }: { trialDias: number }) {
       agenda_criada: semeou,
     });
     const utm = "utm_source=quiz&utm_medium=onboarding&utm_campaign=lancamento_set2026";
-    window.location.href = plano === "pro" ? `/login?modo=cadastro&${utm}` : "/app";
+    // Pro: cadastro e depois a agenda abre a oferta do teste (o cartão é pedido no Checkout).
+    window.location.href = plano === "pro" ? `/login?modo=cadastro&plano=pro&${utm}` : "/app";
   }
 
   const perfilRespondido = !!(r.janela || r.dia);
@@ -602,10 +603,10 @@ export function OnboardingFlow({ trialDias }: { trialDias: number }) {
                   <li className="flex gap-2"><Check />AI help on stuck tasks and sync across devices</li>
                 </ul>
                 <p className="mt-3 text-[12px] text-body">
-                  {trialDias > 0 ? `${trialDias}-day free trial, no card needed. ` : ""}Billed monthly. Cancel anytime, right from your account.
+                  {trialDias > 0 ? `${trialDias}-day free trial with a card on file. We email you before the first charge. ` : ""}Billed monthly. Cancel anytime, right from your account.
                 </p>
                 <button type="button" onClick={() => concluir("pro")} className={`${botao.secundario} mt-4 w-full`}>
-                  Try Pro
+                  {trialDias > 0 ? "Start free trial" : "Get Pro"}
                 </button>
               </div>
             </section>

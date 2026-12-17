@@ -79,7 +79,7 @@ export function Hero() {
             </BotaoLink>
           </div>
           <p className="mt-5 text-sm text-soft">
-            Free to start. No card needed.
+            The free plan needs no card.
           </p>
         </div>
 

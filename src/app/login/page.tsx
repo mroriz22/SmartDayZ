@@ -32,6 +32,9 @@ export default function LoginPage() {
   // estão trazendo gente, porque esses caminhos não deixam rastro de anúncio.
   const [comoConheceu, setComoConheceu] = useState("");
   const [error, setError] = useState<string | null>(null);
+  // Veio de "Start free trial" (?plano=pro): depois de entrar, a agenda abre a oferta do teste,
+  // que pede o cartão no Checkout da Stripe. Sem isso, a conta nasce no plano grátis.
+  const [querPro, setQuerPro] = useState(false);
   const [loading, setLoading] = useState(false);
   const comecou = useRef(false);
 
@@ -50,7 +53,9 @@ export default function LoginPage() {
   // (lido depois da hidratação: localStorage e URL só existem no navegador)
   useEffect(() => {
     const t = setTimeout(() => {
-      if (new URLSearchParams(window.location.search).get("modo") === "cadastro") setMode("signup");
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("modo") === "cadastro") setMode("signup");
+      if (params.get("plano") === "pro") setQuerPro(true);
       const r = lerRespostas();
       if (r?.email) setEmail((e) => e || r.email || "");
       if (r?.nome) setName((n) => n || r.nome || "");
@@ -78,7 +83,7 @@ export default function LoginPage() {
         const res = await authClient.signIn.email({ email, password });
         if (res.error) throw new Error(res.error.message ?? "login failed");
       }
-      router.push("/app");
+      router.push(querPro ? "/app?pro=assinar" : "/app");
       router.refresh();
     } catch (err) {
       const frase = recado(err instanceof Error ? err.message : String(err), mode);
@@ -106,7 +111,9 @@ export default function LoginPage() {
         <p className="text-sm text-slate">
           {mode === "login"
             ? "Your planner, your daily matrix and the most out of your energy peak."
-            : "7-day free trial, no card needed. Then you decide if you want to keep going."}
+            : querPro
+              ? "Create your account, then start your free Pro trial. You add a card on the next step, and nothing is charged during the trial."
+              : "A free account keeps your planner saved and in sync across your devices."}
         </p>
       </div>
 
@@ -213,7 +220,7 @@ export default function LoginPage() {
           disabled={loading}
           className="w-full rounded-btn bg-signal py-2.5 text-sm font-medium text-white hover:opacity-90 disabled:opacity-50"
         >
-          {loading ? "One moment…" : mode === "login" ? "Sign in" : "Create account and start trial"}
+          {loading ? "One moment…" : mode === "login" ? "Sign in" : querPro ? "Create account and continue" : "Create free account"}
         </button>
       </form>
 

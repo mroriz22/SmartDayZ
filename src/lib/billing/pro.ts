@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { desc, eq } from "drizzle-orm";
 import { activatePaid, getEntitlement, markCanceled } from "@/factory/billing";
-import { analytics } from "@/factory/analytics";
+import { analytics, track } from "@/factory/analytics";
 import { db, schema } from "@/lib/db";
 import { enviarEmail } from "@/lib/email";
 import { emailProLiberado, emailTesteAcabando, emailTesteComecou } from "@/lib/mensagens";
@@ -123,7 +123,24 @@ async function aplicar(prov: string, eventoId: string, acao: Acao): Promise<void
     if (acao.assinaturaId) {
       await marcar(acao.userId, `${prov}:sub:${eventoId}`, "ASSINATURA", { assinaturaId: acao.assinaturaId });
     }
-    if (acao.teste) await avisarInicioDoTeste(prov, acao);
+    if (acao.teste) {
+      // O painel conta o começo do teste com o mesmo evento dos testes do cadastro (a venda vem
+      // no 8º dia). Os dias vêm do teste com cartão, não do TRIAL_DAYS da fábrica (0 na venda).
+      void track({
+        name: "trial_started",
+        userId: acao.userId,
+        properties: {
+          trialEndsAt: acao.ate.toISOString(),
+          days: diasDeTesteDoAmbiente(process.env),
+          cartao: true,
+          provedor: prov,
+        },
+      });
+      // Não segura a resposta do webhook: o preço pode precisar de uma consulta à Stripe.
+      void avisarInicioDoTeste(prov, acao).catch((e) =>
+        console.error(`[billing:${prov}] e-mail de começo do teste`, e instanceof Error ? e.message : e),
+      );
+    }
     if (acao.venda) await avisarVenda(prov, acao);
   } else if (acao.tipo === "avisar_fim_do_teste") {
     await avisarFimDoTeste(prov, acao);

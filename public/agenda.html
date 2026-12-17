@@ -434,6 +434,9 @@
   .sync-chip.is-ok      { color: #34d399; background: rgba(52,211,153,0.12); border-color: rgba(52,211,153,0.35); }
   .sync-chip.is-error   { color: #f87171; background: rgba(248,113,113,0.14); border-color: rgba(248,113,113,0.45); cursor: help; }
   .pw-msg { font-size: 0.82rem; margin-top: 0.8rem; min-height: 1em; }
+  /* condições do Pro ao lado do botão: teste, cartão, valor e até quando cancelar sem pagar */
+  .pw-nota { font-size: 0.78rem; color: var(--muted); line-height: 1.45; text-align: center; margin: 0.45rem 0 0.9rem; }
+  .pw-nota:empty { display: none; }
   .pw-msg.ok { color: var(--green); }
   .pw-msg.err { color: var(--red); }
 
@@ -1002,6 +1005,7 @@
     <div id="pwNoPro" style="display:none">
       <p class="theme-sub">You're signed in as <b id="pwUserEmail"></b>. Pro unlocks unlimited history, multiple planners, the energy peak report, all themes, export, and AI.</p>
       <button class="btn" id="pwSubscribe" style="width:100%;margin-top:0.5rem">Subscribe to Pro</button>
+      <p class="pw-nota" id="pwOferta"></p>
       <button class="ctx-delete-btn" id="pwSignOut">Sign out</button>
       <button class="ctx-delete-btn" id="pwApagar" style="margin-top:0.35rem;margin-left:1rem">Delete my account</button>
     </div>
@@ -1010,6 +1014,7 @@
     <div id="pwActive" style="display:none">
       <p class="theme-sub" id="pwActiveMsg">Pro is <b>active</b> on <b id="pwUserEmail2"></b>. Thanks for supporting the app.</p>
       <button class="btn" id="pwSubscribeTrial" style="width:100%;margin-top:0.5rem;display:none">Subscribe now</button>
+      <p class="pw-nota" id="pwOfertaTrial"></p>
       <button class="ctx-delete-btn" id="pwSignOut2">Sign out</button>
       <button class="ctx-delete-btn" id="pwApagar2" style="margin-top:0.35rem;margin-left:1rem">Delete my account</button>
     </div>
@@ -1017,7 +1022,7 @@
     <!-- Pro: assinatura pelo provedor de pagamento (rotas /api/billing/*, src/lib/billing) -->
     <div id="proBloco" style="display:none">
       <div id="proRecusado" style="display:none;margin-top:0.75rem">
-        <p class="theme-sub">Your last renewal payment didn't go through. Update your card to keep Pro.</p>
+        <p class="theme-sub">Your last payment didn't go through. Update your card to keep Pro.</p>
         <button class="btn" id="proTrocarCartao" style="width:100%;margin-top:0.5rem">Update card</button>
       </div>
       <div id="proCancelarBox" style="display:none;margin-top:0.75rem">
@@ -1344,21 +1349,44 @@
     const d = new Date(iso);
     return isNaN(d.getTime()) ? "" : d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
   }
-  // Mostra só o que cabe ao estado da conta: assinar (sem Pro ou em teste), trocar o cartão
-  // (renovação recusada), cancelar (Pro pago que renova sozinho). Sem a Stripe configurada no
-  // servidor, o botão de assinar continua e só avisa que o pagamento está sendo configurado.
+  function daquiADias(n) { return new Date(Date.now() + n * 86400000).toISOString(); }
+  // Mostra só o que cabe ao estado da conta: assinar (sem Pro ou no teste antigo do cadastro),
+  // trocar o cartão (cobrança recusada), cancelar (assinatura que renova sozinha). Sem a Stripe
+  // configurada no servidor, o botão de assinar continua e só avisa que o pagamento está sendo
+  // configurado. Teste grátis (17/12/2026): o cartão é cadastrado antes, no Checkout da Stripe;
+  // as condições ficam escritas logo abaixo do botão (valor, cartão e até quando cancelar sem pagar).
   function pintarCobranca() {
-    const logado = !!authUser, pro = isPro(), emTeste = trialDaysLeft() !== null;
+    const logado = !!authUser, pro = isPro(), emTeste = trialDaysLeft() !== null; // teste antigo, sem cartão
     const on = !!cobranca.configurado;
+    const testeCartao = on && !!cobranca.emTeste && !!cobranca.fimDoTeste;     // teste com o cartão já cadastrado
     const recusado = on && !!cobranca.recusado && !!cobranca.podeTrocarCartao;
+    const dias = on ? (Number(cobranca.diasDeTeste) || 0) : 0;
+    const preco = on && cobranca.preco ? cobranca.preco : "";
     $("#pwSubscribe").style.display = (logado && !pro && !recusado) ? "" : "none";
+    $("#pwSubscribe").textContent = dias > 0 ? "Start " + dias + "-day free trial" : "Subscribe to Pro";
+    $("#pwOferta").textContent = !on ? "" : dias > 0
+      ? "Card required. " + (preco ? preco + " after the trial" : "Billed monthly after the trial")
+        + ". Cancel before " + dataEUA(daquiADias(dias)) + " and you pay nothing."
+      : (preco ? preco + ", charged today" : "Charged today") + ", then every month until you cancel.";
     $("#pwSubscribeTrial").style.display = (logado && pro && emTeste) ? "" : "none";
+    $("#pwOfertaTrial").textContent = (on && logado && pro && emTeste)
+      ? (preco ? preco + ", charged today" : "Charged today") + ", then every month until you cancel."
+      : "";
     $("#proBloco").style.display = logado ? "" : "none";
     $("#proRecusado").style.display = recusado ? "" : "none";
     $("#proCancelarBox").style.display = (on && pro && !emTeste && cobranca.renovaAutomatico) ? "" : "none";
-    $("#proAte").textContent = cobranca.ateQuando
-      ? "Pro is paid through " + dataEUA(cobranca.ateQuando) + ". After that, your planner goes back to the free plan."
-      : "";
+    $("#proCancelar").textContent = testeCartao ? "Cancel trial" : "Cancel renewal";
+    $("#proAte").textContent = testeCartao ? ""
+      : cobranca.ateQuando
+        ? "Pro is paid through " + dataEUA(cobranca.ateQuando) + ". After that, your planner goes back to the free plan."
+        : "";
+    if (logado && pro && testeCartao) {
+      const fim = "<b>" + escapeHTML(dataEUA(cobranca.fimDoTeste)) + "</b>";
+      $("#pwActiveMsg").innerHTML = cobranca.renovaAutomatico
+        ? "Your free trial is on until " + fim + ". After that, your card is charged "
+          + escapeHTML(preco || "the monthly Pro price") + ". Cancel before then and you won't be charged."
+        : "Your free trial ends on " + fim + ". You won't be charged. After that, your planner goes back to the free plan.";
+    }
   }
   function avisoPwErro(texto) { $("#pwMsg").textContent = texto; $("#pwMsg").className = "pw-msg err"; }
   const PAGAMENTO_EM_CONFIGURACAO = "Payments are being set up. Pro will be available soon. Your free trial and the free plan work as usual.";
@@ -1376,8 +1404,10 @@
     if (!r.ok || !r.data || !r.data.url) { avisoPwErro((r.data && r.data.erro) || "We couldn't open the card page right now."); return; }
     location.href = r.data.url; // Customer Portal da Stripe
   }
-  // Volta do Checkout da Stripe (?pro=ok / ?pro=cancelado). O aviso da Stripe pode levar uns
-  // segundos: olha a conta de 3 em 3 s, por até 30 s, até o Pro pago aparecer.
+  // Volta do Checkout da Stripe (?pro=ok pagou, ?pro=teste cadastrou o cartão e começou o teste,
+  // ?pro=cancelado desistiu). O aviso da Stripe pode levar uns segundos: olha a conta de 3 em 3 s,
+  // por até 30 s, até o Pro aparecer. ?pro=assinar vem do cadastro pelo "Start free trial" do
+  // site: abre a oferta do Pro (o cartão só é pedido depois, no Checkout).
   async function voltaDoCheckout() {
     const params = new URLSearchParams(location.search);
     const volta = params.get("pro");
@@ -1385,17 +1415,26 @@
     params.delete("pro");
     history.replaceState(null, "", location.pathname + (params.toString() ? "?" + params : "") + location.hash);
     if (volta === "cancelado") { toast("Checkout canceled. Nothing was charged."); return; }
-    if (volta !== "ok") return;
-    toast("Payment received. Turning on Pro…");
+    if (volta === "assinar") { if (authUser && !isPro()) openPaywall(); return; }
+    if (volta !== "ok" && volta !== "teste") return;
+    const teste = volta === "teste";
+    toast(teste ? "Card saved. Starting your free trial…" : "Payment received. Turning on Pro…", "ok");
     for (let i = 0; i < 10; i++) {
       await new Promise((ok) => setTimeout(ok, 3000));
       await syncAuth();
-      if (authAccess && authAccess.status === "active") { toast("Pro is on. Thanks for subscribing!"); return; }
+      if (authAccess && authAccess.status === "active") {
+        toast(teste ? "Your free trial is on. We'll email you before the first charge." : "Pro is on. Thanks for subscribing!", "ok");
+        return;
+      }
     }
-    toast("Your payment is being confirmed. Pro will turn on in a few minutes.");
+    toast(teste ? "Your trial is being confirmed. Pro will turn on in a few minutes." : "Your payment is being confirmed. Pro will turn on in a few minutes.");
   }
   async function cancelarRenovacao() {
-    if (!confirm("Cancel Pro renewal? Pro stays on until the end of the period you already paid for.")) return;
+    const noTeste = !!cobranca.emTeste && !!cobranca.fimDoTeste;
+    const pergunta = noTeste
+      ? "Cancel your free trial? You won't be charged, and Pro stays on until " + dataEUA(cobranca.fimDoTeste) + "."
+      : "Cancel Pro renewal? Pro stays on until the end of the period you already paid for.";
+    if (!confirm(pergunta)) return;
     const r = await API.post("/api/billing/cancel", {});
     $("#pwMsg").textContent = (r.data && r.data.mensagem) || "We couldn't cancel right now.";
     $("#pwMsg").className = (r.ok && r.data && r.data.ok) ? "pw-msg ok" : "pw-msg err";
@@ -2393,6 +2432,8 @@
     const u = UPSELL[key] || UPSELL.context;
     $("#upsellTitle").textContent = u.title;
     $("#upsellText").textContent = u.text;
+    const dias = cobranca.configurado ? (Number(cobranca.diasDeTeste) || 0) : 0;
+    $("#upsellCta").textContent = dias > 0 ? "Try Pro free for " + dias + " days" : "Unlock Pro";
     $("#upsellOverlay").classList.add("open");
   }
 
