@@ -957,6 +957,7 @@
       </div>
       <button class="btn" id="pwAuthBtn" style="width:100%;margin-top:0.5rem">Entrar</button>
       <button class="btn-ghost" id="pwToggleMode" style="width:100%;margin-top:0.5rem">Não tem conta? Criar conta</button>
+      <button class="btn-ghost" id="pwEsqueci" style="width:100%;margin-top:0.35rem;font-size:0.8rem">Esqueci a senha</button>
     </div>
 
     <!-- estado B: logado, mas sem Pro -->
@@ -964,6 +965,7 @@
       <p class="theme-sub">Você está logado como <b id="pwUserEmail"></b>. O Pro custa <b>R$ 14,90 por mês</b> e libera histórico ilimitado, várias agendas, relatório do pico, todos os temas, export e a IA.</p>
       <button class="btn" id="pwSubscribe" style="width:100%;margin-top:0.5rem">Assinar o Pro</button>
       <button class="ctx-delete-btn" id="pwSignOut">Sair da conta</button>
+      <button class="ctx-delete-btn" id="pwApagar" style="margin-top:0.35rem">Apagar minha conta</button>
     </div>
 
     <!-- estado C: logado e Pro ativo -->
@@ -971,6 +973,32 @@
       <p class="theme-sub" id="pwActiveMsg">Pro <b>ativo</b> na conta <b id="pwUserEmail2"></b>. Obrigado por apoiar o app.</p>
       <button class="btn" id="pwSubscribeTrial" style="width:100%;margin-top:0.5rem;display:none">Assinar agora por R$ 14,90/mês</button>
       <button class="ctx-delete-btn" id="pwSignOut2">Sair da conta</button>
+      <button class="ctx-delete-btn" id="pwApagar2" style="margin-top:0.35rem">Apagar minha conta</button>
+    </div>
+
+    <!-- Pro pelo Asaas: só aparece quando o servidor tem PAGAMENTO_DO_PRO=asaas -->
+    <div id="asaasBloco" style="display:none">
+      <div id="asaasOferta">
+        <button class="btn" id="asaasCartao" style="width:100%;margin-top:0.5rem">Assinar no cartão · R$ 14,90 por mês</button>
+        <button class="btn-ghost" id="asaasPixAbrir" style="width:100%;margin-top:0.5rem">Pagar este mês no Pix · R$ 14,90</button>
+        <div id="asaasPix" style="display:none;margin-top:0.75rem">
+          <div class="field">
+            <label for="asaasCpf">CPF (o Pix precisa dele)</label>
+            <input id="asaasCpf" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00">
+          </div>
+          <button class="btn" id="asaasPixGerar" style="width:100%;margin-top:0.5rem">Gerar o Pix</button>
+          <div id="asaasPixArea" style="display:none;text-align:center;margin-top:0.75rem">
+            <img id="asaasPixQr" alt="QR Code do Pix" width="200" height="200" style="background:#fff;border-radius:8px;max-width:100%">
+            <input id="asaasPixCodigo" readonly style="width:100%;margin-top:0.5rem;font-size:0.75rem">
+            <button class="btn-ghost" id="asaasPixCopiar" style="width:100%;margin-top:0.35rem">Copiar código Pix</button>
+            <p class="theme-sub" style="margin-top:0.5rem">Pague no app do seu banco. Esta tela libera o Pro sozinha quando o pagamento cair.</p>
+          </div>
+        </div>
+      </div>
+      <div id="asaasCancelarBox" style="display:none;margin-top:0.75rem">
+        <p class="theme-sub" id="asaasAte"></p>
+        <button class="ctx-delete-btn" id="asaasCancelar">Cancelar a renovação</button>
+      </div>
     </div>
 
     <div class="pw-msg" id="pwMsg"></div>
@@ -1267,7 +1295,80 @@
   function checkoutUrl() { return (authAccess && authAccess.checkoutUrl) || ""; }
 
   // sincroniza estado da sessão -> UI. Chamado no boot e a cada mudança de auth.
+  // ---------- Pro pelo Asaas (só com PAGAMENTO_DO_PRO=asaas no servidor) ----------
+  let asaasEstado = { ligado: false };
+  async function refreshAsaas() {
+    try {
+      const r = await fetch("/api/asaas/estado", { credentials: "same-origin" });
+      asaasEstado = r.ok ? await r.json() : { ligado: false };
+    } catch (e) { asaasEstado = { ligado: false }; }
+  }
+  function asaasOn() { return !!(asaasEstado && asaasEstado.ligado && authUser); }
+  // Mostra só o que cabe ao estado da conta: oferta (sem Pro ou em teste), cancelar (Pro no cartão).
+  function pintarAsaas() {
+    const on = asaasOn();
+    const pro = isPro();
+    const emTeste = trialDaysLeft() !== null;
+    $("#pwSubscribe").style.display = (!on && checkoutUrl()) ? "" : "none";
+    $("#pwSubscribeTrial").style.display = (!on && emTeste && checkoutUrl()) ? "" : "none";
+    $("#asaasBloco").style.display = on ? "" : "none";
+    $("#asaasOferta").style.display = (on && (!pro || emTeste)) ? "" : "none";
+    const cancelar = on && pro && !emTeste && !!asaasEstado.renovaNoCartao;
+    $("#asaasCancelarBox").style.display = cancelar ? "" : "none";
+    $("#asaasAte").textContent = asaasEstado.ateQuando ? "Pro pago até " + asaasEstado.ateQuando + ". Depois disso a agenda volta para o plano grátis." : "";
+  }
+  let asaasPixTimer = null, asaasPixTentativas = 0;
+  function pararPollingPix() { if (asaasPixTimer) { clearInterval(asaasPixTimer); asaasPixTimer = null; } }
+  function avisoPwErro(texto) { $("#pwMsg").textContent = texto; $("#pwMsg").className = "pw-msg err"; }
+  async function assinarNoCartao() {
+    const r = await API.post("/api/asaas/cartao", {});
+    if (!r.ok || !r.data || !r.data.url) { avisoPwErro((r.data && r.data.erro) || "Não consegui abrir o pagamento agora."); return; }
+    medir("checkout_iniciado", { plano: "pro", valor: 14.9 });
+    location.href = r.data.url;
+  }
+  async function gerarPix() {
+    const r = await API.post("/api/asaas/pix", { cpf: $("#asaasCpf").value.trim() });
+    if (!r.ok || !r.data) { avisoPwErro((r.data && r.data.erro) || "Não consegui gerar o Pix agora."); return; }
+    $("#pwMsg").textContent = ""; $("#pwMsg").className = "pw-msg";
+    $("#asaasPixQr").src = r.data.imagem ? "data:image/png;base64," + r.data.imagem : "";
+    $("#asaasPixCodigo").value = r.data.codigo || "";
+    $("#asaasPixArea").style.display = "";
+    medir("checkout_iniciado", { plano: "pro", valor: 14.9, forma: "pix" });
+    // Espera o pagamento: a cada 5 s olha a conta e fecha quando o Pro liberar (no máximo 15 min).
+    pararPollingPix(); asaasPixTentativas = 0;
+    // Fecha só quando a conta vira paga ("active"): quem está no teste já tem o Pro liberado.
+    asaasPixTimer = setInterval(async () => {
+      asaasPixTentativas++;
+      await syncAuth();
+      const pagou = !!(authAccess && authAccess.status === "active");
+      if (pagou || asaasPixTentativas > 180) { pararPollingPix(); if (pagou) closePaywall(); }
+    }, 5000);
+  }
+  async function copiarPix() {
+    const codigo = $("#asaasPixCodigo");
+    try { await navigator.clipboard.writeText(codigo.value); $("#pwMsg").textContent = "Código copiado. Cole no app do banco."; $("#pwMsg").className = "pw-msg ok"; }
+    catch (e) { codigo.select(); }
+  }
+  async function apagarMinhaConta() {
+    const digitado = prompt("Para apagar a conta e os seus dados na nuvem, digite APAGAR. Não dá para desfazer.");
+    if (digitado === null) return;
+    const r = await API.post("/api/conta/apagar", { confirmacao: digitado });
+    if (!r.ok) { $("#pwMsg").textContent = (r.data && r.data.erro) || "Não consegui apagar agora."; $("#pwMsg").className = "pw-msg err"; return; }
+    authUser = null; authAccess = null; authPro = false;
+    closePaywall();
+    await syncAuth();
+    toast("Conta apagada. Os dados deste aparelho continuam aqui.");
+  }
+  async function cancelarRenovacao() {
+    if (!confirm("Cancelar a renovação do Pro? Ele segue até o fim do mês já pago.")) return;
+    const r = await API.post("/api/asaas/cancelar", {});
+    $("#pwMsg").textContent = (r.data && r.data.mensagem) || "Não consegui cancelar agora.";
+    $("#pwMsg").className = r.ok ? "pw-msg ok" : "pw-msg err";
+    if (r.ok) { await refreshAsaas(); pintarAsaas(); }
+  }
+
   async function syncAuth() {
+    await refreshAsaas();
     const me = await API.me();
     if (me && me.authenticated) {
       authUser = me.user;
@@ -2225,6 +2326,7 @@
     pwMode = mode;
     $("#pwAuthBtn").textContent = mode === "signin" ? "Entrar" : "Criar conta";
     $("#pwToggleMode").textContent = mode === "signin" ? "Não tem conta? Criar conta" : "Já tem conta? Entrar";
+    $("#pwEsqueci").style.display = mode === "signin" ? "" : "none";
     $("#pwLoginSub").textContent = (mode === "signin" ? "Entre na sua conta" : "Crie sua conta")
       + " para desbloquear o Pro: múltiplos contextos, histórico ilimitado, relatório do pico, temas e export.";
     $("#pwPass").setAttribute("autocomplete", mode === "signin" ? "current-password" : "new-password");
@@ -2253,9 +2355,11 @@
     }
     else { setAuthMode("signin"); $("#pwPass").value = ""; }
     $("#pwMsg").textContent = ""; $("#pwMsg").className = "pw-msg";
+    pintarAsaas(); refreshAsaas().then(pintarAsaas);
+    $("#asaasPix").style.display = "none"; $("#asaasPixArea").style.display = "none";
     $("#paywallOverlay").classList.add("open");
   }
-  function closePaywall() { $("#paywallOverlay").classList.remove("open"); }
+  function closePaywall() { pararPollingPix(); $("#paywallOverlay").classList.remove("open"); }
   async function pwAuth() {
     const email = $("#pwEmail").value.trim(), pass = $("#pwPass").value;
     if (!email) { $("#pwEmail").focus(); return; }
@@ -2898,6 +3002,14 @@
   }
   $("#pwSubscribe").addEventListener("click", goCheckout);
   $("#pwSubscribeTrial").addEventListener("click", goCheckout);
+  $("#asaasCartao").addEventListener("click", assinarNoCartao);
+  $("#asaasPixAbrir").addEventListener("click", () => { $("#asaasPix").style.display = ""; $("#asaasCpf").focus(); });
+  $("#asaasPixGerar").addEventListener("click", gerarPix);
+  $("#asaasPixCopiar").addEventListener("click", copiarPix);
+  $("#asaasCancelar").addEventListener("click", cancelarRenovacao);
+  $("#pwEsqueci").addEventListener("click", () => { location.href = "/esqueci"; });
+  $("#pwApagar").addEventListener("click", apagarMinhaConta);
+  $("#pwApagar2").addEventListener("click", apagarMinhaConta);
   $("#upsellCta").addEventListener("click", openPaywall);
   $("#upsellOverlay").addEventListener("click", (e) => { if (e.target === $("#upsellOverlay")) $("#upsellOverlay").classList.remove("open"); });
   // paywall / conta

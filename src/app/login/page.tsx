@@ -171,6 +171,13 @@ export default function LoginPage() {
               Pelo menos 8 caracteres.
             </p>
           )}
+          {mode === "login" && (
+            <p className="text-right text-xs">
+              <Link href="/esqueci" className="text-slate underline hover:text-ink">
+                Esqueci a senha
+              </Link>
+            </p>
+          )}
         </div>
 
         {mode === "signup" && (
