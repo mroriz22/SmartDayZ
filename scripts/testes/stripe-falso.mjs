@@ -3,7 +3,11 @@
 //
 // Como biblioteca:  const s = await iniciarStripeFalso({ chave, porta: 0 })
 // Sozinho (jornada): node scripts/testes/stripe-falso.mjs <porta> <chave>
-//   controle: GET /_teste/estado, POST /_teste/fatura (guarda uma fatura para GET /v1/invoices/:id)
+//   controle: GET /_teste/estado, POST /_teste/fatura (guarda uma fatura para GET /v1/invoices/:id),
+//             POST /_teste/assinatura (muda campos de uma assinatura: {id, status, trial_end...})
+//
+// Checkout com subscription_data[trial_period_days] cria a assinatura "trialing" com trial_end,
+// como a Stripe faz depois que a pessoa cadastra o cartão no Checkout.
 import { createServer } from "node:http";
 import { createHmac } from "node:crypto";
 
@@ -11,6 +15,9 @@ export function assinarAviso(corpo, segredo, t = Math.floor(Date.now() / 1000)) 
   const v1 = createHmac("sha256", segredo).update(`${t}.${corpo}`).digest("hex");
   return `t=${t},v1=${v1}`;
 }
+
+/** O preço do Pro na Stripe simulada: US$ 7,99 por mês. */
+export const PRECO_FALSO = { id: "price_pro_usd", object: "price", unit_amount: 799, currency: "usd", recurring: { interval: "month" } };
 
 let seq = 0;
 export function eventoStripe(tipo, objeto) {
@@ -48,6 +55,13 @@ export async function iniciarStripeFalso({ chave, porta = 0 } = {}) {
       res.end(JSON.stringify(obj));
     };
     if (url.pathname === "/_teste/estado") return responder(200, estado);
+    if (url.pathname === "/_teste/assinatura" && req.method === "POST") {
+      const mudanca = JSON.parse(corpoBruto);
+      const sub = estado.assinaturas[mudanca.id];
+      if (!sub) return responder(404, { error: { message: "No such subscription" } });
+      Object.assign(sub, mudanca);
+      return responder(200, sub);
+    }
     if (url.pathname === "/_teste/fatura" && req.method === "POST") {
       const f = JSON.parse(corpoBruto);
       estado.faturas[f.id] = f;
@@ -62,7 +76,19 @@ export async function iniciarStripeFalso({ chave, porta = 0 } = {}) {
 
     if (req.method === "POST" && url.pathname === "/v1/checkout/sessions") {
       const n = Object.keys(estado.assinaturas).length + 1;
-      const sub = { id: `sub_${n}`, object: "subscription", status: "active", customer: `cus_${n}`, metadata: form.subscription_data?.metadata ?? {} };
+      const dias = Number(form.subscription_data?.trial_period_days ?? 0);
+      const preco = form.line_items?.["0"]?.price;
+      const sub = {
+        id: `sub_${n}`,
+        object: "subscription",
+        status: dias > 0 ? "trialing" : "active",
+        customer: `cus_${n}`,
+        metadata: form.subscription_data?.metadata ?? {},
+        trial_end: dias > 0 ? Math.floor(Date.now() / 1000) + dias * 86400 : null,
+        cancel_at_period_end: false,
+        cancel_at: null,
+        items: { data: [{ quantity: 1, price: { ...PRECO_FALSO, id: preco } }] },
+      };
       estado.assinaturas[sub.id] = sub;
       const sessao = { id: `cs_${n}`, url: `https://checkout.stripe.test/c/cs_${n}`, subscription: sub.id, form };
       estado.sessoes.push(sessao);
@@ -78,6 +104,11 @@ export async function iniciarStripeFalso({ chave, porta = 0 } = {}) {
         sub.status = "canceled";
         return responder(200, sub);
       }
+    }
+    m = url.pathname.match(/^\/v1\/prices\/([^/]+)$/);
+    if (m && req.method === "GET") {
+      const id = decodeURIComponent(m[1]);
+      return id === PRECO_FALSO.id ? responder(200, PRECO_FALSO) : responder(404, { error: { message: "No such price", code: "resource_missing" } });
     }
     if (req.method === "POST" && url.pathname === "/v1/billing_portal/sessions") {
       return responder(200, { id: "bps_1", url: `https://billing.stripe.test/p/${form.customer}` });

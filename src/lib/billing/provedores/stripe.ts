@@ -1,6 +1,6 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import type { EventoDeCobranca } from "../nucleo";
-import type { ProvedorDeCobranca } from "../provedor";
+import type { PrecoDoPro, ProvedorDeCobranca } from "../provedor";
 
 /**
  * Stripe (decisão da Wanessa em 17/12/2026): assinatura mensal no cartão em USD (Stripe Billing).
@@ -12,6 +12,13 @@ import type { ProvedorDeCobranca } from "../provedor";
  *   STRIPE_WEBHOOK_SECRET  whsec_... do webhook https://smartdayz.com/api/billing/webhook/stripe
  *   STRIPE_PRICE_ID        price_... do Pro mensal em USD, criado no painel da Stripe
  *   STRIPE_API_URL         opcional: Stripe de mentira nos testes
+ *   BILLING_TRIAL_DAYS     opcional: dias de teste grátis com cartão (padrão 7; 0 = cobra na hora)
+ *
+ * Avisos que o webhook precisa receber: invoice.paid, invoice.payment_failed,
+ * customer.subscription.deleted, customer.subscription.trial_will_end e charge.refunded.
+ *
+ * Teste grátis (17/12/2026): o Checkout pede o cartão e cria a assinatura com trial_period_days;
+ * a Stripe cobra sozinha no fim do teste. Cancelar no teste (DELETE) não gera cobrança.
  *
  * A conta da Stripe pode ter outros produtos: só conta o que tem metadata app=smartdayz na
  * assinatura (posta pelo Checkout daqui). O resto responde 200 sem mexer em nada.
@@ -20,9 +27,21 @@ import type { ProvedorDeCobranca } from "../provedor";
 export const APP = "smartdayz";
 const TOLERANCIA_S = 300;
 
+/** Preço lido da Stripe, guardado por 10 minutos (a agenda pede o estado a cada abertura da conta). */
+let precoGuardado: { id: string; valor: PrecoDoPro | null; ate: number } | null = null;
+
 type Metadata = Record<string, string> | null | undefined;
 type Ref = string | { id: string } | null | undefined;
-type Assinatura = { id: string; status?: string; customer?: Ref; metadata?: Metadata };
+type Assinatura = {
+  id: string;
+  status?: string;
+  customer?: Ref;
+  metadata?: Metadata;
+  trial_end?: number | null;
+  cancel_at_period_end?: boolean;
+  cancel_at?: number | null;
+  items?: { data?: Array<{ quantity?: number; price?: { unit_amount?: number | null; currency?: string } | null }> };
+};
 type Fatura = {
   id: string;
   amount_paid?: number;
@@ -174,6 +193,17 @@ export async function traduzir(evento: EventoStripe): Promise<EventoDeCobranca[]
       const userId = await usuarioDaFatura(f, sub);
       if (!userId) return [];
       const fim = Math.max(0, ...(f.lines?.data ?? []).map((l) => l.period?.end ?? 0));
+      let fimDoPeriodo = fim > 0 ? new Date(fim * 1000) : null;
+      let teste = false;
+      if (f.billing_reason === "subscription_create" && (f.amount_paid ?? 0) === 0) {
+        // Fatura de 0 ao assinar = começo do teste grátis. Confere na assinatura (um cupom de 100%
+        // também dá fatura de 0 e não é teste) e usa o fim do teste dela.
+        const s = await stripe<Assinatura>("GET", `/v1/subscriptions/${encodeURIComponent(sub)}`);
+        if (s.status === "trialing" && s.trial_end) {
+          teste = true;
+          fimDoPeriodo = new Date(s.trial_end * 1000);
+        }
+      }
       return [
         {
           tipo: "pago",
@@ -181,10 +211,31 @@ export async function traduzir(evento: EventoStripe): Promise<EventoDeCobranca[]
           userId,
           pagamentoId: f.id,
           assinaturaId: sub,
-          fimDoPeriodo: fim > 0 ? new Date(fim * 1000) : null,
+          fimDoPeriodo,
           valorCentavos: typeof f.amount_paid === "number" ? f.amount_paid : null,
           moeda: f.currency ? f.currency.toUpperCase() : null,
-          primeiraCobranca: f.billing_reason === "subscription_create",
+          teste,
+        },
+      ];
+    }
+    case "customer.subscription.trial_will_end": {
+      // A Stripe manda 3 dias antes do fim do teste: vira o e-mail que avisa da primeira cobrança.
+      const s = o as unknown as Assinatura;
+      const userId = usuarioDe(s.metadata);
+      if (!userId || !s.trial_end) return [];
+      const item = s.items?.data?.[0];
+      const unitario = item?.price?.unit_amount;
+      return [
+        {
+          tipo: "teste_acabando",
+          eventoId: evento.id,
+          userId,
+          assinaturaId: s.id,
+          fimDoTeste: new Date(s.trial_end * 1000),
+          valorCentavos: typeof unitario === "number" ? unitario * (item?.quantity ?? 1) : null,
+          moeda: item?.price?.currency ? item.price.currency.toUpperCase() : null,
+          renovacaoCancelada:
+            s.status === "canceled" || Boolean(s.cancel_at_period_end) || (s.cancel_at != null && s.cancel_at <= s.trial_end),
         },
       ];
     }
@@ -225,22 +276,58 @@ export const provedorStripe: ProvedorDeCobranca = {
     return Boolean(c.secreta && c.webhook && c.preco);
   },
 
-  async linkDeAssinatura({ userId, email, base }) {
+  async linkDeAssinatura({ userId, email, base, diasDeTeste }) {
+    const teste = Number.isFinite(diasDeTeste) ? Math.max(0, Math.floor(diasDeTeste)) : 0;
     const sessao = await stripe<{ url?: string }>("POST", "/v1/checkout/sessions", {
       mode: "subscription",
       "line_items[0][price]": chaves().preco,
       "line_items[0][quantity]": 1,
+      // O cartão é pedido sempre, com ou sem teste: sem cartão não há teste (Wanessa, 17/12/2026).
+      payment_method_collection: "always",
       client_reference_id: userId,
       customer_email: email,
       "metadata[app]": APP,
       "metadata[smartdayz_user]": userId,
       "subscription_data[metadata][app]": APP,
       "subscription_data[metadata][smartdayz_user]": userId,
-      success_url: `${base}/app?pro=ok`,
+      ...(teste > 0
+        ? {
+            "subscription_data[trial_period_days]": teste,
+            // Sem cartão no fim do teste (não deveria acontecer com "always"): cancela, não abre fatura.
+            "subscription_data[trial_settings][end_behavior][missing_payment_method]": "cancel",
+          }
+        : {}),
+      // Aviso de renovação automática ao lado do botão de pagar (exigência das leis de assinatura dos EUA).
+      "custom_text[submit][message]":
+        teste > 0
+          ? `Free for ${teste} days. When the trial ends, your card is charged automatically, then every month until you cancel. Cancel anytime during the trial from your SmartDayZ account and you won't be charged.`
+          : "Your card is charged today, then every month until you cancel. Cancel anytime from your SmartDayZ account.",
+      success_url: `${base}/app?pro=${teste > 0 ? "teste" : "ok"}`,
       cancel_url: `${base}/app?pro=cancelado`,
     });
     if (!sessao.url) throw new Error("Stripe não devolveu a página do Checkout");
     return sessao.url;
+  },
+
+  async preco() {
+    const id = chaves().preco;
+    if (!id) return null;
+    if (precoGuardado && precoGuardado.id === id && precoGuardado.ate > Date.now()) return precoGuardado.valor;
+    try {
+      const p = await stripe<{ unit_amount?: number | null; currency?: string; recurring?: { interval?: string } | null }>(
+        "GET",
+        `/v1/prices/${encodeURIComponent(id)}`,
+      );
+      const valor =
+        typeof p.unit_amount === "number"
+          ? { centavos: p.unit_amount, moeda: (p.currency ?? "usd").toUpperCase(), intervalo: p.recurring?.interval ?? "month" }
+          : null;
+      precoGuardado = { id, valor, ate: Date.now() + 10 * 60_000 };
+      return valor;
+    } catch (e) {
+      console.error("[billing:stripe] preço do Pro", e instanceof Error ? e.message : e);
+      return null;
+    }
   },
 
   async cancelarRenovacao(assinaturaId) {

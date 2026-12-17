@@ -4,20 +4,22 @@ import { activatePaid, getEntitlement, markCanceled } from "@/factory/billing";
 import { analytics } from "@/factory/analytics";
 import { db, schema } from "@/lib/db";
 import { enviarEmail } from "@/lib/email";
-import { emailProLiberado } from "@/lib/mensagens";
+import { emailProLiberado, emailTesteAcabando, emailTesteComecou } from "@/lib/mensagens";
 import { enviarCompraMeta } from "@/lib/meta-capi";
-import { decidir, type Acao, type EventoDeCobranca } from "./nucleo";
+import { decidir, diasDeTesteDoAmbiente, diasDeTesteParaAssinar, type Acao, type EventoDeCobranca } from "./nucleo";
 import { provedorAtivo } from "./ativo";
-import type { ProvedorDeCobranca } from "./provedor";
+import { precoEmTexto, type ProvedorDeCobranca } from "./provedor";
 
 /*
  * Efeitos da cobrança no banco, para qualquer provedor. O rastro fica em billing_event com
  * ids prefixados pelo provedor:
- *   <prov>:<eventoId>          aviso já processado (o provedor reenvia)
- *   <prov>:pago:<pagamentoId>  cobrança que já liberou o Pro          (type PAGO)
- *   <prov>:folga:<pagamentoId> recusa que já deu a folga              (type RECUSADO)
- *   <prov>:sub:<eventoId>      assinatura com renovação automática    (type ASSINATURA)
- *   <prov>:fim:<eventoId>      renovação encerrada                    (type RENOVACAO_ENCERRADA)
+ *   <prov>:<eventoId>              aviso já processado (o provedor reenvia)
+ *   <prov>:pago:<pagamentoId>      cobrança que já liberou o Pro          (type PAGO; começo do teste: TESTE)
+ *   <prov>:folga:<pagamentoId>     recusa que já deu a folga              (type RECUSADO)
+ *   <prov>:sub:<eventoId>          assinatura com renovação automática    (type ASSINATURA)
+ *   <prov>:fim:<eventoId>          renovação encerrada                    (type RENOVACAO_ENCERRADA)
+ *   <prov>:lembrete:<assinaturaId> e-mail de fim do teste já mandado      (type LEMBRETE_FIM_DO_TESTE)
+ * PAGO e TESTE guardam a assinatura no payload: é por ela que se sabe se a cobrança é a venda.
  */
 
 const ENCERROU = new Set(["RENOVACAO_ENCERRADA", "CANCELADO_PELO_CLIENTE"]);
@@ -34,6 +36,73 @@ async function existe(id: string): Promise<boolean> {
   return Boolean(await db().query.billingEvent.findFirst({ where: eq(schema.billingEvent.id, id) }));
 }
 
+/** Marcas da conta, da mais nova para a mais velha. */
+async function marcasDaConta(userId: string) {
+  return db()
+    .select()
+    .from(schema.billingEvent)
+    .where(eq(schema.billingEvent.userId, userId))
+    .orderBy(desc(schema.billingEvent.createdAt));
+}
+
+type Payload = { assinaturaId?: string | null; fim?: string | null };
+
+/** O que a assinatura já teve: cobrança paga de verdade e começo de teste. */
+async function historicoDaAssinatura(userId: string, prov: string, assinaturaId: string) {
+  let pagou = false;
+  let teveTeste = false;
+  for (const linha of await marcasDaConta(userId)) {
+    if (!linha.id.startsWith(`${prov}:pago:`)) continue;
+    if (((linha.payload ?? {}) as Payload).assinaturaId !== assinaturaId) continue;
+    if (linha.type === "PAGO") pagou = true;
+    if (linha.type === "TESTE") teveTeste = true;
+  }
+  return { pagou, teveTeste };
+}
+
+/**
+ * Cada pessoa tem um teste só: conta o teste com cartão (marca TESTE), o antigo teste sem cartão
+ * do cadastro (trialEndsAt da fábrica) e qualquer assinatura que a conta já teve.
+ */
+async function historicoDeTeste(userId: string): Promise<{ jaTeveTeste: boolean; jaAssinou: boolean }> {
+  const linhas = await marcasDaConta(userId);
+  const ent = await getEntitlement(userId);
+  return {
+    jaTeveTeste: linhas.some((l) => l.type === "TESTE") || Boolean(ent?.trialEndsAt),
+    // Já teve Pro pago por qualquer caminho (inclusive a Quack antiga): também assina sem teste.
+    jaAssinou: linhas.some((l) => l.type === "ASSINATURA" || l.type === "PAGO") || Boolean(ent?.currentPeriodEnd),
+  };
+}
+
+/** Teste com cartão rodando agora: a marca mais nova de cobrança é o começo do teste e ele não acabou. */
+async function fimDoTesteAtual(userId: string, prov: string): Promise<Date | null> {
+  for (const linha of await marcasDaConta(userId)) {
+    if (!linha.id.startsWith(`${prov}:pago:`)) continue;
+    if (linha.type === "PAGO") return null;
+    if (linha.type === "TESTE") {
+      const fim = new Date(((linha.payload ?? {}) as Payload).fim ?? "");
+      return Number.isFinite(fim.getTime()) && fim.getTime() > Date.now() ? fim : null;
+    }
+  }
+  return null;
+}
+
+/** Data por extenso em inglês, no fuso da Costa Leste (o público é dos EUA). */
+function dataPorExtenso(d: Date, comDiaDaSemana = true): string {
+  return d.toLocaleDateString("en-US", {
+    ...(comDiaDaSemana ? { weekday: "long" as const } : {}),
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "America/New_York",
+  });
+}
+
+async function precoAtual(): Promise<string | null> {
+  const prov = provedorAtivo();
+  return prov?.preco ? precoEmTexto(await prov.preco().catch(() => null)) : null;
+}
+
 async function aplicar(prov: string, eventoId: string, acao: Acao): Promise<void> {
   if (acao.tipo === "ignorar") return;
   if (acao.tipo === "liberar") {
@@ -45,11 +114,19 @@ async function aplicar(prov: string, eventoId: string, acao: Acao): Promise<void
       totalCents: acao.valorCentavos ?? undefined,
       periodEnd: acao.ate,
     });
-    await marcar(acao.userId, `${prov}:pago:${acao.pagamentoId}`, "PAGO", { pagamentoId: acao.pagamentoId });
+    await marcar(acao.userId, `${prov}:pago:${acao.pagamentoId}`, acao.teste ? "TESTE" : "PAGO", {
+      pagamentoId: acao.pagamentoId,
+      assinaturaId: acao.assinaturaId,
+      valorCentavos: acao.valorCentavos,
+      ...(acao.teste ? { fim: acao.ate.toISOString() } : {}),
+    });
     if (acao.assinaturaId) {
       await marcar(acao.userId, `${prov}:sub:${eventoId}`, "ASSINATURA", { assinaturaId: acao.assinaturaId });
     }
+    if (acao.teste) await avisarInicioDoTeste(prov, acao);
     if (acao.venda) await avisarVenda(prov, acao);
+  } else if (acao.tipo === "avisar_fim_do_teste") {
+    await avisarFimDoTeste(prov, acao);
   } else if (acao.tipo === "folga") {
     // Só estica o fim do acesso: o status segue ativo e cai sozinho quando a folga passar.
     await activatePaid({ userId: acao.userId, plan: "pro", quackEventId: `${prov}:${eventoId}`, periodEnd: acao.ate });
@@ -70,15 +147,58 @@ async function avisarVenda(prov: string, acao: Extract<Acao, { tipo: "liberar" }
       moeda: acao.moeda ?? "USD",
       plano: "pro",
     }).catch(() => undefined);
-    void enviarEmail({ para: usuario.email, ...emailProLiberado({ nome: usuario.name, app: `${base()}/app` }) }).catch(
-      (e) => console.error(`[billing:${prov}] e-mail de Pro liberado`, e instanceof Error ? e.message : e),
-    );
+    void enviarEmail({
+      para: usuario.email,
+      ...emailProLiberado({ nome: usuario.name, app: `${base()}/app`, depoisDoTeste: acao.depoisDoTeste }),
+    }).catch((e) => console.error(`[billing:${prov}] e-mail de Pro liberado`, e instanceof Error ? e.message : e));
   }
   void analytics.purchase(acao.userId, {
     orderId: acao.pagamentoId,
     totalCents: acao.valorCentavos ?? undefined,
     eventType: prov,
   });
+}
+
+/** E-mail de começo do teste: até quando vai, quanto custa depois e como cancelar sem pagar. */
+async function avisarInicioDoTeste(prov: string, acao: Extract<Acao, { tipo: "liberar" }>) {
+  const usuario = await db().query.user.findFirst({ where: eq(schema.user.id, acao.userId) });
+  if (!usuario?.email) return;
+  const email = emailTesteComecou({
+    nome: usuario.name,
+    app: `${base()}/app`,
+    fimDoTeste: dataPorExtenso(acao.ate),
+    preco: await precoAtual(),
+  });
+  void enviarEmail({ para: usuario.email, ...email }).catch((e) =>
+    console.error(`[billing:${prov}] e-mail de começo do teste`, e instanceof Error ? e.message : e),
+  );
+}
+
+/** E-mail antes da primeira cobrança (o provedor avisa uns dias antes do fim do teste). */
+async function avisarFimDoTeste(prov: string, acao: Extract<Acao, { tipo: "avisar_fim_do_teste" }>) {
+  const marca = `${prov}:lembrete:${acao.assinaturaId}`;
+  if (await existe(marca)) return;
+  // Cancelou por aqui (ou já trocou de assinatura): não vai haver cobrança desta assinatura.
+  if ((await assinaturaQueRenova(acao.userId, prov)) !== acao.assinaturaId) return;
+  const usuario = await db().query.user.findFirst({ where: eq(schema.user.id, acao.userId) });
+  if (!usuario?.email) return;
+  const preco =
+    acao.valorCentavos != null
+      ? precoEmTexto({ centavos: acao.valorCentavos, moeda: acao.moeda ?? "USD", intervalo: "month" })
+      : await precoAtual();
+  await marcar(acao.userId, marca, "LEMBRETE_FIM_DO_TESTE", {
+    assinaturaId: acao.assinaturaId,
+    fimDoTeste: acao.fimDoTeste.toISOString(),
+  });
+  const email = emailTesteAcabando({
+    nome: usuario.name,
+    app: `${base()}/app`,
+    fimDoTeste: dataPorExtenso(acao.fimDoTeste),
+    preco,
+  });
+  void enviarEmail({ para: usuario.email, ...email }).catch((e) =>
+    console.error(`[billing:${prov}] e-mail de fim do teste`, e instanceof Error ? e.message : e),
+  );
 }
 
 /** Processa os eventos de um aviso já conferido pelo provedor. */
@@ -92,11 +212,17 @@ export async function receberEventos(prov: string, eventos: EventoDeCobranca[]):
     }
     const atual = await getEntitlement(evento.userId);
     const pagamentoId = "pagamentoId" in evento ? evento.pagamentoId : null;
+    const assinaturaId = evento.tipo === "pago" ? (evento.assinaturaId ?? null) : null;
+    const historico = assinaturaId
+      ? await historicoDaAssinatura(evento.userId, prov, assinaturaId)
+      : { pagou: false, teveTeste: false };
     const acoes = decidir(evento, {
       agora: new Date(),
       fimAtual: atual?.currentPeriodEnd ?? null,
       pagamentoJaLiberou: pagamentoId ? await existe(`${prov}:pago:${pagamentoId}`) : false,
       folgaJaDada: pagamentoId ? await existe(`${prov}:folga:${pagamentoId}`) : false,
+      assinaturaJaPagou: historico.pagou,
+      assinaturaTeveTeste: historico.teveTeste,
     });
     for (const acao of acoes) await aplicar(prov, evento.eventoId, acao);
     // Tipo próprio (AVISO_...), para não se confundir com as marcas PAGO/RECUSADO que o estado lê.
@@ -148,6 +274,13 @@ export type EstadoDoPro = {
   recusado: boolean;
   /** Dá para trocar o cartão pela página do provedor (POST /api/billing/card devolve o link). */
   podeTrocarCartao: boolean;
+  /** Teste grátis com cartão rodando: o Pro está liberado e a primeira cobrança vem em fimDoTeste. */
+  emTeste: boolean;
+  fimDoTeste: string | null;
+  /** Dias de teste que o próximo Checkout dá (0 = cobra na hora: cada pessoa tem um teste só). */
+  diasDeTeste: number;
+  /** Preço do Pro no provedor ("$7.99/month"), ou null se não deu para ler. */
+  preco: string | null;
 };
 
 export async function estadoDoPro(userId: string, prov: ProvedorDeCobranca | null = provedorAtivo()): Promise<EstadoDoPro> {
@@ -155,10 +288,23 @@ export async function estadoDoPro(userId: string, prov: ProvedorDeCobranca | nul
   const fim = atual?.currentPeriodEnd ?? null;
   const ativo = Boolean(atual && atual.status === "active" && atual.plan === "pro" && fim && fim.getTime() > Date.now());
   if (!prov) {
-    return { configurado: false, ativo, ateQuando: fim?.toISOString() ?? null, renovaAutomatico: false, recusado: false, podeTrocarCartao: false };
+    return {
+      configurado: false,
+      ativo,
+      ateQuando: fim?.toISOString() ?? null,
+      renovaAutomatico: false,
+      recusado: false,
+      podeTrocarCartao: false,
+      emTeste: false,
+      fimDoTeste: null,
+      diasDeTeste: 0,
+      preco: null,
+    };
   }
   const assinatura = await assinaturaQueRenova(userId, prov.id);
   const recusado = assinatura ? await renovacaoRecusada(userId, prov.id) : false;
+  const fimDoTeste = await fimDoTesteAtual(userId, prov.id);
+  const diasDeTeste = diasDeTesteParaAssinar(diasDeTesteDoAmbiente(process.env), await historicoDeTeste(userId));
   return {
     configurado: true,
     ativo,
@@ -166,6 +312,10 @@ export async function estadoDoPro(userId: string, prov: ProvedorDeCobranca | nul
     renovaAutomatico: Boolean(assinatura),
     recusado,
     podeTrocarCartao: Boolean(assinatura && prov.linkDeTrocaDoCartao),
+    emTeste: Boolean(fimDoTeste),
+    fimDoTeste: fimDoTeste?.toISOString() ?? null,
+    diasDeTeste,
+    preco: prov.preco ? precoEmTexto(await prov.preco().catch(() => null)) : null,
   };
 }
 
@@ -196,7 +346,9 @@ export async function linkParaAssinar(user: { id: string; email: string; name: s
   const prov = provedorAtivo();
   if (!prov) return { ok: false, status: 503, erro: PAGAMENTO_EM_CONFIGURACAO };
   try {
-    const url = await prov.linkDeAssinatura({ userId: user.id, email: user.email, nome: user.name, base: base() });
+    // Teste grátis só para quem nunca teve teste nem assinatura (cada pessoa tem um teste só).
+    const diasDeTeste = diasDeTesteParaAssinar(diasDeTesteDoAmbiente(process.env), await historicoDeTeste(user.id));
+    const url = await prov.linkDeAssinatura({ userId: user.id, email: user.email, nome: user.name, base: base(), diasDeTeste });
     return { ok: true, url };
   } catch (e) {
     console.error(`[billing:${prov.id}] link de assinatura`, e instanceof Error ? e.message : e);
@@ -219,11 +371,18 @@ export async function cancelarRenovacao(
     console.error(`[billing:${prov.id}] cancelamento da renovação`, e instanceof Error ? e.message : e);
     return { ok: false, mensagem: "The payment provider didn't confirm the cancellation. Please try again in a few minutes." };
   }
+  const emTeste = Boolean(await fimDoTesteAtual(userId, prov.id));
   await marcar(userId, `${prov.id}:cancel:${userId}:${randomUUID()}`, "CANCELADO_PELO_CLIENTE", { assinaturaId });
   const atual = await getEntitlement(userId);
-  const ate = atual?.currentPeriodEnd
-    ? atual.currentPeriodEnd.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" })
-    : null;
+  const ate = atual?.currentPeriodEnd ? dataPorExtenso(atual.currentPeriodEnd, false) : null;
+  if (emTeste) {
+    return {
+      ok: true,
+      mensagem: ate
+        ? `Trial canceled. You won't be charged. Pro stays on until ${ate}, then your planner goes back to the free plan.`
+        : "Trial canceled. You won't be charged, and your planner goes back to the free plan when the trial ends.",
+    };
+  }
   return {
     ok: true,
     mensagem: ate

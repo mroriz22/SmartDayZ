@@ -1,5 +1,15 @@
 import type { EventoDeCobranca } from "./nucleo";
 
+/** Preço do Pro no provedor: centavos, moeda ISO (USD) e intervalo (month). */
+export type PrecoDoPro = { centavos: number; moeda: string; intervalo: string };
+
+/** "$7.99/month" (en-US). Sem preço, null, e quem mostra escreve sem o valor. */
+export function precoEmTexto(p: PrecoDoPro | null | undefined): string | null {
+  if (!p || !Number.isFinite(p.centavos)) return null;
+  const valor = new Intl.NumberFormat("en-US", { style: "currency", currency: p.moeda || "USD" }).format(p.centavos / 100);
+  return p.intervalo ? `${valor}/${p.intervalo}` : valor;
+}
+
 /**
  * O que um provedor de pagamento precisa fazer para vender o Pro.
  *
@@ -15,8 +25,13 @@ export type ProvedorDeCobranca = {
   moeda: string;
   /** Tem as chaves que precisa no ambiente. */
   configurado(): boolean;
-  /** Página do provedor para assinar o Pro com cartão (renovação mensal automática). */
-  linkDeAssinatura(args: { userId: string; email: string; nome: string; base: string }): Promise<string>;
+  /**
+   * Página do provedor para assinar o Pro com cartão (renovação mensal automática). Com
+   * `diasDeTeste` > 0 o cartão é cadastrado agora e a primeira cobrança só vem no fim do teste.
+   */
+  linkDeAssinatura(args: { userId: string; email: string; nome: string; base: string; diasDeTeste: number }): Promise<string>;
+  /** Preço do Pro como está no provedor (para a agenda e os e-mails mostrarem o valor certo). */
+  preco?(): Promise<PrecoDoPro | null>;
   /** Para a renovação. O que já foi pago continua valendo até o fim do período. */
   cancelarRenovacao(assinaturaId: string): Promise<void>;
   /** Página do provedor para trocar o cartão da assinatura, se ele tiver. */
