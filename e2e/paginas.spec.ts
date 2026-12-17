@@ -1,0 +1,63 @@
+/**
+ * Páginas públicas: abrem em inglês, sem preço em reais, sem erro no navegador e sem passar da
+ * largura da tela. Endereços antigos em português levam aos novos.
+ */
+import { aviso, expect, foto, semEstouro, test } from "./apoio";
+
+const PAGINAS = [
+  { caminho: "/", nome: "home", titulo: "Your day" },
+  { caminho: "/pricing", nome: "pricing", titulo: "One plan, your whole day in place" },
+  { caminho: "/login", nome: "login", titulo: "Sign in to SmartDayZ" },
+  { caminho: "/login?modo=cadastro", nome: "cadastro", titulo: "Create your account" },
+  { caminho: "/forgot-password", nome: "esqueci", titulo: "Forgot your password?" },
+  { caminho: "/terms", nome: "termos", titulo: "Terms of Use" },
+  { caminho: "/privacy", nome: "privacidade", titulo: "Privacy" },
+  { caminho: "/quiz", nome: "quiz", titulo: "Your day, with direction." },
+];
+
+for (const p of PAGINAS) {
+  test(`${p.caminho} abre em inglês e cabe na tela`, async ({ page }, info) => {
+    const erros: string[] = [];
+    page.on("pageerror", (e) => erros.push(e.message));
+    const resposta = await page.goto(p.caminho);
+    expect(resposta?.status()).toBe(200);
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    await expect(page.getByRole("heading", { level: 1 }).first()).toContainText(p.titulo);
+    expect(await page.locator("body").innerText()).not.toMatch(/R\$/);
+    await semEstouro(page);
+    await foto(page, info, `pagina-${p.nome}`, true);
+    expect(erros, "erro de JavaScript na página").toEqual([]);
+  });
+}
+
+test("a chamada principal da home leva ao quiz", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "Start organizing" }).first().click();
+  await expect(page).toHaveURL(/\/quiz$/);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Your day, with direction.");
+});
+
+test("endereços antigos em português levam aos novos", async ({ page }) => {
+  const trocas: Array<[string, RegExp]> = [
+    ["/termos", /\/terms$/],
+    ["/privacidade", /\/privacy$/],
+    ["/esqueci", /\/forgot-password$/],
+    ["/redefinir?token=abc", /\/reset-password\?token=abc$/],
+    ["/dashboard", /\/app$/],
+  ];
+  for (const [velho, novo] of trocas) {
+    await page.goto(velho);
+    await expect(page, `${velho} deveria levar a ${novo}`).toHaveURL(novo);
+  }
+});
+
+test("endereço que não existe mostra a página 404", async ({ page }) => {
+  const resposta = await page.goto("/pagina-que-nao-existe");
+  expect(resposta?.status()).toBe(404);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("This page doesn’t exist");
+});
+
+test("link de troca de senha sem código avisa em vez de quebrar", async ({ page }) => {
+  await page.goto("/reset-password");
+  await expect(aviso(page)).toContainText("This link is incomplete");
+});

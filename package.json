@@ -13,7 +13,9 @@
     "db:studio": "drizzle-kit studio",
     "factory:import": "node scripts/import-external.mjs",
     "factory:smoke": "bash scripts/smoke-factory.sh",
-    "test:e2e": "node scripts/e2e-smoke.mjs",
+    "test:e2e": "playwright test",
+    "test:e2e:local": "bash scripts/e2e-local.sh",
+    "test:smoke": "node scripts/e2e-smoke.mjs",
     "factory:new": "bash scripts/new-saas.sh"
   },
   "dependencies": {
@@ -29,6 +31,7 @@
     "zod": "^4.4.3"
   },
   "devDependencies": {
+    "@playwright/test": "1.58.2",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
