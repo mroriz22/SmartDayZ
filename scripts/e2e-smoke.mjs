@@ -36,7 +36,7 @@ check("home responde 200", home.status === 200, "status " + home.status);
 check("home fala do SmartDayZ", /SmartDayZ/.test(home.corpo));
 // landing de 23/09: as chamadas levam ao onboarding (/quiz) e o preço fica na própria página
 check("home leva ao onboarding", /href="\/quiz"/.test(home.corpo));
-check("home mostra o preco", /id="planos"/.test(home.corpo) && /R\$ ?14,90/.test(home.corpo));
+check("home mostra os planos sem preco em reais", /id="planos"/.test(home.corpo) && !/R\$/.test(home.corpo));
 check("home nao abre o onboarding de venda", !/onboarding\/sdk\/onboarding\.js/.test(home.corpo));
 check("home leva ao login", /href="\/login"/.test(home.corpo));
 
@@ -46,14 +46,23 @@ check("quiz responde 200", quiz.status === 200, "status " + quiz.status);
 // 2. O produto
 const app = await pega("/app");
 check("app responde 200", app.status === 200, "status " + app.status);
-check("app e a agenda", /id="pwPass"/.test(app.corpo) && /id="calGrid"|Agenda/.test(app.corpo));
-check("app promete a senha certa (8)", /mínimo 8 caracteres/.test(app.corpo));
-check("app nao promete 6 caracteres", !/mínimo 6 caracteres/.test(app.corpo));
+check("app e a agenda", /id="pwPass"/.test(app.corpo) && /id="calGrid"|Planner/.test(app.corpo));
+check("app promete a senha certa (8)", /at least 8 characters/.test(app.corpo));
+check("app nao promete 6 caracteres", !/at least 6 characters/.test(app.corpo));
+check("app em ingles", /<html lang="en"/.test(app.corpo));
 
 // 3. Rotas antigas continuam funcionando
 const dash = await pega("/dashboard", "manual");
 check("/dashboard leva ao app", dash.status >= 300 && dash.status < 400 && dash.location.endsWith("/app"),
   "status " + dash.status + " -> " + dash.location);
+
+for (const [antiga, nova] of [["/esqueci", "/forgot-password"], ["/redefinir?token=x", "/reset-password?token=x"], ["/termos", "/terms"], ["/privacidade", "/privacy"]]) {
+  const r = await pega(antiga, "manual");
+  check(antiga + " leva a " + nova, r.status >= 300 && r.status < 400 && r.location.endsWith(nova), "status " + r.status + " -> " + r.location);
+}
+
+const cobranca = await pega("/api/billing/status");
+check("cobranca sem provedor fica desligada", cobranca.status === 200 && /"configurado":false/.test(cobranca.corpo), cobranca.corpo);
 
 // 4. Login e preco
 const login = await pega("/login");
@@ -62,7 +71,8 @@ check("login exige senha de 8", /minlength="8"|minLength="8"/i.test(login.corpo)
 
 const preco = await pega("/pricing");
 check("pricing responde 200", preco.status === 200, "status " + preco.status);
-check("pricing tem chamada de acao", /Assinar o Pro|Começar o teste/.test(preco.corpo));
+check("pricing tem chamada de acao", /Start your (<!-- -->)?\d+(<!-- -->)?-day free trial/.test(preco.corpo));
+check("pricing sem preco em reais", !/R\$/.test(preco.corpo));
 
 // 5. Portas fechadas continuam fechadas
 const me = await pega("/api/factory/me");

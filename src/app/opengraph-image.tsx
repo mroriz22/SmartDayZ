@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
 /** Imagem de compartilhar da home (1200x630): marinho e laranja da logo. */
-export const alt = "SmartDayZ: seu dia, com direção";
+export const alt = "SmartDayZ: plan your day with direction";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -48,7 +48,7 @@ export default async function OpengraphImage() {
             lineHeight: 1.1,
           }}
         >
-          Seu dia, com direção.
+          Your day, with direction.
         </div>
         <div
           style={{
@@ -58,8 +58,8 @@ export default async function OpengraphImage() {
             lineHeight: 1.4,
           }}
         >
-          Tarefas pela matriz de Eisenhower e pelo seu pico de energia. A
-          decisão final é sempre sua.
+          Tasks sorted by the Eisenhower matrix and your energy peak. You
+          always make the final call.
         </div>
       </div>
       <div style={{ display: "flex", alignItems: "center", gap: 16 }}>

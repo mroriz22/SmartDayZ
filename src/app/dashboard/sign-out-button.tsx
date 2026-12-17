@@ -2,13 +2,13 @@
 
 import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
-import { SuporteWhatsApp } from "@/factory/SuporteWhatsApp";
+import { SuporteWhatsAppEn } from "@/components/suporte-whatsapp-en";
 
 export function SignOutButton() {
   const router = useRouter();
   return (
     <span className="inline-flex items-center gap-2">
-    <SuporteWhatsApp
+    <SuporteWhatsAppEn
       produto={"SmartDayZ"}
       variante="menu"
       className="rounded-lg border border-zinc-300 px-3 py-1.5 text-sm text-zinc-700 hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-900"
@@ -22,7 +22,7 @@ export function SignOutButton() {
         router.refresh();
       }}
     >
-      Sair
+      Sign out
     </button>
     </span>
   );

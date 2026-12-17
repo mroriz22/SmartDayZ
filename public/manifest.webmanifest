@@ -2,8 +2,8 @@
   "id": "/app",
   "name": "SmartDayZ",
   "short_name": "SmartDayZ",
-  "description": "Sua agenda com matriz de Eisenhower e cronobiologia: organize o dia protegendo seu pico de energia.",
-  "lang": "pt-BR",
+  "description": "Your planner with the Eisenhower matrix and chronobiology: plan your day around your energy peak.",
+  "lang": "en",
   "dir": "ltr",
   "start_url": "/app",
   "scope": "/",
@@ -19,6 +19,6 @@
     { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
-    { "name": "Agenda de hoje", "short_name": "Hoje", "url": "/app", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] }
+    { "name": "Today's plan", "short_name": "Today", "url": "/app", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] }
   ]
 }

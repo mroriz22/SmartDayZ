@@ -15,6 +15,16 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [{ source: "/app", destination: "/agenda.html" }];
   },
+  // Endereços antigos, de quando o app era em português: links já mandados por e-mail
+  // (/redefinir?token=..., a query segue junto) e páginas que o Google já conhece.
+  async redirects() {
+    return [
+      { source: "/esqueci", destination: "/forgot-password", permanent: true },
+      { source: "/redefinir", destination: "/reset-password", permanent: true },
+      { source: "/termos", destination: "/terms", permanent: true },
+      { source: "/privacidade", destination: "/privacy", permanent: true },
+    ];
+  },
 };
 
 export default nextConfig;

@@ -11,7 +11,7 @@ const semAssinatura = () => () => {};
 const tokenDaUrl = () => new URLSearchParams(window.location.search).get("token") ?? "";
 const tokenNoServidor = () => null;
 
-export default function RedefinirPage() {
+export default function ResetPasswordPage() {
   const id = useId();
   const token = useSyncExternalStore(semAssinatura, tokenDaUrl, tokenNoServidor);
   const [senha, setSenha] = useState("");
@@ -22,8 +22,8 @@ export default function RedefinirPage() {
 
   async function trocar(e: React.FormEvent) {
     e.preventDefault();
-    if (senha.length < 8) return setErro("A senha precisa de pelo menos 8 caracteres.");
-    if (senha !== confirma) return setErro("As duas senhas não batem.");
+    if (senha.length < 8) return setErro("Your password needs at least 8 characters.");
+    if (senha !== confirma) return setErro("The two passwords don't match.");
     setEnviando(true);
     setErro(null);
     try {
@@ -33,10 +33,10 @@ export default function RedefinirPage() {
         body: JSON.stringify({ token, senha }),
       });
       const dados = (await r.json().catch(() => ({}))) as { erro?: string };
-      if (!r.ok) setErro(dados.erro ?? "Não consegui trocar a senha agora.");
+      if (!r.ok) setErro(dados.erro ?? "We couldn't change your password right now.");
       else setFeito(true);
     } catch {
-      setErro("Não deu para falar com o servidor. Confira a internet e tente de novo.");
+      setErro("We couldn't reach the server. Check your connection and try again.");
     } finally {
       setEnviando(false);
     }
@@ -45,30 +45,30 @@ export default function RedefinirPage() {
   return (
     <main className="mx-auto flex min-h-full w-full max-w-md flex-col gap-6 px-6 py-16">
       <Link href="/login" className="text-sm text-slate hover:text-ink">
-        ← voltar para entrar
+        ← back to sign in
       </Link>
       <div className="space-y-2">
-        <h1 className="text-2xl font-semibold tracking-tight text-ink">Criar nova senha</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink">Create a new password</h1>
       </div>
 
       {feito ? (
         <div className="space-y-4">
           <p role="status" className="rounded-btn bg-signal/10 px-3 py-2 text-sm text-ink">
-            Senha trocada. Pode entrar com a senha nova.
+            Password changed. You can sign in with your new password.
           </p>
           <Link href="/login" className="inline-flex w-full justify-center rounded-btn bg-signal px-4 py-3 text-sm font-medium text-white hover:opacity-90">
-            Entrar
+            Sign in
           </Link>
         </div>
       ) : token === "" ? (
         <p role="alert" className="rounded-btn bg-signal/10 px-3 py-2 text-sm text-signal">
-          Esse link está incompleto. Peça outro em esqueci a senha.
+          This link is incomplete. Request a new one from “Forgot password”.
         </p>
       ) : (
         <form onSubmit={trocar} className="space-y-4">
           <div className="space-y-1.5">
             <label className={rotulo} htmlFor={`${id}-senha`}>
-              Senha nova
+              New password
             </label>
             <input
               id={`${id}-senha`}
@@ -80,11 +80,11 @@ export default function RedefinirPage() {
               onChange={(e) => setSenha(e.target.value)}
               autoComplete="new-password"
             />
-            <p className="text-xs text-slate">Pelo menos 8 caracteres.</p>
+            <p className="text-xs text-slate">At least 8 characters.</p>
           </div>
           <div className="space-y-1.5">
             <label className={rotulo} htmlFor={`${id}-confirma`}>
-              Repita a senha nova
+              Repeat new password
             </label>
             <input
               id={`${id}-confirma`}
@@ -106,7 +106,7 @@ export default function RedefinirPage() {
             disabled={enviando}
             className="w-full rounded-btn bg-signal px-4 py-3 text-sm font-medium text-white hover:opacity-90 disabled:opacity-60"
           >
-            {enviando ? "Salvando…" : "Salvar a senha nova"}
+            {enviando ? "Saving…" : "Save new password"}
           </button>
         </form>
       )}

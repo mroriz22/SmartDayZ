@@ -18,7 +18,7 @@ const PIXEL = process.env.NEXT_PUBLIC_META_PIXEL_ID;
 const TOKEN = process.env.META_CAPI_TOKEN;
 const VERSAO_API = "v21.0";
 
-/** Pro mensal, R$ 14,90: usado quando o aviso da Quack não traz o valor. */
+/** Pro mensal da Quack, R$ 14,90: usado só quando o aviso da Quack (em reais) não traz o valor. */
 const VALOR_PRO = 14.9;
 
 function embaralhar(valor: string) {
@@ -40,19 +40,22 @@ function idDaVenda(email: string, quando: Date) {
 export async function enviarCompraMeta({
   email,
   totalCents,
+  moeda = "BRL",
   plano = "pro",
 }: {
   email: string;
   totalCents?: number;
+  /** BRL nos avisos antigos da Quack; o provedor novo manda a moeda dele (USD). */
+  moeda?: string;
   plano?: string;
 }) {
   if (!PIXEL || !TOKEN) return;
+  const temValor = typeof totalCents === "number" && Number.isFinite(totalCents) && totalCents > 0;
+  // Sem valor, só a Quack tem preço conhecido; em outra moeda não dá para chutar.
+  if (!temValor && moeda !== "BRL") return;
 
   const agora = new Date();
-  const valor =
-    typeof totalCents === "number" && Number.isFinite(totalCents) && totalCents > 0
-      ? Math.round(totalCents) / 100
-      : VALOR_PRO;
+  const valor = temValor ? Math.round(totalCents) / 100 : VALOR_PRO;
 
   try {
     const ac = new AbortController();
@@ -71,7 +74,7 @@ export async function enviarCompraMeta({
             action_source: "website",
             event_source_url: "https://smartdayz.com",
             user_data: { em: [embaralhar(email)] },
-            custom_data: { currency: "BRL", value: valor, content_name: plano },
+            custom_data: { currency: moeda, value: valor, content_name: plano },
           },
         ],
       }),

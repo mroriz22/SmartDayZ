@@ -142,3 +142,19 @@ export const COMO_CONHECEU = [
   "Anúncio",
   "Outro",
 ] as const;
+
+/**
+ * Rótulo em inglês de cada resposta. O valor guardado e mandado ao saas-control continua o
+ * de cima (em português), para não partir a série que já existe no painel.
+ */
+export const ROTULO_COMO_CONHECEU: Record<(typeof COMO_CONHECEU)[number], string> = {
+  Instagram: "Instagram",
+  Facebook: "Facebook",
+  "Grupo de Facebook ou WhatsApp": "Facebook or WhatsApp group",
+  "Busca no Google": "Google search",
+  YouTube: "YouTube",
+  TikTok: "TikTok",
+  "Indicação de alguém": "A friend told me",
+  "Anúncio": "An ad",
+  Outro: "Other",
+};

@@ -7,8 +7,8 @@ const PAGINAS_PUBLICAS = [
   { path: "/", priority: 1 },
   { path: "/pricing", priority: 0.8 },
   { path: "/quiz", priority: 0.7 },
-  { path: "/termos", priority: 0.3 },
-  { path: "/privacidade", priority: 0.3 },
+  { path: "/terms", priority: 0.3 },
+  { path: "/privacy", priority: 0.3 },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

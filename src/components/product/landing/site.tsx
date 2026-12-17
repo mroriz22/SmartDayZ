@@ -2,9 +2,9 @@ import Link from "next/link";
 import { BotaoLink, Logo } from "./lp-ui";
 
 const LINKS = [
-  { label: "Recursos", href: "#recursos" },
-  { label: "Planos", href: "#planos" },
-  { label: "Dúvidas", href: "#duvidas" },
+  { label: "Features", href: "#recursos" },
+  { label: "Plans", href: "#planos" },
+  { label: "FAQ", href: "#duvidas" },
 ];
 
 /** `base="/"` quando a página não é a home, para as âncoras voltarem às seções da landing. */
@@ -14,7 +14,7 @@ export function SiteNav({ base = "" }: { base?: string }) {
       <nav className="mx-auto flex h-16 w-full max-w-[1200px] items-center justify-between gap-4 px-4 sm:px-6">
         <Link
           href="/"
-          aria-label="SmartDayZ, início"
+          aria-label="SmartDayZ, home"
           className="rounded-md focus-visible:outline-2 focus-visible:outline-navy"
         >
           <Logo />
@@ -37,15 +37,15 @@ export function SiteNav({ base = "" }: { base?: string }) {
             href="/login"
             className="rounded-[8px] px-3 py-2 text-sm font-medium text-body hover:bg-white hover:text-navy"
           >
-            Entrar
+            Sign in
           </Link>
           <BotaoLink
             href="/quiz"
             medir
             className="!px-3.5 !py-2 !text-sm whitespace-nowrap"
           >
-            <span className="sm:hidden">Começar</span>
-            <span className="hidden sm:inline">Começar a organizar</span>
+            <span className="sm:hidden">Start</span>
+            <span className="hidden sm:inline">Start organizing</span>
           </BotaoLink>
         </div>
       </nav>
@@ -59,27 +59,27 @@ export function Hero() {
       <div className="mx-auto grid w-full max-w-[1200px] grid-cols-1 items-center gap-12 px-4 pt-12 pb-16 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:pt-20 lg:pb-24">
         <div>
           <span className="inline-flex rounded-full border border-line bg-white px-3 py-1 text-[13px] font-medium text-navy">
-            Agenda inteligente de prioridades
+            Smart priority planner
           </span>
           <h1 className="mt-6 text-[48px] font-extrabold leading-[1.02] tracking-[-0.035em] text-navy sm:text-[64px] lg:text-[72px]">
-            Seu dia,
+            Your day,
             <br />
-            com <span className="text-orange">direção</span>.
+            with <span className="text-orange">direction</span>.
           </h1>
           <p className="mt-6 max-w-[38ch] text-lg leading-relaxed text-body sm:text-xl">
-            Organize tarefas, enxergue urgência e importância e receba sugestões
-            de IA para planejar sua rotina — com a decisão final sempre sua.
+            Organize tasks, see what’s urgent and what’s important, and get AI
+            suggestions to plan your routine. You always make the final call.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <BotaoLink href="/quiz" medir>
-              Começar a organizar
+              Start organizing
             </BotaoLink>
             <BotaoLink href="#como-funciona" variante="secundario">
-              Ver como funciona
+              See how it works
             </BotaoLink>
           </div>
           <p className="mt-5 text-sm text-soft">
-            Gratuito para começar. Sem cartão.
+            Free to start. No card needed.
           </p>
         </div>
 
@@ -87,24 +87,24 @@ export function Hero() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/lp/hero.jpg"
-            alt="Pessoa com a mão na cabeça diante do notebook, sobrecarregada"
+            alt="Person with a hand on their head in front of a laptop, overwhelmed"
             className="aspect-[4/5] w-full object-cover sm:aspect-[5/4] lg:aspect-[4/5]"
           />
           <div className="absolute inset-x-3 bottom-3 rounded-[14px] bg-navy p-4 text-white shadow-lg sm:inset-x-4 sm:bottom-4 sm:p-5">
             <div className="flex items-center justify-between gap-3">
               <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-orange">
-                Dica da IA
+                AI tip
               </p>
               <span className="rounded-full bg-orange px-2.5 py-0.5 text-[11px] font-semibold text-navy">
-                Fazer agora · 15:00
+                Do now · 3:00 PM
               </span>
             </div>
             <p className="mt-3 text-[15px] leading-relaxed">
-              A proposta vence amanhã. Vale colocá-la antes da revisão sem
-              prazo?
+              The proposal is due tomorrow. Should it go before the review with
+              no deadline?
             </p>
             <p className="mt-3 text-[12px] text-white/65">
-              É só uma dica: nada muda na agenda sem você.
+              It’s just a tip: nothing changes in your planner without you.
             </p>
           </div>
         </div>
@@ -119,7 +119,7 @@ export function SiteFooter({ base = "" }: { base?: string }) {
       <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-6 px-4 py-8 sm:px-6 md:flex-row md:items-center md:justify-between">
         <div className="flex flex-wrap items-center gap-2">
           <Logo claro tamanho="h-6 w-6" />
-          <span className="text-sm text-white/70">· Seu dia, com direção.</span>
+          <span className="text-sm text-white/70">· Your day, with direction.</span>
         </div>
         <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
           {LINKS.map((l) => (
@@ -132,13 +132,13 @@ export function SiteFooter({ base = "" }: { base?: string }) {
             </a>
           ))}
           <Link href="/login" className="text-white/85 hover:text-orange">
-            Entrar
+            Sign in
           </Link>
-          <Link href="/termos" className="text-white/85 hover:text-orange">
-            Termos de uso
+          <Link href="/terms" className="text-white/85 hover:text-orange">
+            Terms of use
           </Link>
-          <Link href="/privacidade" className="text-white/85 hover:text-orange">
-            Privacidade
+          <Link href="/privacy" className="text-white/85 hover:text-orange">
+            Privacy
           </Link>
         </div>
         <p className="text-sm text-white/70">
@@ -146,13 +146,13 @@ export function SiteFooter({ base = "" }: { base?: string }) {
         </p>
       </div>
       <p className="px-4 pb-6 text-center text-sm">
-        <a href="https://www.instagram.com/wanessa.ribeiroo/" target="_blank" rel="noopener noreferrer" className="text-white/85 underline underline-offset-4 hover:text-orange">Feito por Wanessa Ribeiro</a>
+        <a href="https://www.instagram.com/wanessa.ribeiroo/" target="_blank" rel="noopener noreferrer" className="text-white/85 underline underline-offset-4 hover:text-orange">Made by Wanessa Ribeiro</a>
       </p>
     </footer>
   );
 }
 
-/** Casca das páginas legais (/termos, /privacidade): nav, texto corrido e rodapé. */
+/** Casca das páginas legais (/terms, /privacy): nav, texto corrido e rodapé. */
 export function PaginaLegal({
   titulo,
   atualizado,
@@ -170,7 +170,7 @@ export function PaginaLegal({
           {titulo}
         </h1>
         <p className="mt-3 text-sm text-soft">
-          Última atualização: {atualizado}
+          Last updated: {atualizado}
         </p>
         <div className="mt-10 flex flex-col gap-8 text-[16px] leading-relaxed text-body [&_a]:font-medium [&_a]:text-navy [&_a]:underline [&_h2]:mb-3 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-navy [&_li]:mt-1.5 [&_p+p]:mt-3 [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:pl-5">
           {children}
