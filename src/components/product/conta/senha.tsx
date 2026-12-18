@@ -94,7 +94,7 @@ export function EsqueciSenha({ lingua = "en" }: { lingua?: Lingua }) {
 
   return (
     <main className="mx-auto flex min-h-full w-full max-w-md flex-col gap-6 px-6 py-16">
-      <Link href={rota(lingua, "login")} className="text-sm text-slate hover:text-ink">
+      <Link href={rota(lingua, "login")} className="-my-2 self-start py-2 text-sm text-slate hover:text-ink">
         {x.voltarEntrar}
       </Link>
       <div className="space-y-2">
@@ -179,7 +179,7 @@ export function NovaSenha({ lingua = "en" }: { lingua?: Lingua }) {
 
   return (
     <main className="mx-auto flex min-h-full w-full max-w-md flex-col gap-6 px-6 py-16">
-      <Link href={rota(lingua, "login")} className="text-sm text-slate hover:text-ink">
+      <Link href={rota(lingua, "login")} className="-my-2 self-start py-2 text-sm text-slate hover:text-ink">
         {x.voltarEntrar}
       </Link>
       <div className="space-y-2">

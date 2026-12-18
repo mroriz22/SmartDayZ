@@ -115,6 +115,9 @@
   .panel-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; gap: 0.5rem; }
   .panel-head h2 { font-size: 1.05rem; letter-spacing: -0.01em; }
   .panel-head .sub { font-size: 0.8rem; color: var(--muted); }
+  /* botões do dia: quando não cabem ao lado da data (versão BR no celular), descem juntos para a linha de baixo */
+  #dayPanel > .panel-head { flex-wrap: wrap; row-gap: 0.6rem; }
+  .day-head-actions { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 
   /* ---------- CALENDAR ---------- */
   .cal-nav { display: flex; align-items: center; gap: 0.4rem; }
@@ -448,17 +451,21 @@
   /* ---------- PAYWALL ---------- */
   .titulo-linha { display: flex; align-items: center; flex-wrap: wrap; }
   .pro-badge {
-    font-size: 0.6rem; font-weight: 800; letter-spacing: 0.06em; color: #1e1402;
+    font-size: 0.68rem; font-weight: 800; letter-spacing: 0.06em; color: #1e1402;
     background: linear-gradient(135deg, #fb7915, #d1600a); border: 0; cursor: pointer;
-    padding: 0.1rem 0.4rem; border-radius: 999px; vertical-align: middle; margin-left: 0.4rem;
+    padding: 0.25rem 0.55rem; border-radius: 999px; vertical-align: middle; margin-left: 0.4rem;
+    position: relative;
     box-shadow: 0 4px 12px -4px rgba(251,121,21,0.5);
   }
   .login-chip {
-    font-size: 0.6rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+    font-size: 0.7rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
     color: var(--accent, #a855f7); background: var(--accent-bg-faint, rgba(168,85,247,0.12));
     border: 1px solid var(--accent-border, rgba(168,85,247,0.4)); cursor: pointer;
-    padding: 0.1rem 0.5rem; border-radius: 999px; vertical-align: middle; margin-left: 0.4rem;
+    padding: 0.3rem 0.65rem; border-radius: 999px; vertical-align: middle; margin-left: 0.4rem;
+    position: relative;
   }
+  /* o chip é pequeno de propósito; a área de toque não: ~40 px de altura no celular */
+  .pro-badge::after, .login-chip::after { content: ""; position: absolute; inset: -8px -6px; }
   .login-chip:hover { background: var(--accent-bg, rgba(168,85,247,0.2)); }
 
   /* status do sync na nuvem (Pro logado). Silencioso quando tudo certo, gritante quando falha. */
@@ -523,7 +530,7 @@
   .tabs button { white-space: nowrap; flex-shrink: 0; }
   .topbar-actions { display: flex; align-items: center; gap: 0.4rem; flex-shrink: 0; }
   @media (max-width: 460px) {
-    .tabs button { padding: 0.45rem 0.7rem; font-size: 0.82rem; }
+    .tabs button { padding: 0.6rem 0.7rem; font-size: 0.82rem; }
     .tabs button .tx-ico { display: none; }
     .tabs { gap: 2px; }
     .topbar-actions .icon-btn { width: 32px; height: 32px; }
@@ -534,11 +541,11 @@
     .panel { padding: 0.9rem; }
     .overlay { padding: 0.75rem; }
     .modal { padding: 1.15rem; }
-    .weekdays span { letter-spacing: 0; font-size: 0.62rem; }
+    .weekdays span { letter-spacing: 0; font-size: 0.7rem; }
     /* abas na linha inteira; exportar/perfil/tema descem para a direita */
     .topbar { flex-wrap: wrap; gap: 0.5rem; }
     .tabs { width: 100%; margin-bottom: 0; }
-    .tabs button { flex: 1; padding: 0.45rem 0.4rem; }
+    .tabs button { flex: 1; padding: 0.6rem 0.4rem; }
     .topbar-actions { margin-left: auto; gap: 0.3rem; }
     /* os quatro cartões do topo em 2 x 2 */
     .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; width: 100%; }
