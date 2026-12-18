@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { factoryConfig } from "@/factory/config";
 import { CtaMedido } from "@/components/cta-medido";
+import { metaPublica } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = metaPublica("en", "precos", {
   title: "Pricing · SmartDayZ",
   description:
     "SmartDayZ Pro: your planner, daily matrix and energy peak, synced across devices. Start with a free trial, no card needed.",
-};
+});
 
 const INCLUI = [
   "Unlimited planner and tasks, with a matrix for every day",

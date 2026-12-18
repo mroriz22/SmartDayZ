@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { PaginaLegal } from "@/components/product/landing/site";
+import { metaPublica } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = metaPublica("pt", "privacidade", {
   title: "Política de privacidade · SmartDayZ",
   description:
     "Que dados o SmartDayZ guarda, para quê, por quanto tempo, com quem compartilha e como exercer seus direitos pela LGPD.",
-};
+});
 
 const CONTATO = "lab2appz.contato@gmail.com";
 

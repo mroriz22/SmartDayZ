@@ -999,11 +999,6 @@
 «« # Cabeçalho: endereço, manifesto da versão BR
 
 «« en
-<link rel="canonical" href="https://smartdayz.com/">
-«« pt
-<link rel="canonical" href="https://smartdayz.com/br">
-
-«« en
 <meta property="og:url" content="https://smartdayz.com/">
 «« pt
 <meta property="og:url" content="https://smartdayz.com/br">
