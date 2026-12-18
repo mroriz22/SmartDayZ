@@ -173,7 +173,7 @@ export function Entrar({ lingua = "en", trialDias = 7 }: { lingua?: Lingua; tria
   return (
     <main className="mx-auto flex min-h-full w-full max-w-md flex-col justify-center gap-6 px-6 py-16">
       <div className="space-y-1">
-        <Link href={rota(lingua, "home")} className="text-sm text-slate hover:text-ink">
+        <Link href={rota(lingua, "home")} className="-my-2 inline-block py-2 text-sm text-slate hover:text-ink">
           {x.voltar}
         </Link>
         <h1 className="text-2xl font-semibold tracking-tight text-ink">
@@ -233,7 +233,7 @@ export function Entrar({ lingua = "en", trialDias = 7 }: { lingua?: Lingua; tria
               type="button"
               onClick={() => setVerSenha(!verSenha)}
               aria-pressed={verSenha}
-              className="absolute right-2 top-1/2 -translate-y-1/2 rounded px-2 py-1 text-xs font-medium text-slate hover:text-ink"
+              className="absolute right-1 top-1/2 -translate-y-1/2 rounded px-3 py-2.5 text-xs font-medium text-slate hover:text-ink"
             >
               {verSenha ? x.esconder : x.mostrar}
             </button>
@@ -245,7 +245,7 @@ export function Entrar({ lingua = "en", trialDias = 7 }: { lingua?: Lingua; tria
           )}
           {mode === "login" && (
             <p className="text-right text-xs">
-              <Link href={rota(lingua, "esqueci")} className="text-slate underline hover:text-ink">
+              <Link href={rota(lingua, "esqueci")} className="-my-2 inline-block py-2 text-slate underline hover:text-ink">
                 {x.esqueci}
               </Link>
             </p>
@@ -290,7 +290,7 @@ export function Entrar({ lingua = "en", trialDias = 7 }: { lingua?: Lingua; tria
 
       <button
         type="button"
-        className="text-sm text-slate hover:text-ink"
+        className="py-2 text-sm text-slate hover:text-ink"
         onClick={() => {
           setMode(mode === "login" ? "signup" : "login");
           setError(null);

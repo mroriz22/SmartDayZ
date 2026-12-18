@@ -4,7 +4,7 @@ Decisão da Wanessa em 17/12/2026: o SmartDayZ é só em inglês e cobra o Pro e
 É uma assinatura mensal no cartão (Stripe Billing). O cartão é digitado só na página da Stripe
 (Checkout). A troca de cartão é pelo Customer Portal da Stripe.
 
-Versão BR (`/br`, ver `docs/versao-br.md`): cobra em real pelo Asaas, na conta do Asaas da Wanessa
+Versão BR (`/br`, ver `docs/versao-br.md`): cobra em real, R$ 19,90/mês (decisão da Wanessa em 18/12/2026), pelo Asaas, na conta do Asaas da Wanessa
 ("usa a minha conta do Asaas por enquanto pra tudo", 18/12/2026), com as mesmas regras (só cartão, sem
 Pix, 7 dias grátis com o cartão cadastrado antes). Detalhes em "Versão BR: Asaas", no fim.
 
