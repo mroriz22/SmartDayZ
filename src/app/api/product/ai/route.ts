@@ -1,5 +1,5 @@
 import { getSessionAccess } from "@/factory";
-import { IA_POR_DIA, cabeNoTetoDaIa, segundosAteAmanha } from "@/lib/limites";
+import { IA_POR_MES, cabeNoTetoDaIa, diaDaVolta, segundosAteProximoMes } from "@/lib/limites";
 import { redis, redisKey } from "@/lib/redis";
 
 export const runtime = "nodejs";
@@ -61,11 +61,14 @@ export async function POST(req: Request) {
 
   if (!userText.trim()) return json({ error: "nothing to send" }, 400);
 
-  // Teto por conta por dia (UTC), somando "resolve" e "tip". Sem Redis, segue sem teto.
+  // Cota por conta por mês (UTC), somando "resolve" e "tip". Sem Redis, segue sem teto.
   if (!(await cabeNoTetoDaIa(redis(), redisKey, ctx.user.id))) {
+    const agora = new Date();
     return Response.json(
-      { error: `You've reached today's limit of ${IA_POR_DIA} AI requests. You can use AI again tomorrow.` },
-      { status: 429, headers: { "retry-after": String(segundosAteAmanha(new Date())) } },
+      {
+        error: `You've used this month's ${IA_POR_MES} AI requests. You can use AI again on ${diaDaVolta(agora)}.`,
+      },
+      { status: 429, headers: { "retry-after": String(segundosAteProximoMes(agora)) } },
     );
   }
 

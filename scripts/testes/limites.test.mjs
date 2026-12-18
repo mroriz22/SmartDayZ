@@ -59,37 +59,40 @@ test("contar devolve null quando o Redis falha, trava ou quebra na hora (a rota 
   assert.ok(Date.now() - antes < 1000, "não pode esperar o Redis travado");
 });
 
-test("IA: 15 pedidos no dia passam, o 16º é barrado", async () => {
+test("IA: 60 pedidos no mês passam, o 61º é barrado", async () => {
   const r = redisFalso();
   const agora = new Date("2026-12-18T15:00:00Z");
-  for (let i = 1; i <= limites.IA_POR_DIA; i++) {
+  for (let i = 1; i <= limites.IA_POR_MES; i++) {
     assert.equal(await limites.cabeNoTetoDaIa(r, prefixo, "u1", agora), true, `pedido ${i}`);
   }
-  assert.equal(limites.IA_POR_DIA, 15);
+  assert.equal(limites.IA_POR_MES, 60);
   assert.equal(await limites.cabeNoTetoDaIa(r, prefixo, "u1", agora), false);
   assert.equal(await limites.cabeNoTetoDaIa(r, prefixo, "u1", agora), false);
-  // a chave leva a conta e o dia em UTC, e some sozinha depois
-  assert.ok(r.valores.has("teste:ia:u1:2026-12-18"));
-  assert.equal(r.prazos.get("teste:ia:u1:2026-12-18"), 2 * 24 * 60 * 60);
+  // a chave leva a conta e o mês em UTC, e some sozinha depois
+  assert.ok(r.valores.has("teste:ia:u1:2026-12"));
+  assert.equal(r.prazos.get("teste:ia:u1:2026-12"), 35 * 24 * 60 * 60);
 });
 
-test("IA: outra conta e o dia seguinte (UTC) começam do zero", async () => {
+test("IA: a cota soma o mês inteiro e volta no dia 1º (UTC); outra conta tem a sua", async () => {
   const r = redisFalso();
-  const tarde = new Date("2026-12-18T23:59:00Z");
-  for (let i = 0; i < limites.IA_POR_DIA; i++) await limites.cabeNoTetoDaIa(r, prefixo, "u1", tarde);
-  assert.equal(await limites.cabeNoTetoDaIa(r, prefixo, "u1", tarde), false);
-  assert.equal(await limites.cabeNoTetoDaIa(r, prefixo, "u2", tarde), true);
-  assert.equal(await limites.cabeNoTetoDaIa(r, prefixo, "u1", new Date("2026-12-19T00:00:01Z")), true);
+  // 30 no começo do mês e 30 no fim: o 61º, ainda em dezembro, é barrado
+  for (let i = 0; i < 30; i++) await limites.cabeNoTetoDaIa(r, prefixo, "u1", new Date("2026-12-01T00:00:00Z"));
+  for (let i = 0; i < 30; i++) await limites.cabeNoTetoDaIa(r, prefixo, "u1", new Date("2026-12-31T23:59:00Z"));
+  assert.equal(await limites.cabeNoTetoDaIa(r, prefixo, "u1", new Date("2026-12-31T23:59:59Z")), false);
+  assert.equal(await limites.cabeNoTetoDaIa(r, prefixo, "u2", new Date("2026-12-31T23:59:59Z")), true);
+  assert.equal(await limites.cabeNoTetoDaIa(r, prefixo, "u1", new Date("2027-01-01T00:00:01Z")), true);
 });
 
 test("IA: sem Redis a IA segue funcionando", async () => {
-  for (let i = 0; i < 40; i++) assert.equal(await limites.cabeNoTetoDaIa(quebrado, prefixo, "u1"), true);
+  for (let i = 0; i < 80; i++) assert.equal(await limites.cabeNoTetoDaIa(quebrado, prefixo, "u1"), true);
 });
 
-test("IA: Retry-After conta até a meia-noite UTC", () => {
-  assert.equal(limites.segundosAteAmanha(new Date("2026-12-18T23:00:00Z")), 3600);
-  assert.equal(limites.segundosAteAmanha(new Date("2026-12-31T00:00:00Z")), 86400);
-  assert.equal(limites.segundosAteAmanha(new Date("2026-12-18T23:59:59.500Z")), 1);
+test("IA: Retry-After e o aviso contam até o dia 1º do mês seguinte (UTC)", () => {
+  assert.equal(limites.segundosAteProximoMes(new Date("2026-12-31T23:00:00Z")), 3600);
+  assert.equal(limites.segundosAteProximoMes(new Date("2026-02-01T00:00:00Z")), 28 * 86400);
+  assert.equal(limites.segundosAteProximoMes(new Date("2026-12-31T23:59:59.500Z")), 1);
+  assert.equal(limites.diaDaVolta(new Date("2026-12-18T15:00:00Z")), "January 1");
+  assert.equal(limites.diaDaVolta(new Date("2027-01-31T23:59:00Z")), "February 1");
 });
 
 test("senha: 3 links por e-mail na hora; o 4º não sai, nem com maiúscula ou espaço", async () => {

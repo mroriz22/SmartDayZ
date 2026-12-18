@@ -9,6 +9,16 @@ import { abrirIaFalsa, criarContaNaPagina, esperarAgenda, expect, foto, novoEmai
 
 const portaIa = Number(process.env.E2E_IA_PORT || 0);
 
+/** "January 1": o dia 1º do mês seguinte (UTC), quando a cota da IA volta. */
+function diaDaVolta() {
+  const agora = new Date();
+  return new Date(Date.UTC(agora.getUTCFullYear(), agora.getUTCMonth() + 1, 1)).toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric",
+    timeZone: "UTC",
+  });
+}
+
 /** Abre a tarefa nova, marca "Delegate to team/AI" e pede a resposta da IA. */
 async function resolverComIa(page: Page, titulo: string) {
   await page.locator("#addTaskBtn").click();
@@ -31,7 +41,7 @@ test.describe("IA do Pro com o Gemini falso", () => {
     await ia?.fechar();
   });
 
-  test("responde na agenda e para no teto de 15 pedidos do dia", async ({ page }, info) => {
+  test("responde na agenda e para na cota de 60 pedidos do mês", async ({ page }, info) => {
     const base = String(info.project.use.baseURL);
     await criarContaNaPagina(page, base, novoEmail(`ia-${info.project.name}`));
     await page.goto("/app");
@@ -47,8 +57,8 @@ test.describe("IA do Pro com o Gemini falso", () => {
       await page.locator("#aiResultClose").click();
     });
 
-    await test.step("mais 14 pedidos passam; o 16º volta 429 com o aviso de amanhã", async () => {
-      for (let i = 2; i <= 15; i++) {
+    await test.step("mais 59 pedidos passam; o 61º volta 429 com o dia em que a cota volta", async () => {
+      for (let i = 2; i <= 60; i++) {
         const r = await page.request.post("/api/product/ai", { data: { title: `Task ${i}` } });
         expect(r.status(), `pedido ${i}`).toBe(200);
       }
@@ -56,14 +66,14 @@ test.describe("IA do Pro com o Gemini falso", () => {
       expect(barrado.status()).toBe(429);
       expect(Number(barrado.headers()["retry-after"])).toBeGreaterThan(0);
       expect((await barrado.json()).error).toBe(
-        "You've reached today's limit of 15 AI requests. You can use AI again tomorrow.",
+        `You've used this month's 60 AI requests. You can use AI again on ${diaDaVolta()}.`,
       );
     });
 
     await test.step("na agenda, o botão mostra o aviso do teto", async () => {
       const antes = ia.pedidos.length;
       await page.locator("#tkResolveBtn").click();
-      await expect(page.locator("#aiResultBody")).toContainText("today's limit of 15 AI requests");
+      await expect(page.locator("#aiResultBody")).toContainText("this month's 60 AI requests");
       await expect(page.locator("#aiResultBody")).toHaveClass(/err/);
       await expect(page.locator("#tkResolveBtn")).toHaveText("Resolve with AI now");
       expect(ia.pedidos.length, "o pedido barrado não chega ao modelo").toBe(antes);
