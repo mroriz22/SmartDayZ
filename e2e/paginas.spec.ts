@@ -68,3 +68,12 @@ test("link de troca de senha sem código avisa em vez de quebrar", async ({ page
   await page.goto("/reset-password");
   await expect(aviso(page)).toContainText("This link is incomplete");
 });
+
+test("termos e privacidade dizem quem opera o app e a lei que vale", async ({ page }) => {
+  await page.goto("/terms");
+  await expect(page.locator("main")).toContainText("WANESSA MOURA RIBEIRO, Brazilian sole proprietor (MEI), CNPJ 62.561.177/0001-14");
+  await expect(page.locator("main")).toContainText("governed by the laws of Brazil");
+  await expect(page.getByRole("link", { name: "lab2appz.contato@gmail.com" }).last()).toHaveAttribute("href", "mailto:lab2appz.contato@gmail.com");
+  await page.goto("/privacy");
+  await expect(page.locator("main")).toContainText("CNPJ 62.561.177/0001-14");
+});

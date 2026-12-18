@@ -12,14 +12,19 @@ const CONTATO = "lab2appz.contato@gmail.com";
 
 export default function PrivacyPage() {
   return (
-    <PaginaLegal titulo="Privacy Policy" atualizado="October 17, 2026">
+    <PaginaLegal titulo="Privacy Policy" atualizado="December 18, 2026">
       <section>
         <p>
-          This policy explains how SmartDayZ, maintained by Lab2AppZ, handles
-          your personal data, in line with Brazil&apos;s General Data Protection
-          Law (Law 13,709/2018, the LGPD). Lab2AppZ is the data controller and is
-          responsible for that data. Contact us at{" "}
+          This policy explains how SmartDayZ, a Lab2AppZ product, handles your
+          personal data, in line with Brazil&apos;s General Data Protection Law
+          (Law 13,709/2018, the LGPD). The data controller, responsible for that
+          data, is WANESSA MOURA RIBEIRO, Brazilian sole proprietor (MEI), CNPJ 62.561.177/0001-14, Lins, São Paulo, Brazil, who runs Lab2AppZ. Contact us at{" "}
           <a href={`mailto:${CONTATO}`}>{CONTATO}</a>.
+        </p>
+        <p>
+          As a small-scale data processing agent, the controller is not required
+          to appoint a data protection officer (ANPD Resolution CD/ANPD No.
+          2/2022). To talk about your data, use the same email: {CONTATO}.
         </p>
       </section>
 

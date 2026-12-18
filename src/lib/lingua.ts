@@ -56,6 +56,9 @@ export function linguaValida(v: unknown): Lingua {
 
 /** Para o <html lang> e o og:locale. */
 export const IDIOMA_HTML: Record<Lingua, string> = { en: "en", pt: "pt-BR" };
+
+/** Cabeçalho que o proxy (src/proxy.ts) põe nos pedidos de /br para o layout raiz saber a língua. */
+export const CABECALHO_LINGUA = "x-smartdayz-lingua";
 export const LOCALE_OG: Record<Lingua, string> = { en: "en_US", pt: "pt_BR" };
 
 /**

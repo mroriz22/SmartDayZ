@@ -12,11 +12,11 @@ const CONTATO = "lab2appz.contato@gmail.com";
 
 export default function TermosPage() {
   return (
-    <PaginaLegal titulo="Termos de uso" atualizado="30 de setembro de 2026" lingua="pt">
+    <PaginaLegal titulo="Termos de uso" atualizado="18 de dezembro de 2026" lingua="pt">
       <section>
         <p>
           Estes termos explicam como funciona o uso do SmartDayZ, a agenda
-          inteligente de prioridades mantida pela Lab2AppZ. Ao criar uma conta
+          inteligente de prioridades da Lab2AppZ (quem somos está no item 9). Ao criar uma conta
           ou usar o app, você concorda com o que está escrito aqui. Se algo não
           fizer sentido para você, é só não usar e falar com a gente.
         </p>
@@ -121,9 +121,17 @@ export default function TermosPage() {
       </section>
 
       <section>
-        <h2>9. Contato</h2>
+        <h2>9. Quem somos, lei aplicável e contato</h2>
         <p>
-          O SmartDayZ é mantido pela Lab2AppZ. Dúvidas sobre estes termos:{" "}
+          O SmartDayZ é um produto da Lab2AppZ operado por 62.561.177 WANESSA MOURA RIBEIRO, microempreendedora individual inscrita no CNPJ 62.561.177/0001-14, com sede em Lins, São Paulo.
+        </p>
+        <p>
+          Estes termos seguem as leis do Brasil. Fica eleito o foro da comarca
+          de Lins (SP), sem prejuízo do seu direito, como consumidor, de
+          propor ação no foro do seu domicílio.
+        </p>
+        <p>
+          Dúvidas sobre estes termos: 
           <a href={`mailto:${CONTATO}`}>{CONTATO}</a>.
         </p>
       </section>

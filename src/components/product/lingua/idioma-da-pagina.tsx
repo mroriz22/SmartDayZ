@@ -4,17 +4,16 @@ import { useEffect } from "react";
 import { IDIOMA_HTML, type Lingua } from "@/lib/lingua";
 
 /**
- * O <html lang> vem do layout raiz, que é um só para as duas versões ("en"). As páginas de /br
- * trocam para "pt-BR" ao abrir e devolvem ao sair, também na navegação sem recarregar.
- * O conteúdo já vai marcado com lang="pt-BR" no HTML do servidor (layout de /br).
+ * O <html lang> já sai do servidor certo (o proxy marca /br e o layout raiz põe "pt-BR";
+ * src/proxy.ts). Na navegação sem recarregar o layout raiz não muda: as páginas de /br trocam para
+ * "pt-BR" ao abrir e, ao sair, voltam para "en", porque fora de /br tudo é a versão em inglês.
  */
 export function IdiomaDaPagina({ lingua }: { lingua: Lingua }) {
   useEffect(() => {
     const raiz = document.documentElement;
-    const antes = raiz.lang;
     raiz.lang = IDIOMA_HTML[lingua];
     return () => {
-      raiz.lang = antes;
+      raiz.lang = IDIOMA_HTML.en;
     };
   }, [lingua]);
   return null;
