@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { diasDeTesteDoAmbiente } from "@/lib/billing/nucleo";
 import { CtaMedido } from "@/components/cta-medido";
+import { metaPublica } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = metaPublica("en", "precos", {
   title: "Pricing · SmartDayZ",
   description:
     "SmartDayZ Pro: your planner, daily matrix and energy peak, synced across devices. Start with a 7-day free trial and cancel anytime.",
-};
+});
 
 const INCLUI = [
   "Unlimited planner and tasks, with a matrix for every day",

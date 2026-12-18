@@ -1,14 +1,13 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { diasDeTesteDoAmbiente } from "@/lib/billing/nucleo";
 import { CtaMedido } from "@/components/cta-medido";
 import { PRECO_PRO_BR } from "@/components/product/landing/secoes";
+import { metaPublica } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = metaPublica("pt", "precos", {
   title: "Preços · SmartDayZ",
   description: `SmartDayZ Pro por ${PRECO_PRO_BR} por mês: sua agenda, a matriz do dia e o pico de energia, sincronizados entre aparelhos.`,
-  alternates: { canonical: "/br/precos", languages: { "en-US": "/pricing", "pt-BR": "/br/precos" } },
-};
+});
 
 const INCLUI = [
   "Agenda e tarefas sem limite, com a matriz de cada dia",

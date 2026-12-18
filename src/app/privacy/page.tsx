@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { PaginaLegal } from "@/components/product/landing/site";
+import { metaPublica } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = metaPublica("en", "privacidade", {
   title: "Privacy Policy · SmartDayZ",
   description:
     "What data SmartDayZ stores, why, for how long, who it shares it with, and how to exercise your rights under the LGPD.",
-};
+});
 
 const CONTATO = "lab2appz.contato@gmail.com";
 
@@ -124,7 +124,7 @@ export default function PrivacyPage() {
           </li>
           <li>
             <strong>AI:</strong> when you request a suggestion, the text of the
-            tasks involved is sent to the AI provider (Google Gemini) only to
+            tasks involved is sent to the AI provider (Anthropic, maker of Claude) only to
             generate the response.
           </li>
           <li>

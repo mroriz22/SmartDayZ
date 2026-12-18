@@ -1,8 +1,8 @@
 /**
- * Proteções de antes do beta: teto diário e tempo máximo da IA (com um Gemini falso local), limite de
+ * Proteções de antes do beta: cota mensal e tempo máximo da IA (com um modelo falso local), limite de
  * tamanho do salvar na nuvem e a hora em que o pico acaba. Os limites do "esqueci a senha" ficam em
  * senha.spec.ts, junto da caixa de e-mail falsa.
- * A IA só roda com E2E_IA_PORT e o app apontando GEMINI_API_URL para essa porta (scripts/e2e-local.sh).
+ * A IA só roda com E2E_IA_PORT e o app apontando ANTHROPIC_BASE_URL para essa porta (scripts/e2e-local.sh).
  */
 import type { Page } from "@playwright/test";
 import { abrirIaFalsa, criarContaNaPagina, esperarAgenda, expect, foto, novoEmail, test } from "./apoio";
@@ -30,8 +30,8 @@ async function resolverComIa(page: Page, titulo: string) {
   await expect(page.locator("#aiResultOverlay")).toHaveClass(/open/);
 }
 
-test.describe("IA do Pro com o Gemini falso", () => {
-  test.skip(!portaIa, "precisa de E2E_IA_PORT e do app com GEMINI_API_URL nessa porta");
+test.describe("IA do Pro com o modelo falso", () => {
+  test.skip(!portaIa, "precisa de E2E_IA_PORT e do app com ANTHROPIC_BASE_URL nessa porta");
 
   let ia: Awaited<ReturnType<typeof abrirIaFalsa>>;
   test.beforeAll(async () => {
@@ -52,7 +52,8 @@ test.describe("IA do Pro com o Gemini falso", () => {
       await expect(page.locator("#aiResultBody")).toHaveText("Fake answer: Task: Write the launch email");
       const ultimo = ia.pedidos[ia.pedidos.length - 1];
       expect(ultimo.comChave).toBe(true);
-      expect(ultimo.modelo).toBe("gemini-3.8-flash");
+      expect(ultimo.modelo).toBe("claude-haiku-5-5");
+      expect(ultimo.esforco).toBe("low");
       await foto(page, info, "ia-1-resposta");
       await page.locator("#aiResultClose").click();
     });
@@ -86,6 +87,13 @@ test.describe("IA do Pro com o Gemini falso", () => {
     const r = await page.request.post("/api/product/ai", { data: { title: "[empty] Plan the week" } });
     expect(r.status()).toBe(502);
     expect((await r.json()).error).toBe("AI came back with an empty answer. Please try again.");
+  });
+
+  test("recusa do modelo vira aviso para reescrever a tarefa", async ({ page }, info) => {
+    await criarContaNaPagina(page, String(info.project.use.baseURL), novoEmail(`ia-recusa-${info.project.name}`));
+    const r = await page.request.post("/api/product/ai", { data: { title: "[refusal] Plan the week" } });
+    expect(r.status()).toBe(422);
+    expect((await r.json()).error).toBe("AI can't help with this one. Try rewording the task.");
   });
 
   test("modelo travado: a rota desiste em 25 s e o Generating... termina com aviso", async ({ page }, info) => {
