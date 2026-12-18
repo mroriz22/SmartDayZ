@@ -51,7 +51,7 @@ const TEXTO = {
     subtitulo:
       "Organize tarefas, veja o que é urgente e o que é importante e receba sugestões de IA para planejar a rotina. A decisão final é sempre sua.",
     comoFunciona: "Ver como funciona",
-    gratis: "Grátis para começar. Sem cartão.",
+    gratis: "O plano grátis não pede cartão.",
     altHero: "Pessoa com a mão na cabeça diante do notebook, sobrecarregada",
     dicaIa: "Dica da IA",
     dicaSelo: "Fazer agora · 15:00",

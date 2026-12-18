@@ -1,12 +1,12 @@
-# Cobrança do Pro (Stripe, em dólar)
+# Cobrança do Pro (Stripe em dólar; Asaas em real na versão BR)
 
 Decisão da Wanessa em 17/12/2026: o SmartDayZ é só em inglês e cobra o Pro em USD pela Stripe.
 É uma assinatura mensal no cartão (Stripe Billing). O cartão é digitado só na página da Stripe
 (Checkout). A troca de cartão é pelo Customer Portal da Stripe.
 
-Versão BR (`/br`, ver `docs/versao-br.md`): cobra em real, R$ 19,90/mês (decisão da Wanessa em 18/12/2026), por outro provedor. Até ele
-existir, a agenda BR pede `/api/billing/status?lingua=pt` e mostra o Pro "em configuração", sem abrir a
-cobrança em dólar.
+Versão BR (`/br`, ver `docs/versao-br.md`): cobra em real, R$ 19,90/mês (decisão da Wanessa em 18/12/2026), pelo Asaas, na conta do Asaas da Wanessa
+("usa a minha conta do Asaas por enquanto pra tudo", 18/12/2026), com as mesmas regras (só cartão, sem
+Pix, 7 dias grátis com o cartão cadastrado antes). Detalhes em "Versão BR: Asaas", no fim.
 
 Sem as chaves da Stripe no ambiente, a venda fica desligada. O botão de assinar só avisa
 "Payments are being set up", sem erro. O plano grátis segue normal (e, enquanto `TRIAL_DAYS` não
@@ -86,3 +86,49 @@ ela (`/api/webhooks/quack`, protegido pela fábrica).
    4242, conferir o e-mail de começo do teste e usar um "test clock" da Stripe para passar o teste e
    ver a cobrança do 8º dia (e o cartão 4000 0000 0000 0341, que é recusado depois de cadastrado).
 7. Pôr o preço em USD em `/pricing` e na landing (hoje sem valor; a agenda já mostra o da Stripe).
+
+## Versão BR: Asaas (em real)
+
+A agenda BR (`/br/app`) pede o estado, o link de assinar, a troca de cartão e o cancelamento com
+`lingua: "pt"`. Com `lingua` pt as rotas usam o provedor de `BILLING_PROVIDER_BR` (o Asaas); sem ele,
+o de `BILLING_PROVIDER` (a Stripe). Os avisos, o cancelamento e a troca de cartão de quem já assina
+acham sozinhos o provedor da assinatura da conta. E-mails, mensagens e datas saem em português para
+quem assina pelo Asaas.
+
+- `src/lib/billing/provedores/asaas.ts`: Checkout (só `CREDIT_CARD`, `RECURRENT`, mensal, sem
+  `customer`), tradução dos avisos, cancelamento (DELETE na assinatura) e troca de cartão (a fatura
+  recusada abre para pagar com outro cartão). REST com fetch, sem SDK.
+- `src/lib/billing/vinculos-asaas.ts`: Checkout → conta e assinatura → conta, em `billing_event`
+  (`asaas:vinculo:...`), porque a assinatura e as cobranças do Checkout chegam sem referência.
+- `src/lib/billing/preco-br.ts`: o preço da versão BR (`PRO_BR_CENTAVOS`, R$ 19,90 por decisão da Wanessa em 18/12/2026). O site e o
+  Checkout leem daqui: o valor muda só neste arquivo.
+- `src/instrumentation.ts`: de hora em hora, o e-mail antes da 1ª cobrança (o Asaas não tem o aviso
+  de fim do teste que a Stripe tem). Vai para quem tem o teste acabando nas próximas 60 horas, uma vez,
+  salvo se cancelou.
+- Testes com o Asaas simulado (`scripts/testes/asaas-falso.mjs`, no formato do sandbox de 18/12):
+  `node --test --no-warnings scripts/testes/asaas.test.mjs`. O E2E (`scripts/e2e-local.sh`) sobe o
+  Asaas falso e o `e2e/br.spec.ts` assina, recebe o aviso, libera o Pro e cancela.
+
+Como o Asaas liga as coisas (sandbox, 18/12/2026, sessão do DashToken): o `externalReference` do
+Checkout não passa para a assinatura nem para as cobranças; elas trazem `checkoutSession`. O app guarda
+o Checkout ao criar e, quando a assinatura aparece, grava `smartdayz:<conta>` nela e nas cobranças
+pendentes (PUT), para o roteador e os avisos seguintes. O dia da 1ª cobrança é o `dueDate` da cobrança
+gerada (o `nextDueDate` da assinatura já aponta para o mês seguinte).
+
+### Para ligar a versão BR (falta só o que é dela)
+
+1. **Roteador de avisos**: o SmartDayZ saiu da lista em 17/12 (lab2appz#37). Voltar com o bloco
+   `smartdayz` (prefixo `smartdayz`, destino `https://smartdayz.com/api/billing/webhook/asaas`) no
+   `apps.json` do repositório lab2appz, publicar o Worker e conferir em `/conferir` que a rota responde
+   401 com token errado. Sem isso nenhum aviso chega: o roteador só repassa aos apps da lista (os sem
+   referência vão para todos os da lista).
+2. **Coolify** (app `smartdayz`): `BILLING_PROVIDER_BR=asaas`, `ASAAS_API_KEY` (a chave da conta do
+   Asaas dela, a mesma da PriveCall) e `ASAAS_WEBHOOK_TOKEN` (o token do roteador), e publicar de novo
+   (variável nova pede deploy, não restart). `TRIAL_DAYS=0` desliga o teste antigo sem cartão nas duas
+   versões, junto com a Stripe.
+3. **Asaas**: conferir em Minha conta → Integrações se o Checkout aceita voltar para `smartdayz.com`
+   (o domínio pode precisar estar cadastrado) e, se ela não quiser os e-mails do próprio Asaas para o
+   cliente, desligar as notificações padrão de cliente novo.
+4. **Testar no sandbox** antes: chave de sandbox no Coolify de um ambiente de teste, assinar com o cartão
+   de teste do Asaas, ver a assinatura e a 1ª cobrança no 8º dia no painel e o Pro liberado na agenda BR.
+

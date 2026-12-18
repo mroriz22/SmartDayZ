@@ -167,8 +167,8 @@ function textos(lingua: Lingua) {
       p3: "Exportar a agenda (.ics e PDF)",
       p4: "IA na tarefa travada e sincronia entre aparelhos",
       proNota: (trialDias: number) =>
-        `${trialDias > 0 ? `${trialDias} dias grátis, depois ${PRECO_PRO_BR} por mês. ` : `${PRECO_PRO_BR} por mês. `}Cancele quando quiser, direto na sua conta.`,
-      experimentar: () => "Experimentar o Pro",
+        `${trialDias > 0 ? `${trialDias} dias grátis com o cartão cadastrado, depois ${PRECO_PRO_BR} por mês. Avisamos por e-mail antes da primeira cobrança. ` : `${PRECO_PRO_BR} por mês no cartão. `}Cancele quando quiser, direto na sua conta.`,
+      experimentar: (trialDias: number) => (trialDias > 0 ? "Começar o teste grátis" : "Assinar o Pro"),
       abrindo: "Abrindo sua agenda…",
       voltar: "Voltar",
       continuar: "Continuar",
@@ -438,10 +438,9 @@ export function OnboardingFlow({ trialDias, lingua = "en" }: { trialDias: number
       agenda_criada: semeou,
     });
     const utm = "utm_source=quiz&utm_medium=onboarding&utm_campaign=lancamento_set2026";
-    // Pro em inglês: cadastro e depois a agenda abre a oferta do teste (o cartão é pedido no
-    // Checkout da Stripe). A versão BR ainda não tem cobrança: o Pro segue pelo cadastro comum.
-    const pro = lingua === "en" ? "&plano=pro" : "";
-    window.location.href = plano === "pro" ? `${rota(lingua, "cadastro")}${pro}&${utm}` : rota(lingua, "app");
+    // Pro: cadastro e depois a agenda abre a oferta do teste (o cartão é pedido na página do
+    // provedor: Stripe na versão em inglês, Asaas na versão BR).
+    window.location.href = plano === "pro" ? `${rota(lingua, "cadastro")}&plano=pro&${utm}` : rota(lingua, "app");
   }
 
   const perfilRespondido = !!(r.janela || r.dia);

@@ -70,7 +70,35 @@ const MIUDO = 'style="font-size:13px;line-height:1.5;color:#7a5a45"';
 const H1 = 'style="font-size:22px;margin:16px 0 8px;color:#2b1200"';
 const COMO_CANCELAR = "open your planner, tap PRO at the top, and choose Cancel trial";
 
-export function emailProLiberado(args: { nome: string; app: string; depoisDoTeste?: boolean }) {
+const COMO_CANCELAR_PT = "abra a sua agenda, toque em PRO no topo e escolha Cancelar o teste";
+
+function primeiroNomePt(nome: string): string {
+  return (nome || "").trim().split(/\s+/)[0] || "";
+}
+
+/** "Oi, Ana" ou só "Oi" (sem nome na conta). */
+function oi(nome: string): string {
+  const n = primeiroNomePt(nome);
+  return n ? `Oi, ${n}` : "Oi";
+}
+
+export function emailProLiberado(args: { nome: string; app: string; depoisDoTeste?: boolean; lingua?: Lingua }) {
+  if (args.lingua === "pt") {
+    const assunto = "Seu SmartDayZ Pro está ativo";
+    const abertura = args.depoisDoTeste
+      ? "O seu teste grátis acabou e a primeira cobrança passou. O SmartDayZ Pro continua ligado: histórico completo, várias agendas, relatório do pico de energia, temas, exportação e IA."
+      : "Recebemos o seu pagamento e o SmartDayZ Pro já está ativo na sua conta: histórico completo, várias agendas, relatório do pico de energia, temas, exportação e IA.";
+    const html = casca(
+      assunto,
+      `<h1 ${H1}>Pro ligado${primeiroNomePt(args.nome) ? `, ${escapar(primeiroNomePt(args.nome))}` : ""}</h1>
+<p ${P}>${abertura}</p>
+<p style="margin:24px 0">${botao(args.app, "Abrir a agenda")}</p>
+<p ${MIUDO}>Você cancela a renovação quando quiser, na sua conta dentro da agenda. O Pro continua até o fim do período pago e depois a agenda volta para o plano grátis.</p>`,
+      "pt",
+    );
+    const texto = `${oi(args.nome)}!\n\n${abertura}\nAbrir a agenda: ${args.app}\n\nSmartDayZ · Feito por Wanessa Ribeiro`;
+    return { assunto, html, texto };
+  }
   const assunto = "Your SmartDayZ Pro is active";
   const primeiro = primeiroNome(args.nome);
   const abertura = args.depoisDoTeste
@@ -91,7 +119,24 @@ export function emailProLiberado(args: { nome: string; app: string; depoisDoTest
  * Começo do teste grátis com cartão: até quando vai, quanto custa depois e como cancelar sem
  * pagar (é a confirmação que as leis de renovação automática dos EUA pedem).
  */
-export function emailTesteComecou(args: { nome: string; app: string; fimDoTeste: string; preco: string | null }) {
+export function emailTesteComecou(args: { nome: string; app: string; fimDoTeste: string; preco: string | null; lingua?: Lingua }) {
+  if (args.lingua === "pt") {
+    const assunto = "Seu teste grátis do SmartDayZ começou";
+    const valor = args.preco ? `cobrado em ${args.preco}` : "cobrado no valor mensal do Pro";
+    const cobranca = `Nada é cobrado no cartão durante o teste. Em ${args.fimDoTeste} o teste acaba e o cartão é ${valor}, todo mês, até você cancelar. Antes dessa primeira cobrança mandamos um e-mail para lembrar.`;
+    const cancelar = `Mudou de ideia? Cancele antes de ${args.fimDoTeste} e você não paga nada: ${COMO_CANCELAR_PT}. O Pro continua até o fim do teste.`;
+    const html = casca(
+      assunto,
+      `<h1 ${H1}>Seu teste grátis começou${primeiroNomePt(args.nome) ? `, ${escapar(primeiroNomePt(args.nome))}` : ""}</h1>
+<p ${P}>O SmartDayZ Pro está liberado na sua conta até ${args.fimDoTeste}: histórico completo, várias agendas, relatório do pico de energia, temas, exportação e IA.</p>
+<p ${P}>${cobranca}</p>
+<p style="margin:24px 0">${botao(args.app, "Abrir a agenda")}</p>
+<p ${MIUDO}>${cancelar}</p>`,
+      "pt",
+    );
+    const texto = `${oi(args.nome)}!\n\nO SmartDayZ Pro está liberado até ${args.fimDoTeste}.\n${cobranca}\n\n${cancelar}\n\nAbrir a agenda: ${args.app}\n\nSmartDayZ · Feito por Wanessa Ribeiro`;
+    return { assunto, html, texto };
+  }
   const assunto = "Your SmartDayZ free trial has started";
   const primeiro = primeiroNome(args.nome);
   const valor = args.preco ? `charged ${args.preco}` : "charged the monthly Pro price";
@@ -110,7 +155,25 @@ export function emailTesteComecou(args: { nome: string; app: string; fimDoTeste:
 }
 
 /** Aviso antes da primeira cobrança, quando o provedor diz que o teste está acabando. */
-export function emailTesteAcabando(args: { nome: string; app: string; fimDoTeste: string; preco: string | null }) {
+export function emailTesteAcabando(args: { nome: string; app: string; fimDoTeste: string; preco: string | null; lingua?: Lingua }) {
+  if (args.lingua === "pt") {
+    const assunto = "Seu teste grátis do SmartDayZ está acabando";
+    const valor = args.preco ? `cobrado em ${args.preco}` : "cobrado no valor mensal do Pro";
+    const lembrete = `${oi(args.nome)}, passando para lembrar: o seu teste grátis acaba em ${args.fimDoTeste}. Nesse dia o cartão é ${valor} pelo SmartDayZ Pro, e depois todo mês, até você cancelar.`;
+    const ficar = "Quer continuar no Pro? Não precisa fazer nada.";
+    const cancelar = `Não é para você? Cancele antes de ${args.fimDoTeste} e você não paga nada: ${COMO_CANCELAR_PT}.`;
+    const html = casca(
+      assunto,
+      `<h1 ${H1}>Seu teste grátis acaba em ${args.fimDoTeste}</h1>
+<p ${P}>${escapar(lembrete)}</p>
+<p ${P}>${ficar}</p>
+<p ${P}>${cancelar}</p>
+<p style="margin:24px 0">${botao(args.app, "Abrir a agenda")}</p>`,
+      "pt",
+    );
+    const texto = `${lembrete}\n\n${ficar}\n${cancelar}\n\nAbrir a agenda: ${args.app}\n\nSmartDayZ · Feito por Wanessa Ribeiro`;
+    return { assunto, html, texto };
+  }
   const assunto = "Your SmartDayZ free trial ends soon";
   const primeiro = primeiroNome(args.nome);
   const valor = args.preco ? `charged ${args.preco}` : "charged the monthly Pro price";

@@ -7,6 +7,7 @@ import {
 } from "@ui-sdk/react/accordion";
 import { BotaoLink, Check, Eyebrow, Logo, SectionTitle } from "./lp-ui";
 import { rota, type Lingua } from "@/lib/lingua";
+import { PRECO_PRO_BR } from "@/lib/billing/preco-br";
 
 /* ───────── Recursos ───────── */
 
@@ -128,7 +129,7 @@ const PRO_PT = [
 ];
 
 /** Preço do Pro na versão BR. A de fora mostra o preço só quando a cobrança em dólar abrir. */
-export const PRECO_PRO_BR = "R$ 19,90";
+export { PRECO_PRO_BR };
 
 const PRO = [
   "Everything in Free",
@@ -203,7 +204,9 @@ function PlanosPt({ trialDias }: { trialDias: number }) {
         <Eyebrow>Planos</Eyebrow>
         <SectionTitle>Comece grátis. A matriz inteira já está incluída.</SectionTitle>
         <p className="mt-4 max-w-[60ch] text-lg leading-relaxed text-body">
-          Assinatura mensal. Cancele quando quiser, sem renovação escondida.
+          {trialDias > 0
+            ? `O Pro começa com ${trialDias} dias grátis. Você cadastra o cartão para começar, avisamos por e-mail antes da primeira cobrança e você cancela quando quiser, na sua conta.`
+            : "Assinatura mensal no cartão. Cancele quando quiser, na sua conta, sem renovação escondida."}
         </p>
 
         <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -231,7 +234,7 @@ function PlanosPt({ trialDias }: { trialDias: number }) {
               <span className="text-sm text-white/70">/mês</span>
             </p>
             <p className="mt-3 text-sm text-white/70">
-              {trialDias > 0 ? `${trialDias} dias grátis, sem cartão · ` : ""}cobrança mensal · cancele quando quiser
+              {trialDias > 0 ? `${trialDias} dias grátis · pede o cartão · ` : ""}cobrança mensal · cancele quando quiser
             </p>
             <ul className="mt-6 flex flex-col gap-2.5">
               {PRO_PT.map((i) => (
@@ -241,8 +244,8 @@ function PlanosPt({ trialDias }: { trialDias: number }) {
                 </li>
               ))}
             </ul>
-            <BotaoLink href={rota("pt", "cadastro")} className="mt-8 w-full" medir>
-              Experimentar o Pro
+            <BotaoLink href={`${rota("pt", "cadastro")}&plano=pro`} className="mt-8 w-full" medir>
+              {trialDias > 0 ? "Começar o teste grátis" : "Assinar o Pro"}
             </BotaoLink>
           </div>
         </div>
@@ -295,7 +298,7 @@ const DUVIDAS_PT = [
   },
   {
     p: "Como funciona o cancelamento do Pro?",
-    r: `O Pro custa ${PRECO_PRO_BR} por mês, com 7 dias de teste sem cartão. Você cancela quando quiser, direto na sua conta, e a agenda continua funcionando no plano gratuito.`,
+    r: `O Pro custa ${PRECO_PRO_BR} por mês no cartão e começa com 7 dias grátis. Você cadastra o cartão para começar, nada é cobrado no teste e avisamos por e-mail antes da primeira cobrança. Cancele quando quiser, direto na sua conta: cancelando no teste, você não paga nada. A agenda continua funcionando no plano gratuito.`,
   },
 ];
 

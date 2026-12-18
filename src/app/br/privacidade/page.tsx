@@ -47,10 +47,9 @@ export default function PrivacidadePage() {
           </li>
           <li>
             <strong>Pagamento, quando houver:</strong> status da assinatura,
-            plano e datas de cobrança, informados pelo provedor de pagamento,
-            que será informado nesta página antes de qualquer cobrança. Os dados
-            do cartão são digitados só na página do provedor e nunca passam pelo
-            SmartDayZ.
+            plano e datas de cobrança, informados pelo Asaas, o nosso provedor de
+            pagamento. Os dados do cartão são digitados só na página do Asaas e
+            nunca passam pelo SmartDayZ.
           </li>
         </ul>
       </section>
@@ -125,9 +124,8 @@ export default function PrivacidadePage() {
             avisos da conta e respostas de suporte.
           </li>
           <li>
-            <strong>Pagamento:</strong> o provedor de pagamento informado nesta
-            página antes de qualquer cobrança, que processa a assinatura quando
-            você assina.
+            <strong>Pagamento:</strong> o Asaas, que processa a assinatura quando
+            você assina (asaas.com).
           </li>
           <li>
             <strong>IA:</strong> quando você pede uma sugestão, o texto das

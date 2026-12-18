@@ -55,12 +55,10 @@ const TEXTO = {
     tituloEntrar: "Entrar no SmartDayZ",
     tituloCriar: "Crie sua conta",
     subEntrar: "Sua agenda, sua matriz do dia e o melhor do seu pico de energia.",
-    subCriar: (trialDias: number, querPro: boolean) =>
+    subCriar: (_trialDias: number, querPro: boolean) =>
       querPro
         ? "Crie sua conta e depois comece o teste grátis do Pro. O cartão é pedido no passo seguinte, e nada é cobrado durante o teste."
-        : trialDias > 0
-          ? `${trialDias} dias de Pro grátis, sem cartão. Depois você decide se quer continuar.`
-          : "A agenda e a matriz são grátis. O Pro você experimenta quando quiser.",
+        : "A conta grátis guarda a sua agenda e sincroniza entre os seus aparelhos.",
     nome: "Como podemos te chamar?",
     email: "E-mail",
     senha: "Senha",
@@ -75,8 +73,7 @@ const TEXTO = {
     rotuloConheceu: (o: (typeof COMO_CONHECEU)[number]) => o,
     aguarde: "Um momento…",
     botaoEntrar: "Entrar",
-    botaoCriar: (trialDias: number, querPro: boolean) =>
-      querPro ? "Criar conta e continuar" : trialDias > 0 ? "Criar conta e começar o teste" : "Criar conta",
+    botaoCriar: (_trialDias: number, querPro: boolean) => (querPro ? "Criar conta e continuar" : "Criar conta grátis"),
     irCriar: "Ainda não tem conta? Crie uma",
     irEntrar: "Já tem conta? Entre",
   },

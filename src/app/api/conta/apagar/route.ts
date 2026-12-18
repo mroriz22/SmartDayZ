@@ -27,7 +27,7 @@ export async function POST(req: Request) {
   if (!["DELETE", "APAGAR"].includes(confirmacao.trim().toUpperCase())) {
     return Response.json({ erro: pt ? "Para confirmar, digite APAGAR." : "To confirm, type DELETE." }, { status: 400 });
   }
-  const renovacao = await cancelarRenovacao(ctx.user.id);
+  const renovacao = await cancelarRenovacao(ctx.user.id, pt ? "pt" : "en");
   if (!renovacao.ok && !renovacao.semRenovacao) {
     return Response.json({ erro: renovacao.mensagem }, { status: 409 });
   }

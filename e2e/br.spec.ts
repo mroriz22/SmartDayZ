@@ -127,29 +127,116 @@ test("a agenda BR abre em português e cria uma tarefa que se repete", async ({ 
   expect(erros, "erro de JavaScript na agenda").toEqual([]);
 });
 
-test("o cadastro pela versão BR leva à agenda BR com o teste do Pro em português", async ({ page }, info) => {
+test("o cadastro pela versão BR leva à agenda BR com a conta em português", async ({ page }, info) => {
   const email = novoEmail(`br-${info.project.name}`);
   await page.goto("/br/login?modo=cadastro");
+  await expect(page.getByText("A conta grátis guarda a sua agenda")).toBeVisible();
   await page.getByLabel("Como podemos te chamar?").fill("Ana Teste");
   await page.getByLabel("E-mail", { exact: true }).fill(email);
   await page.getByLabel("Senha", { exact: true }).fill(SENHA);
-  await page.getByRole("button", { name: "Criar conta e começar o teste" }).click();
+  await page.getByRole("button", { name: "Criar conta grátis" }).click();
   await page.waitForURL("**/br/app");
   await esperarAgendaBr(page, true);
 
   await page.locator("#proBadge").click();
   await expect(page.locator("#paywallOverlay")).toHaveClass(/open/);
-  await expect(page.locator("#pwActiveMsg")).toContainText("O teste grátis do Pro está ativo");
-  // a cobrança em reais ainda não tem provedor: a conta avisa em vez de abrir a cobrança em dólar
+  // a versão BR cobra em real pelo Asaas (falso no teste), nunca pela cobrança em dólar
   const status = await (await page.request.get("/api/billing/status?lingua=pt")).json();
-  expect(status.configurado).toBe(false);
-  // o aviso aparece ao tentar assinar (o botão continua, sem abrir a cobrança em dólar)
-  await page.locator("#pwSubscribeTrial").click();
-  await expect(page.locator("#pwMsg")).toContainText("O pagamento do Pro está sendo configurado");
-  const checkout = await page.request.post("/api/billing/checkout", { data: { lingua: "pt" } });
-  expect(checkout.status()).toBe(503);
+  expect(status.configurado).toBe(true);
+  expect(status.preco).toBe("R$ 19,90/mês");
   await semEstouro(page);
   await foto(page, info, "br-conta");
+});
+
+const portaSmtp = Number(process.env.E2E_SMTP_PORT || 0);
+const portaAsaas = Number(process.env.E2E_ASAAS_PORT || 0);
+const tokenAsaas = process.env.E2E_ASAAS_TOKEN || "";
+
+test.describe("Pro na versão BR pelo Asaas", () => {
+  test.skip(!portaAsaas || !portaSmtp, "precisa do Asaas falso (E2E_ASAAS_PORT) e da caixa de e-mail (E2E_SMTP_PORT)");
+
+  let caixa: Awaited<ReturnType<typeof abrirCaixaDeEmail>>;
+  test.beforeAll(async () => {
+    caixa = await abrirCaixaDeEmail(portaSmtp);
+  });
+  test.afterAll(async () => {
+    await caixa?.fechar();
+  });
+
+  const asaas = (caminho: string, corpo?: unknown) =>
+    fetch(`http://127.0.0.1:${portaAsaas}${caminho}`, {
+      method: corpo ? "POST" : "GET",
+      headers: { "content-type": "application/json" },
+      body: corpo ? JSON.stringify(corpo) : undefined,
+    }).then((r) => r.json());
+
+  test("assina no cartão, o aviso do roteador libera o Pro, e cancelar apaga a assinatura", async ({ page, request }, info) => {
+    const email = novoEmail(`br-asaas-${info.project.name}`);
+    await criarContaPelaApi(request, String(info.project.use.baseURL), email);
+    await page.goto("/br/login");
+    await page.getByLabel("E-mail", { exact: true }).fill(email);
+    await page.getByLabel("Senha", { exact: true }).fill(SENHA);
+    await page.getByRole("button", { name: "Entrar", exact: true }).click();
+    await page.waitForURL("**/br/app");
+    await esperarAgendaBr(page, true);
+
+    // O botão de assinar abre o Checkout do Asaas (aqui, o link do Asaas falso não abre: fica na rota).
+    await page.route("https://sandbox.asaas.test/**", (r) => r.fulfill({ status: 200, contentType: "text/html", body: "<p>Asaas</p>" }));
+    const checkout = await page.request.post("/api/billing/checkout", { data: { lingua: "pt" } });
+    expect(checkout.status()).toBe(200);
+    const { url } = await checkout.json();
+    expect(url).toMatch(/^https:\/\/sandbox\.asaas\.test\/checkoutSession\/show\?id=chk_/);
+    const chk = new URL(url).searchParams.get("id")!;
+    const estado = await asaas("/_teste/estado");
+    const pedido = estado.checkouts[chk];
+    expect(pedido.billingTypes).toEqual(["CREDIT_CARD"]);
+    expect(pedido.chargeTypes).toEqual(["RECURRENT"]);
+    expect(pedido.items[0].value).toBe(19.9);
+    expect(pedido.callback.successUrl).toMatch(/\/br\/app\?pro=(ok|teste)$/);
+
+    // A pessoa paga no Asaas: a assinatura nasce sem referência, ligada pelo checkoutSession.
+    const sub = `sub_e2e_${info.project.name}_${Date.now()}`;
+    const pay = `pay_e2e_${info.project.name}_${Date.now()}`;
+    const hoje = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(new Date());
+    await asaas("/_teste/pagamento", { id: pay, subscription: sub, checkoutSession: chk, status: "CONFIRMED", dueDate: hoje, value: 19.9 });
+    const avisar = (corpo: unknown, token = tokenAsaas) =>
+      page.request.post("/api/billing/webhook/asaas", { headers: { "asaas-access-token": token }, data: corpo });
+    expect((await avisar({ id: `evt_${sub}_x`, event: "PAYMENT_CONFIRMED", payment: { id: pay } }, "token-errado")).status()).toBe(401);
+    expect((await avisar({ id: `evt_${sub}_1`, event: "SUBSCRIPTION_CREATED", subscription: { id: sub, checkoutSession: chk } })).status()).toBe(200);
+    const pago = await avisar({
+      id: `evt_${sub}_2`,
+      event: "PAYMENT_CONFIRMED",
+      payment: { id: pay, subscription: sub, checkoutSession: chk, status: "CONFIRMED", dueDate: hoje },
+    });
+    expect((await pago.json()).resultados).toEqual(["processado"]);
+    const depois = await asaas("/_teste/estado");
+    expect(depois.assinaturas[sub]?.externalReference, "a assinatura ganha a referência do app").toMatch(/^smartdayz:/);
+    // de outro app da mesma conta: 200 sem mexer em nada
+    const outro = await avisar({ id: `evt_${sub}_3`, event: "PAYMENT_CONFIRMED", payment: { id: "pay_outro", externalReference: "printsaas:1" } });
+    expect((await outro.json()).resultados).toEqual([]);
+
+    const m = await caixa.esperar(email);
+    expect(m.assunto).toBe("Seu SmartDayZ Pro está ativo");
+    expect(m.texto).toContain("/br/app");
+
+    const status = await (await page.request.get("/api/billing/status?lingua=pt")).json();
+    expect(status.ativo).toBe(true);
+    expect(status.renovaAutomatico).toBe(true);
+
+    // A conta na agenda BR mostra a renovação em português e cancela no Asaas.
+    await page.reload();
+    await esperarAgendaBr(page, true);
+    await page.locator("#proBadge").click();
+    await expect(page.locator("#paywallOverlay")).toHaveClass(/open/);
+    await expect(page.locator("#proAte")).toContainText("O plano renova em");
+    await expect(page.locator("#proAte")).toContainText("R$ 19,90/mês");
+    page.once("dialog", (d) => d.accept());
+    await page.locator("#proCancelar").click();
+    await expect(page.locator("#pwMsg")).toContainText("Renovação cancelada");
+    expect((await asaas("/_teste/estado")).apagadas).toContain(sub);
+    await semEstouro(page);
+    await foto(page, info, "br-asaas-cancelado");
+  });
 });
 
 const portaIa = Number(process.env.E2E_IA_PORT || 0);
@@ -188,7 +275,6 @@ test.describe("IA em português na agenda BR", () => {
   });
 });
 
-const portaSmtp = Number(process.env.E2E_SMTP_PORT || 0);
 
 test.describe("senha pela versão BR", () => {
   test.skip(!portaSmtp, "precisa de E2E_SMTP_PORT e do app mandando e-mail para essa porta");
@@ -234,8 +320,11 @@ test("termos e privacidade da versão BR dizem quem opera o app e o foro", async
   await page.goto("/br/termos");
   await expect(page.locator("main")).toContainText("inscrita no CNPJ 62.561.177/0001-14, com sede em Lins, São Paulo");
   await expect(page.locator("main")).toContainText("foro da comarca de Lins (SP)");
+  await expect(page.locator("main")).toContainText("cadastra o cartão na página de pagamento do Asaas");
+  await expect(page.locator("main")).toContainText("só no cartão de crédito");
   await page.goto("/br/privacidade");
   await expect(page.locator("main")).toContainText("CNPJ 62.561.177/0001-14");
+  await expect(page.locator("main")).toContainText("informados pelo Asaas");
 });
 
 test("o HTML da versão BR já sai do servidor em pt-BR", async ({ request }) => {
