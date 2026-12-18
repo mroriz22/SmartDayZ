@@ -2,7 +2,14 @@ import { getSessionAccess } from "@/factory";
 
 export const runtime = "nodejs";
 
-const MODEL = process.env.AI_MODEL ?? "gemini-2.0-flash";
+// Stable Flash listed at ai.google.dev/gemini-api/docs/models (checked 2026-12-18).
+// AI_MODEL overrides it; an empty AI_MODEL falls back to this default.
+const MODEL = process.env.AI_MODEL?.trim() || "gemini-3.8-flash";
+
+// Gemini 3 and later think before answering, and that thinking counts toward maxOutputTokens.
+// LOW keeps these short answers quick. Gemini 2.x rejects thinkingLevel, so only 3+ gets it.
+const THINKING =
+  Number(/^gemini-(\d+)/.exec(MODEL)?.[1] ?? 0) >= 3 ? { thinkingConfig: { thinkingLevel: "LOW" } } : {};
 
 const PROMPT_RESOLVE = [
   "You help someone quickly get a task from their planner done.",
@@ -54,7 +61,8 @@ export async function POST(req: Request) {
       body: JSON.stringify({
         system_instruction: { parts: [{ text: tip ? PROMPT_TIP : PROMPT_RESOLVE }] },
         contents: [{ role: "user", parts: [{ text: userText }] }],
-        generationConfig: { temperature: 0.6, maxOutputTokens: 800 },
+        // No temperature: Gemini 3.6 Flash and newer ignore it. The cap leaves room for the thinking.
+        generationConfig: { maxOutputTokens: 8192, ...THINKING },
       }),
     },
   );
