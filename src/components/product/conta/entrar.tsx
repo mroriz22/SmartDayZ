@@ -23,7 +23,10 @@ const TEXTO = {
     tituloEntrar: "Sign in to SmartDayZ",
     tituloCriar: "Create your account",
     subEntrar: "Your planner, your daily matrix and the most out of your energy peak.",
-    subCriar: () => "7-day free trial, no card needed. Then you decide if you want to keep going.",
+    subCriar: (_trialDias: number, querPro: boolean) =>
+      querPro
+        ? "Create your account, then start your free Pro trial. You add a card on the next step, and nothing is charged during the trial."
+        : "A free account keeps your planner saved and in sync across your devices.",
     nome: "What should we call you?",
     email: "Email",
     senha: "Password",
@@ -37,7 +40,7 @@ const TEXTO = {
     rotuloConheceu: (o: (typeof COMO_CONHECEU)[number]) => ROTULO_COMO_CONHECEU[o],
     aguarde: "One moment…",
     botaoEntrar: "Sign in",
-    botaoCriar: () => "Create account and start trial",
+    botaoCriar: (_trialDias: number, querPro: boolean) => (querPro ? "Create account and continue" : "Create free account"),
     irCriar: "No account yet? Create one",
     irEntrar: "Already have an account? Sign in",
   },
@@ -52,10 +55,12 @@ const TEXTO = {
     tituloEntrar: "Entrar no SmartDayZ",
     tituloCriar: "Crie sua conta",
     subEntrar: "Sua agenda, sua matriz do dia e o melhor do seu pico de energia.",
-    subCriar: (trialDias: number) =>
-      trialDias > 0
-        ? `${trialDias} dias de Pro grátis, sem cartão. Depois você decide se quer continuar.`
-        : "A agenda e a matriz são grátis. O Pro você experimenta quando quiser.",
+    subCriar: (trialDias: number, querPro: boolean) =>
+      querPro
+        ? "Crie sua conta e depois comece o teste grátis do Pro. O cartão é pedido no passo seguinte, e nada é cobrado durante o teste."
+        : trialDias > 0
+          ? `${trialDias} dias de Pro grátis, sem cartão. Depois você decide se quer continuar.`
+          : "A agenda e a matriz são grátis. O Pro você experimenta quando quiser.",
     nome: "Como podemos te chamar?",
     email: "E-mail",
     senha: "Senha",
@@ -70,7 +75,8 @@ const TEXTO = {
     rotuloConheceu: (o: (typeof COMO_CONHECEU)[number]) => o,
     aguarde: "Um momento…",
     botaoEntrar: "Entrar",
-    botaoCriar: (trialDias: number) => (trialDias > 0 ? "Criar conta e começar o teste" : "Criar conta"),
+    botaoCriar: (trialDias: number, querPro: boolean) =>
+      querPro ? "Criar conta e continuar" : trialDias > 0 ? "Criar conta e começar o teste" : "Criar conta",
     irCriar: "Ainda não tem conta? Crie uma",
     irEntrar: "Já tem conta? Entre",
   },
@@ -100,6 +106,9 @@ export function Entrar({ lingua = "en", trialDias = 7 }: { lingua?: Lingua; tria
   // estão trazendo gente, porque esses caminhos não deixam rastro de anúncio.
   const [comoConheceu, setComoConheceu] = useState("");
   const [error, setError] = useState<string | null>(null);
+  // Veio de "Start free trial" (?plano=pro): depois de entrar, a agenda abre a oferta do teste,
+  // que pede o cartão na página do provedor. Sem isso, a conta nasce no plano grátis.
+  const [querPro, setQuerPro] = useState(false);
   const [loading, setLoading] = useState(false);
   const comecou = useRef(false);
 
@@ -118,7 +127,9 @@ export function Entrar({ lingua = "en", trialDias = 7 }: { lingua?: Lingua; tria
   // (lido depois da hidratação: localStorage e URL só existem no navegador)
   useEffect(() => {
     const t = setTimeout(() => {
-      if (new URLSearchParams(window.location.search).get("modo") === "cadastro") setMode("signup");
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("modo") === "cadastro") setMode("signup");
+      if (params.get("plano") === "pro") setQuerPro(true);
       const r = lerRespostas();
       if (r?.email) setEmail((e) => e || r.email || "");
       if (r?.nome) setName((n) => n || r.nome || "");
@@ -146,7 +157,7 @@ export function Entrar({ lingua = "en", trialDias = 7 }: { lingua?: Lingua; tria
         const res = await authClient.signIn.email({ email, password });
         if (res.error) throw new Error(res.error.message ?? "login failed");
       }
-      router.push(rota(lingua, "app"));
+      router.push(querPro ? `${rota(lingua, "app")}?pro=assinar` : rota(lingua, "app"));
       router.refresh();
     } catch (err) {
       const frase = recado(err instanceof Error ? err.message : String(err), mode, lingua);
@@ -171,7 +182,7 @@ export function Entrar({ lingua = "en", trialDias = 7 }: { lingua?: Lingua; tria
         <h1 className="text-2xl font-semibold tracking-tight text-ink">
           {mode === "login" ? x.tituloEntrar : x.tituloCriar}
         </h1>
-        <p className="text-sm text-slate">{mode === "login" ? x.subEntrar : x.subCriar(trialDias)}</p>
+        <p className="text-sm text-slate">{mode === "login" ? x.subEntrar : x.subCriar(trialDias, querPro)}</p>
       </div>
 
       <form onSubmit={onSubmit} onFocus={aoComecar} className="space-y-4" noValidate={false}>
@@ -276,7 +287,7 @@ export function Entrar({ lingua = "en", trialDias = 7 }: { lingua?: Lingua; tria
           disabled={loading}
           className="w-full rounded-btn bg-signal py-2.5 text-sm font-medium text-white hover:opacity-90 disabled:opacity-50"
         >
-          {loading ? x.aguarde : mode === "login" ? x.botaoEntrar : x.botaoCriar(trialDias)}
+          {loading ? x.aguarde : mode === "login" ? x.botaoEntrar : x.botaoCriar(trialDias, querPro)}
         </button>
       </form>
 

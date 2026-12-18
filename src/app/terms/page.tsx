@@ -52,16 +52,26 @@ export default function TermsPage() {
         <h2>3. Free trial, subscription and payment</h2>
         <ul>
           <li>
-            When you create an account you get a trial period with no card
-            required. The trial days are shown on the plans page.
+            Pro starts with a free trial. The number of days is shown on the{" "}
+            <Link href="/pricing">plans page</Link> and on the payment page. To
+            start it, you add a card on Stripe&apos;s payment page. Nothing is
+            charged during the trial. Each person can use the free trial once.
           </li>
           <li>
-            After the trial, use continues with the subscription for the plan
-            described in <Link href="/pricing">Plans</Link>. Payments are
-            processed by a third-party payment provider that will be named on
-            this page before any charge. Card details are entered only on the
-            provider&apos;s page; SmartDayZ never receives or stores your card
-            number.
+            When the trial ends, your card is charged the monthly price shown on
+            the payment page, and the subscription renews automatically every
+            month until you cancel. We email you before the first charge.
+          </li>
+          <li>
+            You can cancel anytime from your account in the planner. If you
+            cancel during the trial, you are not charged and Pro stays on until
+            the trial ends. If you cancel later, Pro stays on until the end of
+            the period you already paid for.
+          </li>
+          <li>
+            Payments are processed by Stripe. Card details are entered only on
+            Stripe&apos;s page; SmartDayZ never receives or stores your card
+            number. You can update your card from your account.
           </li>
           <li>
             Prices and conditions may change. Any change applies only to the next

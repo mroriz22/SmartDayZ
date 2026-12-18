@@ -1,5 +1,5 @@
 import { receberEventos } from "@/lib/billing/pro";
-import { provedorAtivo } from "@/lib/billing/provedor";
+import { provedorAtivo } from "@/lib/billing/ativo";
 
 export const runtime = "nodejs";
 

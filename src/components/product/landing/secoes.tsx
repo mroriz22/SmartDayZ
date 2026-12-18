@@ -147,7 +147,9 @@ export function Planos({ trialDias, lingua = "en" }: { trialDias: number; lingua
         <Eyebrow>Plans</Eyebrow>
         <SectionTitle>Start free. The full matrix is included.</SectionTitle>
         <p className="mt-4 max-w-[60ch] text-lg leading-relaxed text-body">
-          Monthly subscription. Cancel anytime, with no hidden renewals.
+          {trialDias > 0
+            ? `Pro starts with ${trialDias} days free. You add a card to start, we email you before the first charge, and you can cancel anytime from your account.`
+            : "Monthly subscription. Cancel anytime from your account, with no hidden renewals."}
         </p>
 
         <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -174,7 +176,7 @@ export function Planos({ trialDias, lingua = "en" }: { trialDias: number; lingua
               {trialDias > 0 ? `${trialDias} days free` : "Monthly"}
             </p>
             <p className="mt-3 text-sm text-white/70">
-              {trialDias > 0 ? "Then billed monthly · cancel anytime" : "Billed monthly · cancel anytime"}
+              {trialDias > 0 ? "Card required · then billed monthly · cancel anytime" : "Billed monthly · cancel anytime"}
             </p>
             <ul className="mt-6 flex flex-col gap-2.5">
               {PRO.map((i) => (
@@ -184,8 +186,8 @@ export function Planos({ trialDias, lingua = "en" }: { trialDias: number; lingua
                 </li>
               ))}
             </ul>
-            <BotaoLink href="/login?modo=cadastro" className="mt-8 w-full" medir>
-              Try Pro
+            <BotaoLink href="/login?modo=cadastro&plano=pro" className="mt-8 w-full" medir>
+              {trialDias > 0 ? "Start free trial" : "Get Pro"}
             </BotaoLink>
           </div>
         </div>
@@ -270,7 +272,7 @@ const DUVIDAS = [
   },
   {
     p: "How does canceling Pro work?",
-    r: "Pro is a monthly subscription with a 7-day free trial that doesn't need a card. You can cancel anytime, right from your account, and your planner keeps working on the free plan.",
+    r: "Pro is a monthly subscription that starts with a 7-day free trial. You add a card to start it, nothing is charged during the trial, and we email you before the first charge. Cancel anytime, right from your account: cancel during the trial and you pay nothing. Your planner keeps working on the free plan.",
   },
 ];
 

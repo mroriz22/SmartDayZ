@@ -102,4 +102,31 @@ test("mensagem de Pro liberado tem o nome e o link da agenda", () => {
   assert.match(m.texto, /https:\/\/smartdayz\.com\/app/);
 });
 
+test("e-mail de começo do teste: até quando, quanto custa depois e como cancelar sem pagar", () => {
+  const m = mensagens.emailTesteComecou({
+    nome: "Ana <b>Paula</b>", app: "https://smartdayz.com/app", fimDoTeste: "Friday, December 25, 2026", preco: "$7.99/month",
+  });
+  assert.equal(m.assunto, "Your SmartDayZ free trial has started");
+  assert.match(m.texto, /On Friday, December 25, 2026, the trial ends and your card is charged \$7\.99\/month/);
+  assert.match(m.texto, /Cancel before Friday, December 25, 2026 and you won't be charged/);
+  assert.match(m.texto, /tap PRO at the top, and choose Cancel trial/);
+  assert.match(m.html, /Your free trial is on, Ana/);
+  assert.doesNotMatch(m.html, /<b>Paula/, "nome do cadastro vai escapado no HTML");
+});
+
+test("e-mail antes da primeira cobrança: data, valor e como cancelar; sem preço, texto sem valor", () => {
+  const m = mensagens.emailTesteAcabando({ nome: "Ana Paula", app: "https://smartdayz.com/app", fimDoTeste: "Friday, December 25, 2026", preco: "$7.99/month" });
+  assert.equal(m.assunto, "Your SmartDayZ free trial ends soon");
+  assert.match(m.texto, /your free trial ends on Friday, December 25, 2026\. That day your card will be charged \$7\.99\/month/);
+  assert.match(m.texto, /Want to keep Pro\? You don't need to do anything\./);
+  assert.match(m.texto, /Cancel before Friday, December 25, 2026 and you won't be charged/);
+  const semPreco = mensagens.emailTesteAcabando({ nome: "", app: "https://smartdayz.com/app", fimDoTeste: "Friday, December 25, 2026", preco: null });
+  assert.match(semPreco.texto, /Hi there, .*charged the monthly Pro price/);
+});
+
+test("Pro liberado depois do teste fala da primeira cobrança", () => {
+  const m = mensagens.emailProLiberado({ nome: "Ana", app: "https://smartdayz.com/app", depoisDoTeste: true });
+  assert.match(m.texto, /Your free trial ended and your first payment went through/);
+});
+
 test.after(() => smtp.close());

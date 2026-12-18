@@ -168,7 +168,7 @@ function textos(lingua: Lingua) {
       p4: "IA na tarefa travada e sincronia entre aparelhos",
       proNota: (trialDias: number) =>
         `${trialDias > 0 ? `${trialDias} dias grátis, depois ${PRECO_PRO_BR} por mês. ` : `${PRECO_PRO_BR} por mês. `}Cancele quando quiser, direto na sua conta.`,
-      experimentar: "Experimentar o Pro",
+      experimentar: () => "Experimentar o Pro",
       abrindo: "Abrindo sua agenda…",
       voltar: "Voltar",
       continuar: "Continuar",
@@ -288,8 +288,8 @@ function textos(lingua: Lingua) {
     p3: "Export your planner (.ics and PDF)",
     p4: "AI help on stuck tasks and sync across devices",
     proNota: (trialDias: number) =>
-      `${trialDias > 0 ? `${trialDias}-day free trial, no card needed. ` : ""}Billed monthly. Cancel anytime, right from your account.`,
-    experimentar: "Try Pro",
+      `${trialDias > 0 ? `${trialDias}-day free trial with a card on file. We email you before the first charge. ` : ""}Billed monthly. Cancel anytime, right from your account.`,
+    experimentar: (trialDias: number) => (trialDias > 0 ? "Start free trial" : "Get Pro"),
     abrindo: "Opening your planner…",
     voltar: "Back",
     continuar: "Continue",
@@ -438,7 +438,10 @@ export function OnboardingFlow({ trialDias, lingua = "en" }: { trialDias: number
       agenda_criada: semeou,
     });
     const utm = "utm_source=quiz&utm_medium=onboarding&utm_campaign=lancamento_set2026";
-    window.location.href = plano === "pro" ? `${rota(lingua, "cadastro")}&${utm}` : rota(lingua, "app");
+    // Pro em inglês: cadastro e depois a agenda abre a oferta do teste (o cartão é pedido no
+    // Checkout da Stripe). A versão BR ainda não tem cobrança: o Pro segue pelo cadastro comum.
+    const pro = lingua === "en" ? "&plano=pro" : "";
+    window.location.href = plano === "pro" ? `${rota(lingua, "cadastro")}${pro}&${utm}` : rota(lingua, "app");
   }
 
   const perfilRespondido = !!(r.janela || r.dia);
@@ -810,7 +813,7 @@ export function OnboardingFlow({ trialDias, lingua = "en" }: { trialDias: number
                   {x.proNota(trialDias)}
                 </p>
                 <button type="button" onClick={() => concluir("pro")} className={`${botao.secundario} mt-4 w-full`}>
-                  {x.experimentar}
+                  {x.experimentar(trialDias)}
                 </button>
               </div>
             </section>

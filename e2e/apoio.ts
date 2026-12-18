@@ -49,14 +49,17 @@ export async function esperarAgenda(page: Page, logado: boolean) {
   else await expect(page.locator("#loginBtn")).toBeVisible();
 }
 
-/** Preenche o cadastro (já aberto em /login?modo=cadastro) e espera a agenda. */
+/**
+ * Preenche o cadastro (já aberto em /login?modo=cadastro) e espera a agenda. Vindo do "Start free
+ * trial" (?plano=pro), o botão é "Create account and continue" e a agenda abre com ?pro=assinar.
+ */
 export async function preencherCadastro(page: Page, email: string, nome = "Ana Test") {
   await expect(page.getByRole("heading", { name: "Create your account" })).toBeVisible();
   await page.getByLabel("What should we call you?").fill(nome);
   await page.getByLabel("Email", { exact: true }).fill(email);
   await page.getByLabel("Password", { exact: true }).fill(SENHA);
-  await page.getByRole("button", { name: "Create account and start trial" }).click();
-  await page.waitForURL("**/app");
+  await page.getByRole("button", { name: /^Create (free account|account and continue)$/ }).click();
+  await page.waitForURL(/\/app(\?|$)/);
   await esperarAgenda(page, true);
 }
 
