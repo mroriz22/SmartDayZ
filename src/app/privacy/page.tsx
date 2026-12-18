@@ -125,7 +125,7 @@ export default function PrivacyPage() {
           </li>
           <li>
             <strong>AI:</strong> when you request a suggestion, the text of the
-            tasks involved is sent to the AI provider (Google Gemini) only to
+            tasks involved is sent to the AI provider (Anthropic, maker of Claude) only to
             generate the response.
           </li>
           <li>
