@@ -7,7 +7,7 @@ Você está operando o **template da fábrica**. Objetivo: pegar código externo
 1. **Nunca edite** paths em `.factory/manifest.json` → `protected`.
 2. UI do produto só em `src/app/(product)`, `src/components/product`, `src/lib/product`.
 3. Acesso/billing **só** via `@/factory` (`RequireAccess`, `useAccess`, `trackClient`, `getSessionAccess`).
-4. Pagamento do Pro: camada neutra em `src/lib/billing` (núcleo + um provedor por arquivo, `BILLING_PROVIDER`). A versão em inglês (raiz) cobra em USD e a versão BR (`/br`) vai cobrar em real, R$ 14,90/mês; nenhuma das duas tem provedor ligado ainda (18/12/2026, ver `docs/cobranca.md`). A Quack (`/api/webhooks/quack`) fica só para os assinantes antigos. Sem MP/Supabase Auth no runtime; Stripe ou Paddle só como provedor dentro de `src/lib/billing`, se ela escolher.
+4. Pagamento do Pro: camada neutra em `src/lib/billing` (núcleo + um provedor por arquivo, `BILLING_PROVIDER`). A versão em inglês (raiz) cobra em USD e a versão BR (`/br`) vai cobrar em real, R$ 19,90/mês (decisão da Wanessa em 18/12/2026); nenhuma das duas tem provedor ligado ainda (18/12/2026, ver `docs/cobranca.md`). A Quack (`/api/webhooks/quack`) fica só para os assinantes antigos. Sem MP/Supabase Auth no runtime; Stripe ou Paddle só como provedor dentro de `src/lib/billing`, se ela escolher.
 5. Escritas Quack = **dryRun → preview pro user → confirm**. Nunca pule.
 6. Secrets (`ck_live_`, Coolify token, `whsec_`) **não** commitam.
 

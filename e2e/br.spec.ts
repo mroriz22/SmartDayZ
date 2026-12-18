@@ -48,7 +48,7 @@ for (const p of PAGINAS) {
 
 test("o preço da versão BR é em reais e a chamada leva ao quiz", async ({ page }) => {
   await page.goto("/br/precos");
-  await expect(page.locator("body")).toContainText("R$ 14,90");
+  await expect(page.locator("body")).toContainText("R$ 19,90");
   await page.goto("/br");
   await page.getByRole("link", { name: "Começar a organizar" }).first().click();
   await expect(page).toHaveURL(/\/br\/quiz$/);

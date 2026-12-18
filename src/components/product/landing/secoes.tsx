@@ -128,7 +128,7 @@ const PRO_PT = [
 ];
 
 /** Preço do Pro na versão BR. A de fora mostra o preço só quando a cobrança em dólar abrir. */
-export const PRECO_PRO_BR = "R$ 14,90";
+export const PRECO_PRO_BR = "R$ 19,90";
 
 const PRO = [
   "Everything in Free",
