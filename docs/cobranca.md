@@ -100,7 +100,7 @@ quem assina pelo Asaas.
   recusada abre para pagar com outro cartão). REST com fetch, sem SDK.
 - `src/lib/billing/vinculos-asaas.ts`: Checkout → conta e assinatura → conta, em `billing_event`
   (`asaas:vinculo:...`), porque a assinatura e as cobranças do Checkout chegam sem referência.
-- `src/lib/billing/preco-br.ts`: o preço da versão BR (`PRO_BR_CENTAVOS`, hoje R$ 14,90). O site e o
+- `src/lib/billing/preco-br.ts`: o preço da versão BR (`PRO_BR_CENTAVOS`, R$ 19,90 por decisão da Wanessa em 18/12/2026). O site e o
   Checkout leem daqui: o valor muda só neste arquivo.
 - `src/instrumentation.ts`: de hora em hora, o e-mail antes da 1ª cobrança (o Asaas não tem o aviso
   de fim do teste que a Stripe tem). Vai para quem tem o teste acabando nas próximas 60 horas, uma vez,
@@ -117,19 +117,18 @@ gerada (o `nextDueDate` da assinatura já aponta para o mês seguinte).
 
 ### Para ligar a versão BR (falta só o que é dela)
 
-1. **Preço**: confirmar R$ 14,90/mês (proposta de 18/12) ou trocar em `src/lib/billing/preco-br.ts`.
-2. **Roteador de avisos**: o SmartDayZ saiu da lista em 17/12 (lab2appz#37). Voltar com o bloco
+1. **Roteador de avisos**: o SmartDayZ saiu da lista em 17/12 (lab2appz#37). Voltar com o bloco
    `smartdayz` (prefixo `smartdayz`, destino `https://smartdayz.com/api/billing/webhook/asaas`) no
    `apps.json` do repositório lab2appz, publicar o Worker e conferir em `/conferir` que a rota responde
    401 com token errado. Sem isso nenhum aviso chega: o roteador só repassa aos apps da lista (os sem
    referência vão para todos os da lista).
-3. **Coolify** (app `smartdayz`): `BILLING_PROVIDER_BR=asaas`, `ASAAS_API_KEY` (a chave da conta do
+2. **Coolify** (app `smartdayz`): `BILLING_PROVIDER_BR=asaas`, `ASAAS_API_KEY` (a chave da conta do
    Asaas dela, a mesma da PriveCall) e `ASAAS_WEBHOOK_TOKEN` (o token do roteador), e publicar de novo
    (variável nova pede deploy, não restart). `TRIAL_DAYS=0` desliga o teste antigo sem cartão nas duas
    versões, junto com a Stripe.
-4. **Asaas**: conferir em Minha conta → Integrações se o Checkout aceita voltar para `smartdayz.com`
+3. **Asaas**: conferir em Minha conta → Integrações se o Checkout aceita voltar para `smartdayz.com`
    (o domínio pode precisar estar cadastrado) e, se ela não quiser os e-mails do próprio Asaas para o
    cliente, desligar as notificações padrão de cliente novo.
-5. **Testar no sandbox** antes: chave de sandbox no Coolify de um ambiente de teste, assinar com o cartão
+4. **Testar no sandbox** antes: chave de sandbox no Coolify de um ambiente de teste, assinar com o cartão
    de teste do Asaas, ver a assinatura e a 1ª cobrança no 8º dia no painel e o Pro liberado na agenda BR.
 

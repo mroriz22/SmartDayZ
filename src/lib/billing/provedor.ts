@@ -6,7 +6,7 @@ export type PrecoDoPro = { centavos: number; moeda: string; intervalo: string };
 const INTERVALO_PT: Record<string, string> = { month: "mês", year: "ano", week: "semana", day: "dia" };
 
 /**
- * "$7.99/month" (en-US) ou, em real, "R$ 14,90/mês" (pt-BR, a versão BR). Sem preço, null, e quem
+ * "$7.99/month" (en-US) ou, em real, "R$ 19,90/mês" (pt-BR, a versão BR). Sem preço, null, e quem
  * mostra escreve sem o valor.
  */
 export function precoEmTexto(p: PrecoDoPro | null | undefined): string | null {

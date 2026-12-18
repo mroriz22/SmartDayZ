@@ -48,7 +48,7 @@ for (const p of PAGINAS) {
 
 test("o preço da versão BR é em reais e a chamada leva ao quiz", async ({ page }) => {
   await page.goto("/br/precos");
-  await expect(page.locator("body")).toContainText("R$ 14,90");
+  await expect(page.locator("body")).toContainText("R$ 19,90");
   await page.goto("/br");
   await page.getByRole("link", { name: "Começar a organizar" }).first().click();
   await expect(page).toHaveURL(/\/br\/quiz$/);
@@ -143,7 +143,7 @@ test("o cadastro pela versão BR leva à agenda BR com a conta em português", a
   // a versão BR cobra em real pelo Asaas (falso no teste), nunca pela cobrança em dólar
   const status = await (await page.request.get("/api/billing/status?lingua=pt")).json();
   expect(status.configurado).toBe(true);
-  expect(status.preco).toBe("R$ 14,90/mês");
+  expect(status.preco).toBe("R$ 19,90/mês");
   await semEstouro(page);
   await foto(page, info, "br-conta");
 });
@@ -191,14 +191,14 @@ test.describe("Pro na versão BR pelo Asaas", () => {
     const pedido = estado.checkouts[chk];
     expect(pedido.billingTypes).toEqual(["CREDIT_CARD"]);
     expect(pedido.chargeTypes).toEqual(["RECURRENT"]);
-    expect(pedido.items[0].value).toBe(14.9);
+    expect(pedido.items[0].value).toBe(19.9);
     expect(pedido.callback.successUrl).toMatch(/\/br\/app\?pro=(ok|teste)$/);
 
     // A pessoa paga no Asaas: a assinatura nasce sem referência, ligada pelo checkoutSession.
     const sub = `sub_e2e_${info.project.name}_${Date.now()}`;
     const pay = `pay_e2e_${info.project.name}_${Date.now()}`;
     const hoje = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(new Date());
-    await asaas("/_teste/pagamento", { id: pay, subscription: sub, checkoutSession: chk, status: "CONFIRMED", dueDate: hoje, value: 14.9 });
+    await asaas("/_teste/pagamento", { id: pay, subscription: sub, checkoutSession: chk, status: "CONFIRMED", dueDate: hoje, value: 19.9 });
     const avisar = (corpo: unknown, token = tokenAsaas) =>
       page.request.post("/api/billing/webhook/asaas", { headers: { "asaas-access-token": token }, data: corpo });
     expect((await avisar({ id: `evt_${sub}_x`, event: "PAYMENT_CONFIRMED", payment: { id: pay } }, "token-errado")).status()).toBe(401);
@@ -229,7 +229,7 @@ test.describe("Pro na versão BR pelo Asaas", () => {
     await page.locator("#proBadge").click();
     await expect(page.locator("#paywallOverlay")).toHaveClass(/open/);
     await expect(page.locator("#proAte")).toContainText("O plano renova em");
-    await expect(page.locator("#proAte")).toContainText("R$ 14,90/mês");
+    await expect(page.locator("#proAte")).toContainText("R$ 19,90/mês");
     page.once("dialog", (d) => d.accept());
     await page.locator("#proCancelar").click();
     await expect(page.locator("#pwMsg")).toContainText("Renovação cancelada");
