@@ -14,15 +14,20 @@ export default function PrivacidadePage() {
   return (
     <PaginaLegal
       titulo="Política de privacidade"
-      atualizado="17 de outubro de 2026"
+      atualizado="18 de dezembro de 2026"
       lingua="pt"
     >
       <section>
         <p>
-          Esta política explica como o SmartDayZ, mantido pela Lab2AppZ, trata
-          os seus dados pessoais, seguindo a Lei Geral de Proteção de Dados (Lei
-          13.709/2018, a LGPD). A Lab2AppZ é a controladora dos dados e responde
-          por eles pelo contato <a href={`mailto:${CONTATO}`}>{CONTATO}</a>.
+          Esta política explica como o SmartDayZ, produto da Lab2AppZ, trata os
+          seus dados pessoais, seguindo a Lei Geral de Proteção de Dados (Lei
+          13.709/2018, a LGPD). A controladora dos dados é 62.561.177 WANESSA MOURA RIBEIRO, microempreendedora individual inscrita no CNPJ 62.561.177/0001-14, com sede em Lins, São Paulo, que mantém
+          a Lab2AppZ e responde pelos dados pelo contato <a href={`mailto:${CONTATO}`}>{CONTATO}</a>.
+        </p>
+        <p>
+          Como agente de tratamento de pequeno porte, a controladora não indica
+          encarregado de dados (Resolução CD/ANPD nº 2/2022). O canal para
+          falar sobre os seus dados é o mesmo e-mail: {CONTATO}.
         </p>
       </section>
 
