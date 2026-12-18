@@ -1,13 +1,14 @@
 import { randomUUID } from "node:crypto";
-import { desc, eq } from "drizzle-orm";
+import { and, desc, eq, like } from "drizzle-orm";
 import { activatePaid, getEntitlement, markCanceled } from "@/factory/billing";
 import { analytics, track } from "@/factory/analytics";
 import { db, schema } from "@/lib/db";
 import { enviarEmail } from "@/lib/email";
 import { emailProLiberado, emailTesteAcabando, emailTesteComecou } from "@/lib/mensagens";
 import { enviarCompraMeta } from "@/lib/meta-capi";
+import { rota, type Lingua } from "@/lib/lingua";
 import { decidir, diasDeTesteDoAmbiente, diasDeTesteParaAssinar, type Acao, type EventoDeCobranca } from "./nucleo";
-import { provedorAtivo } from "./ativo";
+import { PROVEDORES, linguaDoProvedor, provedorAtivo, provedoresLigados } from "./ativo";
 import { precoEmTexto, type ProvedorDeCobranca } from "./provedor";
 
 /*
@@ -27,6 +28,13 @@ const ENCERROU = new Set(["RENOVACAO_ENCERRADA", "CANCELADO_PELO_CLIENTE"]);
 function base(): string {
   return (process.env.BETTER_AUTH_URL ?? "https://smartdayz.com").replace(/\/$/, "");
 }
+
+/** Agenda da versão de quem assina por este provedor (/app ou /br/app). */
+function appDo(prov: string): string {
+  return `${base()}${rota(linguaDoProvedor(prov), "app")}`;
+}
+
+const DIA_MS = 86_400_000;
 
 async function marcar(userId: string, id: string, tipo: string, payload: Record<string, unknown> = {}) {
   await db().insert(schema.billingEvent).values({ id, userId, type: tipo, payload }).onConflictDoNothing();
@@ -91,20 +99,23 @@ async function fimDoTesteAtual(userId: string, prov: string): Promise<Date | nul
   return null;
 }
 
-/** Data por extenso em inglês, no fuso da Costa Leste (o público é dos EUA). */
-function dataPorExtenso(d: Date, comDiaDaSemana = true): string {
-  return d.toLocaleDateString("en-US", {
+/**
+ * Data por extenso: em inglês no fuso da Costa Leste (o público da versão em inglês é dos EUA) ou,
+ * na versão BR, em português no horário de Brasília ("sexta-feira, 25 de dezembro de 2026").
+ */
+function dataPorExtenso(d: Date, comDiaDaSemana = true, lingua: Lingua = "en"): string {
+  return d.toLocaleDateString(lingua === "pt" ? "pt-BR" : "en-US", {
     ...(comDiaDaSemana ? { weekday: "long" as const } : {}),
     month: "long",
     day: "numeric",
     year: "numeric",
-    timeZone: "America/New_York",
+    timeZone: lingua === "pt" ? "America/Sao_Paulo" : "America/New_York",
   });
 }
 
-async function precoAtual(): Promise<string | null> {
-  const prov = provedorAtivo();
-  return prov?.preco ? precoEmTexto(await prov.preco().catch(() => null)) : null;
+async function precoAtual(prov: string): Promise<string | null> {
+  const p = PROVEDORES[prov];
+  return p?.preco ? precoEmTexto(await p.preco().catch(() => null)) : null;
 }
 
 async function aplicar(prov: string, eventoId: string, acao: Acao): Promise<void> {
@@ -165,12 +176,17 @@ async function avisarVenda(prov: string, acao: Extract<Acao, { tipo: "liberar" }
     await enviarCompraMeta({
       email: usuario.email,
       totalCents: acao.valorCentavos ?? undefined,
-      moeda: acao.moeda ?? "USD",
+      moeda: acao.moeda ?? PROVEDORES[prov]?.moeda ?? "USD",
       plano: "pro",
     }).catch(() => undefined);
     void enviarEmail({
       para: usuario.email,
-      ...emailProLiberado({ nome: usuario.name, app: `${base()}/app`, depoisDoTeste: acao.depoisDoTeste }),
+      ...emailProLiberado({
+        nome: usuario.name,
+        app: appDo(prov),
+        depoisDoTeste: acao.depoisDoTeste,
+        lingua: linguaDoProvedor(prov),
+      }),
     }).catch((e) => console.error(`[billing:${prov}] e-mail de Pro liberado`, e instanceof Error ? e.message : e));
   }
   void analytics.purchase(acao.userId, {
@@ -184,11 +200,13 @@ async function avisarVenda(prov: string, acao: Extract<Acao, { tipo: "liberar" }
 async function avisarInicioDoTeste(prov: string, acao: Extract<Acao, { tipo: "liberar" }>) {
   const usuario = await db().query.user.findFirst({ where: eq(schema.user.id, acao.userId) });
   if (!usuario?.email) return;
+  const lingua = linguaDoProvedor(prov);
   const email = emailTesteComecou({
     nome: usuario.name,
-    app: `${base()}/app`,
-    fimDoTeste: dataPorExtenso(acao.ate),
-    preco: await precoAtual(),
+    app: appDo(prov),
+    fimDoTeste: dataPorExtenso(acao.ate, true, lingua),
+    preco: await precoAtual(prov),
+    lingua,
   });
   void enviarEmail({ para: usuario.email, ...email }).catch((e) =>
     console.error(`[billing:${prov}] e-mail de começo do teste`, e instanceof Error ? e.message : e),
@@ -205,17 +223,19 @@ async function avisarFimDoTeste(prov: string, acao: Extract<Acao, { tipo: "avisa
   if (!usuario?.email) return;
   const preco =
     acao.valorCentavos != null
-      ? precoEmTexto({ centavos: acao.valorCentavos, moeda: acao.moeda ?? "USD", intervalo: "month" })
-      : await precoAtual();
+      ? precoEmTexto({ centavos: acao.valorCentavos, moeda: acao.moeda ?? PROVEDORES[prov]?.moeda ?? "USD", intervalo: "month" })
+      : await precoAtual(prov);
+  const lingua = linguaDoProvedor(prov);
   await marcar(acao.userId, marca, "LEMBRETE_FIM_DO_TESTE", {
     assinaturaId: acao.assinaturaId,
     fimDoTeste: acao.fimDoTeste.toISOString(),
   });
   const email = emailTesteAcabando({
     nome: usuario.name,
-    app: `${base()}/app`,
-    fimDoTeste: dataPorExtenso(acao.fimDoTeste),
+    app: appDo(prov),
+    fimDoTeste: dataPorExtenso(acao.fimDoTeste, true, lingua),
     preco,
+    lingua,
   });
   void enviarEmail({ para: usuario.email, ...email }).catch((e) =>
     console.error(`[billing:${prov}] e-mail de fim do teste`, e instanceof Error ? e.message : e),
@@ -340,32 +360,103 @@ export async function estadoDoPro(userId: string, prov: ProvedorDeCobranca | nul
   };
 }
 
-/** Página do provedor para trocar o cartão da assinatura (Customer Portal, na Stripe). */
-export async function linkParaTrocarCartao(userId: string): Promise<
-  { ok: true; url: string } | { ok: false; status: number; erro: string }
-> {
-  const prov = provedorAtivo();
-  if (!prov) return { ok: false, status: 503, erro: PAGAMENTO_EM_CONFIGURACAO };
-  const assinatura = await assinaturaQueRenova(userId, prov.id);
-  if (!assinatura || !prov.linkDeTrocaDoCartao) {
-    return { ok: false, status: 404, erro: "There's no active subscription to update." };
+/**
+ * Lembrete antes da 1ª cobrança para os provedores que não avisam o fim do teste (o Asaas não tem
+ * esse aviso; a Stripe manda trial_will_end). Roda de hora em hora (src/instrumentation.ts): o teste
+ * que acaba nas próximas 60 horas recebe o e-mail uma vez só, salvo se a pessoa já cancelou.
+ */
+export async function lembrarFimDosTestes(agora: Date = new Date()): Promise<number> {
+  let enviados = 0;
+  for (const prov of provedoresLigados()) {
+    if (!prov.lembrarFimDoTesteNoApp) continue;
+    const linhas = await db()
+      .select()
+      .from(schema.billingEvent)
+      .where(and(eq(schema.billingEvent.type, "TESTE"), like(schema.billingEvent.id, `${prov.id}:pago:%`)));
+    for (const linha of linhas) {
+      const p = (linha.payload ?? {}) as Payload;
+      const fim = new Date(p.fim ?? "");
+      if (!linha.userId || !p.assinaturaId || !Number.isFinite(fim.getTime())) continue;
+      const falta = fim.getTime() - agora.getTime();
+      if (falta <= 0 || falta > 2.5 * DIA_MS) continue;
+      if (await existe(`${prov.id}:lembrete:${p.assinaturaId}`)) continue;
+      await avisarFimDoTeste(prov.id, {
+        tipo: "avisar_fim_do_teste",
+        userId: linha.userId,
+        assinaturaId: p.assinaturaId,
+        fimDoTeste: fim,
+        valorCentavos: null,
+        moeda: prov.moeda,
+      });
+      enviados += 1;
+    }
   }
-  try {
-    const url = await prov.linkDeTrocaDoCartao({ assinaturaId: assinatura, base: base() });
-    if (url) return { ok: true, url };
-  } catch (e) {
-    console.error(`[billing:${prov.id}] link de troca do cartão`, e instanceof Error ? e.message : e);
-  }
-  return { ok: false, status: 502, erro: "We couldn't open the card page right now. Please try again in a few minutes." };
+  return enviados;
 }
 
-export const PAGAMENTO_EM_CONFIGURACAO = "Payments are being set up. Pro will be available soon.";
+/** Provedor por onde a conta tem a assinatura que renova (a pessoa pode ter assinado na versão BR). */
+async function provedorDaConta(userId: string): Promise<{ prov: ProvedorDeCobranca; assinaturaId: string } | null> {
+  for (const prov of provedoresLigados()) {
+    const assinaturaId = await assinaturaQueRenova(userId, prov.id);
+    if (assinaturaId) return { prov, assinaturaId };
+  }
+  return null;
+}
 
-export async function linkParaAssinar(user: { id: string; email: string; name: string }): Promise<
+const TEXTOS = {
+  en: {
+    configurando: "Payments are being set up. Pro will be available soon.",
+    semAssinatura: "There's no active subscription to update.",
+    semPaginaDoCartao: "We couldn't open the card page right now. Please try again in a few minutes.",
+    semPaginaDePagamento: "We couldn't open the payment page right now. Please try again in a few minutes.",
+    naoRenova: "Your Pro plan doesn't renew automatically, so there's nothing to cancel.",
+    naoConfirmou: "The payment provider didn't confirm the cancellation. Please try again in a few minutes.",
+    testeCanceladoAte: (ate: string) =>
+      `Trial canceled. You won't be charged. Pro stays on until ${ate}, then your planner goes back to the free plan.`,
+    testeCancelado: "Trial canceled. You won't be charged, and your planner goes back to the free plan when the trial ends.",
+    renovacaoCanceladaAte: (ate: string) => `Renewal canceled. Pro stays on until ${ate}, then your planner goes back to the free plan.`,
+    renovacaoCancelada: "Renewal canceled. Your planner goes back to the free plan when the paid period ends.",
+  },
+  pt: {
+    configurando: "O pagamento do Pro está sendo configurado e logo fica disponível.",
+    semAssinatura: "Não há assinatura ativa para atualizar.",
+    semPaginaDoCartao: "Não deu para abrir a página do cartão agora. Tente de novo em alguns minutos.",
+    semPaginaDePagamento: "Não deu para abrir a página de pagamento agora. Tente de novo em alguns minutos.",
+    naoRenova: "O seu Pro não renova sozinho, então não há o que cancelar.",
+    naoConfirmou: "O Asaas não confirmou o cancelamento. Tente de novo em alguns minutos.",
+    testeCanceladoAte: (ate: string) =>
+      `Teste cancelado. Você não paga nada. O Pro continua até ${ate} e depois a agenda volta para o plano grátis.`,
+    testeCancelado: "Teste cancelado. Você não paga nada, e a agenda volta para o plano grátis quando o teste acabar.",
+    renovacaoCanceladaAte: (ate: string) => `Renovação cancelada. O Pro continua até ${ate} e depois a agenda volta para o plano grátis.`,
+    renovacaoCancelada: "Renovação cancelada. A agenda volta para o plano grátis quando o período pago acabar.",
+  },
+};
+
+/** Página do provedor para trocar o cartão da assinatura (Customer Portal na Stripe, fatura aberta no Asaas). */
+export async function linkParaTrocarCartao(userId: string, lingua: Lingua = "en"): Promise<
   { ok: true; url: string } | { ok: false; status: number; erro: string }
 > {
-  const prov = provedorAtivo();
-  if (!prov) return { ok: false, status: 503, erro: PAGAMENTO_EM_CONFIGURACAO };
+  const x = TEXTOS[lingua];
+  if (provedoresLigados().length === 0) return { ok: false, status: 503, erro: x.configurando };
+  const conta = await provedorDaConta(userId);
+  if (!conta || !conta.prov.linkDeTrocaDoCartao) return { ok: false, status: 404, erro: x.semAssinatura };
+  try {
+    const url = await conta.prov.linkDeTrocaDoCartao({ assinaturaId: conta.assinaturaId, base: base() });
+    if (url) return { ok: true, url };
+  } catch (e) {
+    console.error(`[billing:${conta.prov.id}] link de troca do cartão`, e instanceof Error ? e.message : e);
+  }
+  return { ok: false, status: 502, erro: x.semPaginaDoCartao };
+}
+
+export const PAGAMENTO_EM_CONFIGURACAO = TEXTOS.en.configurando;
+
+export async function linkParaAssinar(user: { id: string; email: string; name: string }, lingua: Lingua = "en"): Promise<
+  { ok: true; url: string } | { ok: false; status: number; erro: string }
+> {
+  const x = TEXTOS[lingua];
+  const prov = provedorAtivo(lingua);
+  if (!prov) return { ok: false, status: 503, erro: x.configurando };
   try {
     // Teste grátis só para quem nunca teve teste nem assinatura (cada pessoa tem um teste só).
     const diasDeTeste = diasDeTesteParaAssinar(diasDeTesteDoAmbiente(process.env), await historicoDeTeste(user.id));
@@ -373,41 +464,29 @@ export async function linkParaAssinar(user: { id: string; email: string; name: s
     return { ok: true, url };
   } catch (e) {
     console.error(`[billing:${prov.id}] link de assinatura`, e instanceof Error ? e.message : e);
-    return { ok: false, status: 502, erro: "We couldn't open the payment page right now. Please try again in a few minutes." };
+    return { ok: false, status: 502, erro: x.semPaginaDePagamento };
   }
 }
 
 export async function cancelarRenovacao(
   userId: string,
+  lingua: Lingua = "en",
 ): Promise<{ ok: boolean; mensagem: string; semRenovacao?: boolean }> {
-  const prov = provedorAtivo();
-  if (!prov) return { ok: false, semRenovacao: true, mensagem: PAGAMENTO_EM_CONFIGURACAO };
-  const assinaturaId = await assinaturaQueRenova(userId, prov.id);
-  if (!assinaturaId) {
-    return { ok: false, semRenovacao: true, mensagem: "Your Pro plan doesn't renew automatically, so there's nothing to cancel." };
-  }
+  const x = TEXTOS[lingua];
+  if (provedoresLigados().length === 0) return { ok: false, semRenovacao: true, mensagem: x.configurando };
+  const conta = await provedorDaConta(userId);
+  if (!conta) return { ok: false, semRenovacao: true, mensagem: x.naoRenova };
+  const { prov, assinaturaId } = conta;
   try {
     await prov.cancelarRenovacao(assinaturaId);
   } catch (e) {
     console.error(`[billing:${prov.id}] cancelamento da renovação`, e instanceof Error ? e.message : e);
-    return { ok: false, mensagem: "The payment provider didn't confirm the cancellation. Please try again in a few minutes." };
+    return { ok: false, mensagem: x.naoConfirmou };
   }
   const emTeste = Boolean(await fimDoTesteAtual(userId, prov.id));
   await marcar(userId, `${prov.id}:cancel:${userId}:${randomUUID()}`, "CANCELADO_PELO_CLIENTE", { assinaturaId });
   const atual = await getEntitlement(userId);
-  const ate = atual?.currentPeriodEnd ? dataPorExtenso(atual.currentPeriodEnd, false) : null;
-  if (emTeste) {
-    return {
-      ok: true,
-      mensagem: ate
-        ? `Trial canceled. You won't be charged. Pro stays on until ${ate}, then your planner goes back to the free plan.`
-        : "Trial canceled. You won't be charged, and your planner goes back to the free plan when the trial ends.",
-    };
-  }
-  return {
-    ok: true,
-    mensagem: ate
-      ? `Renewal canceled. Pro stays on until ${ate}, then your planner goes back to the free plan.`
-      : "Renewal canceled. Your planner goes back to the free plan when the paid period ends.",
-  };
+  const ate = atual?.currentPeriodEnd ? dataPorExtenso(atual.currentPeriodEnd, false, lingua) : null;
+  if (emTeste) return { ok: true, mensagem: ate ? x.testeCanceladoAte(ate) : x.testeCancelado };
+  return { ok: true, mensagem: ate ? x.renovacaoCanceladaAte(ate) : x.renovacaoCancelada };
 }

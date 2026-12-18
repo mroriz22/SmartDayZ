@@ -1,13 +1,22 @@
 import type { EventoDeCobranca } from "./nucleo";
 
-/** Preço do Pro no provedor: centavos, moeda ISO (USD) e intervalo (month). */
+/** Preço do Pro no provedor: centavos, moeda ISO (USD, BRL) e intervalo (month). */
 export type PrecoDoPro = { centavos: number; moeda: string; intervalo: string };
 
-/** "$7.99/month" (en-US). Sem preço, null, e quem mostra escreve sem o valor. */
+const INTERVALO_PT: Record<string, string> = { month: "mês", year: "ano", week: "semana", day: "dia" };
+
+/**
+ * "$7.99/month" (en-US) ou, em real, "R$ 14,90/mês" (pt-BR, a versão BR). Sem preço, null, e quem
+ * mostra escreve sem o valor.
+ */
 export function precoEmTexto(p: PrecoDoPro | null | undefined): string | null {
   if (!p || !Number.isFinite(p.centavos)) return null;
-  const valor = new Intl.NumberFormat("en-US", { style: "currency", currency: p.moeda || "USD" }).format(p.centavos / 100);
-  return p.intervalo ? `${valor}/${p.intervalo}` : valor;
+  const real = (p.moeda || "USD").toUpperCase() === "BRL";
+  const valor = new Intl.NumberFormat(real ? "pt-BR" : "en-US", { style: "currency", currency: p.moeda || "USD" })
+    .format(p.centavos / 100)
+    .replace(/\u00a0/g, " ");
+  const intervalo = real ? (INTERVALO_PT[p.intervalo] ?? p.intervalo) : p.intervalo;
+  return intervalo ? `${valor}/${intervalo}` : valor;
 }
 
 /**
@@ -34,6 +43,11 @@ export type ProvedorDeCobranca = {
   preco?(): Promise<PrecoDoPro | null>;
   /** Para a renovação. O que já foi pago continua valendo até o fim do período. */
   cancelarRenovacao(assinaturaId: string): Promise<void>;
+  /**
+   * O provedor não avisa que o teste está acabando (o Asaas não tem esse aviso): o app manda o
+   * lembrete antes da 1ª cobrança sozinho (lembrarFimDosTestes, de hora em hora).
+   */
+  lembrarFimDoTesteNoApp?: boolean;
   /** Página do provedor para trocar o cartão da assinatura, se ele tiver. */
   linkDeTrocaDoCartao?(args: { assinaturaId: string; base: string }): Promise<string | null>;
   /**
@@ -51,8 +65,10 @@ export type ProvedorDeCobranca = {
 export function escolherProvedor(
   env: Record<string, string | undefined>,
   lista: Record<string, ProvedorDeCobranca>,
+  /** BILLING_PROVIDER escolhe o da versão em inglês; BILLING_PROVIDER_BR, o da versão BR (/br). */
+  variavel: "BILLING_PROVIDER" | "BILLING_PROVIDER_BR" = "BILLING_PROVIDER",
 ): ProvedorDeCobranca | null {
-  const id = (env.BILLING_PROVIDER ?? "none").trim().toLowerCase();
+  const id = (env[variavel] ?? "none").trim().toLowerCase();
   if (!id || id === "none") return null;
   const provedor = lista[id];
   return provedor && provedor.configurado() ? provedor : null;

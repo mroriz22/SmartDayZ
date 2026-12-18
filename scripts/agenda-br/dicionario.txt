@@ -1668,13 +1668,13 @@ opt("nao-sei", "Não sei", "",
       ? "Card required. " + (preco ? preco + " after the trial" : "Billed monthly after the trial")
         + ". Cancel before " + dataEUA(daquiADias(dias)) + " and you pay nothing."
 «« pt
-      ? "Pede o cartão. " + (preco ? preco + " por mês depois do teste" : "Cobrança mensal depois do teste")
+      ? "Pede o cartão. " + (preco ? preco + " depois do teste" : "Cobrança mensal depois do teste")
         + ". Cancele antes de " + dataEUA(daquiADias(dias)) + " e você não paga nada."
 
 «« en
 (preco ? preco + ", charged today" : "Charged today") + ", then every month until you cancel."
 «« pt
-(preco ? preco + " cobrados hoje" : "Cobrado hoje") + " e depois todo mês, até você cancelar."
+(preco ? preco + ", cobrado hoje" : "Cobrado hoje") + " e depois todo mês, até você cancelar."
 
 «« en
 testeCartao ? "Cancel trial" : "Cancel renewal";
@@ -1731,3 +1731,25 @@ teste ? "Seu teste está sendo confirmado. O Pro liga em alguns minutos." : "Seu
 dias > 0 ? "Try Pro free for " + dias + " days" : "Unlock Pro";
 «« pt
 dias > 0 ? "Testar o Pro grátis por " + dias + " dias" : "Desbloquear Pro";
+
+«« # Cobrança em real pelo Asaas (versão BR, 18/12/2026): trocar o cartão e cancelar respondem em português
+
+«« en
+const r = await API.post("/api/billing/card", {});
+«« pt
+const r = await API.post("/api/billing/card", { lingua: "pt" });
+
+«« en
+const r = await API.post("/api/billing/cancel", {});
+«« pt
+const r = await API.post("/api/billing/cancel", { lingua: "pt" });
+
+«« en
+location.href = r.data.url; // Customer Portal da Stripe
+«« pt
+location.href = r.data.url; // fatura do Asaas para pagar com outro cartão
+
+«« en
+location.href = r.data.url; // Checkout da Stripe: o cartão é digitado só lá
+«« pt
+location.href = r.data.url; // Checkout do Asaas: o cartão é digitado só lá
