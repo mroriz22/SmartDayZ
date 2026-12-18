@@ -72,8 +72,12 @@ export function segundosAteProximoMes(agora: Date): number {
 }
 
 /** "January 1": o dia em que a cota volta, para o aviso em inglês. */
-export function diaDaVolta(agora: Date): string {
-  return inicioDoProximoMes(agora).toLocaleDateString("en-US", { month: "long", day: "numeric", timeZone: "UTC" });
+export function diaDaVolta(agora: Date, lingua: "en" | "pt" = "en"): string {
+  return inicioDoProximoMes(agora).toLocaleDateString(lingua === "pt" ? "pt-BR" : "en-US", {
+    month: "long",
+    day: "numeric",
+    timeZone: "UTC",
+  });
 }
 
 /** Conta um pedido de IA da conta. Passou da cota do mês: false. Sem Redis: true (segue sem teto). */

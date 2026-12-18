@@ -1,7 +1,9 @@
 # Cobrança do Pro (em dólar)
 
-Estado em 17/12/2026: o SmartDayZ é só em inglês e vai cobrar em USD. O provedor ainda não foi
-escolhido. Até lá a venda do Pro fica desligada (`BILLING_PROVIDER` vazio) e a conta, na agenda,
+Estado em 18/12/2026: a versão em inglês vai cobrar em USD. O provedor ainda não foi
+escolhido. A versão BR (`/br`, ver `docs/versao-br.md`) vai cobrar em real, R$ 14,90/mês; até ter o
+provedor dela, a agenda BR pede `/api/billing/status?lingua=pt` e mostra o Pro "em configuração", sem
+abrir a cobrança em dólar. Até lá a venda do Pro fica desligada (`BILLING_PROVIDER` vazio) e a conta, na agenda,
 mostra "Payments are being set up". O teste grátis de 7 dias e o plano grátis seguem normais.
 
 O Asaas só cobra em real e saiu do app. O código dele (Pix e cartão recorrente) está guardado nos

@@ -8,12 +8,14 @@ import {
   FAIXA,
   NAO_SEI,
   ORDEM_QUADRANTES,
-  QUADRANTES,
   formatarHora,
   quadrante,
+  quadrantes,
   rotuloPico,
   type RespostaDia,
 } from "@/lib/product/matriz";
+import { PRECO_PRO_BR } from "@/components/product/landing/secoes";
+import { rota, type Lingua } from "@/lib/lingua";
 import {
   lerRespostas,
   montarDia,
@@ -28,73 +30,271 @@ import {
 } from "@/lib/product/onboarding";
 
 /**
- * Onboarding de primeira entrada (/quiz) — design de 23/09/2026, 7 telas.
- * Textos em inglês; os ids gravados (janela, dia, contexto) continuam os de antes.
+ * Onboarding de primeira entrada (/quiz e /br/quiz) — design de 23/09/2026, 7 telas.
+ * Textos em inglês ou português (função textos); os ids gravados (janela, dia, contexto) são os mesmos.
  * As escolhas ficam no aparelho e o dia montado vira a agenda de /app.
  * Desvios do design registrados em DESVIOS-LP-ONBOARDING.md.
  */
 
 const TOTAL = 7;
 
-/** Hora mostrada no formato US (3 PM); o valor gravado segue 0–23. */
-const hh = formatarHora;
-
-/** Nome de cada contexto na tela. O valor gravado no store da agenda continua o de NOME_CONTEXTO. */
-const NOME_EXIBIDO: Record<Contexto, string> = {
-  pessoal: "Personal",
-  trabalho: "Work",
-  meta: "Main Goal",
-};
-
-/** "09:00" (horário gravado no dia) para "9 AM". */
-const horaExibida = (hhmm: string) => hh(Number(hhmm.split(":")[0]));
-
-const JANELAS: { id: Janela; nome: string; horas: string }[] = [
-  { id: "manha", nome: "Morning", horas: `${hh(FAIXA.manha.de)}–${hh(FAIXA.manha.ate)}` },
-  { id: "tarde", nome: "Afternoon", horas: `${hh(FAIXA.tarde.de)}–${hh(FAIXA.tarde.ate)}` },
-  { id: "tarde-noite", nome: "Evening", horas: `${hh(FAIXA["tarde-noite"].de)}–${hh(FAIXA["tarde-noite"].ate)}` },
-  { id: "madrugada", nome: "Late night", horas: `${hh(FAIXA.madrugada.de)}–${hh(FAIXA.madrugada.ate)}` },
-  { id: NAO_SEI, nome: "Not sure", horas: "The planner uses your day to find your peak" },
-];
 const seletor =
   "w-full rounded-[10px] border-[1.5px] border-line bg-white px-3 py-2.5 text-[15px] font-semibold text-navy outline-none focus:border-orange";
 
 const HORAS_DO_DIA = Array.from({ length: 24 }, (_, h) => h);
 
-const RENDE: Record<Exclude<Janela, typeof NAO_SEI>, string> = {
-  manha: "in the morning",
-  tarde: "in the afternoon",
-  "tarde-noite": "from late afternoon into the evening",
-  madrugada: "in the early hours",
-};
+type Periodo = Exclude<Janela, typeof NAO_SEI>;
 
-/** Por que o pico ficou onde ficou, com as palavras das respostas. */
-function motivoDoPico(janela: Janela | null, dia: RespostaDia | null) {
-  const partes = [
-    dia && dia !== NAO_SEI ? `your day runs from ${hh(dia.comeca)} to ${hh(dia.termina)}` : "",
-    janela && janela !== NAO_SEI ? `you do your best work ${RENDE[janela]}` : "",
-  ].filter(Boolean);
-  if (!partes.length) return "Without your answers, the planner starts with this time. You can change your peak in your profile anytime.";
-  return `Since ${partes.join(" and ")}, this is where the planner keeps what matters most. You can change it in your profile.`;
+/**
+ * Os textos do onboarding nas duas versões: /quiz (inglês, hora de 12 h) e /br/quiz
+ * (português, hora de 24 h). Os ids gravados (janela, dia, contexto) são os mesmos nas duas.
+ */
+function textos(lingua: Lingua) {
+  /** Hora mostrada: 3 PM ou 15h; o valor gravado segue 0–23. */
+  const hh = (h: number) => formatarHora(h, lingua);
+  const faixa = (p: Periodo) => `${hh(FAIXA[p].de)}–${hh(FAIXA[p].ate)}`;
+  if (lingua === "pt") {
+    const RENDE: Record<Periodo, string> = {
+      manha: "de manhã",
+      tarde: "à tarde",
+      "tarde-noite": "do fim da tarde à noite",
+      madrugada: "de madrugada",
+    };
+    return {
+      hh,
+      // na versão BR o nome mostrado é o próprio nome gravado na agenda
+      nomeExibido: { pessoal: "Pessoal", trabalho: "Trabalho", meta: "Meta Principal" } as Record<Contexto, string>,
+      janelas: [
+        { id: "manha", nome: "Manhã", horas: faixa("manha") },
+        { id: "tarde", nome: "Tarde", horas: faixa("tarde") },
+        { id: "tarde-noite", nome: "Fim da tarde e noite", horas: faixa("tarde-noite") },
+        { id: "madrugada", nome: "Madrugada", horas: faixa("madrugada") },
+        { id: NAO_SEI, nome: "Não sei", horas: "A agenda usa o seu dia para achar o pico" },
+      ] as { id: Janela; nome: string; horas: string }[],
+      motivoDoPico(janela: Janela | null, dia: RespostaDia | null) {
+        const partes = [
+          dia && dia !== NAO_SEI ? `seu dia vai das ${hh(dia.comeca)} às ${hh(dia.termina)}` : "",
+          janela && janela !== NAO_SEI ? `você rende melhor ${RENDE[janela]}` : "",
+        ].filter(Boolean);
+        if (!partes.length) return "Sem as respostas, a agenda começa neste horário. Você muda o pico no seu perfil quando quiser.";
+        return `Como ${partes.join(" e ")}, é aqui que a agenda guarda o que é importante. Dá para mudar no seu perfil.`;
+      },
+      contextos: [
+        { id: "pessoal", sigla: "P", texto: "Casa, saúde, estudos e compromissos seus." },
+        { id: "trabalho", sigla: "T", texto: "Entregas, reuniões e pedidos de clientes." },
+        { id: "meta", sigla: "M", texto: "Uma meta específica, com prazo próprio." },
+      ] as { id: Contexto; sigla: string; texto: string }[],
+      exemploDia: [
+        { titulo: "Enviar proposta para o cliente", urgente: true, importante: true },
+        { titulo: "Estudar para a certificação", urgente: false, importante: true },
+      ] as TarefaOnboarding[],
+      motivo: {
+        q1: "Urgente e importante: logo no começo do seu pico.",
+        q2: "Importante, sem prazo: protegida dentro do pico, antes de virar urgência.",
+        q3: "Urgente, mas pouco importante: fora do pico. Dá para delegar.",
+        q4: "Nem urgente, nem importante: fora do pico. Veja se precisa mesmo estar aqui.",
+      } as Record<string, string>,
+      sim: "sim",
+      nao: "não",
+      erroEmail: "Confira o e-mail, ou deixe em branco por enquanto.",
+      voltarInicio: "Voltar para o início",
+      pular: "Pular",
+      t1Titulo: "Seu dia, com direção.",
+      t1Texto: "Quatro passos curtos e seu primeiro dia fica montado. Só o primeiro é obrigatório: é ele que acha o seu pico.",
+      t1Nome: "Como podemos te chamar?",
+      t1NomeExemplo: "Seu nome",
+      t1Email: "E-mail",
+      t1EmailExemplo: "voce@exemplo.com",
+      t1EmailAjuda: "Usamos só para salvar sua agenda e você continuar de onde parou. Nada de newsletter sem você pedir.",
+      t2Passo: "Passo 1 de 4",
+      t2Titulo: "Quando você rende melhor?",
+      t2Texto: "Com estas duas respostas, a agenda acha o seu pico de energia: o horário que ela protege para o que é importante. Não sabe? Escolha “Não sei”.",
+      t2Grupo: "Quando você rende melhor",
+      t2Dia: "E o seu dia, vai de que horas a que horas?",
+      t2Comeca: "Meu dia começa às",
+      t2Termina: "e termina às",
+      t2DiaSeguinte: (h: number) => `Termina às ${hh(h)} do dia seguinte.`,
+      t2Meianoite: "Pode passar da meia-noite: por exemplo, começa às 12h e termina às 3h.",
+      naoSei: "Não sei",
+      seuPico: "Seu pico",
+      t2Responda: "Responda as duas perguntas e o seu pico aparece aqui.",
+      t3Passo: "Passo 2 de 4",
+      t3Titulo: "Qual agenda você quer montar primeiro?",
+      t3Texto: "Cada agenda tem seus próprios compromissos e sua matriz. Você começa com uma; no Pro pode ter várias.",
+      t3Grupo: "Agenda",
+      t4Passo: "Antes do passo 3",
+      t4Titulo: "Urgente e importante são perguntas diferentes.",
+      t4Texto: "Urgente é quando tem prazo ou alguém esperando. Importante é quando muda algo que importa para você. Teste neste exemplo:",
+      t4Exemplo: "Estudar para a prova do mês que vem",
+      urgente: "Urgente",
+      importante: "Importante",
+      t4VaiPara: "Vai para:",
+      t4Q2: "Ainda falta um mês, mas a prova importa. Planejar reserva tempo antes que vire urgência.",
+      t4Q1: "Se a prova fosse amanhã, entraria aqui: faça logo, de preferência no seu pico.",
+      t4Q3: "Com prazo e pouca importância, dá para passar para alguém ou negociar.",
+      t4Q4: "Sem prazo e sem importância, ela sai da lista de hoje.",
+      t5Passo: "Passo 3 de 4",
+      t5Titulo: "Qual tarefa você quer resolver primeiro?",
+      t5Texto: "Adicione até três e marque se são urgentes ou importantes. A matriz faz o resto.",
+      t5Tarefa: "Tarefa",
+      t5Exemplo: "Ex.: Enviar proposta para o cliente",
+      t5Limite: "Limite de três tarefas",
+      t5Adicionar: (q: string) => `Adicionar como “${q}”`,
+      t5Remover: (titulo: string) => `Remover ${titulo}`,
+      t5Vazio: "Nenhuma tarefa ainda. Uma já basta para montar o dia.",
+      t6Passo: "Passo 4 de 4",
+      t6Titulo: "Seu dia já tem direção.",
+      t6Texto: (pico: string) => `O que é importante ficou dentro do seu pico (${pico}). O resto ficou fora dele. Tudo pode ser ajustado.`,
+      hoje: "Hoje",
+      exemplo: " · exemplo",
+      pico: "Pico",
+      sugestao: "Sugestão",
+      t6Sugestao: (titulo: string, hora: string) =>
+        `“${titulo}” ficou às ${hora}. Se o dia mudar, é só arrastar na agenda e a matriz se ajusta.`,
+      t6Livre: "Nada importante para hoje: o pico fica livre para o que aparecer.",
+      t6Base: "Com base em: os prazos que você marcou e o seu pico de energia. Dá para mudar tudo no app.",
+      t7Passo: "Quase lá",
+      t7Titulo: "Escolha como quer seguir.",
+      t7Texto: "A matriz do dia completa é grátis. O Pro traz mais recursos, sem pressa para decidir.",
+      gratuito: "SmartDayZ Gratuito",
+      gratis: "Grátis",
+      g1: "Agenda, tarefas e matriz completa",
+      g2: "1 agenda · histórico de 30 dias",
+      comecarGratis: "Começar grátis",
+      precoPro: (trialDias: number) => (trialDias > 0 ? `${trialDias} dias grátis` : `${PRECO_PRO_BR}/mês`),
+      p1: "Várias agendas, cada uma com sua matriz",
+      p2: "Histórico ilimitado e relatório do pico",
+      p3: "Exportar a agenda (.ics e PDF)",
+      p4: "IA na tarefa travada e sincronia entre aparelhos",
+      proNota: (trialDias: number) =>
+        `${trialDias > 0 ? `${trialDias} dias grátis, depois ${PRECO_PRO_BR} por mês. ` : `${PRECO_PRO_BR} por mês. `}Cancele quando quiser, direto na sua conta.`,
+      experimentar: "Experimentar o Pro",
+      abrindo: "Abrindo sua agenda…",
+      voltar: "Voltar",
+      continuar: "Continuar",
+    };
+  }
+  const RENDE: Record<Periodo, string> = {
+    manha: "in the morning",
+    tarde: "in the afternoon",
+    "tarde-noite": "from late afternoon into the evening",
+    madrugada: "in the early hours",
+  };
+  return {
+    hh,
+    /** Nome de cada contexto na tela. O valor gravado no store da agenda continua o de NOME_CONTEXTO. */
+    nomeExibido: { pessoal: "Personal", trabalho: "Work", meta: "Main Goal" } as Record<Contexto, string>,
+    janelas: [
+      { id: "manha", nome: "Morning", horas: faixa("manha") },
+      { id: "tarde", nome: "Afternoon", horas: faixa("tarde") },
+      { id: "tarde-noite", nome: "Evening", horas: faixa("tarde-noite") },
+      { id: "madrugada", nome: "Late night", horas: faixa("madrugada") },
+      { id: NAO_SEI, nome: "Not sure", horas: "The planner uses your day to find your peak" },
+    ] as { id: Janela; nome: string; horas: string }[],
+    /** Por que o pico ficou onde ficou, com as palavras das respostas. */
+    motivoDoPico(janela: Janela | null, dia: RespostaDia | null) {
+      const partes = [
+        dia && dia !== NAO_SEI ? `your day runs from ${hh(dia.comeca)} to ${hh(dia.termina)}` : "",
+        janela && janela !== NAO_SEI ? `you do your best work ${RENDE[janela]}` : "",
+      ].filter(Boolean);
+      if (!partes.length) return "Without your answers, the planner starts with this time. You can change your peak in your profile anytime.";
+      return `Since ${partes.join(" and ")}, this is where the planner keeps what matters most. You can change it in your profile.`;
+    },
+    contextos: [
+      { id: "pessoal", sigla: "P", texto: "Home, health, study, and your own appointments." },
+      { id: "trabalho", sigla: "T", texto: "Deliverables, meetings, and client requests." },
+      { id: "meta", sigla: "M", texto: "One specific goal with its own deadline." },
+    ] as { id: Contexto; sigla: string; texto: string }[],
+    exemploDia: [
+      { titulo: "Send proposal to client", urgente: true, importante: true },
+      { titulo: "Study for certification", urgente: false, importante: true },
+    ] as TarefaOnboarding[],
+    motivo: {
+      q1: "Urgent and important — early in your peak.",
+      q2: "Important, no deadline — protected inside your peak, before it turns urgent.",
+      q3: "Urgent but not very important — outside your peak. You can delegate it.",
+      q4: "Neither urgent nor important — outside your peak. Reassess whether it needs to be here.",
+    } as Record<string, string>,
+    sim: "yes",
+    nao: "no",
+    erroEmail: "Check the email address, or leave it blank for now.",
+    voltarInicio: "Back to home",
+    pular: "Skip",
+    t1Titulo: "Your day, with direction.",
+    t1Texto: "Four short steps and your first day is set up. Only the first step is required: it finds your peak.",
+    t1Nome: "What should we call you?",
+    t1NomeExemplo: "Your name",
+    t1Email: "E-mail",
+    t1EmailExemplo: "you@example.com",
+    t1EmailAjuda: "We only use it to save your planner and let you pick up where you left off. No newsletters unless you ask.",
+    t2Passo: "Step 1 of 4",
+    t2Titulo: "When do you do your best work?",
+    t2Texto: "With these two answers, the planner finds your energy peak: the time it protects for what matters most. Not sure? Choose “Not sure”.",
+    t2Grupo: "When do you do your best work",
+    t2Dia: "And what are your day’s hours?",
+    t2Comeca: "My day starts at",
+    t2Termina: "and ends at",
+    t2DiaSeguinte: (h: number) => `Ends at ${hh(h)} the next day.`,
+    t2Meianoite: "It can run past midnight: for example, start at 12 PM and end at 3 AM.",
+    naoSei: "Not sure",
+    seuPico: "Your peak",
+    t2Responda: "Answer both questions and your peak will appear here.",
+    t3Passo: "Step 2 of 4",
+    t3Titulo: "Which planner do you want to set up first?",
+    t3Texto: "Each planner has its own schedule and matrix. You start with one; Pro lets you have several.",
+    t3Grupo: "Planner",
+    t4Passo: "Before step 3",
+    t4Titulo: "Urgent and important are different questions.",
+    t4Texto: "Urgent means there's a deadline or someone is waiting. Important means it changes something that matters to you. Try it on this example:",
+    t4Exemplo: "Study for next month’s exam",
+    urgente: "Urgent",
+    importante: "Important",
+    t4VaiPara: "Goes to:",
+    t4Q2: "There's still a month to go, but the exam matters. Planning blocks time before it turns urgent.",
+    t4Q1: "If the exam were tomorrow, it would go here: do it now, ideally in your peak.",
+    t4Q3: "With a deadline but little importance, you can hand it off or negotiate.",
+    t4Q4: "No deadline and not important, so it comes off today's list.",
+    t5Passo: "Step 3 of 4",
+    t5Titulo: "Which task do you want to sort out first?",
+    t5Texto: "Add up to three and mark them urgent or important. The matrix does the rest.",
+    t5Tarefa: "Task",
+    t5Exemplo: "e.g. Send proposal to client",
+    t5Limite: "Three-task limit reached",
+    t5Adicionar: (q: string) => `Add as “${q}”`,
+    t5Remover: (titulo: string) => `Remove ${titulo}`,
+    t5Vazio: "No tasks yet. One is enough to set up your day.",
+    t6Passo: "Step 4 of 4",
+    t6Titulo: "Your day already has direction.",
+    t6Texto: (pico: string) => `What matters most sits inside your peak (${pico}). The rest sits outside it. You can adjust anything.`,
+    hoje: "Today",
+    exemplo: " · example",
+    pico: "Peak",
+    sugestao: "Suggestion",
+    t6Sugestao: (titulo: string, hora: string) =>
+      `“${titulo}” is set for ${hora}. If your day changes, just drag it in the planner and the matrix adjusts.`,
+    t6Livre: "Nothing important for today: the peak stays open for whatever comes up.",
+    t6Base: "Based on: the deadlines you set and your energy peak. You can change everything in the app.",
+    t7Passo: "Almost there",
+    t7Titulo: "Choose how you want to continue.",
+    t7Texto: "The full daily matrix is free. Pro adds more depth, with no rush to decide.",
+    gratuito: "SmartDayZ Free",
+    gratis: "Free",
+    g1: "Planner, tasks, and full matrix",
+    g2: "1 planner · 30-day history",
+    comecarGratis: "Start for free",
+    precoPro: (trialDias: number) => (trialDias > 0 ? `${trialDias} days free` : "Monthly"),
+    p1: "Several planners, each with its own matrix",
+    p2: "Unlimited history and peak report",
+    p3: "Export your planner (.ics and PDF)",
+    p4: "AI help on stuck tasks and sync across devices",
+    proNota: (trialDias: number) =>
+      `${trialDias > 0 ? `${trialDias}-day free trial, no card needed. ` : ""}Billed monthly. Cancel anytime, right from your account.`,
+    experimentar: "Try Pro",
+    abrindo: "Opening your planner…",
+    voltar: "Back",
+    continuar: "Continue",
+  };
 }
-
-const CONTEXTOS: { id: Contexto; sigla: string; texto: string }[] = [
-  { id: "pessoal", sigla: "P", texto: "Home, health, study, and your own appointments." },
-  { id: "trabalho", sigla: "T", texto: "Deliverables, meetings, and client requests." },
-  { id: "meta", sigla: "M", texto: "One specific goal with its own deadline." },
-];
-
-const EXEMPLO_DIA: TarefaOnboarding[] = [
-  { titulo: "Send proposal to client", urgente: true, importante: true },
-  { titulo: "Study for certification", urgente: false, importante: true },
-];
-
-const MOTIVO: Record<string, string> = {
-  q1: "Urgent and important — early in your peak.",
-  q2: "Important, no deadline — protected inside your peak, before it turns urgent.",
-  q3: "Urgent but not very important — outside your peak. You can delegate it.",
-  q4: "Neither urgent nor important — outside your peak. Reassess whether it needs to be here.",
-};
 
 const vazio: RespostasOnboarding = { nome: "", email: "", janela: null, dia: null, contexto: null, tarefas: [] };
 
@@ -126,10 +326,14 @@ function Marca({
   rotulo,
   ligado,
   aoTrocar,
+  sim,
+  nao,
 }: {
   rotulo: string;
   ligado: boolean;
   aoTrocar: () => void;
+  sim: string;
+  nao: string;
 }) {
   return (
     <button
@@ -140,7 +344,7 @@ function Marca({
         ligado ? "border-orange bg-white text-navy" : "border-line bg-white text-soft hover:border-navy/30"
       }`}
     >
-      {rotulo}: {ligado ? "yes" : "no"}
+      {rotulo}: {ligado ? sim : nao}
     </button>
   );
 }
@@ -155,7 +359,11 @@ function Cabeca({ passo, titulo, texto }: { passo: string; titulo: string; texto
   );
 }
 
-export function OnboardingFlow({ trialDias }: { trialDias: number }) {
+export function OnboardingFlow({ trialDias, lingua = "en" }: { trialDias: number; lingua?: Lingua }) {
+  const x = textos(lingua);
+  const QUADRANTES = quadrantes(lingua);
+  /** "09:00" (horário gravado no dia) para "9 AM" ou "9h". */
+  const horaExibida = (hhmm: string) => x.hh(Number(hhmm.split(":")[0]));
   const [tela, setTela] = useState(1);
   const [r, setR] = useState<RespostasOnboarding>(vazio);
   const [erroEmail, setErroEmail] = useState("");
@@ -201,7 +409,7 @@ export function OnboardingFlow({ trialDias }: { trialDias: number }) {
 
   function avancar() {
     if (tela === 1 && r.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(r.email)) {
-      setErroEmail("Check the email address, or leave it blank for now.");
+      setErroEmail(x.erroEmail);
       return;
     }
     setErroEmail("");
@@ -224,18 +432,19 @@ export function OnboardingFlow({ trialDias }: { trialDias: number }) {
       janela: r.janela,
       dia: r.dia && r.dia !== NAO_SEI ? `${r.dia.comeca}-${r.dia.termina}` : r.dia,
       pico: rotuloPico(pico),
+      lingua,
       contexto: r.contexto,
       tarefas: r.tarefas.length,
       agenda_criada: semeou,
     });
     const utm = "utm_source=quiz&utm_medium=onboarding&utm_campaign=lancamento_set2026";
-    window.location.href = plano === "pro" ? `/login?modo=cadastro&${utm}` : "/app";
+    window.location.href = plano === "pro" ? `${rota(lingua, "cadastro")}&${utm}` : rota(lingua, "app");
   }
 
   const perfilRespondido = !!(r.janela || r.dia);
   // o pico precisa das duas respostas ("Não sei" conta) antes de seguir
   const faltaPerfil = tela === 2 && (!r.janela || !r.dia);
-  const dia = montarDia(r.tarefas.length ? r.tarefas : EXEMPLO_DIA, pico);
+  const dia = montarDia(r.tarefas.length ? r.tarefas : x.exemploDia, pico);
   const primeiraNoPico = dia.find((t) => t.hora);
   const alvoRascunho = quadrante(rascunho.urgente, rascunho.importante);
   const alvoExemplo = quadrante(exUrg, exImp);
@@ -245,7 +454,7 @@ export function OnboardingFlow({ trialDias }: { trialDias: number }) {
       <div className="flex w-full max-w-[486px] flex-col rounded-[18px] bg-white p-5 shadow-[0_20px_50px_-24px_rgba(11,26,64,0.3)] sm:min-h-[760px] sm:p-6">
         {/* topo */}
         <div className="grid grid-cols-3 items-center">
-          <Link href="/" aria-label="Back to home" className="justify-self-start rounded-md focus-visible:outline-2 focus-visible:outline-navy">
+          <Link href={rota(lingua, "home")} aria-label={x.voltarInicio} className="justify-self-start rounded-md focus-visible:outline-2 focus-visible:outline-navy">
             <Logo tamanho="h-6 w-6" />
           </Link>
           <p className="justify-self-center text-sm text-body" aria-live="polite">
@@ -257,7 +466,7 @@ export function OnboardingFlow({ trialDias }: { trialDias: number }) {
               onClick={() => setTela(tela + 1)}
               className="justify-self-end rounded-md px-2 py-1 text-sm text-body hover:bg-canvas hover:text-navy"
             >
-              Skip
+              {x.pular}
             </button>
           ) : (
             <span />
@@ -275,38 +484,36 @@ export function OnboardingFlow({ trialDias }: { trialDias: number }) {
             <section>
               <Logo comNome={false} tamanho="h-12 w-12" />
               <h1 className="mt-6 text-[30px] font-extrabold leading-[1.12] tracking-[-0.025em] text-navy">
-                Your day, with direction.
+                {x.t1Titulo}
               </h1>
-              <p className="mt-2.5 text-[16px] leading-relaxed text-body">
-                Four short steps and your first day is set up. Only the first step is required: it finds your peak.
-              </p>
+              <p className="mt-2.5 text-[16px] leading-relaxed text-body">{x.t1Texto}</p>
               <label htmlFor={`${id}-nome`} className="mt-6 block text-[13px] font-medium text-navy">
-                What should we call you?
+                {x.t1Nome}
               </label>
               <input
                 id={`${id}-nome`}
                 value={r.nome}
                 onChange={(e) => atualizar({ nome: e.target.value })}
-                placeholder="Your name"
+                placeholder={x.t1NomeExemplo}
                 autoComplete="name"
                 className="mt-1.5 w-full rounded-[10px] border border-line px-3 py-2.5 text-[15px] shadow-[inset_0_1px_2px_rgba(11,26,64,0.06)] outline-none focus:border-orange"
               />
               <label htmlFor={`${id}-email`} className="mt-4 block text-[13px] font-medium text-navy">
-                E-mail
+                {x.t1Email}
               </label>
               <input
                 id={`${id}-email`}
                 type="email"
                 value={r.email}
                 onChange={(e) => atualizar({ email: e.target.value })}
-                placeholder="you@example.com"
+                placeholder={x.t1EmailExemplo}
                 autoComplete="email"
                 aria-invalid={!!erroEmail}
                 aria-describedby={`${id}-email-ajuda`}
                 className="mt-1.5 w-full rounded-[10px] border border-line px-3 py-2.5 text-[15px] shadow-[inset_0_1px_2px_rgba(11,26,64,0.06)] outline-none focus:border-orange"
               />
               <p id={`${id}-email-ajuda`} className={`mt-2 text-[12px] ${erroEmail ? "text-orange-text" : "text-body"}`}>
-                {erroEmail || "We only use it to save your planner and let you pick up where you left off. No newsletters unless you ask."}
+                {erroEmail || x.t1EmailAjuda}
               </p>
             </section>
           ) : null}
@@ -314,12 +521,12 @@ export function OnboardingFlow({ trialDias }: { trialDias: number }) {
           {tela === 2 ? (
             <section>
               <Cabeca
-                passo="Step 1 of 4"
-                titulo="When do you do your best work?"
-                texto="With these two answers, the planner finds your energy peak: the time it protects for what matters most. Not sure? Choose “Not sure”."
+                passo={x.t2Passo}
+                titulo={x.t2Titulo}
+                texto={x.t2Texto}
               />
-              <div role="radiogroup" aria-label="When do you do your best work" className="mt-6 flex flex-col gap-2.5">
-                {JANELAS.map((j) => (
+              <div role="radiogroup" aria-label={x.t2Grupo} className="mt-6 flex flex-col gap-2.5">
+                {x.janelas.map((j) => (
                   <Escolha key={j.id} selecionado={r.janela === j.id} aoEscolher={() => atualizar({ janela: j.id })}>
                     <span className="flex-1">
                       <span className="block font-semibold text-navy">{j.nome}</span>
@@ -328,10 +535,10 @@ export function OnboardingFlow({ trialDias }: { trialDias: number }) {
                   </Escolha>
                 ))}
               </div>
-              <p className="mt-6 text-[15px] font-semibold text-navy">And what are your day’s hours?</p>
+              <p className="mt-6 text-[15px] font-semibold text-navy">{x.t2Dia}</p>
               <div className="mt-2.5 grid grid-cols-2 gap-2">
                 <label className="flex flex-col gap-1 text-[13px] font-medium text-navy">
-                  My day starts at
+                  {x.t2Comeca}
                   <select
                     value={diaRasc.comeca ?? ""}
                     onChange={(e) => escolherDia({ comeca: Number(e.target.value) })}
@@ -342,13 +549,13 @@ export function OnboardingFlow({ trialDias }: { trialDias: number }) {
                     </option>
                     {HORAS_DO_DIA.map((h) => (
                       <option key={h} value={h}>
-                        {hh(h)}
+                        {x.hh(h)}
                       </option>
                     ))}
                   </select>
                 </label>
                 <label className="flex flex-col gap-1 text-[13px] font-medium text-navy">
-                  and ends at
+                  {x.t2Termina}
                   <select
                     value={diaRasc.termina ?? ""}
                     onChange={(e) => escolherDia({ termina: Number(e.target.value) })}
@@ -359,7 +566,7 @@ export function OnboardingFlow({ trialDias }: { trialDias: number }) {
                     </option>
                     {HORAS_DO_DIA.map((h) => (
                       <option key={h} value={h}>
-                        {hh(h)}
+                        {x.hh(h)}
                       </option>
                     ))}
                   </select>
@@ -367,8 +574,8 @@ export function OnboardingFlow({ trialDias }: { trialDias: number }) {
               </div>
               <p className="mt-1.5 text-[12px] text-body">
                 {diaRasc.comeca !== null && diaRasc.termina !== null && diaRasc.termina <= diaRasc.comeca
-                  ? `Ends at ${hh(diaRasc.termina)} the next day.`
-                  : "It can run past midnight: for example, start at 12 PM and end at 3 AM."}
+                  ? x.t2DiaSeguinte(diaRasc.termina)
+                  : x.t2Meianoite}
               </p>
               <button
                 type="button"
@@ -382,17 +589,17 @@ export function OnboardingFlow({ trialDias }: { trialDias: number }) {
                   r.dia === NAO_SEI ? "border-orange bg-orange-soft text-navy" : "border-line bg-white text-navy hover:border-navy/30"
                 }`}
               >
-                Not sure
+                {x.naoSei}
               </button>
               <div className="mt-5 rounded-[12px] bg-navy px-4 py-3.5 text-white" aria-live="polite">
                 {perfilRespondido ? (
                   <>
-                    <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-orange">Your peak</p>
-                    <p className="mt-0.5 text-[22px] font-extrabold tracking-[-0.02em]">{rotuloPico(pico)}</p>
-                    <p className="mt-1 text-[13px] leading-relaxed text-white/75">{motivoDoPico(r.janela, r.dia)}</p>
+                    <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-orange">{x.seuPico}</p>
+                    <p className="mt-0.5 text-[22px] font-extrabold tracking-[-0.02em]">{rotuloPico(pico, lingua)}</p>
+                    <p className="mt-1 text-[13px] leading-relaxed text-white/75">{x.motivoDoPico(r.janela, r.dia)}</p>
                   </>
                 ) : (
-                  <p className="text-[13px] leading-relaxed text-white/75">Answer both questions and your peak will appear here.</p>
+                  <p className="text-[13px] leading-relaxed text-white/75">{x.t2Responda}</p>
                 )}
               </div>
             </section>
@@ -401,18 +608,18 @@ export function OnboardingFlow({ trialDias }: { trialDias: number }) {
           {tela === 3 ? (
             <section>
               <Cabeca
-                passo="Step 2 of 4"
-                titulo="Which planner do you want to set up first?"
-                texto="Each planner has its own schedule and matrix. You start with one; Pro lets you have several."
+                passo={x.t3Passo}
+                titulo={x.t3Titulo}
+                texto={x.t3Texto}
               />
-              <div role="radiogroup" aria-label="Planner" className="mt-6 flex flex-col gap-2.5">
-                {CONTEXTOS.map((c) => (
+              <div role="radiogroup" aria-label={x.t3Grupo} className="mt-6 flex flex-col gap-2.5">
+                {x.contextos.map((c) => (
                   <Escolha key={c.id} selecionado={r.contexto === c.id} aoEscolher={() => atualizar({ contexto: c.id })}>
                     <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] bg-navy text-sm font-bold text-white">
                       {c.sigla}
                     </span>
                     <span>
-                      <span className="block font-semibold text-navy">{NOME_EXIBIDO[c.id]}</span>
+                      <span className="block font-semibold text-navy">{x.nomeExibido[c.id]}</span>
                       <span className="block text-[13px] text-body">{c.texto}</span>
                     </span>
                   </Escolha>
@@ -424,30 +631,30 @@ export function OnboardingFlow({ trialDias }: { trialDias: number }) {
           {tela === 4 ? (
             <section>
               <Cabeca
-                passo="Before step 3"
-                titulo="Urgent and important are different questions."
-                texto="Urgent means there's a deadline or someone is waiting. Important means it changes something that matters to you. Try it on this example:"
+                passo={x.t4Passo}
+                titulo={x.t4Titulo}
+                texto={x.t4Texto}
               />
               <div className="mt-6 rounded-[12px] border border-line bg-canvas p-4">
-                <p className="font-semibold text-navy">Study for next month’s exam</p>
+                <p className="font-semibold text-navy">{x.t4Exemplo}</p>
                 <div className="mt-3 flex gap-2">
-                  <Marca rotulo="Urgent" ligado={exUrg} aoTrocar={() => setExUrg(!exUrg)} />
-                  <Marca rotulo="Important" ligado={exImp} aoTrocar={() => setExImp(!exImp)} />
+                  <Marca rotulo={x.urgente} sim={x.sim} nao={x.nao} ligado={exUrg} aoTrocar={() => setExUrg(!exUrg)} />
+                  <Marca rotulo={x.importante} sim={x.sim} nao={x.nao} ligado={exImp} aoTrocar={() => setExImp(!exImp)} />
                 </div>
                 <p className="mt-3 flex items-center gap-2 text-sm text-body" aria-live="polite">
-                  Goes to:
+                  {x.t4VaiPara}
                   <span className="rounded-full bg-orange px-3 py-1 text-[13px] font-semibold text-navy">
                     {QUADRANTES[alvoExemplo].nome}
                   </span>
                 </p>
                 <p className="mt-2.5 text-sm leading-relaxed text-body">
                   {alvoExemplo === "q2"
-                    ? "There's still a month to go, but the exam matters. Planning blocks time before it turns urgent."
+                    ? x.t4Q2
                     : alvoExemplo === "q1"
-                      ? "If the exam were tomorrow, it would go here: do it now, ideally in your peak."
+                      ? x.t4Q1
                       : alvoExemplo === "q3"
-                        ? "With a deadline but little importance, you can hand it off or negotiate."
-                        : "No deadline and not important, so it comes off today's list."}
+                        ? x.t4Q3
+                        : x.t4Q4}
                 </p>
               </div>
               <div className="mt-3 grid grid-cols-2 gap-2">
@@ -467,9 +674,9 @@ export function OnboardingFlow({ trialDias }: { trialDias: number }) {
           {tela === 5 ? (
             <section>
               <Cabeca
-                passo="Step 3 of 4"
-                titulo="Which task do you want to sort out first?"
-                texto="Add up to three and mark them urgent or important. The matrix does the rest."
+                passo={x.t5Passo}
+                titulo={x.t5Titulo}
+                texto={x.t5Texto}
               />
               <form
                 className="mt-6 rounded-[12px] border border-line bg-canvas p-3.5"
@@ -479,24 +686,24 @@ export function OnboardingFlow({ trialDias }: { trialDias: number }) {
                 }}
               >
                 <input
-                  aria-label="Task"
+                  aria-label={x.t5Tarefa}
                   value={rascunho.titulo}
                   onChange={(e) => setRascunho({ ...rascunho, titulo: e.target.value })}
-                  placeholder="e.g. Send proposal to client"
+                  placeholder={x.t5Exemplo}
                   maxLength={120}
                   disabled={r.tarefas.length >= 3}
                   className="w-full rounded-[10px] border border-line bg-white px-3 py-2.5 text-[15px] outline-none focus:border-orange disabled:opacity-60"
                 />
                 <div className="mt-2.5 flex gap-2">
-                  <Marca rotulo="Urgent" ligado={rascunho.urgente} aoTrocar={() => setRascunho({ ...rascunho, urgente: !rascunho.urgente })} />
-                  <Marca rotulo="Important" ligado={rascunho.importante} aoTrocar={() => setRascunho({ ...rascunho, importante: !rascunho.importante })} />
+                  <Marca rotulo={x.urgente} sim={x.sim} nao={x.nao} ligado={rascunho.urgente} aoTrocar={() => setRascunho({ ...rascunho, urgente: !rascunho.urgente })} />
+                  <Marca rotulo={x.importante} sim={x.sim} nao={x.nao} ligado={rascunho.importante} aoTrocar={() => setRascunho({ ...rascunho, importante: !rascunho.importante })} />
                 </div>
                 <button
                   type="submit"
                   disabled={!rascunho.titulo.trim() || r.tarefas.length >= 3}
                   className={`${botao.escuro} mt-2.5 w-full disabled:cursor-not-allowed disabled:bg-soft/70`}
                 >
-                  {r.tarefas.length >= 3 ? "Three-task limit reached" : `Add as “${QUADRANTES[alvoRascunho].nome}”`}
+                  {r.tarefas.length >= 3 ? x.t5Limite : x.t5Adicionar(QUADRANTES[alvoRascunho].nome)}
                 </button>
               </form>
               {r.tarefas.length ? (
@@ -509,7 +716,7 @@ export function OnboardingFlow({ trialDias }: { trialDias: number }) {
                       </span>
                       <button
                         type="button"
-                        aria-label={`Remove ${t.titulo}`}
+                        aria-label={x.t5Remover(t.titulo)}
                         onClick={() => atualizar({ tarefas: r.tarefas.filter((_, j) => j !== i) })}
                         className="rounded px-1.5 text-lg leading-none text-soft hover:text-navy"
                       >
@@ -519,7 +726,7 @@ export function OnboardingFlow({ trialDias }: { trialDias: number }) {
                   ))}
                 </ul>
               ) : (
-                <p className="mt-4 text-sm text-body">No tasks yet. One is enough to set up your day.</p>
+                <p className="mt-4 text-sm text-body">{x.t5Vazio}</p>
               )}
             </section>
           ) : null}
@@ -527,17 +734,17 @@ export function OnboardingFlow({ trialDias }: { trialDias: number }) {
           {tela === 6 ? (
             <section>
               <Cabeca
-                passo="Step 4 of 4"
-                titulo="Your day already has direction."
-                texto={`What matters most sits inside your peak (${rotuloPico(pico)}). The rest sits outside it. You can adjust anything.`}
+                passo={x.t6Passo}
+                titulo={x.t6Titulo}
+                texto={x.t6Texto(rotuloPico(pico, lingua))}
               />
               <div className="mt-6 rounded-[14px] bg-navy p-4 text-white sm:p-5">
                 <div className="flex items-center justify-between text-[13px]">
                   <span className="font-semibold">
-                    Today · {NOME_EXIBIDO[r.contexto ?? "pessoal"]}
-                    {r.tarefas.length ? "" : " · example"}
+                    {x.hoje} · {x.nomeExibido[r.contexto ?? "pessoal"]}
+                    {r.tarefas.length ? "" : x.exemplo}
                   </span>
-                  <span className="text-white/70">Peak {rotuloPico(pico)}</span>
+                  <span className="text-white/70">{x.pico} {rotuloPico(pico, lingua)}</span>
                 </div>
                 <ul className="mt-3 flex flex-col gap-2">
                   {dia.map((t, i) => (
@@ -550,21 +757,19 @@ export function OnboardingFlow({ trialDias }: { trialDias: number }) {
                             {QUADRANTES[t.quad].nome}
                           </span>
                         </div>
-                        <p className={`mt-0.5 text-[12px] ${t.hora ? "text-navy/80" : "text-white/70"}`}>{MOTIVO[t.quad]}</p>
+                        <p className={`mt-0.5 text-[12px] ${t.hora ? "text-navy/80" : "text-white/70"}`}>{x.motivo[t.quad]}</p>
                       </div>
                     </li>
                   ))}
                 </ul>
                 <div className="mt-4 border-t border-white/15 pt-3.5">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-orange">Suggestion</p>
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-orange">{x.sugestao}</p>
                   <p className="mt-1.5 text-sm leading-relaxed">
                     {primeiraNoPico
-                      ? `“${primeiraNoPico.titulo}” is set for ${horaExibida(primeiraNoPico.hora)}. If your day changes, just drag it in the planner and the matrix adjusts.`
-                      : "Nothing important for today: the peak stays open for whatever comes up."}
+                      ? x.t6Sugestao(primeiraNoPico.titulo, horaExibida(primeiraNoPico.hora))
+                      : x.t6Livre}
                   </p>
-                  <p className="mt-1.5 text-[12px] leading-relaxed text-white/65">
-                    Based on: the deadlines you set and your energy peak. You can change everything in the app.
-                  </p>
+                  <p className="mt-1.5 text-[12px] leading-relaxed text-white/65">{x.t6Base}</p>
                 </div>
               </div>
             </section>
@@ -573,39 +778,39 @@ export function OnboardingFlow({ trialDias }: { trialDias: number }) {
           {tela === 7 ? (
             <section>
               <Cabeca
-                passo="Almost there"
-                titulo="Choose how you want to continue."
-                texto="The full daily matrix is free. Pro adds more depth, with no rush to decide."
+                passo={x.t7Passo}
+                titulo={x.t7Titulo}
+                texto={x.t7Texto}
               />
               <div className="mt-6 rounded-[14px] border-[1.5px] border-navy p-5">
                 <div className="flex items-baseline justify-between">
-                  <p className="font-bold text-navy">SmartDayZ Free</p>
-                  <p className="text-xl font-extrabold text-navy">Free</p>
+                  <p className="font-bold text-navy">{x.gratuito}</p>
+                  <p className="text-xl font-extrabold text-navy">{x.gratis}</p>
                 </div>
                 <ul className="mt-3 flex flex-col gap-1.5 text-sm text-body">
-                  <li className="flex gap-2"><Check />Planner, tasks, and full matrix</li>
-                  <li className="flex gap-2"><Check />1 planner · 30-day history</li>
+                  <li className="flex gap-2"><Check />{x.g1}</li>
+                  <li className="flex gap-2"><Check />{x.g2}</li>
                 </ul>
                 <button type="button" onClick={() => concluir("gratuito")} className={`${botao.primario} mt-4 w-full`}>
-                  Start for free
+                  {x.comecarGratis}
                 </button>
               </div>
               <div className="mt-3 rounded-[14px] border border-line bg-canvas p-5">
                 <div className="flex items-baseline justify-between">
                   <p className="font-bold text-navy">SmartDayZ Pro</p>
-                  <p className="text-xl font-extrabold text-navy">{trialDias > 0 ? `${trialDias} days free` : "Monthly"}</p>
+                  <p className="text-xl font-extrabold text-navy">{x.precoPro(trialDias)}</p>
                 </div>
                 <ul className="mt-3 flex flex-col gap-1.5 text-sm text-body">
-                  <li className="flex gap-2"><Check />Several planners, each with its own matrix</li>
-                  <li className="flex gap-2"><Check />Unlimited history and peak report</li>
-                  <li className="flex gap-2"><Check />Export your planner (.ics and PDF)</li>
-                  <li className="flex gap-2"><Check />AI help on stuck tasks and sync across devices</li>
+                  <li className="flex gap-2"><Check />{x.p1}</li>
+                  <li className="flex gap-2"><Check />{x.p2}</li>
+                  <li className="flex gap-2"><Check />{x.p3}</li>
+                  <li className="flex gap-2"><Check />{x.p4}</li>
                 </ul>
                 <p className="mt-3 text-[12px] text-body">
-                  {trialDias > 0 ? `${trialDias}-day free trial, no card needed. ` : ""}Billed monthly. Cancel anytime, right from your account.
+                  {x.proNota(trialDias)}
                 </p>
                 <button type="button" onClick={() => concluir("pro")} className={`${botao.secundario} mt-4 w-full`}>
-                  Try Pro
+                  {x.experimentar}
                 </button>
               </div>
             </section>
@@ -614,7 +819,7 @@ export function OnboardingFlow({ trialDias }: { trialDias: number }) {
           {tela > TOTAL ? (
             <section className="flex flex-1 flex-col items-center justify-center text-center" role="status">
               <div className="h-8 w-8 animate-spin rounded-full border-[3px] border-line border-t-orange" aria-hidden />
-              <p className="mt-4 text-sm text-body">Opening your planner…</p>
+              <p className="mt-4 text-sm text-body">{x.abrindo}</p>
             </section>
           ) : null}
 
@@ -623,7 +828,7 @@ export function OnboardingFlow({ trialDias }: { trialDias: number }) {
             <div className="mt-auto flex items-center gap-3 pt-8">
               {tela > 1 ? (
                 <button type="button" onClick={() => setTela(tela - 1)} className={`${botao.secundario} flex-1 sm:flex-none`}>
-                  Back
+                  {x.voltar}
                 </button>
               ) : null}
               {tela < TOTAL ? (
@@ -633,7 +838,7 @@ export function OnboardingFlow({ trialDias }: { trialDias: number }) {
                   disabled={faltaPerfil}
                   className={`${botao.primario} flex-1 disabled:cursor-not-allowed disabled:opacity-50`}
                 >
-                  Continue
+                  {x.continuar}
                 </button>
               ) : null}
             </div>
