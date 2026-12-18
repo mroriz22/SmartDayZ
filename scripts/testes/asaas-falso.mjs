@@ -5,6 +5,7 @@
 // Como biblioteca:  const a = await iniciarAsaasFalso({ chave })   →  a.url termina em /v3
 // Sozinho (E2E):    node scripts/testes/asaas-falso.mjs <porta> <chave>
 //   controle: GET /_teste/estado, POST /_teste/pagamento (guarda ou muda uma cobrança: {id, ...campos})
+import { randomUUID } from "node:crypto";
 import { createServer } from "node:http";
 
 function lerCorpo(req) {
@@ -39,7 +40,8 @@ export async function iniciarAsaasFalso({ chave, porta = 0 } = {}) {
       if (corpo.customer) return responder(400, { errors: [{ description: "Endereço do cliente é obrigatório" }] });
       if (!corpo.callback?.successUrl) return responder(400, { errors: [{ description: "callback obrigatório" }] });
       seq += 1;
-      const id = `chk_${seq}`;
+      // id que não se repete entre rodadas: o banco do teste guarda o Checkout → conta da rodada anterior
+      const id = `chk_${randomUUID().slice(0, 8)}_${seq}`;
       estado.checkouts[id] = corpo;
       return responder(200, { id, link: `https://sandbox.asaas.test/checkoutSession/show?id=${id}` });
     }
