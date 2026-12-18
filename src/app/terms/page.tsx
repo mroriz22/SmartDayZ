@@ -12,11 +12,11 @@ const CONTATO = "lab2appz.contato@gmail.com";
 
 export default function TermsPage() {
   return (
-    <PaginaLegal titulo="Terms of Use" atualizado="September 30, 2026">
+    <PaginaLegal titulo="Terms of Use" atualizado="December 18, 2026">
       <section>
         <p>
           These terms explain how to use SmartDayZ, the smart priority scheduler
-          maintained by Lab2AppZ. By creating an account or using the app, you
+          from Lab2AppZ (who we are is in section 9). By creating an account or using the app, you
           agree to what is written here. If something doesn&apos;t make sense to
           you, just stop using the app and talk to us.
         </p>
@@ -124,12 +124,17 @@ export default function TermsPage() {
       </section>
 
       <section>
-        {
-          // PENDENTE (Wanessa): governing law / forum and legal entity in English
-        }
-        <h2>9. Contact</h2>
+        <h2>9. Who we are, governing law and contact</h2>
         <p>
-          SmartDayZ is maintained by Lab2AppZ. Questions about these terms:{" "}
+          SmartDayZ is a Lab2AppZ product operated by WANESSA MOURA RIBEIRO, Brazilian sole proprietor (MEI), CNPJ 62.561.177/0001-14, Lins, São Paulo, Brazil.
+        </p>
+        <p>
+          These terms are governed by the laws of Brazil. Any dispute goes to
+          the courts of Lins, São Paulo, Brazil, without prejudice to any right
+          consumer protection law gives you to bring a claim where you live.
+        </p>
+        <p>
+          Questions about these terms: 
           <a href={`mailto:${CONTATO}`}>{CONTATO}</a>.
         </p>
       </section>
