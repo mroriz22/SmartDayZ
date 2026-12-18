@@ -51,30 +51,40 @@ export async function contar(
 // ---------- IA do Pro ----------
 
 /**
- * Pedidos de IA por conta por dia (UTC), somando "resolve" e "tip". Perto de US$ 0,01 por pedido no
- * gemini-3.8-flash: quem usa tudo todo dia custa uns US$ 4,50 por mês, abaixo do preço do Pro.
+ * Pedidos de IA por conta por mês (calendário, UTC), somando "resolve" e "tip". De US$ 0,005 a 0,01
+ * por pedido no gemini-3.8-flash: quem usa tudo custa no máximo US$ 0,30 a 0,60 por mês, uma parte
+ * pequena do ticket médio do Pro (decisão da Wanessa em 18/12/2026, no lugar de 15 por dia).
  */
-export const IA_POR_DIA = 15;
+export const IA_POR_MES = 60;
 
-export function diaUtc(agora: Date): string {
-  return agora.toISOString().slice(0, 10);
+export function mesUtc(agora: Date): string {
+  return agora.toISOString().slice(0, 7);
 }
 
-/** Segundos até a meia-noite UTC, quando o teto da IA volta a zero (vai no Retry-After). */
-export function segundosAteAmanha(agora: Date): number {
-  const amanha = Date.UTC(agora.getUTCFullYear(), agora.getUTCMonth(), agora.getUTCDate() + 1);
-  return Math.max(1, Math.ceil((amanha - agora.getTime()) / 1000));
+/** Dia 1º do mês seguinte, meia-noite UTC: quando a cota da IA volta a zero. */
+export function inicioDoProximoMes(agora: Date): Date {
+  return new Date(Date.UTC(agora.getUTCFullYear(), agora.getUTCMonth() + 1, 1));
 }
 
-/** Conta um pedido de IA da conta. Passou do teto do dia: false. Sem Redis: true (segue sem teto). */
+/** Segundos até a cota voltar (vai no Retry-After). */
+export function segundosAteProximoMes(agora: Date): number {
+  return Math.max(1, Math.ceil((inicioDoProximoMes(agora).getTime() - agora.getTime()) / 1000));
+}
+
+/** "January 1": o dia em que a cota volta, para o aviso em inglês. */
+export function diaDaVolta(agora: Date): string {
+  return inicioDoProximoMes(agora).toLocaleDateString("en-US", { month: "long", day: "numeric", timeZone: "UTC" });
+}
+
+/** Conta um pedido de IA da conta. Passou da cota do mês: false. Sem Redis: true (segue sem teto). */
 export async function cabeNoTetoDaIa(
   redis: Contador,
   prefixo: Prefixo,
   userId: string,
   agora = new Date(),
 ): Promise<boolean> {
-  const total = await contar(redis, prefixo(`ia:${userId}:${diaUtc(agora)}`), 2 * 24 * 60 * 60);
-  return total === null || total <= IA_POR_DIA;
+  const total = await contar(redis, prefixo(`ia:${userId}:${mesUtc(agora)}`), 35 * 24 * 60 * 60);
+  return total === null || total <= IA_POR_MES;
 }
 
 // ---------- esqueci a senha ----------
