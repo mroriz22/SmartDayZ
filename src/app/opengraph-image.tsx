@@ -7,7 +7,18 @@ export const alt = "SmartDayZ: plan your day with direction";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default async function OpengraphImage() {
+/** Os textos da imagem; a versão BR (src/app/br/opengraph-image.tsx) passa os dela. */
+export const TEXTOS_EN = {
+  titulo: "Your day, with direction.",
+  texto: "Tasks sorted by the Eisenhower matrix and your energy peak. You always make the final call.",
+  endereco: "smartdayz.com",
+};
+
+export default function OpengraphImage() {
+  return imagemDeCompartilhar(TEXTOS_EN);
+}
+
+export async function imagemDeCompartilhar(textos: typeof TEXTOS_EN) {
   const icone = await readFile(
     join(process.cwd(), "public/icons/icon-512.png"),
   );
@@ -48,7 +59,7 @@ export default async function OpengraphImage() {
             lineHeight: 1.1,
           }}
         >
-          Your day, with direction.
+          {textos.titulo}
         </div>
         <div
           style={{
@@ -58,8 +69,7 @@ export default async function OpengraphImage() {
             lineHeight: 1.4,
           }}
         >
-          Tasks sorted by the Eisenhower matrix and your energy peak. You
-          always make the final call.
+          {textos.texto}
         </div>
       </div>
       <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
@@ -80,7 +90,7 @@ export default async function OpengraphImage() {
             fontWeight: 700,
           }}
         >
-          smartdayz.com
+          {textos.endereco}
         </div>
       </div>
     </div>,

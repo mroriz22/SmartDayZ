@@ -54,3 +54,6 @@ marketing/
 .agents/ihc-persona.md
 .agents/product-marketing-context.md
 .agents/copy-home.md
+
+# agenda da versão BR: gerada no build e no dev por scripts/agenda-br.mjs
+/public/agenda-br.html

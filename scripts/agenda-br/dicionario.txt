@@ -1,0 +1,1660 @@
+«« # Dicionário da agenda em português (scripts/agenda-br.mjs). Pares de trechos exatos:
+«« # o inglês como está em public/agenda.html e o português que entra no lugar.
+«« #
+«« # Parte 1: textos da troca para o inglês (PR #8, 17/12/2026), o português de antes de volta.
+
+«« en
+<html lang="en">
+«« pt
+<html lang="pt-BR">
+
+«« en
+<meta name="description" content="SmartDayZ — your planner with an Eisenhower matrix and chronobiology: plan your day around your energy peak.">
+«« pt
+<meta name="description" content="SmartDayZ — sua agenda com matriz de Eisenhower e cronobiologia: organize o dia protegendo seu pico de energia.">
+
+«« en
+<meta property="og:description" content="Your planner with an Eisenhower matrix and chronobiology - plan your day around your energy peak.">
+«« pt
+<meta property="og:description" content="Sua agenda com matriz de Eisenhower e cronobiologia - organize o dia protegendo seu pico de energia.">
+
+«« en
+<meta name="twitter:description" content="Your planner with an Eisenhower matrix and chronobiology - plan your day around your energy peak.">
+«« pt
+<meta name="twitter:description" content="Sua agenda com matriz de Eisenhower e cronobiologia - organize o dia protegendo seu pico de energia.">
+
+«« en
+        <div class="titulo-linha"><h1>SmartDayZ</h1><button class="pro-badge" id="proBadge" style="display:none" title="Your Pro subscription">PRO</button><button class="login-chip" id="loginBtn" title="Sign in to your account">Sign in</button><span class="sync-chip" id="syncChip" style="display:none"></span></div>
+«« pt
+        <div class="titulo-linha"><h1>SmartDayZ</h1><button class="pro-badge" id="proBadge" style="display:none" title="Sua assinatura Pro">PRO</button><button class="login-chip" id="loginBtn" title="Entrar na sua conta">Entrar</button><span class="sync-chip" id="syncChip" style="display:none"></span></div>
+
+«« en
+      <button data-view="agenda" class="active"><span class="tx-ico"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg></span> Planner</button>
+      <button data-view="matrix"><span class="tx-ico"><svg class="ico" aria-hidden="true"><use href="#i-target"/></svg></span> Matrix <span class="badge" id="tabInboxBadge" style="display:none">0</span></button>
+      <button data-view="report"><span class="tx-ico"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg></span> Report <span class="tab-lock" id="reportLock"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg></span></button>
+«« pt
+      <button data-view="agenda" class="active"><span class="tx-ico"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg></span> Agenda</button>
+      <button data-view="matrix"><span class="tx-ico"><svg class="ico" aria-hidden="true"><use href="#i-target"/></svg></span> Matriz <span class="badge" id="tabInboxBadge" style="display:none">0</span></button>
+      <button data-view="report"><span class="tx-ico"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg></span> Relatório <span class="tab-lock" id="reportLock"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg></span></button>
+
+«« en
+      <button class="icon-btn lockable" id="exportBtn" title="Export"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span class="mini-lock" id="exportLock"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg></span></button>
+      <button class="icon-btn" id="profileBtn" title="Your profile" aria-label="Your profile"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg></button>
+      <button class="icon-btn" id="installBtn" title="Install the app" aria-label="Install the app" hidden><svg class="ico" aria-hidden="true"><use href="#i-install"/></svg></button>
+      <button class="icon-btn settings-btn" id="settingsBtn" title="Customize theme"><svg class="ico" aria-hidden="true"><use href="#i-gear"/></svg></button>
+«« pt
+      <button class="icon-btn lockable" id="exportBtn" title="Exportar"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span class="mini-lock" id="exportLock"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg></span></button>
+      <button class="icon-btn" id="profileBtn" title="Seu perfil" aria-label="Seu perfil"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg></button>
+      <button class="icon-btn" id="installBtn" title="Instalar o app" aria-label="Instalar o app" hidden><svg class="ico" aria-hidden="true"><use href="#i-install"/></svg></button>
+      <button class="icon-btn settings-btn" id="settingsBtn" title="Personalizar tema"><svg class="ico" aria-hidden="true"><use href="#i-gear"/></svg></button>
+
+«« en
+          <button class="btn-ghost btn-sm" id="todayBtn">Today</button>
+«« pt
+          <button class="btn-ghost btn-sm" id="todayBtn">Hoje</button>
+
+«« en
+          <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+«« pt
+          <span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span>
+
+«« en
+              <h2 id="dayTitle">Day</h2>
+«« pt
+              <h2 id="dayTitle">Dia</h2>
+
+«« en
+              <button class="btn-ghost btn-sm" id="dayOffBtn" title="Mark or unmark a day off"><svg class="ico" aria-hidden="true"><use href="#i-sun"/></svg> Day off</button>
+              <button class="btn-ghost btn-sm" id="addEventBtn">+ Event</button>
+«« pt
+              <button class="btn-ghost btn-sm" id="dayOffBtn" title="Marcar/desmarcar folga"><svg class="ico" aria-hidden="true"><use href="#i-sun"/></svg> Day off</button>
+              <button class="btn-ghost btn-sm" id="addEventBtn">+ Compromisso</button>
+
+«« en
+              <span class="lg"><span class="sw" style="background:var(--gold)"></span> Energy peak <span class="peak-rot">3 PM–10 PM</span></span>
+              <span class="lg"><span class="sw" style="background:var(--accent-2)"></span> Regular event</span>
+«« pt
+              <span class="lg"><span class="sw" style="background:var(--gold)"></span> Pico de energia <span class="peak-rot">15h–22h</span></span>
+              <span class="lg"><span class="sw" style="background:var(--accent-2)"></span> Compromisso comum</span>
+
+«« en
+            <h2>Tasks</h2>
+            <button class="btn-ghost btn-sm" id="addTaskBtn">+ Task</button>
+«« pt
+            <h2>Tarefas</h2>
+            <button class="btn-ghost btn-sm" id="addTaskBtn">+ Tarefa</button>
+
+«« en
+        <h2 id="matrixDateTitle">Daily matrix</h2>
+        <div class="md-sub" id="matrixDateSub">Pick a day on the calendar — each date has its own matrix.</div>
+«« pt
+        <h2 id="matrixDateTitle">Matriz do dia</h2>
+        <div class="md-sub" id="matrixDateSub">Selecione um dia no calendário — cada data tem sua própria matriz.</div>
+
+«« en
+      <div class="inbox-head"><svg class="ico" aria-hidden="true"><use href="#i-inbox"/></svg> To sort <span id="inboxCount"></span></div>
+«« pt
+      <div class="inbox-head"><svg class="ico" aria-hidden="true"><use href="#i-inbox"/></svg> A classificar <span id="inboxCount"></span></div>
+
+«« en
+        <h2 class="report-title">Energy peak use</h2>
+        <p class="report-sub">How much of your important work (Do now / Plan) fell in your energy peak, <span class="peak-rot">3 PM–10 PM</span>.</p>
+«« pt
+        <h2 class="report-title">Aproveitamento do pico</h2>
+        <p class="report-sub">Quanto do seu trabalho importante (Fazer agora / Planejar) caiu no pico de energia <span class="peak-rot">15h–22h</span>.</p>
+
+«« en
+          <button data-range="1">This day</button>
+          <button data-range="7" class="active">This week</button>
+          <button data-range="30">Last 30 days</button>
+«« pt
+          <button data-range="1">Este dia</button>
+          <button data-range="7" class="active">Esta semana</button>
+          <button data-range="30">Últimos 30 dias</button>
+
+«« en
+    <h3 id="modalTitle">New</h3>
+«« pt
+    <h3 id="modalTitle">Novo</h3>
+
+«« en
+      <button data-type="event" class="active">Event</button>
+      <button data-type="task">Task</button>
+«« pt
+      <button data-type="event" class="active">Compromisso</button>
+      <button data-type="task">Tarefa</button>
+
+«« en
+          <button type="button" class="mark-btn" id="evImpBtn" data-mark="imp">Important</button>
+          <button type="button" class="mark-btn" id="evUrgBtn" data-mark="urg">Urgent</button>
+«« pt
+          <button type="button" class="mark-btn" id="evImpBtn" data-mark="imp">Importante</button>
+          <button type="button" class="mark-btn" id="evUrgBtn" data-mark="urg">Urgente</button>
+
+«« en
+        <div class="hint" id="tkPeakHint"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg> Inside your energy peak (<span class="peak-rot">3 PM–10 PM</span>)</div>
+«« pt
+        <div class="hint" id="tkPeakHint"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg> Dentro do seu pico de energia (<span class="peak-rot">15h–22h</span>)</div>
+
+«« en
+          <button type="button" class="mark-btn" id="tkImpBtn" data-mark="imp">Important</button>
+          <button type="button" class="mark-btn" id="tkUrgBtn" data-mark="urg">Urgent</button>
+«« pt
+          <button type="button" class="mark-btn" id="tkImpBtn" data-mark="imp">Importante</button>
+          <button type="button" class="mark-btn" id="tkUrgBtn" data-mark="urg">Urgente</button>
+
+«« en
+      <button class="btn-ghost" id="cancelBtn">Cancel</button>
+      <button class="btn" id="saveBtn">Save</button>
+«« pt
+      <button class="btn-ghost" id="cancelBtn">Cancelar</button>
+      <button class="btn" id="saveBtn">Salvar</button>
+
+«« en
+<!-- MODAL CONTEXT / PLANNER -->
+«« pt
+<!-- MODAL CONTEXTO / AGENDA -->
+
+«« en
+    <h3 id="ctxModalTitle">New planner</h3>
+    <p class="theme-sub" id="ctxModalSub">Pick a planner to add.</p>
+«« pt
+    <h3 id="ctxModalTitle">Nova agenda</h3>
+    <p class="theme-sub" id="ctxModalSub">Escolha uma agenda pra adicionar.</p>
+
+«« en
+      <button class="ctx-delete-btn" id="ctxDeleteBtn"><svg class="ico" aria-hidden="true"><use href="#i-trash"/></svg> Delete this planner</button>
+«« pt
+      <button class="ctx-delete-btn" id="ctxDeleteBtn"><svg class="ico" aria-hidden="true"><use href="#i-trash"/></svg> Excluir esta agenda</button>
+
+«« en
+      <button class="btn-ghost" id="ctxCancel">Close</button>
+«« pt
+      <button class="btn-ghost" id="ctxCancel">Fechar</button>
+
+«« en
+      <p class="theme-sub" id="pwLoginSub">Sign in to unlock Pro: multiple planners, unlimited history, the energy peak report, themes, and export.</p>
+«« pt
+      <p class="theme-sub" id="pwLoginSub">Entre na sua conta para desbloquear o Pro: múltiplos contextos, histórico ilimitado, relatório do pico, temas e export.</p>
+
+«« en
+        <label>Email</label>
+        <input type="email" id="pwEmail" placeholder="you@email.com" autocomplete="email">
+«« pt
+        <label>E-mail</label>
+        <input type="email" id="pwEmail" placeholder="voce@email.com" autocomplete="email">
+
+«« en
+        <label>Password</label>
+        <input type="password" id="pwPass" placeholder="at least 8 characters" autocomplete="current-password">
+«« pt
+        <label>Senha</label>
+        <input type="password" id="pwPass" placeholder="mínimo 8 caracteres" autocomplete="current-password">
+
+«« en
+      <button class="btn" id="pwAuthBtn" style="width:100%;margin-top:0.5rem">Sign in</button>
+      <button class="btn-ghost" id="pwToggleMode" style="width:100%;margin-top:0.5rem">No account? Create account</button>
+      <button class="btn-ghost" id="pwEsqueci" style="width:100%;margin-top:0.35rem;font-size:0.8rem">Forgot password</button>
+«« pt
+      <button class="btn" id="pwAuthBtn" style="width:100%;margin-top:0.5rem">Entrar</button>
+      <button class="btn-ghost" id="pwToggleMode" style="width:100%;margin-top:0.5rem">Não tem conta? Criar conta</button>
+      <button class="btn-ghost" id="pwEsqueci" style="width:100%;margin-top:0.35rem;font-size:0.8rem">Esqueci a senha</button>
+
+«« en
+      <p class="theme-sub" id="pwActiveMsg">Pro is <b>active</b> on <b id="pwUserEmail2"></b>. Thanks for supporting the app.</p>
+      <button class="btn" id="pwSubscribeTrial" style="width:100%;margin-top:0.5rem;display:none">Subscribe now</button>
+      <button class="ctx-delete-btn" id="pwSignOut2">Sign out</button>
+      <button class="ctx-delete-btn" id="pwApagar2" style="margin-top:0.35rem;margin-left:1rem">Delete my account</button>
+«« pt
+      <p class="theme-sub" id="pwActiveMsg">Pro <b>ativo</b> na conta <b id="pwUserEmail2"></b>. Obrigado por apoiar o app.</p>
+      <button class="btn" id="pwSubscribeTrial" style="width:100%;margin-top:0.5rem;display:none">Assinar agora por R$ 14,90/mês</button>
+      <button class="ctx-delete-btn" id="pwSignOut2">Sair da conta</button>
+      <button class="ctx-delete-btn" id="pwApagar2" style="margin-top:0.35rem;margin-left:1rem">Apagar minha conta</button>
+
+«« en
+      <div id="proCancelarBox" style="display:none;margin-top:0.75rem">
+        <p class="theme-sub" id="proAte"></p>
+        <button class="ctx-delete-btn" id="proCancelar">Cancel renewal</button>
+«« pt
+      <div id="proCancelarBox" style="display:none;margin-top:0.75rem">
+        <p class="theme-sub" id="proAte"></p>
+        <button class="ctx-delete-btn" id="proCancelar">Cancelar a renovação</button>
+
+«« en
+      <button class="btn-ghost" id="pwClose">Close</button>
+«« pt
+      <button class="btn-ghost" id="pwClose">Fechar</button>
+
+«« en
+<!-- MODAL MOVE (sort by tap) -->
+«« pt
+<!-- MODAL MOVER (classificar por tap) -->
+
+«« en
+    <h3>Move to</h3>
+«« pt
+    <h3>Mover para</h3>
+
+«« en
+      <button class="btn-ghost" id="moveClose">Close</button>
+«« pt
+      <button class="btn-ghost" id="moveClose">Fechar</button>
+
+«« en
+    <h3>Export <span class="theme-pro-badge">PRO</span></h3>
+    <p class="theme-sub">Exports the <b id="exportCtxName">Personal</b> planner (events and tasks).</p>
+«« pt
+    <h3>Exportar <span class="theme-pro-badge">PRO</span></h3>
+    <p class="theme-sub">Exporta o contexto <b id="exportCtxName">Pessoal</b> (compromissos e tarefas).</p>
+
+«« en
+      <span class="eo-txt"><b>Calendar (.ics)</b><small>Import into Google, Apple, or Outlook</small></span>
+«« pt
+      <span class="eo-txt"><b>Calendário (.ics)</b><small>Importe no Google, Apple ou Outlook</small></span>
+
+«« en
+      <span class="eo-txt"><b>PDF / Print</b><small>Save as PDF from the print window</small></span>
+«« pt
+      <span class="eo-txt"><b>PDF / Imprimir</b><small>Salve como PDF na janela de impressão</small></span>
+
+«« en
+      <button class="btn-ghost" id="exportClose">Close</button>
+«« pt
+      <button class="btn-ghost" id="exportClose">Fechar</button>
+
+«« en
+<!-- MODAL AI RESULT -->
+«« pt
+<!-- MODAL RESULTADO IA -->
+
+«« en
+    <h3><svg class="ico filled" aria-hidden="true"><use href="#i-sparkles"/></svg> AI result</h3>
+«« pt
+    <h3><svg class="ico filled" aria-hidden="true"><use href="#i-sparkles"/></svg> Resultado da IA</h3>
+
+«« en
+      <button class="btn-ghost" id="aiResultClose">Close</button>
+      <button class="btn-ghost" id="aiResultCopy">Copy</button>
+      <button class="btn" id="aiResultDone" style="display:none">Complete task</button>
+«« pt
+      <button class="btn-ghost" id="aiResultClose">Fechar</button>
+      <button class="btn-ghost" id="aiResultCopy">Copiar</button>
+      <button class="btn" id="aiResultDone" style="display:none">Concluir tarefa</button>
+
+«« en
+<!-- MODAL PROFILE (energy peak) -->
+«« pt
+<!-- MODAL PERFIL (pico de energia) -->
+
+«« en
+    <h3 id="pfTitle">Your profile</h3>
+    <p class="theme-sub">Your energy peak is the time the planner protects for what matters most. Retake the quiz or adjust it by hand.</p>
+    <div class="pf-now"><span>Your peak</span><b id="pfPreview">3 PM–10 PM</b></div>
+«« pt
+    <h3 id="pfTitle">Seu perfil</h3>
+    <p class="theme-sub">O pico de energia é o horário que a agenda protege para o que é importante. Responda de novo ou ajuste na mão.</p>
+    <div class="pf-now"><span>Seu pico</span><b id="pfPreview">15h–22h</b></div>
+
+«« en
+    <div class="field"><label id="pfPeriodoLbl">When do you work best?</label><div class="pf-grid" id="pfPeriodo" role="radiogroup" aria-labelledby="pfPeriodoLbl"></div></div>
+    <div class="field"><label id="pfDiaLbl">Your day</label>
+«« pt
+    <div class="field"><label id="pfPeriodoLbl">Quando você rende melhor?</label><div class="pf-grid" id="pfPeriodo" role="radiogroup" aria-labelledby="pfPeriodoLbl"></div></div>
+    <div class="field"><label id="pfDiaLbl">Seu dia</label>
+
+«« en
+        <div class="field"><label for="pfDiaIni">Starts at</label><select class="pf-sel" id="pfDiaIni"></select></div>
+        <div class="field"><label for="pfDiaFim">Ends at</label><select class="pf-sel" id="pfDiaFim"></select></div>
+«« pt
+        <div class="field"><label for="pfDiaIni">Começa às</label><select class="pf-sel" id="pfDiaIni"></select></div>
+        <div class="field"><label for="pfDiaFim">Termina às</label><select class="pf-sel" id="pfDiaFim"></select></div>
+
+«« en
+      <div class="pf-grid"><button type="button" role="radio" aria-checked="false" class="pf-opt wide" id="pfDiaNaoSei">Not sure</button></div>
+«« pt
+      <div class="pf-grid"><button type="button" role="radio" aria-checked="false" class="pf-opt wide" id="pfDiaNaoSei">Não sei</button></div>
+
+«« en
+    <div class="field"><label>Fine-tune your peak</label>
+«« pt
+    <div class="field"><label>Ajuste fino do pico</label>
+
+«« en
+        <div class="field"><label for="pfIni">Starts at</label><select class="pf-sel" id="pfIni"></select></div>
+        <div class="field"><label for="pfFim">Ends at</label><select class="pf-sel" id="pfFim"></select></div>
+«« pt
+        <div class="field"><label for="pfIni">Começa às</label><select class="pf-sel" id="pfIni"></select></div>
+        <div class="field"><label for="pfFim">Termina às</label><select class="pf-sel" id="pfFim"></select></div>
+
+«« en
+      <button class="btn-ghost" id="profileClose">Close</button>
+      <button class="btn" id="profileSave">Save peak</button>
+«« pt
+      <button class="btn-ghost" id="profileClose">Fechar</button>
+      <button class="btn" id="profileSave">Salvar pico</button>
+
+«« en
+<!-- MODAL THEME -->
+«« pt
+<!-- MODAL TEMA -->
+
+«« en
+    <h3>Theme <span class="theme-pro-badge">PRO</span></h3>
+    <p class="theme-sub">Pick the app's look. The meaning colors (peak, matrix) stay the same.</p>
+«« pt
+    <h3>Tema <span class="theme-pro-badge">PRO</span></h3>
+    <p class="theme-sub">Escolha a vibe do app. As cores de significado (pico, matriz) não mudam.</p>
+
+«« en
+      <button class="btn-ghost" id="themeClose">Close</button>
+«« pt
+      <button class="btn-ghost" id="themeClose">Fechar</button>
+
+«« en
+<!-- MODAL UPSELL (placeholder until the paywall) -->
+«« pt
+<!-- MODAL UPSELL (placeholder até o paywall) -->
+
+«« en
+    <h3 id="upsellTitle">Multiple planners</h3>
+    <p class="upsell-text" id="upsellText">Keep Personal, each business, and each project in separate planners and matrices. The free plan includes 1 planner.</p>
+«« pt
+    <h3 id="upsellTitle">Múltiplos contextos</h3>
+    <p class="upsell-text" id="upsellText">Separe Pessoal, cada negócio e cada projeto em agendas e matrizes independentes. No plano grátis você tem 1 contexto.</p>
+
+«« en
+      <button class="btn-ghost" id="upsellClose">Not now</button>
+      <button class="btn" id="upsellCta">Unlock Pro</button>
+«« pt
+      <button class="btn-ghost" id="upsellClose">Agora não</button>
+      <button class="btn" id="upsellCta">Desbloquear Pro</button>
+
+«« en
+  let PEAK_START = 15 * 60, PEAK_END = 22 * 60, PEAK_LABEL = "3 PM–10 PM";
+«« pt
+  let PEAK_START = 15 * 60, PEAK_END = 22 * 60, PEAK_LABEL = "15h–22h";
+
+«« en
+    q1: { name: "Do now", tag: "1", sub: "Urgent + Important", color: "var(--q1)", important: true, tip: "Critical — fit it into your peak if it needs focus" },
+    q2: { name: "Plan", tag: "2", sub: "Important + Not urgent", color: "var(--q2)", important: true, get tip() { return "Where the work that moves the needle lives — protect your peak, " + PEAK_LABEL; } },
+    q3: { name: "Delegate or negotiate", tag: "3", sub: "Urgent + Not important", color: "var(--q3)", important: false, tip: "" },
+    q4: { name: "Reassess", tag: "4", sub: "Neither urgent nor important", color: "var(--q4)", important: false, tip: "" }
+«« pt
+    q1: { name: "Fazer agora", tag: "1", sub: "Urgente + Importante", color: "var(--q1)", important: true, tip: "Crítico — encaixe no pico se exigir cabeça" },
+    q2: { name: "Planejar", tag: "2", sub: "Importante + Não urgente", color: "var(--q2)", important: true, get tip() { return "Onde mora o que muda o jogo — proteja o pico " + PEAK_LABEL; } },
+    q3: { name: "Delegar ou negociar", tag: "3", sub: "Urgente + Não importante", color: "var(--q3)", important: false, tip: "" },
+    q4: { name: "Reavaliar", tag: "4", sub: "Nem urgente nem importante", color: "var(--q4)", important: false, tip: "" }
+
+«« en
+    const digitado = prompt("To delete your account and your cloud data, type DELETE. This can't be undone.");
+«« pt
+    const digitado = prompt("Para apagar a conta e os seus dados na nuvem, digite APAGAR. Não dá para desfazer.");
+
+«« en
+    if (!r.ok) { $("#pwMsg").textContent = (r.data && r.data.erro) || "Couldn't delete it right now."; $("#pwMsg").className = "pw-msg err"; return; }
+«« pt
+    if (!r.ok) { $("#pwMsg").textContent = (r.data && r.data.erro) || "Não consegui apagar agora."; $("#pwMsg").className = "pw-msg err"; return; }
+
+«« en
+      syncing: { cls: "is-syncing", txt: "syncing…", tip: "Sending or downloading your data" },
+      ok:      { cls: "is-ok",      txt: "synced", tip: "Your data is saved to the cloud" },
+      error:   { cls: "is-error",   txt: "sync failed",  tip: "Error: " + syncState.msg + "\nYour data is still saved on this device." }
+«« pt
+      syncing: { cls: "is-syncing", txt: "sincronizando…", tip: "Enviando/baixando seus dados" },
+      ok:      { cls: "is-ok",      txt: "sincronizado", tip: "Seus dados estão salvos na nuvem" },
+      error:   { cls: "is-error",   txt: "sync falhou",  tip: "Erro: " + syncState.msg + "\nSeus dados seguem salvos neste aparelho." }
+
+«« en
+      if (!r.ok) { setSync("error", (r.data && r.data.error) || ("error " + r.status)); return; }
+«« pt
+      if (!r.ok) { setSync("error", (r.data && r.data.error) || ("erro " + r.status)); return; }
+
+«« en
+      if (!res.ok) { setSync("error", "error " + res.status); return; }
+«« pt
+      if (!res.ok) { setSync("error", "erro " + res.status); return; }
+
+«« en
+        if (dados.valor !== undefined) { p.value = dados.valor; p.currency = "USD"; }
+«« pt
+        if (dados.valor !== undefined) { p.value = dados.valor; p.currency = "BRL"; }
+
+«« en
+    if (!msg) return "Couldn't sign you in. Please try again.";
+    if (/invalid (login credentials|email or password)|invalid_email_or_password|user not found|invalid password/i.test(msg)) return "Email or password doesn't match.";
+    if (/already registered|already exists|user_already_exists/i.test(msg)) return "That email already has an account. Please sign in.";
+    if (/too short|(at least|minimum).*(8|characters)|password.*(6|8)/i.test(msg)) return "Your password needs at least 8 characters.";
+    if (/valid email|invalid email/i.test(msg)) return "Enter a valid email address.";
+    if (/rate limit|too many/i.test(msg)) return "Too many attempts. Wait a moment and try again.";
+«« pt
+    if (!msg) return "Não deu pra entrar. Tente de novo.";
+    if (/invalid (login credentials|email or password)|invalid_email_or_password|user not found|invalid password/i.test(msg)) return "E-mail ou senha não conferem.";
+    if (/already registered|already exists|user_already_exists/i.test(msg)) return "Esse e-mail já tem conta. Faça login.";
+    if (/too short|(at least|minimum).*(8|characters)|password.*(6|8)/i.test(msg)) return "A senha precisa de pelo menos 8 caracteres.";
+    if (/valid email|invalid email/i.test(msg)) return "Digite um e-mail válido.";
+    if (/rate limit|too many/i.test(msg)) return "Muitas tentativas. Espere um pouco e tente de novo.";
+
+«« en
+    return "Couldn't finish right now. Please try again in a moment.";
+«« pt
+    return "Não deu pra concluir agora. Tente de novo em instantes.";
+
+«« en
+    roxo:     { name: "Purple",    accent: "#a855f7", accent2: "#c084fc", indigo: "#6366f1" },
+    azul:     { name: "Blue",      accent: "#3b82f6", accent2: "#60a5fa", indigo: "#6366f1" },
+    turquesa: { name: "Turquoise", accent: "#14b8a6", accent2: "#2dd4bf", indigo: "#06b6d4" },
+    grafite:  { name: "Graphite",  accent: "#64748b", accent2: "#94a3b8", indigo: "#475569" }
+«« pt
+    roxo:     { name: "Roxo",     accent: "#a855f7", accent2: "#c084fc", indigo: "#6366f1" },
+    azul:     { name: "Azul",     accent: "#3b82f6", accent2: "#60a5fa", indigo: "#6366f1" },
+    turquesa: { name: "Turquesa", accent: "#14b8a6", accent2: "#2dd4bf", indigo: "#06b6d4" },
+    grafite:  { name: "Grafite",  accent: "#64748b", accent2: "#94a3b8", indigo: "#475569" }
+
+«« en
+  const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  const WEEKDAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+«« pt
+  const MONTHS = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+  const WEEKDAYS = ["domingo","segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado"];
+
+«« en
+    manha: { nome: "Morning", de: 6, ate: 12, rende: "in the morning" },
+    tarde: { nome: "Afternoon", de: 12, ate: 17, rende: "in the afternoon" },
+    "tarde-noite": { nome: "Evening", de: 17, ate: 23, rende: "from late afternoon into the evening" },
+    madrugada: { nome: "Late night", de: 23, ate: 29, rende: "late at night" },
+«« pt
+    manha: { nome: "Manhã", de: 6, ate: 12, rende: "de manhã" },
+    tarde: { nome: "Tarde", de: 12, ate: 17, rende: "à tarde" },
+    "tarde-noite": { nome: "Tarde/Noite", de: 17, ate: 23, rende: "do fim da tarde à noite" },
+    madrugada: { nome: "Madrugada", de: 23, ate: 29, rende: "de madrugada" },
+
+«« en
+    $("#pfWhy").textContent = naMao ? "Set by hand." : partes.length
+      ? "Based on " + partes.join(" and ") + ", this is where the planner keeps what matters most."
+      : "Without your answers, the planner uses the default hours.";
+«« pt
+    $("#pfWhy").textContent = naMao ? "Ajustado na mão." : partes.length
+      ? "Como " + partes.join(" e ") + ", é aqui que a agenda guarda o que é importante."
+      : "Sem as respostas, a agenda usa o horário padrão.";
+
+«« en
+    if (s === todayISO) return "Today";
+«« pt
+    if (s === todayISO) return "Hoje";
+
+«« en
+    if (diff === 1) return "Tomorrow";
+    if (diff === -1) return "Yesterday";
+«« pt
+    if (diff === 1) return "Amanhã";
+    if (diff === -1) return "Ontem";
+
+«« en
+        el.title = "History beyond 30 days is Pro";
+«« pt
+        el.title = "Histórico além de 30 dias é Pro";
+
+«« en
+    zone.innerHTML = '<span class="peak-label"><svg class="ico filled" aria-hidden="true"><use href="#i-bolt"/></svg> PEAK</span>';
+«« pt
+    zone.innerHTML = '<span class="peak-label"><svg class="ico filled" aria-hidden="true"><use href="#i-bolt"/></svg> PICO</span>';
+
+«« en
+      banner.innerHTML = '<svg class="ico" aria-hidden="true"><use href="#i-sun"/></svg> Day off — only the Personal planner accepts new items today.';
+«« pt
+      banner.innerHTML = '<svg class="ico" aria-hidden="true"><use href="#i-sun"/></svg> Dia de folga — hoje só a agenda Pessoal aceita novos itens.';
+
+«« en
+      empty.className = "empty"; empty.innerHTML = '<svg class="ico ico-lg" aria-hidden="true"><use href="#i-empty-cal"/></svg>' + "Nothing on this day";
+«« pt
+      empty.className = "empty"; empty.innerHTML = '<svg class="ico ico-lg" aria-hidden="true"><use href="#i-empty-cal"/></svg>' + "Nada neste dia";
+
+«« en
+        badges += '<span class="badge-chip discard"><svg class="ico" aria-hidden="true"><use href="#i-trash"/></svg> Discard</span>';
+«« pt
+        badges += '<span class="badge-chip discard"><svg class="ico" aria-hidden="true"><use href="#i-trash"/></svg> Descartar</span>';
+
+«« en
+          ? '<span class="badge-chip peak"><svg class="ico filled" aria-hidden="true"><use href="#i-bolt"/></svg> in peak</span>'
+          : '<span class="badge-chip offpeak">off peak</span>';
+«« pt
+          ? '<span class="badge-chip peak"><svg class="ico filled" aria-hidden="true"><use href="#i-bolt"/></svg> no pico</span>'
+          : '<span class="badge-chip offpeak">fora do pico</span>';
+
+«« en
+        '<div class="check ev-check" title="Complete"></div>' +
+«« pt
+        '<div class="check ev-check" title="Concluir"></div>' +
+
+«« en
+        '</div><button class="del" title="Delete">✕</button>';
+«« pt
+        '</div><button class="del" title="Excluir">✕</button>';
+
+«« en
+      const lbl = document.createElement("div"); lbl.className = "day-tasks-label"; lbl.textContent = "Due this day";
+«« pt
+      const lbl = document.createElement("div"); lbl.className = "day-tasks-label"; lbl.textContent = "Entregas neste dia";
+
+«« en
+        div.innerHTML = '<div class="check" title="Complete"></div><div class="dt-title"></div><button class="del" title="Delete">✕</button>';
+«« pt
+        div.innerHTML = '<div class="check" title="Concluir entrega"></div><div class="dt-title"></div><button class="del" title="Excluir">✕</button>';
+
+«« en
+        const label = t.due === todayISO ? "today" : shortDate(t.due);
+«« pt
+        const label = t.due === todayISO ? "hoje" : shortDate(t.due);
+
+«« en
+      const discardHtml = discard ? '<span class="badge-chip discard"><svg class="ico" aria-hidden="true"><use href="#i-trash"/></svg> Discard</span>' : '';
+      div.innerHTML = '<div class="check"></div><div class="ttl"></div>' + discardHtml + dueHtml + '<button class="del" title="Delete">✕</button>';
+«« pt
+      const discardHtml = discard ? '<span class="badge-chip discard"><svg class="ico" aria-hidden="true"><use href="#i-trash"/></svg> Descartar</span>' : '';
+      div.innerHTML = '<div class="check"></div><div class="ttl"></div>' + discardHtml + dueHtml + '<button class="del" title="Excluir">✕</button>';
+
+«« en
+      const lbl = document.createElement("div"); lbl.className = "task-section-label"; lbl.textContent = "Open (" + pending.length + ")";
+«« pt
+      const lbl = document.createElement("div"); lbl.className = "task-section-label"; lbl.textContent = "Pendentes (" + pending.length + ")";
+
+«« en
+      const lbl = document.createElement("div"); lbl.className = "task-section-label"; lbl.textContent = "Done (" + done.length + ")";
+«« pt
+      const lbl = document.createElement("div"); lbl.className = "task-section-label"; lbl.textContent = "Concluídas (" + done.length + ")";
+
+«« en
+      if (isImportant(item) && item.time) meta += inPeak(item.time) ? ' · <span class="peak-tag"><svg class="ico filled" aria-hidden="true"><use href="#i-bolt"/></svg> in peak</span>' : ' · off peak';
+«« pt
+      if (isImportant(item) && item.time) meta += inPeak(item.time) ? ' · <span class="peak-tag"><svg class="ico filled" aria-hidden="true"><use href="#i-bolt"/></svg> pico</span>' : ' · fora do pico';
+
+«« en
+      meta = "due · " + shortDate(item.due);
+«« pt
+      meta = "entrega · " + shortDate(item.due);
+
+«« en
+      meta = "→ due " + shortDate(item.due);
+«« pt
+      meta = "→ entrega " + shortDate(item.due);
+
+«« en
+        meta += ' · <span class="prog">day ' + n + " of " + total + "</span>";
+«« pt
+        meta += ' · <span class="prog">dia ' + n + " de " + total + "</span>";
+
+«« en
+      meta = "no due date";
+«« pt
+      meta = "sem prazo";
+
+«« en
+      if (isImportant(item)) pref += inPeak(item.time) ? ' · <span class="peak-tag"><svg class="ico filled" aria-hidden="true"><use href="#i-bolt"/></svg> in peak</span>' : ' · off peak';
+«« pt
+      if (isImportant(item)) pref += inPeak(item.time) ? ' · <span class="peak-tag"><svg class="ico filled" aria-hidden="true"><use href="#i-bolt"/></svg> pico</span>' : ' · fora do pico';
+
+«« en
+    if (kind === "task" && item.done) meta = "done";
+«« pt
+    if (kind === "task" && item.done) meta = "concluída";
+
+«« en
+    const marks = (markImp(item) ? '<span class="mk mk-imp" title="Important"><svg class="ico filled" aria-hidden="true"><use href="#i-star"/></svg></span>' : "") + (markUrg(item) ? '<span class="mk mk-urg" title="Urgent"><svg class="ico filled" aria-hidden="true"><use href="#i-bolt"/></svg></span>' : "") + (markAI(item) ? '<span class="mk mk-ai" title="Delegate to team/AI"><svg class="ico filled" aria-hidden="true"><use href="#i-sparkles"/></svg></span>' : "");
+«« pt
+    const marks = (markImp(item) ? '<span class="mk mk-imp" title="Importante"><svg class="ico filled" aria-hidden="true"><use href="#i-star"/></svg></span>' : "") + (markUrg(item) ? '<span class="mk mk-urg" title="Urgente"><svg class="ico filled" aria-hidden="true"><use href="#i-bolt"/></svg></span>' : "") + (markAI(item) ? '<span class="mk mk-ai" title="Delegar para Equipe/IA"><svg class="ico filled" aria-hidden="true"><use href="#i-sparkles"/></svg></span>' : "");
+
+«« en
+    clsBtn.className = "ac-classify"; clsBtn.title = "Sort in matrix"; clsBtn.textContent = "⇢";
+«« pt
+    clsBtn.className = "ac-classify"; clsBtn.title = "Classificar na matriz"; clsBtn.textContent = "⇢";
+
+«« en
+    const urgTxt = dueUrg ? "urgent (due in 2 days or less)" : "urgent";
+    if (quad === "q1") return "Do now is for urgent or important items. " + nm + " isn't marked as either — mark Urgent and/or Important first.";
+«« pt
+    const urgTxt = dueUrg ? "urgente (prazo em ≤2 dias)" : "urgente";
+    if (quad === "q1") return "Fazer Agora é pra o que é urgente ou importante. " + nm + " não está marcada como nenhum dos dois — marque Urgente e/ou Importante primeiro.";
+
+«« en
+      if (!markImp(item)) return "Plan is for important work. " + nm + " isn't marked Important.";
+      return "Plan is for important items that are NOT urgent. " + nm + " is " + urgTxt + " — it would miss its deadline here; it belongs in Do now.";
+«« pt
+      if (!markImp(item)) return "Planejar é pra trabalho importante. " + nm + " não está marcada como Importante.";
+      return "Planejar é pra o importante NÃO urgente. " + nm + " é " + urgTxt + " — aqui perderia o prazo; o lugar é Fazer agora.";
+
+«« en
+      if (markImp(item)) return "Delegate or negotiate is for items that are NOT important. " + nm + " is marked Important — focus on it instead of delegating.";
+      return "Delegate or negotiate is for urgent (but not important) items. " + nm + " isn't marked Urgent — turn on “Delegate to team/AI” when editing to send it anyway.";
+«« pt
+      if (markImp(item)) return "Delegar ou negociar é pra o que NÃO é importante. " + nm + " está marcada como Importante — foque nela, não delegue.";
+      return "Delegar ou negociar é pra o urgente (mas não importante). " + nm + " não está marcada como Urgente — ligue “Delegar para Equipe/IA” na edição pra mandar mesmo sem urgência.";
+
+«« en
+      if (markAI(item)) return "Reassess doesn't take delegated items. " + nm + " is set to “Delegate to team/AI” — to discard it, turn off delegation first.";
+      if (markImp(item)) return "Reassess is for things that don't matter. " + nm + " is marked Important — don't discard it.";
+      return "Reassess is for items that aren't urgent. " + nm + " is " + urgTxt + " — handle it before discarding.";
+«« pt
+      if (markAI(item)) return "Reavaliar não recebe o que está delegado. " + nm + " está em “Delegar para Equipe/IA” — se é pra descartar, desligue a delegação primeiro.";
+      if (markImp(item)) return "Reavaliar é pra o que não importa. " + nm + " está marcada como Importante — não descarte.";
+      return "Reavaliar é pra o que não é urgente. " + nm + " é " + urgTxt + " — trate antes de descartar.";
+
+«« en
+      b.innerHTML = '<span class="mo-dot"></span><span class="mo-txt"><b>' + q.name + '</b><small>' + q.sub + '</small></span>' + (cur === qid ? '<span class="mo-now">current</span>' : '');
+«« pt
+      b.innerHTML = '<span class="mo-dot"></span><span class="mo-txt"><b>' + q.name + '</b><small>' + q.sub + '</small></span>' + (cur === qid ? '<span class="mo-now">atual</span>' : '');
+
+«« en
+    inb.innerHTML = '<span class="mo-dot"></span><span class="mo-txt"><b>To sort</b><small>Remove from quadrant</small></span>' + (cur === null ? '<span class="mo-now">current</span>' : '');
+«« pt
+    inb.innerHTML = '<span class="mo-dot"></span><span class="mo-txt"><b>A classificar</b><small>Tirar do quadrante</small></span>' + (cur === null ? '<span class="mo-now">atual</span>' : '');
+
+«« en
+    $("#matrixDateTitle").textContent = "Matrix — " + prettyDay(selected);
+«« pt
+    $("#matrixDateTitle").textContent = "Matriz — " + prettyDay(selected);
+
+«« en
+    if (!inboxList.length) inboxCards.innerHTML = '<span class="empty-inline">Nothing to sort on this day.</span>';
+«« pt
+    if (!inboxList.length) inboxCards.innerHTML = '<span class="empty-inline">Nada pra classificar neste dia.</span>';
+
+«« en
+      if (!items.length) cards.innerHTML = '<div class="quad-empty">Drop items here</div>';
+«« pt
+      if (!items.length) cards.innerHTML = '<div class="quad-empty">Solte atividades aqui</div>';
+
+«« en
+        menu.className = "ctx-menu-btn"; menu.textContent = "⋯"; menu.title = "Manage planner";
+«« pt
+        menu.className = "ctx-menu-btn"; menu.textContent = "⋯"; menu.title = "Gerenciar agenda";
+
+«« en
+    add.textContent = "+"; add.title = isPro() ? "New planner" : "New planner (Pro feature)";
+«« pt
+    add.textContent = "+"; add.title = isPro() ? "Nova agenda" : "Nova agenda (recurso Pro)";
+
+«« en
+    if (!avail.length) { grid.innerHTML = '<span class="empty-inline">All planners have been added.</span>'; return; }
+«« pt
+    if (!avail.length) { grid.innerHTML = '<span class="empty-inline">Todas as agendas já foram adicionadas.</span>'; return; }
+
+«« en
+      $("#ctxModalTitle").textContent = "New planner";
+      $("#ctxModalSub").textContent = "Pick a planner to add.";
+«« pt
+      $("#ctxModalTitle").textContent = "Nova agenda";
+      $("#ctxModalSub").textContent = "Escolha uma agenda pra adicionar.";
+
+«« en
+    if (!confirm('Delete the "' + ctxLabel(it.name) + '" planner and ALL of its items? This can\'t be undone.')) return;
+«« pt
+    if (!confirm('Excluir a agenda "' + it.name + '" e TODAS as suas atividades? Não dá pra desfazer.')) return;
+
+«« en
+    context: { title: "Multiple planners", text: "Keep Personal, each business, and each project in separate planners and matrices. The free plan includes 1 planner." },
+    history: { title: "Unlimited history", text: "The free plan gives you the last 30 days. With Pro, your full history stays available, with no time limit." },
+    report: { title: "Chronobiology report", text: "See each week how much of your important work landed in your energy peak, with actionable insights and a breakdown by time of day. Available with Pro." },
+    theme: { title: "Themes", text: "Switch the app's color palette between several looks. The free plan stays on the default theme." },
+    export: { title: "Export planner", text: "Take your events to Google, Apple, or Outlook (.ics) or make a PDF of your planner. Available with Pro." },
+    ai: { title: "Resolve with AI", text: "Hand tasks to AI: it writes the finished text or lays out step by step so you can get it done right away. Available with Pro." }
+«« pt
+    context: { title: "Múltiplos contextos", text: "Separe Pessoal, cada negócio e cada projeto em agendas e matrizes independentes. No plano grátis você tem 1 contexto." },
+    history: { title: "Histórico ilimitado", text: "No plano grátis você acessa os últimos 30 dias. Com o Pro, todo o seu histórico fica disponível — sem limite de tempo." },
+    report: { title: "Relatório cronobiológico", text: "Veja toda semana quanto do seu trabalho importante caiu no seu pico, com insight acionável e distribuição por horário. Disponível no Pro." },
+    theme: { title: "Temas", text: "Troque a paleta do app entre várias vibes. No plano grátis você fica no tema Roxo padrão." },
+    export: { title: "Exportar agenda", text: "Leve seus compromissos pro Google, Apple ou Outlook (.ics) ou gere um PDF da sua agenda. Disponível no Pro." },
+    ai: { title: "Resolver com IA", text: "Delegue tarefas para a IA: ela redige o texto pronto ou monta o passo-a-passo pra você resolver na hora. Disponível no Pro." }
+
+«« en
+    $("#pwAuthBtn").textContent = mode === "signin" ? "Sign in" : "Create account";
+    $("#pwToggleMode").textContent = mode === "signin" ? "No account? Create account" : "Already have an account? Sign in";
+«« pt
+    $("#pwAuthBtn").textContent = mode === "signin" ? "Entrar" : "Criar conta";
+    $("#pwToggleMode").textContent = mode === "signin" ? "Não tem conta? Criar conta" : "Já tem conta? Entrar";
+
+«« en
+    $("#pwLoginSub").textContent = (mode === "signin" ? "Sign in" : "Create your account")
+      + " to unlock Pro: multiple planners, unlimited history, the energy peak report, themes, and export.";
+«« pt
+    $("#pwLoginSub").textContent = (mode === "signin" ? "Entre na sua conta" : "Crie sua conta")
+      + " para desbloquear o Pro: múltiplos contextos, histórico ilimitado, relatório do pico, temas e export.";
+
+«« en
+      $("#pwMsg").textContent = "Your password needs at least 8 characters.";
+«« pt
+      $("#pwMsg").textContent = "A senha precisa de pelo menos 8 caracteres.";
+
+«« en
+    btn.disabled = true; btn.textContent = pwMode === "signin" ? "Signing in..." : "Creating...";
+«« pt
+    btn.disabled = true; btn.textContent = pwMode === "signin" ? "Entrando..." : "Criando...";
+
+«« en
+        if (isPro()) { $("#pwMsg").textContent = "Pro is active. Enjoy!"; $("#pwMsg").className = "pw-msg ok"; setTimeout(closePaywall, 900); }
+        else { $("#pwMsg").textContent = "Account ready. Pro isn't unlocked on it yet."; $("#pwMsg").className = "pw-msg ok"; }
+«« pt
+        if (isPro()) { $("#pwMsg").textContent = "Pro ativo. Aproveite!"; $("#pwMsg").className = "pw-msg ok"; setTimeout(closePaywall, 900); }
+        else { $("#pwMsg").textContent = "Conta pronta. O Pro ainda não está liberado nela."; $("#pwMsg").className = "pw-msg ok"; }
+
+«« en
+      $("#pwMsg").textContent = "Connection failed. Please try again."; $("#pwMsg").className = "pw-msg err";
+«« pt
+      $("#pwMsg").textContent = "Falha de conexão. Tente de novo."; $("#pwMsg").className = "pw-msg err";
+
+«« en
+    } catch (e) { toast("Couldn't copy — select the text manually."); }
+«« pt
+    } catch (e) { toast("Não deu pra copiar — selecione o texto manualmente."); }
+
+«« en
+    if (!authUser) throw new Error("Sign in to use AI.");
+«« pt
+    if (!authUser) throw new Error("Faça login para usar a IA.");
+
+«« en
+    if (!res.ok) throw new Error((data && data.error) ? data.error : ("Error " + res.status));
+«« pt
+    if (!res.ok) throw new Error((data && data.error) ? data.error : ("Erro " + res.status));
+
+«« en
+    return text || "(AI returned no text)";
+«« pt
+    return text || "(a IA não retornou texto)";
+
+«« en
+    return text || "(AI returned no tip)";
+«« pt
+    return text || "(a IA não retornou dica)";
+
+«« en
+    const scope = reportRange === 1 ? ("day " + prettyDateFull(selected)) : ("last " + reportRange + " days (through today)");
+«« pt
+    const scope = reportRange === 1 ? ("dia " + prettyDateFull(selected)) : ("últimos " + reportRange + " dias (até hoje)");
+
+«« en
+    btn.disabled = true; btn.textContent = 'Generating...';
+«« pt
+    btn.disabled = true; btn.textContent = 'Gerando...';
+
+«« en
+    const body = $("#aiResultBody"); body.className = "ai-result loading"; body.textContent = "Generating a response with AI...";
+«« pt
+    const body = $("#aiResultBody"); body.className = "ai-result loading"; body.textContent = "Gerando resposta com a IA...";
+
+«« en
+      body.textContent = "Couldn't generate it: " + (e && e.message ? e.message : "unknown error");
+«« pt
+      body.textContent = "Não deu pra gerar: " + (e && e.message ? e.message : "erro desconhecido");
+
+«« en
+      btn.disabled = false; btn.textContent = 'Resolve with AI now';
+«« pt
+      btn.disabled = false; btn.textContent = 'Resolver com IA agora';
+
+«« en
+  function slug(s) { return (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "planner"; }
+«« pt
+  function slug(s) { return (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "contexto"; }
+
+«« en
+          (peak ? ' <span class="pk">peak</span>' : "") + (e.note ? '<div class="n">' + escapeHTML(e.note) + "</div>" : "") + "</li>";
+«« pt
+          (peak ? ' <span class="pk">pico</span>' : "") + (e.note ? '<div class="n">' + escapeHTML(e.note) + "</div>" : "") + "</li>";
+
+«« en
+    if (!dates.length) body = '<p class="empty">No events in this planner.</p>';
+«« pt
+    if (!dates.length) body = '<p class="empty">Sem compromissos neste contexto.</p>';
+
+«« en
+      tk = "<h2>Open tasks</h2><ul>";
+«« pt
+      tk = "<h2>Tarefas pendentes</h2><ul>";
+
+«« en
+    if (!w) { alert("Allow pop-ups to create the PDF."); return; }
+«« pt
+    if (!w) { alert("Permita pop-ups para gerar o PDF."); return; }
+
+«« en
+        out.push({ type: "time", text: "“" + escapeHTML(x.title) + "” isn't important and sits in your peak at " + x.time + ". Move it out — " + PEAK_LABEL + " is for what moves the needle." });
+«« pt
+        out.push({ type: "time", text: "“" + escapeHTML(x.title) + "” não é importante e está no pico às " + x.time + ". Tire do pico — " + PEAK_LABEL + " é pro que muda o jogo." });
+
+«« en
+          out.push({ type: "time", text: "“" + escapeHTML(x.title) + "” is important and urgent but sits off peak at " + x.time + ". Bring it into " + PEAK_LABEL + " (3 max in peak)." });
+«« pt
+          out.push({ type: "time", text: "“" + escapeHTML(x.title) + "” é importante e urgente e está fora do pico às " + x.time + ". Traga pro intervalo " + PEAK_LABEL + " (máx. 3 no pico)." });
+
+«« en
+    d.noTimeItems.slice(0, 3).forEach(x => out.push({ type: "time", text: "Set a time for “" + escapeHTML(x.title) + "” — without one, there's no way to tell if it lands in your peak." }));
+«« pt
+    d.noTimeItems.slice(0, 3).forEach(x => out.push({ type: "time", text: "Defina um horário pra “" + escapeHTML(x.title) + "” — sem hora não dá pra saber se cai no pico." }));
+
+«« en
+      const dl = dd === 0 ? "due today" : "due in " + dd + (dd === 1 ? " day" : " days");
+«« pt
+      const dl = dd === 0 ? "vence hoje" : "vence em " + dd + (dd === 1 ? " dia" : " dias");
+
+«« en
+      if (isImportant(t) && t.quad === "q2" && dd <= 2) out.push({ type: "urg", text: nm + " is " + dl + " and sits in Plan. With the deadline this close, move it to Do now." });
+      else if (!t.quad && dd <= 7) out.push({ type: "urg", text: nm + " is " + dl + " and still isn't sorted in the Matrix." });
+      else if (t.quad === "q4" && dd <= 3) out.push({ type: "urg", text: nm + " is in Reassess, but " + dl + ". Check whether it still makes sense to discard it." });
+«« pt
+      if (isImportant(t) && t.quad === "q2" && dd <= 2) out.push({ type: "urg", text: nm + " " + dl + " e está em Planejar. Com o prazo colado, suba pra Fazer agora." });
+      else if (!t.quad && dd <= 7) out.push({ type: "urg", text: nm + " " + dl + " e ainda está sem classificar na Matriz." });
+      else if (t.quad === "q4" && dd <= 3) out.push({ type: "urg", text: nm + " está em Reavaliar, mas " + dl + ". Revise se ainda faz sentido descartar." });
+
+«« en
+      ? "Day: " + prettyDay(selected) + " · " + prettyDateFull(selected)
+      : (reportRange === 7 ? "Period: last 7 days (through today)" : "Period: last 30 days (through today)");
+«« pt
+      ? "Dia: " + prettyDay(selected) + " · " + prettyDateFull(selected)
+      : (reportRange === 7 ? "Período: últimos 7 dias (até hoje)" : "Período: últimos 30 dias (até hoje)");
+
+«« en
+    const scopeLabel = reportRange === 1 ? "on this day" : "in this period";
+«« pt
+    const scopeLabel = reportRange === 1 ? "neste dia" : "no período";
+
+«« en
+      html = '<div class="panel"><div class="empty"><svg class="ico ico-lg" aria-hidden="true"><use href="#i-target"/></svg>' + 'No important items ' + scopeLabel + '.<br>' +
+        'Sort events and tasks into <b>Do now</b> or <b>Plan</b> in the Matrix to track how much of the work that moves the needle lands in your peak.</div></div>';
+«« pt
+      html = '<div class="panel"><div class="empty"><svg class="ico ico-lg" aria-hidden="true"><use href="#i-target"/></svg>' + 'Sem atividades importantes ' + scopeLabel + '.<br>' +
+        'Classifique compromissos e tarefas como <b>Fazer agora</b> ou <b>Planejar</b> na Matriz pra acompanhar quanto do seu trabalho que muda o jogo cai no pico.</div></div>';
+
+«« en
+      if (d.pct === null) { insight = "Your important items don't have times yet. Add times to see how many land in your peak."; cls = "neutral"; }
+      else if (d.pct >= 70) { insight = "You're protecting your peak. Keep it up."; cls = "good"; }
+      else if (d.pct >= 40) { insight = "A good share of your important work is off peak. Try moving it into " + PEAK_LABEL + "."; cls = "warn"; }
+      else { insight = "Most of what moves the needle is off peak. Reshuffle to build momentum."; cls = "bad"; }
+«« pt
+      if (d.pct === null) { insight = "Suas atividades importantes estão sem horário. Defina horários pra ver quanto cai no pico."; cls = "neutral"; }
+      else if (d.pct >= 70) { insight = "Você está protegendo seu pico. Mantenha o ritmo."; cls = "good"; }
+      else if (d.pct >= 40) { insight = "Boa parte do trabalho importante está fora do pico. Tente remarcar pro intervalo " + PEAK_LABEL + "."; cls = "warn"; }
+      else { insight = "A maior parte do que muda o jogo está fora do pico. Reorganize pra ganhar tração."; cls = "bad"; }
+
+«« en
+        return '<div class="hb-col"><div class="hb' + (peak ? " peak" : "") + '" style="height:' + hpx + '%" title="' + horaRot(h) + ': ' + c + '"></div></div>';
+«« pt
+        return '<div class="hb-col"><div class="hb' + (peak ? " peak" : "") + '" style="height:' + hpx + '%" title="' + (h % 24) + 'h: ' + c + '"></div></div>';
+
+«« en
+            '<div class="ring" style="--p:' + (d.pct || 0) + '"><div class="ring-hole"><b>' + pctLabel + '</b><span>in peak</span></div></div>' +
+«« pt
+            '<div class="ring" style="--p:' + (d.pct || 0) + '"><div class="ring-hole"><b>' + pctLabel + '</b><span>no pico</span></div></div>' +
+
+«« en
+              '<div class="rs-line"><b>' + d.timed + '</b> important item(s) with a time in this period</div>' +
+              '<div class="rs-line"><b>' + d.inPeakC + '</b> in peak · <b>' + d.offPeakC + '</b> off peak' + (d.noTime ? ' · <b>' + d.noTime + '</b> without a time' : '') + '</div>' +
+«« pt
+              '<div class="rs-line"><b>' + d.timed + '</b> atividade(s) importante(s) com horário no período</div>' +
+              '<div class="rs-line"><b>' + d.inPeakC + '</b> no pico · <b>' + d.offPeakC + '</b> fora' + (d.noTime ? ' · <b>' + d.noTime + '</b> sem horário' : '') + '</div>' +
+
+«« en
+            '<div class="hist-label">Important items by time of day</div>' +
+«« pt
+            '<div class="hist-label">Distribuição dos importantes por horário</div>' +
+
+«« en
+            '<div class="sm"><b>' + d.importantCount + '</b>important</div>' +
+            '<div class="sm peak"><b>' + d.inPeakC + '</b>in peak</div>' +
+            '<div class="sm"><b>' + d.offPeakC + '</b>off peak</div>' +
+            '<div class="sm"><b>' + d.noTime + '</b>no time</div>' +
+«« pt
+            '<div class="sm"><b>' + d.importantCount + '</b>importantes</div>' +
+            '<div class="sm peak"><b>' + d.inPeakC + '</b>no pico</div>' +
+            '<div class="sm"><b>' + d.offPeakC + '</b>fora do pico</div>' +
+            '<div class="sm"><b>' + d.noTime + '</b>sem horário</div>' +
+
+«« en
+      '<div class="suggest-head"><svg class="ico" aria-hidden="true"><use href="#i-bulb"/></svg> Suggestions</div>' +
+«« pt
+      '<div class="suggest-head"><svg class="ico" aria-hidden="true"><use href="#i-bulb"/></svg> Sugestões de melhoria</div>' +
+
+«« en
+        : '<div class="suggest-ok">Nothing to adjust here — times and deadlines line up.</div>') +
+«« pt
+        : '<div class="suggest-ok">Nada a ajustar por aqui — horários e prazos estão coerentes.</div>') +
+
+«« en
+        '<div class="suggest-head"><svg class="ico filled" aria-hidden="true"><use href="#i-sparkles"/></svg> AI tip</div>' +
+«« pt
+        '<div class="suggest-head"><svg class="ico filled" aria-hidden="true"><use href="#i-sparkles"/></svg> Dica da IA</div>' +
+
+«« en
+        '<button type="button" class="btn-ghost ai-tip-btn" id="aiTipBtn">Get a tip</button>' +
+«« pt
+        '<button type="button" class="btn-ghost ai-tip-btn" id="aiTipBtn">Gerar dica</button>' +
+
+«« en
+      if (aiTip.loading) { bodyEl.className = "ai-tip-body loading"; bodyEl.textContent = "Getting a tip from AI..."; btn.disabled = true; btn.textContent = "Getting tip..."; return; }
+      btn.disabled = false; btn.textContent = aiTip.text ? "Get a new tip" : "Get a tip";
+      if (aiTip.err) { bodyEl.className = "ai-tip-body err"; bodyEl.textContent = "Couldn't generate it: " + aiTip.err; return; }
+      bodyEl.className = "ai-tip-body"; bodyEl.textContent = aiTip.text || "Tap Get a tip for a productivity read on this period.";
+«« pt
+      if (aiTip.loading) { bodyEl.className = "ai-tip-body loading"; bodyEl.textContent = "Gerando dica com a IA..."; btn.disabled = true; btn.textContent = "Gerando..."; return; }
+      btn.disabled = false; btn.textContent = aiTip.text ? "Gerar nova dica" : "Gerar dica";
+      if (aiTip.err) { bodyEl.className = "ai-tip-body err"; bodyEl.textContent = "Não deu pra gerar: " + aiTip.err; return; }
+      bodyEl.className = "ai-tip-body"; bodyEl.textContent = aiTip.text || "Toque em Gerar dica pra uma leitura de produtividade do período.";
+
+«« en
+        aiTip = { sig, text: "", loading: false, err: (e && e.message ? e.message : "unknown error") };
+«« pt
+        aiTip = { sig, text: "", loading: false, err: (e && e.message ? e.message : "erro desconhecido") };
+
+«« en
+    $("#modalTitle").textContent = kind === "event" ? "Edit event" : "Edit task";
+«« pt
+    $("#modalTitle").textContent = kind === "event" ? "Editar compromisso" : "Editar tarefa";
+
+«« en
+    $("#modalTitle").textContent = type === "event" ? "New event" : "New task";
+«« pt
+    $("#modalTitle").textContent = type === "event" ? "Novo compromisso" : "Nova tarefa";
+
+«« en
+      if (!time) { $("#formMsg").textContent = "Set a time — every event needs one now."; $("#evTime").focus(); return; }
+«« pt
+      if (!time) { $("#formMsg").textContent = "Defina um horário — agora é obrigatório em todo compromisso."; $("#evTime").focus(); return; }
+
+«« en
+        $("#formMsg").textContent = "Day off: on that day you can only schedule in the Personal planner.";
+«« pt
+        $("#formMsg").textContent = "Dia de folga (day off): nesse dia só dá pra agendar na agenda Pessoal.";
+
+«« en
+        $("#formMsg").textContent = "On the Personal planner, your " + PEAK_LABEL + " peak is reserved for work that moves the needle. Pick another time — or mark it SOS if it's an emergency.";
+«« pt
+        $("#formMsg").textContent = "Na agenda Pessoal, o pico " + PEAK_LABEL + " é reservado pro trabalho que muda o jogo. Escolha outro horário — ou marque como SOS se for emergência.";
+
+«« en
+      if (!time) { $("#formMsg").textContent = "Set a time — every task needs one now."; $("#tkTime").focus(); return; }
+«« pt
+      if (!time) { $("#formMsg").textContent = "Defina um horário — agora é obrigatório em toda tarefa."; $("#tkTime").focus(); return; }
+
+«« en
+    const ok = () => toast("Result copied.");
+«« pt
+    const ok = () => toast("Resultado copiado.");
+
+«« en
+    toast("Task completed.");
+«« pt
+    toast("Tarefa concluída.");
+
+«« en
+    installPrompt = null; installBtn.hidden = true; toast("SmartDayZ installed. Open it from your home screen icon.");
+«« pt
+    installPrompt = null; installBtn.hidden = true; toast("SmartDayZ instalado. Abra pelo ícone na tela inicial.");
+
+«« en
+    if (isIOS) toast("In Safari, tap Share, then \"Add to Home Screen\".");
+«« pt
+    if (isIOS) toast("No Safari, toque em Compartilhar e depois em \"Adicionar à Tela de Início\".");
+
+
+«« # Parte 2: textos escritos depois da troca para o inglês, links da versão BR e o código que muda com a língua.
+«« # Cabeçalho: endereço, manifesto da versão BR
+
+«« en
+<link rel="canonical" href="https://smartdayz.com/">
+«« pt
+<link rel="canonical" href="https://smartdayz.com/br">
+
+«« en
+<meta property="og:url" content="https://smartdayz.com/">
+«« pt
+<meta property="og:url" content="https://smartdayz.com/br">
+
+«« en
+<link rel="manifest" href="/manifest.webmanifest">
+«« pt
+<link rel="manifest" href="/manifest-br.webmanifest">
+
+«« # Topo, Matriz e formulário
+
+«« en
+<span>events today</span>
+«« pt
+<span>compromissos hoje</span>
+
+«« en
+<span>open tasks</span>
+«« pt
+<span>tarefas abertas</span>
+
+«« en
+<span>to sort</span>
+«« pt
+<span>a classificar</span>
+
+«« en
+id="addBtn" style="align-self:stretch">+ New</button>
+«« pt
+id="addBtn" style="align-self:stretch">+ Novo</button>
+
+«« en
+Items labeled <b>Important</b> or <b>Urgent</b> land in their quadrant on their own. Anything unlabeled waits in <b>To sort</b>: drag it, or tap ⇢, to place it.
+«« pt
+O que você marca como <b>Importante</b> ou <b>Urgente</b> cai sozinho no quadrante certo. O que fica sem marcação espera em <b>A classificar</b>: arraste ou toque em ⇢ para encaixar.
+
+«« en
+Important work pulls toward your <span style="color:var(--gold)">energy peak <span class="peak-rot">3 PM–10 PM</span></span>, especially in <b>Plan</b>, where the work that moves the needle lives.
+«« pt
+O trabalho importante vai para o seu <span style="color:var(--gold)">pico de energia <span class="peak-rot">15h–22h</span></span>, principalmente em <b>Planejar</b>, onde fica o que muda o jogo.
+
+«« en
+<label for="evTitle">Title</label>
+«« pt
+<label for="evTitle">Título</label>
+
+«« en
+placeholder="Meeting, call, deep work..."
+«« pt
+placeholder="Reunião, call, deep work..."
+
+«« en
+<label for="evDate">Date</label>
+«« pt
+<label for="evDate">Data</label>
+
+«« en
+<label for="evTime">Time</label>
+«« pt
+<label for="evTime">Hora</label>
+
+«« en
+<label for="tkTime">Time</label>
+«« pt
+<label for="tkTime">Hora</label>
+
+«« en
+Inside your energy peak (<span class="peak-rot">3 PM–10 PM</span>)
+«« pt
+Dentro do seu pico de energia (<span class="peak-rot">15h–22h</span>)
+
+«« en
+<label for="evRep">Repeat</label>
+«« pt
+<label for="evRep">Repetir</label>
+
+«« en
+<label for="tkRep">Repeat</label>
+«« pt
+<label for="tkRep">Repetir</label>
+
+«« en
+<option value="">Doesn't repeat</option>
+«« pt
+<option value="">Não se repete</option>
+
+«« en
+<option value="day">Every day</option>
+«« pt
+<option value="day">Todo dia</option>
+
+«« en
+<option value="weekdays">Every weekday (Mon–Fri)</option>
+«« pt
+<option value="weekdays">Dias úteis (seg a sex)</option>
+
+«« en
+<option value="week">Every week</option>
+«« pt
+<option value="week">Toda semana</option>
+
+«« en
+<option value="month">Every month</option>
+«« pt
+<option value="month">Todo mês</option>
+
+«« en
+<label for="evNote">Note (optional)</label>
+«« pt
+<label for="evNote">Nota (opcional)</label>
+
+«« en
+placeholder="Details, place, link..."
+«« pt
+placeholder="Detalhes, local, link..."
+
+«« en
+<label>Label (optional)</label>
+«« pt
+<label>Marcação (opcional)</label>
+
+«« en
+<summary>More options <span class="more-sub">Delegate to team/AI · SOS</span></summary>
+«« pt
+<summary>Mais opções <span class="more-sub">Delegar para Equipe/IA · SOS</span></summary>
+
+«« en
+class="ai-btn">Delegate to team/AI</button>
+«« pt
+class="ai-btn">Delegar para Equipe/IA</button>
+
+«« en
+<div class="ai-hint">Frees this item up for any quadrant in the Matrix (except Reassess) so it can go to someone else or to AI.</div>
+«« pt
+<div class="ai-hint">Libera este item para qualquer quadrante da Matriz (menos Reavaliar), para passar para a equipe ou para a IA resolver.</div>
+
+«« en
+style="display:none">Resolve with AI now</button>
+«« pt
+style="display:none">Resolver com IA agora</button>
+
+«« en
+class="sos-btn">SOS — emergency</button>
+«« pt
+class="sos-btn">SOS — emergência</button>
+
+«« en
+<div class="sos-hint">Only for an emergency that has to land in your peak (<span class="peak-rot">3 PM–10 PM</span>) on your Personal planner.</div>
+«« pt
+<div class="sos-hint">Só para emergência que precisa cair no pico (<span class="peak-rot">15h–22h</span>) da agenda Pessoal.</div>
+
+«« en
+<label for="tkTitle">What needs doing</label>
+«« pt
+<label for="tkTitle">O que precisa fazer</label>
+
+«« en
+placeholder="Buy..., reply to..., send..."
+«« pt
+placeholder="Comprar..., responder..., enviar..."
+
+«« en
+<label for="tkStart">Start</label>
+«« pt
+<label for="tkStart">Início</label>
+
+«« en
+<label for="tkDue">Due date (optional)</label>
+«« pt
+<label for="tkDue">Prazo (opcional)</label>
+
+«« en
+id="tkRepHint">Each one is due on its own day.</div>
+«« pt
+id="tkRepHint">Cada uma vence no próprio dia.</div>
+
+«« en
+<legend class="rep-escopo-rot">Save changes for</legend>
+«« pt
+<legend class="rep-escopo-rot">Salvar a mudança em</legend>
+
+«« en
+<span>Only this day</span>
+«« pt
+<span>Só este dia</span>
+
+«« en
+<span>This and following days</span>
+«« pt
+<span>Este dia e os seguintes</span>
+
+«« # Conta e Pro (a cobrança em reais vem com o provedor da versão BR)
+
+«« en
+<p class="theme-sub">You're signed in as <b id="pwUserEmail"></b>. Pro unlocks unlimited history, multiple planners, the energy peak report, all themes, export, and AI.</p>
+«« pt
+<p class="theme-sub">Você entrou como <b id="pwUserEmail"></b>. O Pro libera histórico ilimitado, várias agendas, o relatório do pico de energia, todos os temas, exportação e IA.</p>
+
+«« en
+id="pwSubscribe" style="width:100%;margin-top:0.5rem">Subscribe to Pro</button>
+«« pt
+id="pwSubscribe" style="width:100%;margin-top:0.5rem">Assinar o Pro</button>
+
+«« en
+<button class="ctx-delete-btn" id="pwSignOut">Sign out</button>
+«« pt
+<button class="ctx-delete-btn" id="pwSignOut">Sair da conta</button>
+
+«« en
+id="pwApagar" style="margin-top:0.35rem;margin-left:1rem">Delete my account</button>
+«« pt
+id="pwApagar" style="margin-top:0.35rem;margin-left:1rem">Apagar minha conta</button>
+
+«« en
+Payments are being set up. Pro will be available soon. Your free trial and the free plan work as usual.
+«« pt
+O pagamento do Pro está sendo configurado e logo fica disponível. O teste grátis e o plano grátis seguem normais.
+
+«« en
+Your last renewal payment didn't go through. Update your card to keep Pro.
+«« pt
+O pagamento da última renovação não passou. Atualize o cartão para continuar no Pro.
+
+«« en
+id="proTrocarCartao" style="width:100%;margin-top:0.5rem">Update card</button>
+«« pt
+id="proTrocarCartao" style="width:100%;margin-top:0.5rem">Atualizar o cartão</button>
+
+«« en
+const r = await fetch("/api/billing/status", { credentials: "same-origin" });
+«« pt
+const r = await fetch("/api/billing/status?lingua=pt", { credentials: "same-origin" });
+
+«« en
+d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+«« pt
+d.toLocaleDateString("pt-BR", { month: "long", day: "numeric", year: "numeric" });
+
+«« en
+? "Pro is paid through " + dataEUA(cobranca.ateQuando) + ". After that, your planner goes back to the free plan."
+«« pt
+? "O Pro está pago até " + dataEUA(cobranca.ateQuando) + ". Depois disso, a sua agenda volta para o plano grátis."
+
+«« en
+const r = await API.post("/api/billing/checkout", {});
+«« pt
+const r = await API.post("/api/billing/checkout", { lingua: "pt" });
+
+«« en
+"We couldn't open the payment page right now."
+«« pt
+"Não deu para abrir a página de pagamento agora."
+
+«« en
+confirm("Cancel Pro renewal? Pro stays on until the end of the period you already paid for.")
+«« pt
+confirm("Cancelar a renovação do Pro? O Pro continua até o fim do período que você já pagou.")
+
+«« en
+"We couldn't cancel right now."
+«« pt
+"Não deu para cancelar agora."
+
+«« en
+const r = await API.post("/api/conta/apagar", { confirmacao: digitado });
+«« pt
+const r = await API.post("/api/conta/apagar", { confirmacao: digitado, lingua: "pt" });
+
+«« en
+toast("Account deleted. The data on this device is still here.", "ok");
+«« pt
+toast("Conta apagada. Os dados deste aparelho continuam aqui.", "ok");
+
+«« en
+const msg = (r.data && r.data.error) || "Your planner is too big to sync to the cloud. Everything is still saved on this device.";
+«« pt
+const msg = "Sua agenda ficou grande demais para sincronizar com a nuvem. Tudo continua salvo neste aparelho.";
+
+«« en
+$("#pwActiveMsg").innerHTML = "Your free Pro trial is running on <b>" + escapeHTML(authUser.email) + "</b>. " +
+«« pt
+$("#pwActiveMsg").innerHTML = "O teste grátis do Pro está ativo na conta <b>" + escapeHTML(authUser.email) + "</b>. " +
+
+«« en
+(left <= 1 ? "It ends today." : left + " days left.");
+«« pt
+(left <= 1 ? "Termina hoje." : "Faltam " + left + " dias.");
+
+«« en
+$("#pwActiveMsg").innerHTML = "Pro is <b>active</b> on <b>" + escapeHTML(authUser.email) + "</b>. Thanks for supporting the app.";
+«« pt
+$("#pwActiveMsg").innerHTML = "Pro <b>ativo</b> na conta <b>" + escapeHTML(authUser.email) + "</b>. Obrigado por apoiar o app.";
+
+«« en
+$("#pwEsqueci").addEventListener("click", () => { location.href = "/forgot-password"; });
+«« pt
+$("#pwEsqueci").addEventListener("click", () => { location.href = "/br/esqueci-a-senha"; });
+
+«« # Repetição: janela de apagar, regras e avisos
+
+«« en
+<h3 id="repDelTitulo">Delete</h3>
+«« pt
+<h3 id="repDelTitulo">Apagar</h3>
+
+«« en
+<b>Only this day</b><small id="repDelDiaSub">The other days stay.</small>
+«« pt
+<b>Só este dia</b><small id="repDelDiaSub">Os outros dias continuam.</small>
+
+«« en
+<b>This and following days</b><small id="repDelSegSub">It stops repeating from this day on.</small>
+«« pt
+<b>Este dia e os seguintes</b><small id="repDelSegSub">Deixa de se repetir a partir deste dia.</small>
+
+«« en
+<button class="btn-ghost" id="repDelFechar">Cancel</button>
+«« pt
+<button class="btn-ghost" id="repDelFechar">Cancelar</button>
+
+«« en
+const DIAS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+«« pt
+const DIAS = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
+
+«« en
+  function ordinal(n) {
+    const resto = n % 100;
+    if (resto >= 11 && resto <= 13) return n + "th";
+    return n + (["th", "st", "nd", "rd"][n % 10] || "th");
+  }
+«« pt
+  function ordinal(n) {
+    return "dia " + n;
+  }
+
+«« en
+return "Doesn't repeat";
+«« pt
+return "Não se repete";
+
+«« en
+if (regra.freq === "day") return "Every day";
+«« pt
+if (regra.freq === "day") return "Todo dia";
+
+«« en
+if (regra.freq === "weekdays") return "Every weekday (Mon–Fri)";
+«« pt
+if (regra.freq === "weekdays") return "Dias úteis (seg a sex)";
+
+«« en
+if (regra.freq === "week") return "Every week on " + DIAS[regra.dow];
+«« pt
+if (regra.freq === "week") return "Toda semana, " + (regra.dow % 6 === 0 ? "no " : "na ") + DIAS[regra.dow];
+
+«« en
+if (regra.freq === "month") return "Every month on the " + ordinal(regra.dom);
+«« pt
+if (regra.freq === "month") return "Todo mês, no " + ordinal(regra.dom);
+
+«« en
+if (regra.freq === "weekdays") return "Weekdays";
+«« pt
+if (regra.freq === "weekdays") return "Dias úteis";
+
+«« en
+if (regra.freq === "week") return "Every " + DIAS[regra.dow];
+«« pt
+if (regra.freq === "week") return (regra.dow % 6 === 0 ? "Todo " : "Toda ") + DIAS[regra.dow];
+
+«« en
+if (regra.freq === "month") return "Monthly, " + ordinal(regra.dom);
+«« pt
+if (regra.freq === "month") return "Todo " + ordinal(regra.dom);
+
+«« en
+if (p === "Today" || p === "Tomorrow" || p === "Yesterday") return p.toLowerCase();
+«« pt
+if (p === "Hoje" || p === "Amanhã" || p === "Ontem") return p.toLowerCase();
+
+«« en
+return n > 1 && n < 7 ? p : p + ", " + MONTHS[d.getMonth()] + " " + d.getDate();
+«« pt
+return n > 1 && n < 7 ? minusculo(p) : minusculo(p) + ", " + d.getDate() + " de " + MONTHS[d.getMonth()];
+
+«« en
+let msg = "“" + s.modelo.title + "” repeats " + minusculo(R.rotulo(s.regra));
+«« pt
+let msg = "“" + s.modelo.title + "” se repete " + minusculo(R.rotulo(s.regra));
+
+«« en
+msg += ", starting " + quandoComeca(primeiro);
+«« pt
+msg += ", a partir de " + quandoComeca(primeiro);
+
+«« en
+? " and is in " + QUAD[q].name + " on your Matrix." : "."
+«« pt
+? " e está em " + QUAD[q].name + " na sua Matriz." : "."
+
+«« en
+const rot = "Repeats " + minusculo(R.rotulo(s.regra));
+«« pt
+const rot = "Se repete " + minusculo(R.rotulo(s.regra));
+
+«« en
+$("#repDelTitulo").textContent = "Delete “" + item.title + "”?";
+«« pt
+$("#repDelTitulo").textContent = "Apagar “" + item.title + "”?";
+
+«« en
+$("#repDelRegra").textContent = "It repeats " + minusculo(R.rotulo(s.regra)) + ".";
+«« pt
+$("#repDelRegra").textContent = "Este item se repete " + minusculo(R.rotulo(s.regra)) + ".";
+
+«« en
+$("#repDelDiaSub").textContent = "Only " + prettyDateFull(item.dia) + ". The other days stay.";
+«« pt
+$("#repDelDiaSub").textContent = "Só " + prettyDateFull(item.dia) + ". Os outros dias continuam.";
+
+«« en
+toast("Deleted for " + prettyDateFull(item.dia) + ". The other days stay.", "ok");
+«« pt
+toast("Apagado em " + prettyDateFull(item.dia) + ". Os outros dias continuam.", "ok");
+
+«« en
+toast("“" + item.title + "” no longer repeats from " + prettyDateFull(item.dia) + " on.", "ok");
+«« pt
+toast("“" + item.title + "” deixa de se repetir a partir de " + prettyDateFull(item.dia) + ".", "ok");
+
+«« en
+title="Repeats ' + minusculo(R.rotulo(
+«« pt
+title="Se repete ' + minusculo(R.rotulo(
+
+«« en
+$("#repEscopoNota").textContent = mudou ? "A change to how it repeats applies to this and the following days." : "";
+«« pt
+$("#repEscopoNota").textContent = mudou ? "Mudar a repetição vale para este dia e os seguintes." : "";
+
+«« # Agendas, datas e horas (o nome guardado já é o português)
+
+«« en
+const CTX_LABELS = { "Pessoal": "Personal", "Estudos": "Study", "Trabalho": "Work", "Meta Principal": "Main Goal" };
+«« pt
+const CTX_LABELS = {};
+
+«« en
+$("#ctxModalSub").textContent = "Manage this planner.";
+«« pt
+$("#ctxModalSub").textContent = "Gerenciar esta agenda.";
+
+«« en
+function prettyDateFull(s) { const d = parseISO(s); return MONTHS[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear(); }
+«« pt
+function prettyDateFull(s) { const d = parseISO(s); return d.getDate() + " de " + MONTHS[d.getMonth()] + " de " + d.getFullYear(); }
+
+«« en
+function shortDate(s) { const d = parseISO(s); return (d.getMonth() + 1) + "/" + d.getDate(); }
+«« pt
+function shortDate(s) { const d = parseISO(s); return d.getDate() + "/" + (d.getMonth() + 1); }
+
+«« en
+$("#todayStr").textContent = WEEKDAYS[now.getDay()] + ", " + MONTHS[now.getMonth()] + " " + now.getDate();
+«« pt
+$("#todayStr").textContent = WEEKDAYS[now.getDay()].replace(/^./, c => c.toUpperCase()) + ", " + now.getDate() + " de " + MONTHS[now.getMonth()];
+
+«« en
+// hora em 12h para exibir: 15 -> "3 PM", 24 -> "12 AM", 29 -> "5 AM"
+«« pt
+// hora para exibir: 15 -> "15h", 24 -> "24h", 29 -> "5h"
+
+«« en
+function horaRot(h) { const x = h % 24, h12 = x % 12 === 0 ? 12 : x % 12; return h12 + (x < 12 ? " AM" : " PM"); }
+«« pt
+function horaRot(h) { return (h === 24 ? 24 : h % 24) + "h"; }
+
+«« en
+? "Ends at " + horaRot(pf.dia.termina) + " the next day."
+«« pt
+? "Termina às " + horaRot(pf.dia.termina) + " do dia seguinte."
+
+«« en
+: "Can run past midnight: starts at noon and ends at 3 AM, for example.";
+«« pt
+: "Pode passar da meia-noite: começa ao meio-dia e termina às 3h, por exemplo.";
+
+«« en
+temDia ? "your day runs " + horaRot(pf.dia.comeca) + " to " + horaRot(pf.dia.termina) : "", f ? "you work best " + f.rende : ""
+«« pt
+temDia ? "o seu dia vai das " + horaRot(pf.dia.comeca) + " às " + horaRot(pf.dia.termina) : "", f ? "você rende mais " + f.rende : ""
+
+«« en
+<use href="#i-sun"/></svg> Day off' + (off ? " ✓" : "");
+«« pt
+<use href="#i-sun"/></svg> Dia de folga' + (off ? " ✓" : "");
+
+«« en
+(isDayOff(selected) ? " · day off" : "")
+«« pt
+(isDayOff(selected) ? " · dia de folga" : "")
+
+«« # Lista de tarefas, avisos e destino na Matriz
+
+«« en
+"<b>No tasks yet</b><span>Add what’s on your mind. Label it Important or Urgent and it goes straight to the right spot in your Matrix.</span>" +
+«« pt
+"<b>Nenhuma tarefa ainda</b><span>Anote o que está na sua cabeça. Marque como Importante ou Urgente e ela vai direto para o lugar certo da sua Matriz.</span>" +
+
+«« en
+id="emptyAddTask">+ Add your first task</button></div>
+«« pt
+id="emptyAddTask">+ Adicionar a primeira tarefa</button></div>
+
+«« en
+<p class="task-vazia">Nothing on your list today. Your repeating tasks show up on their days.</p>
+«« pt
+<p class="task-vazia">Nada na lista hoje. As tarefas que se repetem aparecem nos dias delas.</p>
+
+«« en
+toast("“" + it.title + "” moved to " + QUAD[q].name + " on your Matrix.", "ok");
+«« pt
+toast("“" + it.title + "” foi para " + QUAD[q].name + " na sua Matriz.", "ok");
+
+«« en
+toast("“" + it.title + "” went back to To sort: its new labels don't fit " + QUAD[antes].name + ".", "ok");
+«« pt
+toast("“" + it.title + "” voltou para A classificar: as marcações novas não combinam com " + QUAD[antes].name + ".", "ok");
+
+«« en
+toast("“" + it.title + "” is in " + QUAD[it.quad].name + " on your Matrix.", "ok");
+«« pt
+toast("“" + it.title + "” está em " + QUAD[it.quad].name + " na sua Matriz.", "ok");
+
+«« en
+alvo.innerHTML = "Stays in <b>" + QUAD[atual].name + "</b> on your Matrix.";
+«« pt
+alvo.innerHTML = "Fica em <b>" + QUAD[atual].name + "</b> na sua Matriz.";
+
+«« en
+alvo.innerHTML = q ? "Goes to <b>" + QUAD[q].name + "</b> on your Matrix." : "No label: it waits in <b>To sort</b>.";
+«« pt
+alvo.innerHTML = q ? "Vai para <b>" + QUAD[q].name + "</b> na sua Matriz." : "Sem marcação: espera em <b>A classificar</b>.";
+
+«« en
+title: "Due — " + title,
+«« pt
+title: "Entrega — " + title,
+
+«« # IA: a agenda pede a resposta em português
+
+«« en
+throw new Error("AI took too long to answer. Please try again.");
+«« pt
+throw new Error("A IA demorou demais para responder. Tente de novo.");
+
+«« en
+throw new Error("SmartDayZ didn't respond. Check your connection and try again.");
+«« pt
+throw new Error("O SmartDayZ não respondeu. Confira a sua conexão e tente de novo.");
+
+«« en
+body: JSON.stringify(payload),
+«« pt
+body: JSON.stringify(Object.assign({ lingua: "pt" }, payload)),
+
+«« en
+L.push("Planner: " + ctxLabel(activeCtx().name) + ".");
+«« pt
+L.push("Agenda: " + ctxLabel(activeCtx().name) + ".");
+
+«« en
+L.push("Period analyzed: " + scope + ".");
+«« pt
+L.push("Período analisado: " + scope + ".");
+
+«« en
+L.push("Important items: " + d.importantCount + "; with a time: " + d.timed + "; in peak " + PEAK_LABEL + ": " + d.inPeakC + "; off peak: " + d.offPeakC + "; without a time: " + d.noTime + ".");
+«« pt
+L.push("Itens importantes: " + d.importantCount + "; com horário: " + d.timed + "; no pico " + PEAK_LABEL + ": " + d.inPeakC + "; fora do pico: " + d.offPeakC + "; sem horário: " + d.noTime + ".");
+
+«« en
+L.push("Share of important work that falls in the peak: " + d.pct + "%.");
+«« pt
+L.push("Parte do trabalho importante que cai no pico: " + d.pct + "%.");
+
+«« en
+(inPeak(x.time) ? "(in peak, ~2h)" : "(off peak, ~1h)")
+«« pt
+(inPeak(x.time) ? "(no pico, ~2h)" : "(fora do pico, ~1h)")
+
+«« en
+(markImp(x) ? " [important]" : "") + (markUrg(x) ? " [urgent]" : "") + (x.serie ? " [repeats]" : "")
+«« pt
+(markImp(x) ? " [importante]" : "") + (markUrg(x) ? " [urgente]" : "") + (x.serie ? " [se repete]" : "")
+
+«« en
+L.push("Timed items:\n" + sample.join("\n"));
+«« pt
+L.push("Itens com horário:\n" + sample.join("\n"));
+
+«« en
+("Adjustments the app already flagged (do NOT repeat them, add to them): "
+«« pt
+("Ajustes que o app já apontou (NÃO repita, complemente): "
+
+«« en
+: "The app found no adjustments — the schedule looks consistent. Still, give one useful productivity / time-management tip.");
+«« pt
+: "O app não encontrou ajustes: a agenda parece coerente. Mesmo assim, dê uma dica útil de produtividade ou gestão do tempo.");
+
+«« en
+L.push("Reply in English.");
+«« pt
+L.push("Responda em português.");
+
+«« # Impressão e calendário
+
+«« en
+<div class="meta">Generated ' + new Date().toLocaleDateString("en-US") + ' · energy peak ' + PEAK_LABEL + ' highlighted</div>
+«« pt
+<div class="meta">Gerado em ' + new Date().toLocaleDateString("pt-BR") + ' · pico de energia ' + PEAK_LABEL + ' em destaque</div>
+
+«« en
+"PRODID:-//SmartDayZ//EN//"
+«« pt
+"PRODID:-//SmartDayZ//PT-BR//"
+
+«« en
+opt("nao-sei", "Not sure", "",
+«« pt
+opt("nao-sei", "Não sei", "",
+
+«« en
+/** Para o campo "Repeat" do formulário: "Every week on Thursday". */
+«« pt
+/** Para o campo "Repetir" do formulário: "Toda semana, na quinta". */
+
+«« en
+/** Para a etiqueta pequena do item: "Every Thursday". */
+«« pt
+/** Para a etiqueta pequena do item: "Toda quinta". */
+
+«« en
+<use href="#i-sun"/></svg> Day off</button>
+«« pt
+<use href="#i-sun"/></svg> Dia de folga</button>
+
+«« # em português só a primeira letra da data do topo é maiúscula ("Sexta-feira, 18 de dezembro")
+«« en
+  .brand .today-str { font-size: 0.82rem; color: var(--muted); text-transform: capitalize; }
+«« pt
+  .brand .today-str { font-size: 0.82rem; color: var(--muted); }

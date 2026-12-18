@@ -2,19 +2,43 @@
 
 import { usePathname } from "next/navigation";
 import { linkSuporte } from "@/factory/SuporteWhatsApp";
+import { linguaDoCaminho } from "@/lib/lingua";
 
 /**
- * Botão de suporte no WhatsApp em inglês. O da fábrica (src/factory, protegido) só fala
- * português; este usa o mesmo número e aparece nas mesmas telas em que a pessoa costuma travar.
+ * Botão de suporte no WhatsApp das duas versões: em inglês e, nas páginas de /br, em português.
+ * O da fábrica (src/factory, protegido) não sabe da versão BR; este usa o mesmo número e aparece
+ * nas mesmas telas em que a pessoa costuma travar.
  */
-const TELAS_CRITICAS = ["/pricing", "/paywall", "/login", "/forgot-password", "/reset-password"];
-
 const NOMES_DE_TELA: Record<string, string> = {
   "/pricing": "Pricing",
   "/paywall": "Plan notice",
   "/login": "Sign in",
   "/forgot-password": "Forgot password",
   "/reset-password": "New password",
+  "/br/precos": "Preços",
+  "/br/login": "Entrar",
+  "/br/esqueci-a-senha": "Esqueci a senha",
+  "/br/nova-senha": "Senha nova",
+};
+const TELAS_CRITICAS = Object.keys(NOMES_DE_TELA);
+
+const TEXTO = {
+  en: {
+    oi: (produto: string) => `Hi! I need help with ${produto}.`,
+    pagina: "Page",
+    duvida: "My question: ",
+    menu: "Contact support",
+    rotulo: "Talk to support on WhatsApp",
+    botao: "Support",
+  },
+  pt: {
+    oi: (produto: string) => `Oi! Preciso de ajuda com o ${produto}.`,
+    pagina: "Página",
+    duvida: "Minha dúvida: ",
+    menu: "Falar com o suporte",
+    rotulo: "Falar com o suporte no WhatsApp",
+    botao: "Suporte",
+  },
 };
 
 export function SuporteWhatsAppEn({
@@ -28,17 +52,18 @@ export function SuporteWhatsAppEn({
   className?: string;
 }) {
   const pathname = usePathname() ?? "/";
+  const x = TEXTO[linguaDoCaminho(pathname)];
   const mensagem = [
-    `Hi! I need help with ${produto}.`,
-    `Page: ${NOMES_DE_TELA[pathname] ?? pathname}`,
+    x.oi(produto),
+    `${x.pagina}: ${NOMES_DE_TELA[pathname] ?? pathname}`,
     "",
-    "My question: ",
+    x.duvida,
   ].join("\n");
 
   if (variante === "menu") {
     return (
       <a href={linkSuporte(mensagem)} target="_blank" rel="noopener noreferrer" className={className} data-suporte="menu">
-        Contact support
+        {x.menu}
       </a>
     );
   }
@@ -49,8 +74,8 @@ export function SuporteWhatsAppEn({
       href={linkSuporte(mensagem)}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Talk to support on WhatsApp"
-      title="Talk to support on WhatsApp"
+      aria-label={x.rotulo}
+      title={x.rotulo}
       data-suporte="flutuante"
       style={{
         position: "fixed",
@@ -71,7 +96,7 @@ export function SuporteWhatsAppEn({
         boxShadow: "0 6px 20px rgba(0,0,0,.22)",
       }}
     >
-      Support
+      {x.botao}
     </a>
   );
 }

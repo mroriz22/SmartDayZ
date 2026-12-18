@@ -223,19 +223,23 @@ function lerMensagem(para: string, bruto: string): Email {
  * "[empty]" volta sem texto e o resto volta "Fake answer: <primeira linha>".
  */
 export async function abrirIaFalsa(porta: number) {
-  const pedidos: { modelo: string; texto: string; comChave: boolean }[] = [];
+  const pedidos: { modelo: string; texto: string; sistema: string; comChave: boolean }[] = [];
   const servidor = servidorHttp((req, res) => {
     let corpo = "";
     req.setEncoding("utf8");
     req.on("data", (pedaco: string) => (corpo += pedaco));
     req.on("end", () => {
       let texto = "";
+      let sistema = "";
       try {
-        texto = JSON.parse(corpo).contents?.[0]?.parts?.[0]?.text ?? "";
+        const json = JSON.parse(corpo);
+        texto = json.contents?.[0]?.parts?.[0]?.text ?? "";
+        sistema = json.system_instruction?.parts?.[0]?.text ?? "";
       } catch {}
       pedidos.push({
         modelo: /\/models\/([^:]+):generateContent/.exec(req.url ?? "")?.[1] ?? "",
         texto,
+        sistema,
         comChave: !!req.headers["x-goog-api-key"],
       });
       const responder = (corpoResposta: unknown) => {

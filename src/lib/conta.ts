@@ -7,6 +7,7 @@ import { snapshot } from "@/lib/product-schema";
 import { redis, redisKey } from "@/lib/redis";
 import { enviarEmail } from "./email";
 import { emailDeSenha } from "./mensagens";
+import { rota, type Lingua } from "./lingua";
 
 const HORAS_DO_LINK = 1;
 const PREFIXO = "senha:";
@@ -22,7 +23,12 @@ export function tokenDeSenha(): { token: string; marca: string } {
  * Passou do limite por e-mail ou por IP (lib/limites.ts): não manda nada, sem avisar quem pediu.
  * O SMTP é o Gmail da Lab2AppZ, que outros apps usam e que manda o aviso de cobrança do teste.
  */
-export async function pedirRedefinicaoDeSenha(email: string, base: string, ip: string | null = null): Promise<void> {
+export async function pedirRedefinicaoDeSenha(
+  email: string,
+  base: string,
+  ip: string | null = null,
+  lingua: Lingua = "en",
+): Promise<void> {
   const endereco = email.trim().toLowerCase();
   if (!endereco.includes("@")) return;
   if (!(await podeMandarLinkDeSenha(redis(), redisKey, endereco, ip))) {
@@ -43,8 +49,9 @@ export async function pedirRedefinicaoDeSenha(email: string, base: string, ip: s
       createdAt: agora,
       updatedAt: agora,
     });
-  const link = `${base.replace(/\/$/, "")}/reset-password?token=${encodeURIComponent(token)}`;
-  await enviarEmail({ para: usuario.email, ...emailDeSenha(link) });
+  // o link abre a página de senha nova da mesma versão em que a pessoa pediu
+  const link = `${base.replace(/\/$/, "")}${rota(lingua, "redefinir")}?token=${encodeURIComponent(token)}`;
+  await enviarEmail({ para: usuario.email, ...emailDeSenha(link, lingua) });
 }
 
 export class LinkInvalido extends Error {}

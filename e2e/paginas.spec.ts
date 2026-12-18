@@ -1,6 +1,6 @@
 /**
  * Páginas públicas: abrem em inglês, sem preço em reais, sem erro no navegador e sem passar da
- * largura da tela. Endereços antigos em português levam aos novos.
+ * largura da tela. Endereços antigos em português levam à versão BR (e2e/br.spec.ts).
  */
 import { aviso, expect, foto, semEstouro, test } from "./apoio";
 
@@ -30,6 +30,13 @@ for (const p of PAGINAS) {
   });
 }
 
+test("o rodapé leva à versão em português", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "Versão em português" }).click();
+  await expect(page).toHaveURL(/\/br$/);
+  await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
+});
+
 test("a chamada principal da home leva ao quiz", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("link", { name: "Start organizing" }).first().click();
@@ -37,12 +44,12 @@ test("a chamada principal da home leva ao quiz", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Your day, with direction.");
 });
 
-test("endereços antigos em português levam aos novos", async ({ page }) => {
+test("endereços antigos em português levam à versão BR", async ({ page }) => {
   const trocas: Array<[string, RegExp]> = [
-    ["/termos", /\/terms$/],
-    ["/privacidade", /\/privacy$/],
-    ["/esqueci", /\/forgot-password$/],
-    ["/redefinir?token=abc", /\/reset-password\?token=abc$/],
+    ["/termos", /\/br\/termos$/],
+    ["/privacidade", /\/br\/privacidade$/],
+    ["/esqueci", /\/br\/esqueci-a-senha$/],
+    ["/redefinir?token=abc", /\/br\/nova-senha\?token=abc$/],
     ["/dashboard", /\/app$/],
   ];
   for (const [velho, novo] of trocas) {

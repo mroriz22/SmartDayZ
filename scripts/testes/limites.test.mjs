@@ -93,6 +93,7 @@ test("IA: Retry-After e o aviso contam até o dia 1º do mês seguinte (UTC)", (
   assert.equal(limites.segundosAteProximoMes(new Date("2026-12-31T23:59:59.500Z")), 1);
   assert.equal(limites.diaDaVolta(new Date("2026-12-18T15:00:00Z")), "January 1");
   assert.equal(limites.diaDaVolta(new Date("2027-01-31T23:59:00Z")), "February 1");
+  assert.equal(limites.diaDaVolta(new Date("2026-12-18T15:00:00Z"), "pt"), "1 de janeiro");
 });
 
 test("senha: 3 links por e-mail na hora; o 4º não sai, nem com maiúscula ou espaço", async () => {
