@@ -50,8 +50,11 @@ export async function contar(
 
 // ---------- IA do Pro ----------
 
-/** Pedidos de IA por conta por dia (UTC), somando "resolve" e "tip". */
-export const IA_POR_DIA = 30;
+/**
+ * Pedidos de IA por conta por dia (UTC), somando "resolve" e "tip". Perto de US$ 0,01 por pedido no
+ * gemini-3.8-flash: quem usa tudo todo dia custa uns US$ 4,50 por mês, abaixo do preço do Pro.
+ */
+export const IA_POR_DIA = 15;
 
 export function diaUtc(agora: Date): string {
   return agora.toISOString().slice(0, 10);

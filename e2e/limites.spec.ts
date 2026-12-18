@@ -31,7 +31,7 @@ test.describe("IA do Pro com o Gemini falso", () => {
     await ia?.fechar();
   });
 
-  test("responde na agenda e para no teto de 30 pedidos do dia", async ({ page }, info) => {
+  test("responde na agenda e para no teto de 15 pedidos do dia", async ({ page }, info) => {
     const base = String(info.project.use.baseURL);
     await criarContaNaPagina(page, base, novoEmail(`ia-${info.project.name}`));
     await page.goto("/app");
@@ -47,8 +47,8 @@ test.describe("IA do Pro com o Gemini falso", () => {
       await page.locator("#aiResultClose").click();
     });
 
-    await test.step("mais 29 pedidos passam; o 31º volta 429 com o aviso de amanhã", async () => {
-      for (let i = 2; i <= 30; i++) {
+    await test.step("mais 14 pedidos passam; o 16º volta 429 com o aviso de amanhã", async () => {
+      for (let i = 2; i <= 15; i++) {
         const r = await page.request.post("/api/product/ai", { data: { title: `Task ${i}` } });
         expect(r.status(), `pedido ${i}`).toBe(200);
       }
@@ -56,14 +56,14 @@ test.describe("IA do Pro com o Gemini falso", () => {
       expect(barrado.status()).toBe(429);
       expect(Number(barrado.headers()["retry-after"])).toBeGreaterThan(0);
       expect((await barrado.json()).error).toBe(
-        "You've reached today's limit of 30 AI requests. You can use AI again tomorrow.",
+        "You've reached today's limit of 15 AI requests. You can use AI again tomorrow.",
       );
     });
 
     await test.step("na agenda, o botão mostra o aviso do teto", async () => {
       const antes = ia.pedidos.length;
       await page.locator("#tkResolveBtn").click();
-      await expect(page.locator("#aiResultBody")).toContainText("today's limit of 30 AI requests");
+      await expect(page.locator("#aiResultBody")).toContainText("today's limit of 15 AI requests");
       await expect(page.locator("#aiResultBody")).toHaveClass(/err/);
       await expect(page.locator("#tkResolveBtn")).toHaveText("Resolve with AI now");
       expect(ia.pedidos.length, "o pedido barrado não chega ao modelo").toBe(antes);

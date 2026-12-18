@@ -59,13 +59,13 @@ test("contar devolve null quando o Redis falha, trava ou quebra na hora (a rota 
   assert.ok(Date.now() - antes < 1000, "não pode esperar o Redis travado");
 });
 
-test("IA: 30 pedidos no dia passam, o 31º é barrado", async () => {
+test("IA: 15 pedidos no dia passam, o 16º é barrado", async () => {
   const r = redisFalso();
   const agora = new Date("2026-12-18T15:00:00Z");
   for (let i = 1; i <= limites.IA_POR_DIA; i++) {
     assert.equal(await limites.cabeNoTetoDaIa(r, prefixo, "u1", agora), true, `pedido ${i}`);
   }
-  assert.equal(limites.IA_POR_DIA, 30);
+  assert.equal(limites.IA_POR_DIA, 15);
   assert.equal(await limites.cabeNoTetoDaIa(r, prefixo, "u1", agora), false);
   assert.equal(await limites.cabeNoTetoDaIa(r, prefixo, "u1", agora), false);
   // a chave leva a conta e o dia em UTC, e some sozinha depois
