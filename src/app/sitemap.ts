@@ -1,10 +1,8 @@
 import type { MetadataRoute } from "next";
 import { ROTAS, type Rota } from "@/lib/lingua";
+import { urlAbsoluta } from "@/lib/seo";
 
-/** Domínio de produção fixo: o sitemap nunca pode sair com localhost. */
-const SITE_URL = "https://smartdayz.com";
-
-/** Cada página nas duas versões: a de fora (inglês) e a do Brasil (/br, português). */
+/** Cada página nas duas versões: a de fora (inglês) e a do Brasil (/br, português). Login e telas do app ficam de fora. */
 const PAGINAS_PUBLICAS: { rota: Rota; priority: number }[] = [
   { rota: "home", priority: 1 },
   { rota: "precos", priority: 0.8 },
@@ -13,15 +11,20 @@ const PAGINAS_PUBLICAS: { rota: Rota; priority: number }[] = [
   { rota: "privacidade", priority: 0.3 },
 ];
 
-const url = (path: string) => `${SITE_URL}${path === "/" ? "" : path}`;
-
 export default function sitemap(): MetadataRoute.Sitemap {
-  return PAGINAS_PUBLICAS.flatMap(({ rota, priority }) =>
-    (["en", "pt"] as const).map((lingua) => ({
-      url: url(ROTAS[lingua][rota]),
+  return PAGINAS_PUBLICAS.flatMap(({ rota, priority }) => {
+    const alternates = {
+      languages: {
+        en: urlAbsoluta(ROTAS.en[rota]),
+        "pt-BR": urlAbsoluta(ROTAS.pt[rota]),
+        "x-default": urlAbsoluta(ROTAS.en[rota]),
+      },
+    };
+    return (["en", "pt"] as const).map((lingua) => ({
+      url: urlAbsoluta(ROTAS[lingua][rota]),
       changeFrequency: "monthly" as const,
       priority,
-      alternates: { languages: { "en-US": url(ROTAS.en[rota]), "pt-BR": url(ROTAS.pt[rota]) } },
-    })),
-  );
+      alternates,
+    }));
+  });
 }
