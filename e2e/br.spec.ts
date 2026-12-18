@@ -320,8 +320,11 @@ test("termos e privacidade da versão BR dizem quem opera o app e o foro", async
   await page.goto("/br/termos");
   await expect(page.locator("main")).toContainText("inscrita no CNPJ 62.561.177/0001-14, com sede em Lins, São Paulo");
   await expect(page.locator("main")).toContainText("foro da comarca de Lins (SP)");
+  await expect(page.locator("main")).toContainText("cadastra o cartão na página de pagamento do Asaas");
+  await expect(page.locator("main")).toContainText("só no cartão de crédito");
   await page.goto("/br/privacidade");
   await expect(page.locator("main")).toContainText("CNPJ 62.561.177/0001-14");
+  await expect(page.locator("main")).toContainText("informados pelo Asaas");
 });
 
 test("o HTML da versão BR já sai do servidor em pt-BR", async ({ request }) => {

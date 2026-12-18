@@ -50,16 +50,29 @@ export default function TermosPage() {
         <h2>3. Teste grátis, assinatura e pagamento</h2>
         <ul>
           <li>
-            Ao criar a conta você ganha um período de teste sem cartão. Os dias
-            de teste aparecem na página de planos.
+            O Pro começa com um teste grátis. Os dias aparecem na página de{" "}
+            <Link href="/br/precos">planos</Link> e na página de pagamento. Para
+            começar, você cadastra o cartão na página de pagamento do Asaas.
+            Nada é cobrado durante o teste. Cada pessoa usa o teste grátis uma
+            vez.
           </li>
           <li>
-            Depois do teste, o uso continua com a assinatura do plano descrito
-            em <Link href="/br/precos">Planos</Link>. O pagamento é processado
-            por um provedor de pagamento, que será informado nesta página antes
-            de qualquer cobrança. Os dados do cartão são digitados só na página
-            do provedor; o SmartDayZ nunca recebe nem guarda o número do seu
-            cartão.
+            Quando o teste acaba, o cartão é cobrado no valor mensal mostrado na
+            página de planos e na de pagamento, e a assinatura renova sozinha
+            todo mês até você cancelar. Avisamos por e-mail antes da primeira
+            cobrança.
+          </li>
+          <li>
+            Você cancela quando quiser, na sua conta dentro da agenda. Cancelando
+            no teste, você não paga nada e o Pro continua até o fim do teste.
+            Cancelando depois, o Pro continua até o fim do período já pago.
+          </li>
+          <li>
+            O pagamento é só no cartão de crédito e é processado pelo Asaas
+            (asaas.com), instituição de pagamento. Os dados do cartão são
+            digitados só na página do Asaas; o SmartDayZ nunca recebe nem guarda
+            o número do seu cartão. Se uma cobrança for recusada, a sua conta na
+            agenda mostra como pagar com outro cartão.
           </li>
           <li>
             Preços e condições podem mudar. Qualquer mudança vale só para a
