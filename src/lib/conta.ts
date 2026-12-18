@@ -2,7 +2,9 @@ import { createHash, randomBytes, randomUUID } from "node:crypto";
 import { and, eq, gt } from "drizzle-orm";
 import { hashPassword } from "better-auth/crypto";
 import { db, schema } from "@/lib/db";
+import { podeMandarLinkDeSenha } from "@/lib/limites";
 import { snapshot } from "@/lib/product-schema";
+import { redis, redisKey } from "@/lib/redis";
 import { enviarEmail } from "./email";
 import { emailDeSenha } from "./mensagens";
 
@@ -17,10 +19,16 @@ export function tokenDeSenha(): { token: string; marca: string } {
 /**
  * Pede a redefinição: se o e-mail existe, grava um link de uma hora e manda. Devolve sempre
  * o mesmo, exista ou não a conta (não revela quem tem cadastro). Lança SemSmtp sem e-mail.
+ * Passou do limite por e-mail ou por IP (lib/limites.ts): não manda nada, sem avisar quem pediu.
+ * O SMTP é o Gmail da Lab2AppZ, que outros apps usam e que manda o aviso de cobrança do teste.
  */
-export async function pedirRedefinicaoDeSenha(email: string, base: string): Promise<void> {
+export async function pedirRedefinicaoDeSenha(email: string, base: string, ip: string | null = null): Promise<void> {
   const endereco = email.trim().toLowerCase();
   if (!endereco.includes("@")) return;
+  if (!(await podeMandarLinkDeSenha(redis(), redisKey, endereco, ip))) {
+    console.warn("[conta] link de senha barrado pelo limite por e-mail ou por IP");
+    return;
+  }
   const usuario = await db().query.user.findFirst({ where: eq(schema.user.email, endereco) });
   if (!usuario) return;
   const { token, marca } = tokenDeSenha();
