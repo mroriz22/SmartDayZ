@@ -1,5 +1,6 @@
 import { pedirRedefinicaoDeSenha } from "@/lib/conta";
 import { SemSmtp } from "@/lib/email";
+import { ipDoPedido } from "@/lib/limites";
 
 export const runtime = "nodejs";
 
@@ -14,7 +15,8 @@ export async function POST(req: Request) {
   }
   const base = process.env.BETTER_AUTH_URL ?? "https://smartdayz.com";
   try {
-    await pedirRedefinicaoDeSenha(email, base);
+    // Acima do limite por e-mail ou por IP a resposta é a mesma: só o e-mail não sai.
+    await pedirRedefinicaoDeSenha(email, base, ipDoPedido(req.headers));
     return Response.json({ ok: true, mensagem: MENSAGEM });
   } catch (error) {
     if (error instanceof SemSmtp) {

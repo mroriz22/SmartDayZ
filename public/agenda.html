@@ -1408,7 +1408,7 @@
   // de aplicar a nuvem. Merge por item é outro projeto (tabelas normalizadas + tombstones).
   const BAK_KEY = KEY + ".bak";
   let syncState = { status: "off", msg: "", at: 0 }; // off | syncing | ok | error
-  let pushTimer = null, pulling = false, lastPullAt = 0;
+  let pushTimer = null, pulling = false, lastPullAt = 0, avisouTamanho = false;
 
   function canSync() { return !!authUser && authPro === true; }
   function deviceLabel() {
@@ -1445,7 +1445,15 @@
     setSync("syncing");
     try {
       const r = await API.post("/api/product/snapshot", { data: store, device: deviceLabel() });
+      if (r.status === 413) {
+        // agenda grande demais para a nuvem: avisa uma vez com clareza; o chip continua em erro.
+        const msg = (r.data && r.data.error) || "Your planner is too big to sync to the cloud. Everything is still saved on this device.";
+        setSync("error", msg);
+        if (!avisouTamanho) { avisouTamanho = true; toast(msg); }
+        return;
+      }
       if (!r.ok) { setSync("error", (r.data && r.data.error) || ("error " + r.status)); return; }
+      avisouTamanho = false;
       setSync("ok");
     } catch (e) {
       setSync("error", String((e && e.message) || e));
@@ -1805,7 +1813,8 @@
   $("#profileSave").addEventListener("click", saveProfile);
   $("#profileOverlay").addEventListener("click", (e) => { if (e.target === $("#profileOverlay")) closeProfile(); });
 
-  function inPeak(t) { const m = extMin(timeToMin(t)); return m !== null && m >= PEAK_START && m <= PEAK_END; }
+  // a hora em que o pico acaba já é fora dele (igual ao gráfico do relatório e ao quiz).
+  function inPeak(t) { const m = extMin(timeToMin(t)); return m !== null && m >= PEAK_START && m < PEAK_END; }
   // duração assumida de uma atividade COM horário: 2h se começa dentro do pico, 1h fora.
   function durationMin(item) { return (item && item.time && inPeak(item.time)) ? 120 : 60; }
 
@@ -2458,32 +2467,41 @@
   // chamada isolada à rota /api/product/ai (proxy da IA).
   // a chave do modelo vive NO SERVIDOR; o cliente só manda a tarefa, com o cookie da sessão.
   // a rota valida a sessão e o acesso (trial ou pago) antes de chamar o modelo.
-  async function callAI(title, note) {
+  // Tempo máximo: o servidor desiste do modelo em 25 s e responde 504; aqui o limite é um
+  // pouco maior, para o "Generating..." sempre acabar numa mensagem mesmo se a rede travar.
+  const AI_TIMEOUT_MS = 35000;
+  async function postAI(payload) {
     if (!authUser) throw new Error("Sign in to use AI.");
-    const res = await fetch("/api/product/ai", {
-      method: "POST", credentials: "same-origin",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ title: title, note: note || "" })
-    });
-    let data = null;
-    try { data = await res.json(); } catch (e) {}
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), AI_TIMEOUT_MS);
+    let res, data = null;
+    try {
+      res = await fetch("/api/product/ai", {
+        method: "POST", credentials: "same-origin",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(payload),
+        signal: ctl.signal
+      });
+      try { data = await res.json(); } catch (e) {}
+    } catch (e) {
+      if (ctl.signal.aborted) throw new Error("AI took too long to answer. Please try again.");
+      throw new Error("SmartDayZ didn't respond. Check your connection and try again.");
+    } finally {
+      clearTimeout(timer);
+    }
+    if (ctl.signal.aborted && !data) throw new Error("AI took too long to answer. Please try again.");
     if (!res.ok) throw new Error((data && data.error) ? data.error : ("Error " + res.status));
-    const text = (data && data.text ? String(data.text) : "").trim();
+    return (data && data.text ? String(data.text) : "").trim();
+  }
+
+  async function callAI(title, note) {
+    const text = await postAI({ title: title, note: note || "" });
     return text || "(AI returned no text)";
   }
 
   // modo "tip": manda o resumo do período pra IA e recebe uma dica de gestão do tempo.
   async function callAITip(summary) {
-    if (!authUser) throw new Error("Sign in to use AI.");
-    const res = await fetch("/api/product/ai", {
-      method: "POST", credentials: "same-origin",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ mode: "tip", summary: summary })
-    });
-    let data = null;
-    try { data = await res.json(); } catch (e) {}
-    if (!res.ok) throw new Error((data && data.error) ? data.error : ("Error " + res.status));
-    const text = (data && data.text ? String(data.text) : "").trim();
+    const text = await postAI({ mode: "tip", summary: summary });
     return text || "(AI returned no tip)";
   }
 

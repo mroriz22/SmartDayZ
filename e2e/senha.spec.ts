@@ -3,7 +3,29 @@
  * Precisa do app de pé com SMTP_HOST=127.0.0.1, SMTP_PORT=$E2E_SMTP_PORT e SMTP_USER vazio
  * (scripts/e2e-local.sh já sobe assim). Sem E2E_SMTP_PORT o teste é pulado.
  */
-import { SENHA, abrirCaixaDeEmail, aviso, expect, test, criarContaPelaApi, entrarPelaTela, esperarAgenda, foto, novoEmail } from "./apoio";
+import {
+  SENHA,
+  abrirCaixaDeEmail,
+  aviso,
+  expect,
+  test,
+  criarContaPelaApi,
+  entrarPelaTela,
+  esperarAgenda,
+  foto,
+  ipDeTeste,
+  novoEmail,
+} from "./apoio";
+import type { APIRequestContext } from "@playwright/test";
+
+const MENSAGEM = "If this email has an account, the link to create a new password will arrive in a few minutes.";
+
+/** Pede o link pela API, de um IP de teste: a resposta é sempre a mesma, saia ou não o e-mail. */
+async function pedirLink(request: APIRequestContext, email: string, ip: string) {
+  const r = await request.post("/api/conta/esqueci", { headers: { "x-forwarded-for": ip }, data: { email } });
+  expect(r.status()).toBe(200);
+  expect(await r.json()).toEqual({ ok: true, mensagem: MENSAGEM });
+}
 
 const porta = Number(process.env.E2E_SMTP_PORT || 0);
 
@@ -73,5 +95,30 @@ test.describe("troca de senha pelo e-mail", () => {
       await page.waitForURL("**/app");
       await esperarAgenda(page, true);
     });
+  });
+
+  // O SMTP é o Gmail da Lab2AppZ: o "esqueci a senha" tem limite por e-mail e por IP, e quem passa
+  // dele recebe a mesma resposta (não revela quem tem conta); só o e-mail não sai.
+  const quantos = (email: string) => caixa.recebidos.filter((m) => m.para === email).length;
+
+  test("3 links por e-mail na hora: o 4º pedido não manda e-mail", async ({ request }, info) => {
+    const email = novoEmail(`limite-email-${info.project.name}`);
+    await criarContaPelaApi(request, String(info.project.use.baseURL), email);
+    for (let i = 0; i < 4; i++) await pedirLink(request, email, ipDeTeste());
+    await expect.poll(() => quantos(email), { timeout: 20_000 }).toBe(3);
+    await new Promise((r) => setTimeout(r, 3_000));
+    expect(quantos(email), "o 4º e-mail não pode sair").toBe(3);
+  });
+
+  test("10 pedidos por IP na hora: o 11º não manda e-mail, de outro IP sai", async ({ request }, info) => {
+    const email = novoEmail(`limite-ip-${info.project.name}`);
+    const ip = ipDeTeste();
+    await criarContaPelaApi(request, String(info.project.use.baseURL), email);
+    for (let i = 0; i < 10; i++) await pedirLink(request, novoEmail(`sem-conta-${i}`), ip);
+    await pedirLink(request, email, ip);
+    await new Promise((r) => setTimeout(r, 3_000));
+    expect(quantos(email), "o 11º pedido do mesmo IP não pode mandar e-mail").toBe(0);
+    await pedirLink(request, email, ipDeTeste());
+    await caixa.esperar(email);
   });
 });

@@ -6,7 +6,8 @@ Fica em `e2e/` e roda no navegador, em duas telas: celular (390 px) e computador
 |---------|---------------|
 | `e2e/paginas.spec.ts` | Home, pricing, login, cadastro, esqueci a senha, termos, privacidade e quiz abrem em inglês, sem preço em reais, sem erro no navegador e sem passar da largura da tela. A chamada da home leva ao quiz. Os endereços antigos em português levam aos novos. A página 404 aparece. |
 | `e2e/jornada.spec.ts` | Home → quiz → "Try Pro" → cadastro → agenda com a tarefa do quiz → tarefa nova urgente e importante → matriz com as duas em "Do now" → compromisso de hoje → tarefa feita → a mesma conta em outro aparelho vê tudo → janela da conta com o teste do Pro → apagar a conta com DELETE → a conta apagada não entra mais. E o caminho grátis: quiz → "Start for free" → agenda sem conta. |
-| `e2e/senha.spec.ts` | Esqueci a senha → o e-mail chega em inglês, com a marca e o link → senha nova → o link não vale de novo → a senha antiga não entra → a nova entra. Usa uma caixa de e-mail falsa e só roda com `E2E_SMTP_PORT`. |
+| `e2e/senha.spec.ts` | Esqueci a senha → o e-mail chega em inglês, com a marca e o link → senha nova → o link não vale de novo → a senha antiga não entra → a nova entra. Os limites: o 4º pedido do mesmo e-mail na hora e o 11º do mesmo IP têm a mesma resposta e não mandam e-mail. Usa uma caixa de e-mail falsa e só roda com `E2E_SMTP_PORT`. |
+| `e2e/limites.spec.ts` | IA do Pro com um Gemini falso (`E2E_IA_PORT`): a resposta aparece na agenda, o 31º pedido do dia volta 429 com o aviso de amanhã, resposta vazia vira aviso em inglês e o modelo travado termina em "AI took too long" (só no computador, leva 25 s). Salvar na nuvem acima de 2 MB volta 413 e a agenda avisa. A hora em que o pico acaba já fica fora dele. |
 
 O teste bloqueia a medição de anúncio (Meta, Google) e o contador de jornada do Lab2AppZ, para não
 virar número falso no painel.
@@ -21,7 +22,9 @@ pnpm test:e2e:local
 ```
 
 O script `scripts/e2e-local.sh` monta o app, sobe na porta 3210 mandando e-mail para a caixa falsa
-(porta 2526), roda o Playwright e desliga o app no fim. `--sem-build` pula a montagem.
+(porta 2526) e pedindo a IA ao Gemini falso (porta 2527), roda o Playwright e desliga o app no fim.
+Cada rodada usa chaves novas no Redis (`REDIS_PREFIX` ganha um final por rodada), para os contadores
+dos limites começarem do zero. `--sem-build` pula a montagem.
 Argumentos a mais vão para o Playwright (ex.: `pnpm test:e2e:local --project=celular`).
 
 Variáveis úteis:

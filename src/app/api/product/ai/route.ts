@@ -1,6 +1,14 @@
 import { getSessionAccess } from "@/factory";
+import { IA_POR_DIA, cabeNoTetoDaIa, segundosAteAmanha } from "@/lib/limites";
+import { redis, redisKey } from "@/lib/redis";
 
 export const runtime = "nodejs";
+
+// GEMINI_API_URL só existe para teste: aponta a chamada para um servidor falso local.
+const API = (process.env.GEMINI_API_URL?.trim() || "https://generativelanguage.googleapis.com").replace(/\/+$/, "");
+
+// Tempo máximo da chamada ao modelo, resposta inteira. A agenda espera um pouco mais (35 s).
+const TEMPO_MAXIMO_MS = 25_000;
 
 // Stable Flash listed at ai.google.dev/gemini-api/docs/models (checked 2026-12-18).
 // AI_MODEL overrides it; an empty AI_MODEL falls back to this default.
@@ -47,15 +55,23 @@ export async function POST(req: Request) {
   const tip = body.mode === "tip";
   const userText = tip
     ? String(body.summary ?? "").slice(0, 6000)
-    : [`Tarefa: ${String(body.title ?? "").slice(0, 500)}`, body.note ? `Contexto: ${String(body.note).slice(0, 2000)}` : ""]
+    : [`Task: ${String(body.title ?? "").slice(0, 500)}`, body.note ? `Context: ${String(body.note).slice(0, 2000)}` : ""]
         .filter(Boolean)
         .join("\n");
 
   if (!userText.trim()) return json({ error: "nothing to send" }, 400);
 
-  const res = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`,
-    {
+  // Teto por conta por dia (UTC), somando "resolve" e "tip". Sem Redis, segue sem teto.
+  if (!(await cabeNoTetoDaIa(redis(), redisKey, ctx.user.id))) {
+    return Response.json(
+      { error: `You've reached today's limit of ${IA_POR_DIA} AI requests. You can use AI again tomorrow.` },
+      { status: 429, headers: { "retry-after": String(segundosAteAmanha(new Date())) } },
+    );
+  }
+
+  let data: { candidates?: { content?: { parts?: { text?: string }[] } }[] };
+  try {
+    const res = await fetch(`${API}/v1beta/models/${MODEL}:generateContent`, {
       method: "POST",
       headers: { "content-type": "application/json", "x-goog-api-key": key },
       body: JSON.stringify({
@@ -64,21 +80,27 @@ export async function POST(req: Request) {
         // No temperature: Gemini 3.6 Flash and newer ignore it. The cap leaves room for the thinking.
         generationConfig: { maxOutputTokens: 8192, ...THINKING },
       }),
-    },
-  );
-
-  if (!res.ok) {
+      signal: AbortSignal.timeout(TEMPO_MAXIMO_MS),
+    });
+    if (!res.ok) {
+      console.error("[ia] o modelo respondeu", res.status);
+      return json({ error: "AI didn't respond right now. Please try again." }, 502);
+    }
+    data = await res.json();
+  } catch (error) {
+    if ((error as { name?: string } | null)?.name === "TimeoutError") {
+      console.error("[ia] passou de", TEMPO_MAXIMO_MS, "ms");
+      return json({ error: "AI took too long to answer. Please try again." }, 504);
+    }
+    console.error("[ia] falha na chamada", error instanceof Error ? error.message : error);
     return json({ error: "AI didn't respond right now. Please try again." }, 502);
   }
 
-  const data = (await res.json()) as {
-    candidates?: { content?: { parts?: { text?: string }[] } }[];
-  };
-  const text = (data.candidates?.[0]?.content?.parts ?? [])
+  const text = (data?.candidates?.[0]?.content?.parts ?? [])
     .map((p) => p.text ?? "")
     .join("")
     .trim();
 
-  if (!text) return json({ error: "A IA voltou vazia." }, 502);
+  if (!text) return json({ error: "AI came back with an empty answer. Please try again." }, 502);
   return json({ text });
 }
