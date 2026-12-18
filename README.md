@@ -104,8 +104,8 @@ A lista completa está em [`.env.example`](./.env.example), com um comentário p
 | `NEXT_ALLOWED_DEV_ORIGINS`                   | não          | origens extras no `next dev`                        |
 | `SETUP_TOKEN`                                | não          | libera `POST /api/product/setup`; vazio = desligado |
 | `REDIS_URL` + `REDIS_PREFIX`                 | não          | Redis compartilhado e prefixo das chaves            |
-| `GEMINI_API_KEY` + `AI_MODEL`                | não          | IA em `/api/product/ai`; sem chave = IA desligada; cota de 60 pedidos por conta por mês (`src/lib/limites.ts`) |
-| `GEMINI_API_URL`                             | não          | só teste: troca o endereço do Google por um Gemini falso local |
+| `ANTHROPIC_API_KEY` + `AI_MODEL`             | não          | IA em `/api/product/ai` (Claude Haiku 5.5); sem chave = IA desligada; cota de 60 pedidos por conta por mês (`src/lib/limites.ts`) |
+| `ANTHROPIC_BASE_URL`                         | não          | só teste: troca o endereço da Anthropic por um modelo de IA falso local |
 | `FACTORY_CONTROL_URL` + `FACTORY_INGEST_KEY` | não          | analytics central (saas-control)                    |
 | `BASE` / `E2E_PORT`                          | não          | alvo do smoke `scripts/e2e-smoke.mjs`               |
 

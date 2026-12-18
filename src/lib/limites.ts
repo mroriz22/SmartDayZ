@@ -51,9 +51,9 @@ export async function contar(
 // ---------- IA do Pro ----------
 
 /**
- * Pedidos de IA por conta por mês (calendário, UTC), somando "resolve" e "tip". De US$ 0,005 a 0,01
- * por pedido no gemini-3.8-flash: quem usa tudo custa no máximo US$ 0,30 a 0,60 por mês, uma parte
- * pequena do ticket médio do Pro (decisão da Wanessa em 18/12/2026, no lugar de 15 por dia).
+ * Pedidos de IA por conta por mês (calendário, UTC), somando "resolve" e "tip" (decisão da Wanessa em
+ * 18/12/2026, no lugar de 15 por dia). No Claude Haiku 5.5, de US$ 0,0003 a 0,0007 por pedido: quem usa
+ * tudo custa no máximo uns US$ 0,02 a 0,04 por mês, perto de 1% do ticket médio do Pro.
  */
 export const IA_POR_MES = 60;
 

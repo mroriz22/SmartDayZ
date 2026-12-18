@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { PaginaLegal } from "@/components/product/landing/site";
+import { metaPublica } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = metaPublica("pt", "termos", {
   title: "Termos de uso · SmartDayZ",
   description:
     "As regras de uso do SmartDayZ: conta, teste grátis, assinatura, cancelamento e responsabilidades.",
-};
+});
 
 const CONTATO = "lab2appz.contato@gmail.com";
 

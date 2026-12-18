@@ -155,7 +155,7 @@ test("o cadastro pela versão BR leva à agenda BR com o teste do Pro em portugu
 const portaIa = Number(process.env.E2E_IA_PORT || 0);
 
 test.describe("IA em português na agenda BR", () => {
-  test.skip(!portaIa, "precisa de E2E_IA_PORT e do app com GEMINI_API_URL nessa porta");
+  test.skip(!portaIa, "precisa de E2E_IA_PORT e do app com ANTHROPIC_BASE_URL nessa porta");
 
   let ia: Awaited<ReturnType<typeof abrirIaFalsa>>;
   test.beforeAll(async () => {

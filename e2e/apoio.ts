@@ -220,44 +220,67 @@ function lerMensagem(para: string, bruto: string): Email {
 }
 
 /**
- * Gemini falso (só o generateContent) para testar a IA sem a chave de verdade. O app precisa subir
- * com GEMINI_API_KEY qualquer e GEMINI_API_URL=http://127.0.0.1:<porta> (scripts/e2e-local.sh faz).
- * O texto da tarefa decide a resposta: "[slow]" demora mais que o tempo máximo da rota (25 s),
- * "[empty]" volta sem texto e o resto volta "Fake answer: <primeira linha>".
+ * Modelo de IA falso (só o POST /v1/messages da Anthropic) para testar a IA sem a chave de verdade. O app
+ * precisa subir com ANTHROPIC_API_KEY qualquer e ANTHROPIC_BASE_URL=http://127.0.0.1:<porta>
+ * (scripts/e2e-local.sh faz). O texto da tarefa decide a resposta: "[slow]" demora mais que o tempo
+ * máximo da rota (25 s), "[empty]" volta só com pensamento, "[refusal]" volta recusado e o resto volta
+ * "Fake answer: <primeira linha>".
  */
 export async function abrirIaFalsa(porta: number) {
-  const pedidos: { modelo: string; texto: string; sistema: string; comChave: boolean }[] = [];
+  const pedidos: { modelo: string; texto: string; sistema: string; esforco: string; comChave: boolean }[] = [];
   const servidor = servidorHttp((req, res) => {
     let corpo = "";
     req.setEncoding("utf8");
     req.on("data", (pedaco: string) => (corpo += pedaco));
     req.on("end", () => {
-      let texto = "";
-      let sistema = "";
+      let json: {
+        model?: string;
+        system?: string;
+        output_config?: { effort?: string };
+        messages?: { content?: string }[];
+      } = {};
       try {
-        const json = JSON.parse(corpo);
-        texto = json.contents?.[0]?.parts?.[0]?.text ?? "";
-        sistema = json.system_instruction?.parts?.[0]?.text ?? "";
+        json = JSON.parse(corpo);
       } catch {}
+      const texto = typeof json.messages?.[0]?.content === "string" ? json.messages[0].content : "";
       pedidos.push({
-        modelo: /\/models\/([^:]+):generateContent/.exec(req.url ?? "")?.[1] ?? "",
+        modelo: req.url === "/v1/messages" ? (json.model ?? "") : `rota errada: ${req.url}`,
         texto,
-        sistema,
-        comChave: !!req.headers["x-goog-api-key"],
+        sistema: typeof json.system === "string" ? json.system : "",
+        esforco: json.output_config?.effort ?? "",
+        // o SDK manda a chave no Authorization (Bearer); x-api-key fica para quem chama sem o SDK
+        comChave: String(req.headers.authorization ?? req.headers["x-api-key"] ?? "").includes("chave-falsa-do-teste"),
       });
-      const responder = (corpoResposta: unknown) => {
+      // Mesmo formato da Messages API: a resposta pode começar com um bloco de pensamento vazio.
+      const responder = (conteudo: unknown[], fim = "end_turn", extra: Record<string, unknown> = {}) => {
         if (res.destroyed || res.writableEnded) return;
         res.writeHead(200, { "content-type": "application/json" });
-        res.end(JSON.stringify(corpoResposta));
+        res.end(
+          JSON.stringify({
+            id: "msg_falsa",
+            type: "message",
+            role: "assistant",
+            model: json.model,
+            content: conteudo,
+            stop_reason: fim,
+            stop_sequence: null,
+            stop_details: null,
+            usage: { input_tokens: 10, output_tokens: 5 },
+            ...extra,
+          }),
+        );
       };
+      const pensamento = { type: "thinking", thinking: "", signature: "assinatura-falsa" };
       const primeira = texto.split("\n")[0] ?? "";
       if (texto.includes("[slow]")) {
-        const espera = setTimeout(() => responder({ candidates: [{ content: { parts: [{ text: "too late" }] } }] }), 40_000);
+        const espera = setTimeout(() => responder([{ type: "text", text: "too late" }]), 40_000);
         res.on("close", () => clearTimeout(espera));
       } else if (texto.includes("[empty]")) {
-        responder({ candidates: [] });
+        responder([pensamento]);
+      } else if (texto.includes("[refusal]")) {
+        responder([], "refusal", { stop_details: { type: "refusal", category: "general_harms", explanation: null } });
       } else {
-        responder({ candidates: [{ content: { parts: [{ text: `Fake answer: ${primeira}` }] } }] });
+        responder([pensamento, { type: "text", text: `Fake answer: ${primeira}` }]);
       }
     });
   });

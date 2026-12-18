@@ -37,9 +37,9 @@ tudo que envolve dinheiro é decisão da Wanessa.
    **Decidido em 22/09/2026: R$ 14,90 por mês.** O site e o app já mostram esse valor;
    falta trocar o preço do produto SmartDayZ Pro na Quack, que ainda cobra R$ 29,90.
 
-6. **IA sem chave.** `GEMINI_API_KEY` não está no Coolify, então "Delegar para IA"
-   responde "A IA ainda não está configurada". A chave antiga ficou presa na Edge Function
-   do Supabase.
+6. **IA sem chave.** `ANTHROPIC_API_KEY` não está no Coolify, então "Delegar para IA"
+   responde "A IA ainda não está configurada". Desde 18/12/2026 a IA usa o Claude Haiku 5.5
+   (antes, Gemini). A chave antiga do Gemini ficou presa na Edge Function do Supabase.
 
 ## Fora de dinheiro, mas pendente
 
