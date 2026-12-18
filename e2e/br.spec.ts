@@ -143,7 +143,9 @@ test("o cadastro pela versão BR leva à agenda BR com o teste do Pro em portugu
   // a cobrança em reais ainda não tem provedor: a conta avisa em vez de abrir a cobrança em dólar
   const status = await (await page.request.get("/api/billing/status?lingua=pt")).json();
   expect(status.configurado).toBe(false);
-  await expect(page.getByText("O pagamento do Pro está sendo configurado").first()).toBeVisible();
+  // o aviso aparece ao tentar assinar (o botão continua, sem abrir a cobrança em dólar)
+  await page.locator("#pwSubscribeTrial").click();
+  await expect(page.locator("#pwMsg")).toContainText("O pagamento do Pro está sendo configurado");
   const checkout = await page.request.post("/api/billing/checkout", { data: { lingua: "pt" } });
   expect(checkout.status()).toBe(503);
   await semEstouro(page);
