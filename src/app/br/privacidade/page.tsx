@@ -131,7 +131,7 @@ export default function PrivacidadePage() {
           </li>
           <li>
             <strong>IA:</strong> quando você pede uma sugestão, o texto das
-            tarefas envolvidas é enviado ao provedor de IA (Google Gemini) só
+            tarefas envolvidas é enviado ao provedor de IA (Anthropic, do Claude) só
             para gerar a resposta.
           </li>
           <li>

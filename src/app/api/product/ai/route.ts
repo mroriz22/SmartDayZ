@@ -1,3 +1,4 @@
+import Anthropic from "@anthropic-ai/sdk";
 import { getSessionAccess } from "@/factory";
 import { IA_POR_MES, cabeNoTetoDaIa, diaDaVolta, segundosAteProximoMes } from "@/lib/limites";
 import { redis, redisKey } from "@/lib/redis";
@@ -5,20 +6,27 @@ import { linguaValida, type Lingua } from "@/lib/lingua";
 
 export const runtime = "nodejs";
 
-// GEMINI_API_URL só existe para teste: aponta a chamada para um servidor falso local.
-const API = (process.env.GEMINI_API_URL?.trim() || "https://generativelanguage.googleapis.com").replace(/\/+$/, "");
-
-// Tempo máximo da chamada ao modelo, resposta inteira. A agenda espera um pouco mais (35 s).
+// Tempo máximo da chamada ao modelo, resposta inteira e sem nova tentativa. A agenda espera um pouco
+// mais (35 s). ANTHROPIC_BASE_URL (o SDK lê sozinho) só existe para teste: aponta para um modelo falso local.
 const TEMPO_MAXIMO_MS = 25_000;
 
-// Stable Flash listed at ai.google.dev/gemini-api/docs/models (checked 2026-12-18).
-// AI_MODEL overrides it; an empty AI_MODEL falls back to this default.
-const MODEL = process.env.AI_MODEL?.trim() || "gemini-3.8-flash";
+// Claude Haiku 5.5: US$ 0,10 por milhão de tokens de entrada e US$ 0,50 de saída (pedido até 100 mil
+// tokens; preço conferido em 18/12/2026). AI_MODEL troca o modelo; vazio volta para este.
+const MODEL = process.env.AI_MODEL?.trim() || "claude-haiku-5-5";
 
-// Gemini 3 and later think before answering, and that thinking counts toward maxOutputTokens.
-// LOW keeps these short answers quick. Gemini 2.x rejects thinkingLevel, so only 3+ gets it.
-const THINKING =
-  Number(/^gemini-(\d+)/.exec(MODEL)?.[1] ?? 0) >= 3 ? { thinkingConfig: { thinkingLevel: "LOW" } } : {};
+// O Haiku 5.5 pensa antes de responder, e o pensamento conta como saída e entra no max_tokens. Esforço
+// "low" deixa essas respostas curtas rápidas e baratas; o teto deixa folga para o pensamento. Sem
+// temperature: o Haiku 5.5 recusa (400).
+const ESFORCO = "low" as const;
+const MAX_TOKENS = 4096;
+
+let clienteAtual: { chave: string; cliente: Anthropic } | null = null;
+function cliente(chave: string) {
+  if (clienteAtual?.chave !== chave) {
+    clienteAtual = { chave, cliente: new Anthropic({ apiKey: chave, maxRetries: 0, timeout: TEMPO_MAXIMO_MS }) };
+  }
+  return clienteAtual.cliente;
+}
 
 const PROMPT_RESOLVE = [
   "You help someone quickly get a task from their planner done.",
@@ -58,6 +66,7 @@ const ERROS = {
     falhou: "AI didn't respond right now. Please try again.",
     demorou: "AI took too long to answer. Please try again.",
     vazia: "AI came back with an empty answer. Please try again.",
+    recusou: "AI can't help with this one. Try rewording the task.",
     tarefa: "Task",
     contexto: "Context",
   },
@@ -69,6 +78,7 @@ const ERROS = {
     falhou: "A IA não respondeu agora. Tente de novo.",
     demorou: "A IA demorou demais para responder. Tente de novo.",
     vazia: "A IA voltou sem resposta. Tente de novo.",
+    recusou: "A IA não pode ajudar com este pedido. Tente escrever a tarefa de outro jeito.",
     tarefa: "Tarefa",
     contexto: "Contexto",
   },
@@ -93,7 +103,7 @@ export async function POST(req: Request) {
   if (!ctx) return json({ error: e.entrar }, 401);
   if (!ctx.access.allowed) return json({ error: e.pro }, 402);
 
-  const key = process.env.GEMINI_API_KEY;
+  const key = process.env.ANTHROPIC_API_KEY?.trim();
   if (!key) return json({ error: e.semChave }, 503);
 
   if (!body) return json({ error: "invalid request body" }, 400);
@@ -118,37 +128,35 @@ export async function POST(req: Request) {
     );
   }
 
-  let data: { candidates?: { content?: { parts?: { text?: string }[] } }[] };
+  let resposta: Anthropic.Message;
   try {
-    const res = await fetch(`${API}/v1beta/models/${MODEL}:generateContent`, {
-      method: "POST",
-      headers: { "content-type": "application/json", "x-goog-api-key": key },
-      body: JSON.stringify({
-        system_instruction: {
-          parts: [{ text: lingua === "pt" ? (tip ? PROMPT_TIP_PT : PROMPT_RESOLVE_PT) : tip ? PROMPT_TIP : PROMPT_RESOLVE }],
-        },
-        contents: [{ role: "user", parts: [{ text: userText }] }],
-        // No temperature: Gemini 3.6 Flash and newer ignore it. The cap leaves room for the thinking.
-        generationConfig: { maxOutputTokens: 8192, ...THINKING },
-      }),
-      signal: AbortSignal.timeout(TEMPO_MAXIMO_MS),
+    resposta = await cliente(key).messages.create({
+      model: MODEL,
+      max_tokens: MAX_TOKENS,
+      output_config: { effort: ESFORCO },
+      system: lingua === "pt" ? (tip ? PROMPT_TIP_PT : PROMPT_RESOLVE_PT) : tip ? PROMPT_TIP : PROMPT_RESOLVE,
+      messages: [{ role: "user", content: userText }],
     });
-    if (!res.ok) {
-      console.error("[ia] o modelo respondeu", res.status);
-      return json({ error: e.falhou }, 502);
-    }
-    data = await res.json();
   } catch (error) {
-    if ((error as { name?: string } | null)?.name === "TimeoutError") {
+    if (error instanceof Anthropic.APIConnectionTimeoutError) {
       console.error("[ia] passou de", TEMPO_MAXIMO_MS, "ms");
       return json({ error: e.demorou }, 504);
     }
-    console.error("[ia] falha na chamada", error instanceof Error ? error.message : error);
+    if (error instanceof Anthropic.APIError) console.error("[ia] o modelo respondeu", error.status ?? "sem status");
+    else console.error("[ia] falha na chamada", error instanceof Error ? error.message : error);
     return json({ error: e.falhou }, 502);
   }
 
-  const text = (data?.candidates?.[0]?.content?.parts ?? [])
-    .map((p) => p.text ?? "")
+  // O Haiku 5.5 não tem modelo reserva no servidor: a recusa volta como aviso para reescrever a tarefa.
+  if (resposta.stop_reason === "refusal") {
+    console.warn("[ia] o modelo recusou", resposta.stop_details?.category ?? "sem categoria");
+    return json({ error: e.recusou }, 422);
+  }
+
+  // A resposta pode começar com blocos de pensamento (vazios): só o texto vai para a agenda.
+  const text = resposta.content
+    .filter((bloco): bloco is Anthropic.TextBlock => bloco.type === "text")
+    .map((bloco) => bloco.text)
     .join("")
     .trim();
 
