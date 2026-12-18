@@ -3,8 +3,8 @@ import { IdiomaDaPagina } from "@/components/product/lingua/idioma-da-pagina";
 
 /**
  * Versão do Brasil (smartdayz.com/br): as mesmas telas da versão de fora, em português.
- * O layout raiz é um só; aqui ficam os textos de compartilhamento em português e a marca de
- * língua do conteúdo. A agenda em português (/br/app) é um HTML à parte (next.config.ts).
+ * O layout raiz é um só e já sai com lang="pt-BR" em /br (src/proxy.ts); aqui ficam os textos de
+ * compartilhamento em português e a troca de língua na navegação sem recarregar. A agenda em português (/br/app) é um HTML à parte (next.config.ts).
  */
 
 const title = "SmartDayZ: planeje seu dia com direção";

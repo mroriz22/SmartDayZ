@@ -229,3 +229,20 @@ test.describe("senha pela versão BR", () => {
     await foto(page, info, "br-senha-trocada");
   });
 });
+
+test("termos e privacidade da versão BR dizem quem opera o app e o foro", async ({ page }) => {
+  await page.goto("/br/termos");
+  await expect(page.locator("main")).toContainText("inscrita no CNPJ 62.561.177/0001-14, com sede em Lins, São Paulo");
+  await expect(page.locator("main")).toContainText("foro da comarca de Lins (SP)");
+  await page.goto("/br/privacidade");
+  await expect(page.locator("main")).toContainText("CNPJ 62.561.177/0001-14");
+});
+
+test("o HTML da versão BR já sai do servidor em pt-BR", async ({ request }) => {
+  for (const caminho of ["/br", "/br/termos", "/br/precos", "/br/pagina-que-nao-existe"]) {
+    const html = await (await request.get(caminho)).text();
+    expect(html, caminho).toMatch(/<html[^>]*\blang="pt-BR"/);
+  }
+  const ingles = await (await request.get("/terms")).text();
+  expect(ingles).toMatch(/<html[^>]*\blang="en"/);
+});

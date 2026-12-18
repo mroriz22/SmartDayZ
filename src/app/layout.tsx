@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { Inter, Manrope } from "next/font/google";
 import "./globals.css";
 import { SuporteWhatsAppEn } from "@/components/suporte-whatsapp-en";
 import { Medicao } from "@/components/medicao";
 import { GuardarOrigem } from "@/components/guardar-origem";
+import { CABECALHO_LINGUA, IDIOMA_HTML } from "@/lib/lingua";
 
 const manrope = Manrope({
   variable: "--font-manrope",
@@ -50,14 +52,16 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // /br vem marcado pelo proxy: o HTML já sai do servidor em pt-BR (src/proxy.ts)
+  const lingua = (await headers()).get(CABECALHO_LINGUA) === "pt" ? "pt" : "en";
   return (
     <html
-      lang="en"
+      lang={IDIOMA_HTML[lingua]}
       className={`${manrope.variable} ${inter.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
