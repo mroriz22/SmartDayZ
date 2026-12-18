@@ -367,6 +367,43 @@
   .more-opts .ai-btn { margin-top: 0.75rem; }
   .hint { font-size: 0.72rem; color: var(--gold); margin-top: 0.4rem; display: none; }
   .hint.show { display: block; }
+  /* repetição: campo do formulário, escolha do alcance ao editar, etiqueta e ícone nos itens */
+  .field select.rep-sel {
+    width: 100%; padding: 0.65rem 2rem 0.65rem 0.8rem; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--bg-0); color: var(--txt); font-size: 0.92rem; font-family: inherit; outline: none;
+    transition: border-color .15s; cursor: pointer;
+  }
+  .field select.rep-sel:focus { border-color: var(--accent); }
+  .field select.rep-sel:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .hint.rep-hint { color: var(--muted); }
+  .rep-escopo { border-top: 1px solid var(--line); padding-top: 0.8rem; margin-top: 0.9rem; }
+  .rep-escopo[hidden] { display: none; }
+  .rep-escopo fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+  .rep-escopo-rot { display: block; padding: 0; font-size: 0.78rem; color: var(--muted); margin-bottom: 0.4rem; font-weight: 600; }
+  .rep-escopo-ops { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .rep-escopo-ops label { flex: 1 1 9rem; position: relative; cursor: pointer; }
+  .rep-escopo-ops input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+  .rep-escopo-ops span {
+    display: block; text-align: center; padding: 0.5rem 0.6rem; border-radius: 10px; border: 1px solid var(--line-strong);
+    background: var(--card); color: var(--muted); font-size: 0.85rem; font-weight: 700;
+    transition: border-color .12s, background .12s, color .12s;
+  }
+  .rep-escopo-ops label:hover span { border-color: var(--accent-border); }
+  .rep-escopo-ops input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .rep-escopo-ops input:checked + span { border-color: var(--accent); background: var(--accent-bg); color: var(--txt); }
+  .rep-escopo-ops input:disabled + span { opacity: 0.45; cursor: not-allowed; }
+  .rep-escopo-ops label:has(input:disabled) { cursor: not-allowed; }
+  .rep-escopo-ops label:hover input:disabled + span { border-color: var(--line-strong); }
+  .rep-escopo-nota { font-size: 0.75rem; color: var(--muted); margin-top: 0.45rem; min-height: 1.1em; }
+  .rep-escopo-nota:empty { display: none; }
+  .task-vazia { font-size: 0.85rem; color: var(--muted); padding: 0.4rem 0; line-height: 1.45; }
+  .acard .ac-meta .rep-tag { display: inline-flex; align-items: center; gap: 0.2rem; }
+  .rep-mark { display: inline-flex; vertical-align: -0.12em; }
+  .badge-chip.rep { color: var(--muted); background: var(--accent-bg-faint); border: 1px solid var(--line); }
+  .rep-ico { color: var(--muted); width: 0.95em; height: 0.95em; margin-left: 0.3rem; }
+  .move-opt.rep-opt { border-left: 1px solid var(--line); }
+  .move-opt.rep-opt .ico { color: var(--muted); width: 1.15rem; height: 1.15rem; }
+  .move-opt.rep-opt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .modal-actions { display: flex; gap: 0.6rem; justify-content: flex-end; margin-top: 1.25rem; }
   .modal-sm { max-width: 380px; }
 
@@ -746,6 +783,7 @@
 <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9.4 18h5.2M10.2 21h3.6"/><path d="M12 3.2a5.8 5.8 0 0 0-3.4 10.5c.6.5 1 1.2 1 2h4.8c0-.8.4-1.5 1-2A5.8 5.8 0 0 0 12 3.2z"/></symbol>
 <symbol id="i-empty-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9.5 15.5h5"/></symbol>
 <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M8.4 12.2l2.6 2.6 4.6-5.2"/></symbol>
+<symbol id="i-repeat" viewBox="0 0 24 24"><path d="M17 3.5l3 3-3 3"/><path d="M4 11.5v-1a4 4 0 0 1 4-4h12"/><path d="M7 20.5l-3-3 3-3"/><path d="M20 12.5v1a4 4 0 0 1-4 4H4"/></symbol>
 </defs></svg>
 <div class="wrap">
   <header>
@@ -897,6 +935,16 @@
         </div>
       </div>
       <div class="field">
+        <label for="evRep">Repeat</label>
+        <select id="evRep" class="rep-sel">
+          <option value="">Doesn't repeat</option>
+          <option value="day">Every day</option>
+          <option value="weekdays">Every weekday (Mon–Fri)</option>
+          <option value="week">Every week</option>
+          <option value="month">Every month</option>
+        </select>
+      </div>
+      <div class="field">
         <label for="evNote">Note (optional)</label>
         <textarea id="evNote" placeholder="Details, place, link..."></textarea>
       </div>
@@ -928,7 +976,7 @@
           <label for="tkStart">Start</label>
           <input type="date" id="tkStart">
         </div>
-        <div class="field">
+        <div class="field" id="tkDueField">
           <label for="tkDue">Due date (optional)</label>
           <input type="date" id="tkDue">
         </div>
@@ -937,6 +985,17 @@
         <label for="tkTime">Time</label>
         <input type="time" id="tkTime">
         <div class="hint" id="tkPeakHint"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg> Inside your energy peak (<span class="peak-rot">3 PM–10 PM</span>)</div>
+      </div>
+      <div class="field">
+        <label for="tkRep">Repeat</label>
+        <select id="tkRep" class="rep-sel">
+          <option value="">Doesn't repeat</option>
+          <option value="day">Every day</option>
+          <option value="weekdays">Every weekday (Mon–Fri)</option>
+          <option value="week">Every week</option>
+          <option value="month">Every month</option>
+        </select>
+        <div class="hint rep-hint" id="tkRepHint">Each one is due on its own day.</div>
       </div>
       <div class="field">
         <label>Label (optional)</label>
@@ -956,6 +1015,16 @@
       </details>
     </div>
 
+    <div class="rep-escopo" id="repEscopo" hidden>
+      <fieldset>
+        <legend class="rep-escopo-rot">Save changes for</legend>
+        <div class="rep-escopo-ops">
+          <label><input type="radio" name="repEscopo" value="dia" id="repEscopoDia" checked><span>Only this day</span></label>
+          <label><input type="radio" name="repEscopo" value="seguintes" id="repEscopoSeg"><span>This and following days</span></label>
+        </div>
+        <p class="rep-escopo-nota" id="repEscopoNota" aria-live="polite"></p>
+      </fieldset>
+    </div>
     <div class="form-msg" id="formMsg"></div>
     <div class="modal-actions">
       <button class="btn-ghost" id="cancelBtn">Cancel</button>
@@ -1054,6 +1123,27 @@
   </div>
 </div>
 
+<!-- MODAL DELETE A REPEATING ITEM -->
+<div class="overlay" id="repDelOverlay">
+  <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="repDelTitulo" aria-describedby="repDelRegra">
+    <h3 id="repDelTitulo">Delete</h3>
+    <p class="theme-sub" id="repDelRegra"></p>
+    <div class="move-grid">
+      <button type="button" class="move-opt rep-opt" id="repDelDia">
+        <svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg>
+        <span class="mo-txt"><b>Only this day</b><small id="repDelDiaSub">The other days stay.</small></span>
+      </button>
+      <button type="button" class="move-opt rep-opt" id="repDelSeg">
+        <svg class="ico" aria-hidden="true"><use href="#i-repeat"/></svg>
+        <span class="mo-txt"><b>This and following days</b><small id="repDelSegSub">It stops repeating from this day on.</small></span>
+      </button>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-ghost" id="repDelFechar">Cancel</button>
+    </div>
+  </div>
+</div>
+
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <!-- MODAL EXPORT -->
@@ -1145,12 +1235,141 @@
   </div>
 </div>
 
+<script id="repeticao">
+/*
+ * Repetição de compromissos e tarefas: as regras e as contas de data, sem tela. Fica num bloco
+ * próprio dentro da agenda (o app é um HTML único, que o service worker guarda para abrir sem
+ * rede); os testes de unidade (scripts/testes/repeticao.test.mjs) leem este mesmo bloco.
+ *
+ * Série: { id, tipo: "event" | "task", regra, de, ate, pula: [dias], modelo: { title, time, ... } }
+ *   regra: { freq: "day" | "weekdays" | "week" | "month", dow?: 0-6, dom?: 1-31 }
+ *   de: primeiro dia (AAAA-MM-DD); ate: último dia ou null (sem fim); pula: dias apagados um a um.
+ * Cada dia da série vira um item comum da agenda, com `serie` (id da série) e `dia` (o dia dele).
+ */
+(function (raiz) {
+  "use strict";
+
+  const FREQS = ["day", "weekdays", "week", "month"];
+  const DIAS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  const BYDAY = ["SU", "MO", "TU", "WE", "TH", "FR", "SA"];
+
+  function data(ds) {
+    const [y, m, d] = ds.split("-").map(Number);
+    return new Date(y, m - 1, d);
+  }
+  function iso(dt) {
+    return dt.getFullYear() + "-" + String(dt.getMonth() + 1).padStart(2, "0") + "-" + String(dt.getDate()).padStart(2, "0");
+  }
+  /** Soma dias no calendário local (a troca de horário de verão não pula nem repete dia). */
+  function somaDias(ds, n) {
+    const dt = data(ds);
+    dt.setDate(dt.getDate() + n);
+    return iso(dt);
+  }
+  function ordinal(n) {
+    const resto = n % 100;
+    if (resto >= 11 && resto <= 13) return n + "th";
+    return n + (["th", "st", "nd", "rd"][n % 10] || "th");
+  }
+
+  /** A regra de uma frequência a partir do primeiro dia: o dia da semana ou do mês vem da data. */
+  function regraDe(freq, ds) {
+    if (!FREQS.includes(freq)) return null;
+    const dt = data(ds);
+    if (freq === "week") return { freq, dow: dt.getDay() };
+    if (freq === "month") return { freq, dom: dt.getDate() };
+    return { freq };
+  }
+
+  /** A regra cai neste dia? (sem olhar o começo, o fim nem os dias apagados) */
+  function bate(regra, ds) {
+    if (!regra) return false;
+    const dt = data(ds);
+    const dow = dt.getDay();
+    if (regra.freq === "day") return true;
+    if (regra.freq === "weekdays") return dow >= 1 && dow <= 5;
+    if (regra.freq === "week") return dow === regra.dow;
+    if (regra.freq === "month") {
+      // dia 29, 30 ou 31: nos meses mais curtos, cai no último dia do mês
+      const ultimo = new Date(dt.getFullYear(), dt.getMonth() + 1, 0).getDate();
+      return dt.getDate() === Math.min(regra.dom, ultimo);
+    }
+    return false;
+  }
+
+  /** A série tem item neste dia: a regra cai nele, ele está entre o começo e o fim e não foi apagado. */
+  function ocorre(serie, ds) {
+    if (!serie || !serie.de || ds < serie.de) return false;
+    if (serie.ate && ds > serie.ate) return false;
+    if (Array.isArray(serie.pula) && serie.pula.includes(ds)) return false;
+    return bate(serie.regra, ds);
+  }
+
+  /** O primeiro dia da série a partir de `ds` (inclusive), olhando no máximo `limite` dias. */
+  function proxima(serie, ds, limite) {
+    let d = ds < serie.de ? serie.de : ds;
+    for (let i = 0; i <= (limite || 62); i++, d = somaDias(d, 1)) {
+      if (serie.ate && d > serie.ate) return null;
+      if (ocorre(serie, d)) return d;
+    }
+    return null;
+  }
+
+  /** Os dias de `a` até `b`, inclusive. */
+  function dias(a, b) {
+    const lista = [];
+    for (let d = a; d <= b; d = somaDias(d, 1)) lista.push(d);
+    return lista;
+  }
+
+  /** Para o campo "Repeat" do formulário: "Every week on Thursday". */
+  function rotulo(regra) {
+    if (!regra) return "Doesn't repeat";
+    if (regra.freq === "day") return "Every day";
+    if (regra.freq === "weekdays") return "Every weekday (Mon–Fri)";
+    if (regra.freq === "week") return "Every week on " + DIAS[regra.dow];
+    if (regra.freq === "month") return "Every month on the " + ordinal(regra.dom);
+    return "Doesn't repeat";
+  }
+
+  /** Para a etiqueta pequena do item: "Every Thursday". */
+  function rotuloCurto(regra) {
+    if (!regra) return "";
+    if (regra.freq === "day") return "Every day";
+    if (regra.freq === "weekdays") return "Weekdays";
+    if (regra.freq === "week") return "Every " + DIAS[regra.dow];
+    if (regra.freq === "month") return "Monthly, " + ordinal(regra.dom);
+    return "";
+  }
+
+  /** A mesma regra no formato do iCalendar (RFC 5545), para exportar para outra agenda. */
+  function rrule(regra) {
+    if (!regra) return "";
+    if (regra.freq === "day") return "FREQ=DAILY";
+    if (regra.freq === "weekdays") return "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR";
+    if (regra.freq === "week") return "FREQ=WEEKLY;BYDAY=" + BYDAY[regra.dow];
+    if (regra.freq === "month") {
+      if (regra.dom <= 28) return "FREQ=MONTHLY;BYMONTHDAY=" + regra.dom;
+      // o dia escolhido, ou o último dia nos meses que não chegam nele (igual à agenda)
+      const lista = [];
+      for (let d = 28; d <= regra.dom; d++) lista.push(d);
+      return "FREQ=MONTHLY;BYMONTHDAY=" + lista.join(",") + ";BYSETPOS=-1";
+    }
+    return "";
+  }
+
+  const api = { FREQS, data, iso, somaDias, regraDe, bate, ocorre, proxima, dias, rotulo, rotuloCurto, rrule };
+  if (typeof module === "object" && module && module.exports) module.exports = api;
+  raiz.SmartRepeat = api;
+})(typeof globalThis !== "undefined" ? globalThis : this);
+</script>
 <script>
 (function () {
   "use strict";
   const KEY = "agenda.v3";
   const OLD_KEYS = ["agenda.v2", "agenda.v1"];
   const $ = (s) => document.querySelector(s);
+  const R = window.SmartRepeat; // regras de repetição (bloco <script id="repeticao"> acima)
 
   // ---------- eisenhower config ----------
   // pico de energia e dia da pessoa (minutos). Saem do perfil do onboarding (/quiz):
@@ -1171,7 +1390,8 @@
   function markImp(item) { return !!(item && item.imp); }
   function markUrg(item) { return !!(item && item.urg); }
   function markAI(item) { return !!(item && item.ai); } // "delegar para Equipe/IA": quebra as barreiras da Matriz
-  function effUrg(item) { return markUrg(item) || (item && item.due && !item.entrega && daysUntil(item.due) <= 2); }
+  // o dia de um item que se repete não é prazo: a rotina de hoje não vira urgente sozinha.
+  function effUrg(item) { return markUrg(item) || (item && item.due && !item.entrega && !item.serie && daysUntil(item.due) <= 2); }
   // quadrantes permitidos por (importante, urgente-efetivo):
   //  imp+urg -> só q1 | imp -> q1,q2 | urg -> q1,q3 | nenhum -> só q4
   // "Delegar para Equipe/IA" quebra TODAS as barreiras: aceita em qualquer quadrante MENOS Reavaliar (q4).
@@ -1222,7 +1442,15 @@
   function normalize(s) {
     if (!s || !Array.isArray(s.contexts) || !s.contexts.length) return freshStore();
     s.data = s.data || {};
-    s.contexts.forEach(c => { if (!s.data[c.id]) s.data[c.id] = { events: [], tasks: [] }; });
+    s.contexts.forEach(c => {
+      if (!s.data[c.id]) s.data[c.id] = { events: [], tasks: [] };
+      const d = s.data[c.id];
+      if (!Array.isArray(d.events)) d.events = [];
+      if (!Array.isArray(d.tasks)) d.tasks = [];
+      // séries de repetição (o que se repete e como); cada dia vira um item comum com `serie` e `dia`
+      d.series = Array.isArray(d.series) ? d.series.filter(serieValida) : [];
+      d.series.forEach(x => { if (!Array.isArray(x.pula)) x.pula = []; if (x.ate === undefined) x.ate = null; });
+    });
     if (!s.contexts.some(c => c.id === s.active)) s.active = s.contexts[0].id;
     s.daysOff = Array.isArray(s.daysOff) ? s.daysOff : []; // day off é global (vale pra todas as agendas)
     // carimbo do LWW. Store legado (pré-sync) fica com 0: perde de qualquer nuvem que já
@@ -1274,7 +1502,7 @@
     if (Array.isArray(s.daysOff) && s.daysOff.length) return false;
     return Object.keys(s.data).every(k => {
       const d = s.data[k] || {};
-      return !(d.events || []).length && !(d.tasks || []).length;
+      return !(d.events || []).length && !(d.tasks || []).length && !(d.series || []).length;
     });
   }
   function ctxData() { return store.data[store.active]; }
@@ -1283,6 +1511,181 @@
   function deleteTask(id) {
     ctxData().tasks = ctxData().tasks.filter(x => x.id !== id && x.parentId !== id);
     save(); render();
+  }
+
+  // ---------- repetição ----------
+  // A série guarda o que se repete (modelo) e como (regra). Cada dia dela vira um item comum, com
+  // `serie` e `dia` (o dia dele na série): marcar feito, mover na Matriz e editar só aquele dia
+  // funcionam como em qualquer item. Os itens nascem de um mês atrás até daqui a uma semana e no
+  // dia aberto; mais adiante, o calendário mostra a série sem criar item.
+  const JANELA_ANTES = 31, JANELA_DEPOIS = 6;
+  function serieValida(s) {
+    return !!(s && typeof s.id === "string" && (s.tipo === "event" || s.tipo === "task") && s.regra &&
+      R.FREQS.includes(s.regra.freq) && typeof s.de === "string" && s.modelo && typeof s.modelo.title === "string");
+  }
+  function seriesDaAgenda() { const d = ctxData(); if (!Array.isArray(d.series)) d.series = []; return d.series; }
+  function serieDoItem(item) { return item && item.serie ? seriesDaAgenda().find(s => s.id === item.serie) || null : null; }
+  function idDoDia(s, ds) { return s.id + "." + ds; }
+  function minusculo(t) { return t.charAt(0).toLowerCase() + t.slice(1); }
+  // item da série num dia: compromisso no dia, ou tarefa de um dia só (começa e vence nele)
+  function itemDoDia(s, ds) {
+    const m = s.modelo;
+    const it = { id: idDoDia(s, ds), serie: s.id, dia: ds, title: m.title, time: m.time || "", done: false, doneAt: null,
+      quad: m.quad || null, sos: !!m.sos, imp: !!m.imp, urg: !!m.urg, ai: !!m.ai };
+    if (s.tipo === "event") { it.date = ds; it.note = m.note || ""; }
+    else { it.start = ds; it.due = ds; }
+    return it;
+  }
+  // Cria os itens que faltam na janela em volta de hoje e nos dias pedidos (o dia aberto). Não carimba
+  // o store nem sobe para a nuvem: os itens saem da série, e um carimbo novo faria este aparelho
+  // vencer a nuvem sem ter mudado nada de verdade.
+  function materializar(extras) {
+    const ini = R.somaDias(todayISO, -JANELA_ANTES), fim = R.somaDias(todayISO, JANELA_DEPOIS);
+    let mudou = false;
+    store.contexts.forEach(c => {
+      const d = store.data[c.id];
+      if (!d || !Array.isArray(d.series) || !d.series.length) return;
+      const ids = new Set(d.events.map(x => x.id).concat(d.tasks.map(x => x.id)));
+      const pessoal = c.name === "Pessoal";
+      d.series.forEach(s => {
+        const dias = R.dias(s.de > ini ? s.de : ini, fim);
+        (extras || []).forEach(x => { if (x && x >= ini && !dias.includes(x)) dias.push(x); });
+        dias.forEach(ds => {
+          if (!R.ocorre(s, ds)) return;
+          if (!pessoal && isDayOff(ds)) return; // folga: nesse dia só a agenda Pessoal recebe itens
+          const id = idDoDia(s, ds);
+          if (ids.has(id)) return;
+          (s.tipo === "event" ? d.events : d.tasks).push(itemDoDia(s, ds));
+          ids.add(id); mudou = true;
+        });
+      });
+    });
+    if (mudou) saveLocalOnly();
+    return mudou;
+  }
+  // Série nova a partir do formulário. `item`, se vier, é o item aberto: vira o primeiro dia da
+  // série (quando a regra cai nesse dia) em vez de nascer outro igual. `pula`: dias que já têm item.
+  function novaSerie(tipo, modelo, de, freq, item, pula) {
+    const s = { id: uid(), tipo, regra: R.regraDe(freq, de), de, ate: null, pula: (pula || []).slice(), modelo: Object.assign({}, modelo) };
+    delete s.modelo.quad;
+    seriesDaAgenda().push(s);
+    if (item && R.ocorre(s, de)) {
+      // o id passa a ser o do dia na série: assim a série reconhece o item e não cria outro
+      Object.assign(item, { id: idDoDia(s, de), serie: s.id, dia: de });
+      reconcileQuad(item);
+      s.modelo.quad = item.quad || null; // o quadrante escolhido para este dia vale para os próximos
+    } else {
+      if (item) reconcileQuad(item);
+      s.modelo.quad = naturalQuad(Object.assign({ serie: s.id }, s.modelo));
+    }
+    materializar([primeiroDia(s, de)]);
+    return s;
+  }
+  // A série para na véspera de `corte`. Saem os itens dela desse dia em diante (os feitos ficam, a não
+  // ser com `tudo`); `manter` é o item que a pessoa está editando. Série que fica sem dia nenhum some
+  // (a de dias úteis criada no sábado e cortada na segunda também: o sábado e o domingo não contam).
+  function encerrarSerie(s, corte, manter, tudo) {
+    const d = ctxData();
+    const sobra = R.dias(s.de, R.somaDias(corte, -1)).some(ds => R.ocorre(s, ds));
+    const sai = (x) => x.serie === s.id && x !== manter && x.dia >= corte && (tudo || !x.done);
+    d.events = d.events.filter(x => !sai(x));
+    d.tasks = d.tasks.filter(x => !sai(x));
+    if (!sobra) {
+      d.series = d.series.filter(x => x !== s);
+      // os dias que ficaram (os feitos) deixam de apontar para uma série que não existe mais
+      d.events.concat(d.tasks).forEach(x => { if (x.serie === s.id && x !== manter) { delete x.serie; delete x.dia; } });
+    } else {
+      s.ate = R.somaDias(corte, -1);
+      s.pula = s.pula.filter(p => p < corte);
+    }
+  }
+  // Edição de um dia da série. "Só este dia": muda o item e a série segue igual. "Este e os seguintes"
+  // (ou a repetição mudou): a série antiga para na véspera e uma nova começa no dia do formulário,
+  // adotando o item aberto. Sem repetição, o item fica avulso. Devolve a série nova, se houver.
+  function editarDiaDaSerie(it, s, tipo, modelo, dia, freq, escopo, datasAvulso) {
+    const datasSerie = tipo === "event" ? { date: dia } : { start: dia, due: dia };
+    if (escopo === "dia" && freq === s.regra.freq) {
+      Object.assign(it, modelo, datasSerie);
+      reconcileQuad(it);
+      return null;
+    }
+    const corte = it.dia < dia ? it.dia : dia;
+    // dias já feitos daqui em diante continuam; a série nova não cria outro item neles
+    const feitos = ctxData().events.concat(ctxData().tasks)
+      .filter(x => x.serie === s.id && x !== it && x.done && x.dia >= corte).map(x => x.dia);
+    encerrarSerie(s, corte, it, false);
+    delete it.serie; delete it.dia;
+    Object.assign(it, modelo, freq ? datasSerie : datasAvulso);
+    if (!freq) { reconcileQuad(it); return null; }
+    return novaSerie(tipo, modelo, dia, freq, it, feitos);
+  }
+  // O primeiro dia em que a série aparece a partir de `ds`: fora da agenda Pessoal, o dia de folga
+  // não recebe a rotina, então ela começa no seguinte.
+  function primeiroDia(s, ds) {
+    let dia = R.proxima(s, ds);
+    if (!isPersonalCtx()) for (let i = 0; dia && isDayOff(dia) && i < 60; i++) dia = R.proxima(s, R.somaDias(dia, 1));
+    return dia || ds;
+  }
+  // "tomorrow", "Monday" (nesta semana) ou "Monday, January 4" (mais longe)
+  function quandoComeca(ds) {
+    const p = prettyDay(ds);
+    if (p === "Today" || p === "Tomorrow" || p === "Yesterday") return p.toLowerCase();
+    const d = parseISO(ds), n = Math.round((d - parseISO(todayISO)) / 86400000);
+    return n > 1 && n < 7 ? p : p + ", " + MONTHS[d.getMonth()] + " " + d.getDate();
+  }
+  // avisa como ficou a repetição e onde ela cai na Matriz
+  function avisarSerie(s, primeiro) {
+    let msg = "“" + s.modelo.title + "” repeats " + minusculo(R.rotulo(s.regra));
+    if (primeiro && primeiro !== s.de) msg += ", starting " + quandoComeca(primeiro);
+    const q = s.modelo.quad;
+    toast(msg + (q && QUAD[q] ? " and is in " + QUAD[q].name + " on your Matrix." : "."), "ok");
+  }
+  // ícone de "repete" ao lado do título, com o jeito que repete para leitor de tela e no passar do mouse
+  function iconeRepete(item) {
+    const s = serieDoItem(item); if (!s) return null;
+    const rot = "Repeats " + minusculo(R.rotulo(s.regra));
+    const span = document.createElement("span");
+    span.className = "rep-mark"; span.title = rot;
+    span.setAttribute("role", "img"); span.setAttribute("aria-label", rot);
+    span.innerHTML = '<svg class="ico rep-ico" aria-hidden="true"><use href="#i-repeat"/></svg>';
+    return span;
+  }
+  // itens que se repetem aparecem na lista de tarefas e nos contadores só no dia deles (hoje);
+  // os outros dias ficam no calendário, no dia e na Matriz de cada data.
+  function contaHoje(item) { return !item.serie || (item.date || item.due) === todayISO; }
+
+  // apagar: item avulso sai direto; item que se repete pergunta se é só o dia ou daqui em diante
+  function apagarItem(item, kind) {
+    if (kind === "event") { ctxData().events = ctxData().events.filter(x => x.id !== item.id); save(); render(); }
+    else deleteTask(item.id);
+  }
+  let apagando = null; // { item, kind, s } enquanto a pessoa escolhe
+  function pedirApagar(item, kind) {
+    const s = serieDoItem(item);
+    if (!s) { apagarItem(item, kind); return; }
+    apagando = { item, kind, s };
+    $("#repDelTitulo").textContent = "Delete “" + item.title + "”?";
+    $("#repDelRegra").textContent = "It repeats " + minusculo(R.rotulo(s.regra)) + ".";
+    $("#repDelDiaSub").textContent = "Only " + prettyDateFull(item.dia) + ". The other days stay.";
+    $("#repDelOverlay").classList.add("open");
+    setTimeout(() => $("#repDelDia").focus(), 50);
+  }
+  function fecharApagar() { $("#repDelOverlay").classList.remove("open"); apagando = null; }
+  function apagarSoEsteDia() {
+    if (!apagando) return;
+    const { item, kind, s } = apagando;
+    if (!s.pula.includes(item.dia)) s.pula.push(item.dia); // a série não recria este dia
+    fecharApagar();
+    apagarItem(item, kind);
+    toast("Deleted for " + prettyDateFull(item.dia) + ". The other days stay.", "ok");
+  }
+  function apagarDaquiEmDiante() {
+    if (!apagando) return;
+    const { item, s } = apagando;
+    encerrarSerie(s, item.dia, null, true);
+    fecharApagar();
+    save(); render();
+    toast("“" + item.title + "” no longer repeats from " + prettyDateFull(item.dia) + " on.", "ok");
   }
 
   // ---------- agendas predefinidas + day off ----------
@@ -1296,6 +1699,18 @@
     if (!Array.isArray(store.daysOff)) store.daysOff = [];
     const i = store.daysOff.indexOf(ds);
     if (i >= 0) store.daysOff.splice(i, 1); else store.daysOff.push(ds);
+    if (isDayOff(ds)) {
+      // folga: as rotinas das outras agendas saem desse dia (voltam se a folga for desfeita)
+      store.contexts.forEach(c => {
+        const d = store.data[c.id];
+        if (c.name === "Pessoal" || !d) return;
+        const sai = (x) => x.serie && x.dia === ds && !x.done && (x.date || x.due) === ds;
+        d.events = d.events.filter(x => !sai(x));
+        d.tasks = d.tasks.filter(x => !sai(x));
+      });
+    } else {
+      materializar([ds]);
+    }
     save(); render();
   }
 
@@ -1478,7 +1893,7 @@
   // de aplicar a nuvem. Merge por item é outro projeto (tabelas normalizadas + tombstones).
   const BAK_KEY = KEY + ".bak";
   let syncState = { status: "off", msg: "", at: 0 }; // off | syncing | ok | error
-  let pushTimer = null, pulling = false, lastPullAt = 0;
+  let pushTimer = null, pulling = false, lastPullAt = 0, avisouTamanho = false;
 
   function canSync() { return !!authUser && authPro === true; }
   function deviceLabel() {
@@ -1515,7 +1930,15 @@
     setSync("syncing");
     try {
       const r = await API.post("/api/product/snapshot", { data: store, device: deviceLabel() });
+      if (r.status === 413) {
+        // agenda grande demais para a nuvem: avisa uma vez com clareza; o chip continua em erro.
+        const msg = (r.data && r.data.error) || "Your planner is too big to sync to the cloud. Everything is still saved on this device.";
+        setSync("error", msg);
+        if (!avisouTamanho) { avisouTamanho = true; toast(msg); }
+        return;
+      }
       if (!r.ok) { setSync("error", (r.data && r.data.error) || ("error " + r.status)); return; }
+      avisouTamanho = false;
       setSync("ok");
     } catch (e) {
       setSync("error", String((e && e.message) || e));
@@ -1875,7 +2298,8 @@
   $("#profileSave").addEventListener("click", saveProfile);
   $("#profileOverlay").addEventListener("click", (e) => { if (e.target === $("#profileOverlay")) closeProfile(); });
 
-  function inPeak(t) { const m = extMin(timeToMin(t)); return m !== null && m >= PEAK_START && m <= PEAK_END; }
+  // a hora em que o pico acaba já é fora dele (igual ao gráfico do relatório e ao quiz).
+  function inPeak(t) { const m = extMin(timeToMin(t)); return m !== null && m >= PEAK_START && m < PEAK_END; }
   // duração assumida de uma atividade COM horário: 2h se começa dentro do pico, 1h fora.
   function durationMin(item) { return (item && item.time && inPeak(item.time)) ? 120 : 60; }
 
@@ -1893,6 +2317,7 @@
 
   // ---------- render ----------
   function render() {
+    materializar([selected]); // os dias das séries em volta de hoje e no dia aberto
     renderHeader();
     renderContexts();
     $("#reportLock").style.display = isPro() ? "none" : "inline";
@@ -1905,8 +2330,8 @@
   }
 
   function inboxItems() {
-    const a = ctxData().events.filter(e => !e.quad);
-    const b = ctxData().tasks.filter(t => !t.quad && !t.done);
+    const a = ctxData().events.filter(e => !e.quad && contaHoje(e));
+    const b = ctxData().tasks.filter(t => !t.quad && !t.done && contaHoje(t));
     return a.length + b.length;
   }
 
@@ -1914,7 +2339,7 @@
     const now = new Date();
     $("#todayStr").textContent = WEEKDAYS[now.getDay()] + ", " + MONTHS[now.getMonth()] + " " + now.getDate();
     $("#statEvents").textContent = ctxData().events.filter(e => e.date === todayISO).length;
-    $("#statTasks").textContent = ctxData().tasks.filter(t => !t.done).length;
+    $("#statTasks").textContent = ctxData().tasks.filter(t => !t.done && contaHoje(t)).length;
     const ib = inboxItems();
     $("#statInbox").textContent = ib;
     const badge = $("#tabInboxBadge");
@@ -1937,6 +2362,12 @@
     for (let d = 1; d <= daysInMonth; d++) cells.push({ d, m: month });
     while (cells.length < 42) cells.push({ d: cells.length - (firstDow + daysInMonth) + 1, m: month + 1 });
 
+    // dias futuros que a série ainda não criou: o calendário mostra o ponto sem criar o item
+    const ids = new Set(ctxData().events.map(x => x.id).concat(ctxData().tasks.map(x => x.id)));
+    const series = seriesDaAgenda(), pessoal = isPersonalCtx();
+    const daSerie = (ds) => ds <= todayISO || !series.length ? [] :
+      series.filter(s => R.ocorre(s, ds) && !ids.has(idDoDia(s, ds)) && (pessoal || !isDayOff(ds)));
+
     cells.forEach(c => {
       const cellDate = new Date(year, c.m, c.d);
       const ds = iso(cellDate);
@@ -1951,11 +2382,14 @@
         el.addEventListener("click", () => showUpsell("history"));
       } else {
         if (isDayOff(ds)) { const o = document.createElement("span"); o.className = "dayoff-badge"; o.innerHTML = '<svg class="ico" aria-hidden="true"><use href="#i-sun"/></svg>'; el.appendChild(o); }
-        const evs = ctxData().events.filter(e => e.date === ds);
+        const futuras = daSerie(ds);
+        const evs = ctxData().events.filter(e => e.date === ds).concat(futuras.filter(s => s.tipo === "event").map(s => s.modelo));
         const dots = document.createElement("div"); dots.className = "dots";
         evs.slice(0, 3).forEach(e => { const i = document.createElement("i"); if (isImportant(e)) i.className = "imp"; dots.appendChild(i); });
         el.appendChild(dots);
-        if (ctxData().tasks.some(t => !t.done && t.due === ds)) { const f = document.createElement("span"); f.className = "task-flag"; el.appendChild(f); }
+        // tarefa vencendo no dia; a rotina que passou sem ser marcada não acende o dia de antes
+        const temTarefa = ctxData().tasks.some(t => !t.done && t.due === ds && !(t.serie && ds < todayISO)) || futuras.some(s => s.tipo === "task");
+        if (temTarefa) { const f = document.createElement("span"); f.className = "task-flag"; el.appendChild(f); }
         // barra de intervalo: tarefa multi-dia (start<due, não entrega) desenha um trecho de Gantt no dia.
         const span = ctxData().tasks.find(t => t.due && !t.done && !t.entrega && (t.start || t.due) < t.due && (t.start || t.due) <= ds && ds <= t.due);
         if (span) {
@@ -2067,6 +2501,8 @@
           : '<span class="badge-chip offpeak">off peak</span>';
       }
       if (e.sos) badges += '<span class="badge-chip sos"><svg class="ico" aria-hidden="true"><use href="#i-sos"/></svg> SOS</span>';
+      const serieEv = serieDoItem(e);
+      if (serieEv) badges += '<span class="badge-chip rep" title="Repeats ' + minusculo(R.rotulo(serieEv.regra)) + '"><svg class="ico" aria-hidden="true"><use href="#i-repeat"/></svg> ' + R.rotuloCurto(serieEv.regra) + '</span>';
 
       div.innerHTML =
         '<div class="check ev-check" title="Complete"></div>' +
@@ -2078,7 +2514,7 @@
       div.querySelector(".t").textContent = e.title;
       if (e.note) div.querySelector(".n").textContent = e.note;
       div.querySelector(".ev-check").addEventListener("click", () => { e.done = !e.done; e.doneAt = e.done ? Date.now() : null; save(); render(); });
-      div.querySelector(".del").addEventListener("click", () => { ctxData().events = ctxData().events.filter(x => x.id !== e.id); save(); render(); });
+      div.querySelector(".del").addEventListener("click", () => pedirApagar(e, "event"));
       list.appendChild(div);
     });
 
@@ -2091,8 +2527,9 @@
         div.className = "day-task" + (t.done ? " done" : "");
         div.innerHTML = '<div class="check" title="Complete"></div><div class="dt-title"></div><button class="del" title="Delete">✕</button>';
         div.querySelector(".dt-title").textContent = t.title;
+        const rep = iconeRepete(t); if (rep) div.querySelector(".dt-title").appendChild(rep);
         div.querySelector(".check").addEventListener("click", () => { t.done = !t.done; t.doneAt = t.done ? Date.now() : null; save(); render(); });
-        div.querySelector(".del").addEventListener("click", () => deleteTask(t.id));
+        div.querySelector(".del").addEventListener("click", () => pedirApagar(t, "task"));
         list.appendChild(div);
       });
     }
@@ -2100,8 +2537,9 @@
 
   function renderTasks() {
     const list = $("#taskList");
-    const pending = ctxData().tasks.filter(t => !t.done);
-    const done = ctxData().tasks.filter(t => t.done);
+    // o que se repete entra na lista só no dia de hoje (os outros dias ficam no calendário)
+    const pending = ctxData().tasks.filter(t => !t.done && contaHoje(t));
+    const done = ctxData().tasks.filter(t => t.done && contaHoje(t));
     const dueRank = (t) => t.due ? parseISO(t.due).getTime() : Infinity;
     pending.sort((a, b) => dueRank(a) - dueRank(b));
     done.sort((a, b) => (b.doneAt || 0) - (a.doneAt || 0));
@@ -2114,6 +2552,10 @@
       return;
     }
     list.innerHTML = "";
+    if (!pending.length && !done.length) {
+      list.innerHTML = '<p class="task-vazia">Nothing on your list today. Your repeating tasks show up on their days.</p>';
+      return;
+    }
 
     function row(t) {
       const discard = t.quad === "q4" && !t.done;
@@ -2128,8 +2570,9 @@
       const discardHtml = discard ? '<span class="badge-chip discard"><svg class="ico" aria-hidden="true"><use href="#i-trash"/></svg> Discard</span>' : '';
       div.innerHTML = '<div class="check"></div><div class="ttl"></div>' + discardHtml + dueHtml + '<button class="del" title="Delete">✕</button>';
       div.querySelector(".ttl").textContent = t.title;
+      const rep = iconeRepete(t); if (rep) div.querySelector(".ttl").appendChild(rep);
       div.querySelector(".check").addEventListener("click", () => { t.done = !t.done; t.doneAt = t.done ? Date.now() : null; save(); render(); });
-      div.querySelector(".del").addEventListener("click", () => deleteTask(t.id));
+      div.querySelector(".del").addEventListener("click", () => pedirApagar(t, "task"));
       return div;
     }
     if (pending.length) {
@@ -2155,6 +2598,8 @@
       if (isImportant(item) && item.time) meta += inPeak(item.time) ? ' · <span class="peak-tag"><svg class="ico filled" aria-hidden="true"><use href="#i-bolt"/></svg> in peak</span>' : ' · off peak';
     } else if (item.entrega) {
       meta = "due · " + shortDate(item.due);
+    } else if (item.serie) {
+      meta = ""; // o dia da rotina não é prazo: a etiqueta da repetição entra logo abaixo
     } else if (item.due) {
       meta = "→ due " + shortDate(item.due);
       const st = item.start || item.due;
@@ -2174,6 +2619,8 @@
       if (isImportant(item)) pref += inPeak(item.time) ? ' · <span class="peak-tag"><svg class="ico filled" aria-hidden="true"><use href="#i-bolt"/></svg> in peak</span>' : ' · off peak';
       meta = pref + (meta ? " · " + meta : "");
     }
+    const serieCard = serieDoItem(item);
+    if (serieCard) meta += (meta ? " · " : "") + '<span class="rep-tag" title="Repeats ' + minusculo(R.rotulo(serieCard.regra)) + '"><svg class="ico" aria-hidden="true"><use href="#i-repeat"/></svg> ' + R.rotuloCurto(serieCard.regra) + '</span>';
     if (kind === "task" && item.done) meta = "done";
     const icon = kind === "event" ? '<svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg>' : (item.entrega ? '<svg class="ico" aria-hidden="true"><use href="#i-target"/></svg>' : "✓");
     const marks = (markImp(item) ? '<span class="mk mk-imp" title="Important"><svg class="ico filled" aria-hidden="true"><use href="#i-star"/></svg></span>' : "") + (markUrg(item) ? '<span class="mk mk-urg" title="Urgent"><svg class="ico filled" aria-hidden="true"><use href="#i-bolt"/></svg></span>' : "") + (markAI(item) ? '<span class="mk mk-ai" title="Delegate to team/AI"><svg class="ico filled" aria-hidden="true"><use href="#i-sparkles"/></svg></span>' : "");
@@ -2195,7 +2642,7 @@
   function quadBlockReason(item, quad) {
     if (allowedQuads(item).includes(quad)) return null;
     const nm = "“" + item.title + "”";
-    const dueUrg = item.due && !item.entrega && daysUntil(item.due) <= 2 && !markUrg(item);
+    const dueUrg = item.due && !item.entrega && !item.serie && daysUntil(item.due) <= 2 && !markUrg(item);
     const urgTxt = dueUrg ? "urgent (due in 2 days or less)" : "urgent";
     if (quad === "q1") return "Do now is for urgent or important items. " + nm + " isn't marked as either — mark Urgent and/or Important first.";
     if (quad === "q2") {
@@ -2531,32 +2978,41 @@
   // chamada isolada à rota /api/product/ai (proxy da IA).
   // a chave do modelo vive NO SERVIDOR; o cliente só manda a tarefa, com o cookie da sessão.
   // a rota valida a sessão e o acesso (trial ou pago) antes de chamar o modelo.
-  async function callAI(title, note) {
+  // Tempo máximo: o servidor desiste do modelo em 25 s e responde 504; aqui o limite é um
+  // pouco maior, para o "Generating..." sempre acabar numa mensagem mesmo se a rede travar.
+  const AI_TIMEOUT_MS = 35000;
+  async function postAI(payload) {
     if (!authUser) throw new Error("Sign in to use AI.");
-    const res = await fetch("/api/product/ai", {
-      method: "POST", credentials: "same-origin",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ title: title, note: note || "" })
-    });
-    let data = null;
-    try { data = await res.json(); } catch (e) {}
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), AI_TIMEOUT_MS);
+    let res, data = null;
+    try {
+      res = await fetch("/api/product/ai", {
+        method: "POST", credentials: "same-origin",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(payload),
+        signal: ctl.signal
+      });
+      try { data = await res.json(); } catch (e) {}
+    } catch (e) {
+      if (ctl.signal.aborted) throw new Error("AI took too long to answer. Please try again.");
+      throw new Error("SmartDayZ didn't respond. Check your connection and try again.");
+    } finally {
+      clearTimeout(timer);
+    }
+    if (ctl.signal.aborted && !data) throw new Error("AI took too long to answer. Please try again.");
     if (!res.ok) throw new Error((data && data.error) ? data.error : ("Error " + res.status));
-    const text = (data && data.text ? String(data.text) : "").trim();
+    return (data && data.text ? String(data.text) : "").trim();
+  }
+
+  async function callAI(title, note) {
+    const text = await postAI({ title: title, note: note || "" });
     return text || "(AI returned no text)";
   }
 
   // modo "tip": manda o resumo do período pra IA e recebe uma dica de gestão do tempo.
   async function callAITip(summary) {
-    if (!authUser) throw new Error("Sign in to use AI.");
-    const res = await fetch("/api/product/ai", {
-      method: "POST", credentials: "same-origin",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ mode: "tip", summary: summary })
-    });
-    let data = null;
-    try { data = await res.json(); } catch (e) {}
-    if (!res.ok) throw new Error((data && data.error) ? data.error : ("Error " + res.status));
-    const text = (data && data.text ? String(data.text) : "").trim();
+    const text = await postAI({ mode: "tip", summary: summary });
     return text || "(AI returned no tip)";
   }
 
@@ -2569,9 +3025,12 @@
     L.push("Important items: " + d.importantCount + "; with a time: " + d.timed + "; in peak " + PEAK_LABEL + ": " + d.inPeakC + "; off peak: " + d.offPeakC + "; without a time: " + d.noTime + ".");
     if (d.pct !== null) L.push("Share of important work that falls in the peak: " + d.pct + "%.");
     if (d.timedItems && d.timedItems.length) {
-      const sample = d.timedItems.slice(0, 8).map(x =>
+      // a rotina entra uma vez, marcada como tal, e não ocupa a amostra inteira
+      const rotinas = new Set();
+      const unicos = d.timedItems.filter(x => !x.serie || (!rotinas.has(x.serie) && !!rotinas.add(x.serie)));
+      const sample = unicos.slice(0, 8).map(x =>
         "- " + x.time + " " + (inPeak(x.time) ? "(in peak, ~2h)" : "(off peak, ~1h)") +
-        (markImp(x) ? " [important]" : "") + (markUrg(x) ? " [urgent]" : "") + ": " + x.title);
+        (markImp(x) ? " [important]" : "") + (markUrg(x) ? " [urgent]" : "") + (x.serie ? " [repeats]" : "") + ": " + x.title);
       L.push("Timed items:\n" + sample.join("\n"));
     }
     L.push(sugs.length
@@ -2639,7 +3098,23 @@
     const now = new Date();
     const dtstamp = now.getUTCFullYear() + pad(now.getUTCMonth() + 1) + pad(now.getUTCDate()) + "T" + pad(now.getUTCHours()) + pad(now.getUTCMinutes()) + pad(now.getUTCSeconds()) + "Z";
     const L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//SmartDayZ//EN//", "CALSCALE:GREGORIAN", "X-WR-CALNAME:SmartDayZ — " + icsEscape(ctxLabel(ctx.name))];
-    ctxData().events.forEach(e => {
+    // O que se repete sai como UMA regra (RRULE), e não um item por dia. Sai à parte, e a regra pula a
+    // data original dele (EXDATE), o dia mudado só ali (outra data, hora, título ou nota) e, na tarefa,
+    // o dia já feito: assim o arquivo guarda o que foi feito.
+    const series = seriesDaAgenda();
+    const tiraDaRegra = {}; // série -> dias que a regra pula
+    const aParte = (x, s) => s.tipo === "event"
+      ? (x.date !== x.dia || x.time !== (s.modelo.time || "") || x.title !== s.modelo.title || (x.note || "") !== (s.modelo.note || ""))
+      : (x.done || x.due !== x.dia || x.title !== s.modelo.title);
+    const exporta = (x, kind) => {
+      const s = x.serie ? series.find(y => y.id === x.serie && y.tipo === kind) : null;
+      if (!s) return true;
+      if (!aParte(x, s)) return false;
+      (tiraDaRegra[s.id] = tiraDaRegra[s.id] || []).push(x.dia);
+      return true;
+    };
+    const quando = (ds, hora) => hora ? fmtLocal(new Date(ds + "T" + hora)) : ds.replace(/-/g, "");
+    ctxData().events.filter(e => exporta(e, "event")).forEach(e => {
       L.push("BEGIN:VEVENT", "UID:" + e.id + "@agenda.local", "DTSTAMP:" + dtstamp);
       if (e.time) {
         const start = new Date(e.date + "T" + e.time);
@@ -2653,10 +3128,36 @@
       if (e.quad && QUAD[e.quad]) L.push("CATEGORIES:" + icsEscape(QUAD[e.quad].name));
       L.push("END:VEVENT");
     });
-    ctxData().tasks.forEach(t => {
+    ctxData().tasks.filter(t => exporta(t, "task")).forEach(t => {
       L.push("BEGIN:VTODO", "UID:" + t.id + "@agenda.local", "DTSTAMP:" + dtstamp);
       if (t.due) L.push("DUE;VALUE=DATE:" + t.due.replace(/-/g, ""));
       L.push("SUMMARY:" + icsEscape(t.title), "STATUS:" + (t.done ? "COMPLETED" : "NEEDS-ACTION"), "END:VTODO");
+    });
+    series.forEach(s => {
+      // a regra começa no primeiro dia que existe de fato: os calendários tomam o DTSTART como um dia
+      // da série, e a de dias úteis criada num sábado não pode ganhar um sábado
+      const primeiro = R.proxima(s, s.de, 400);
+      if (!primeiro) return;
+      const m = s.modelo, evento = s.tipo === "event";
+      const hora = evento ? (m.time || "") : ""; // tarefa sai só com a data, como as avulsas
+      const dia = primeiro.replace(/-/g, "");
+      L.push(evento ? "BEGIN:VEVENT" : "BEGIN:VTODO", "UID:" + s.id + "@agenda.local", "DTSTAMP:" + dtstamp);
+      if (hora) {
+        const ini = new Date(primeiro + "T" + hora);
+        L.push("DTSTART:" + fmtLocal(ini), "DTEND:" + fmtLocal(new Date(ini.getTime() + 3600000)));
+      } else {
+        L.push("DTSTART;VALUE=DATE:" + dia);
+        if (!evento) L.push("DUE;VALUE=DATE:" + dia);
+      }
+      // UNTIL no mesmo formato do DTSTART: hora local sem fuso, ou só a data
+      L.push("RRULE:" + R.rrule(s.regra) + (s.ate ? ";UNTIL=" + s.ate.replace(/-/g, "") + (hora ? "T235959" : "") : ""));
+      const pula = s.pula.concat(tiraDaRegra[s.id] || []);
+      if (pula.length) L.push((hora ? "EXDATE:" : "EXDATE;VALUE=DATE:") + pula.map(d => quando(d, hora)).join(","));
+      L.push("SUMMARY:" + icsEscape(m.title));
+      if (evento && m.note) L.push("DESCRIPTION:" + icsEscape(m.note));
+      if (!evento) L.push("STATUS:NEEDS-ACTION");
+      if (m.quad && QUAD[m.quad]) L.push("CATEGORIES:" + icsEscape(QUAD[m.quad].name));
+      L.push(evento ? "END:VEVENT" : "END:VTODO");
     });
     L.push("END:VCALENDAR");
     return L.join("\r\n");
@@ -2714,7 +3215,7 @@
   function exportPDF() {
     const ctx = activeCtx();
     const evs = ctxData().events.slice();
-    const tasks = ctxData().tasks.filter(t => !t.done).sort((a, b) => (a.due || "9999").localeCompare(b.due || "9999"));
+    const tasks = ctxData().tasks.filter(t => !t.done && contaHoje(t)).sort((a, b) => (a.due || "9999").localeCompare(b.due || "9999"));
     const w = window.open("", "_blank");
     if (!w) { alert("Allow pop-ups to create the PDF."); return; }
     w.document.write(printHTML(ctx, evs, tasks));
@@ -2783,23 +3284,27 @@
     const dateOf = (x) => x.date || x.start || x.due;
     const peakByDate = {}; // ocupação atual do pico, contada por dia
     timedAll.forEach(x => { if (inPeak(x.time)) { const dk = dateOf(x); peakByDate[dk] = (peakByDate[dk] || 0) + 1; } });
+    const rotinaVista = new Set(); // o que se repete ganha uma sugestão só, não uma por dia
     timedAll.forEach(x => {
+      if (x.serie && rotinaVista.has(x.serie)) return;
       // dentro do pico: o que não é importante deve sair (libera o pico pro que muda o jogo).
       if (!markImp(x) && inPeak(x.time)) {
         out.push({ type: "time", text: "“" + escapeHTML(x.title) + "” isn't important and sits in your peak at " + x.time + ". Move it out — " + PEAK_LABEL + " is for what moves the needle." });
+        if (x.serie) rotinaVista.add(x.serie);
       // fora do pico: só sugere trazer o que é IMPORTANTE E URGENTE (junto), até lotar as 3 vagas do dia.
       } else if (markImp(x) && markUrg(x) && !inPeak(x.time)) {
         const dk = dateOf(x);
         if ((peakByDate[dk] || 0) < PEAK_MAX) {
           out.push({ type: "time", text: "“" + escapeHTML(x.title) + "” is important and urgent but sits off peak at " + x.time + ". Bring it into " + PEAK_LABEL + " (3 max in peak)." });
           peakByDate[dk] = (peakByDate[dk] || 0) + 1;
+          if (x.serie) rotinaVista.add(x.serie);
         }
       }
     });
     // (2) importante sem horário: sem hora não dá pra saber se cai no pico.
     d.noTimeItems.slice(0, 3).forEach(x => out.push({ type: "time", text: "Set a time for “" + escapeHTML(x.title) + "” — without one, there's no way to tell if it lands in your peak." }));
-    // (3) urgência por PRAZO (global).
-    ctxData().tasks.filter(t => !t.entrega && !t.done && t.due && t.due >= todayISO).forEach(t => {
+    // (3) urgência por PRAZO (global). O dia da rotina não é prazo: ela fica de fora.
+    ctxData().tasks.filter(t => !t.entrega && !t.serie && !t.done && t.due && t.due >= todayISO).forEach(t => {
       const dd = daysUntil(t.due);
       const dl = dd === 0 ? "due today" : "due in " + dd + (dd === 1 ? " day" : " days");
       const nm = "“" + escapeHTML(t.title) + "”";
@@ -2950,7 +3455,9 @@
   function pintarDestino() {
     const alvo = $(formType === "event" ? "#evMarkDest" : "#tkMarkDest"); if (!alvo) return;
     const rascunho = { imp: impMark, urg: urgMark, ai: aiMark };
-    if (formType === "task") rascunho.due = $("#tkDue").value || null;
+    // o que se repete não tem prazo: o dia de cada um não deixa a rotina urgente
+    if ($(formType === "event" ? "#evRep" : "#tkRep").value) rascunho.serie = "rascunho";
+    else if (formType === "task") rascunho.due = $("#tkDue").value || null;
     let atual = null;
     if (editing) {
       const arr = editing.kind === "event" ? ctxData().events : ctxData().tasks;
@@ -2967,6 +3474,8 @@
     document.querySelectorAll("[data-type]").forEach(b => b.disabled = false);
     $("#evDate").value = selected; $("#evTime").value = ""; $("#evTitle").value = ""; $("#evNote").value = "";
     $("#tkTitle").value = ""; $("#tkStart").value = selected; $("#tkDue").value = ""; $("#tkTime").value = ""; $("#peakHint").classList.remove("show"); $("#tkPeakHint").classList.remove("show");
+    $("#evRep").value = ""; $("#tkRep").value = ""; $("#repEscopoDia").checked = true;
+    pintarRepeticao("event"); pintarRepeticao("task");
     sosFlag = false; $("#evSosBtn").classList.remove("on"); $("#tkSosBtn").classList.remove("on");
     impMark = false; urgMark = false; aiMark = false; syncMarkBtns();
     $("#evMore").open = false; $("#tkMore").open = false;
@@ -2985,6 +3494,11 @@
       $("#tkTitle").value = item.title; $("#tkStart").value = item.start || item.due || selected; $("#tkDue").value = item.due || ""; $("#tkTime").value = item.time || "";
       $("#tkPeakHint").classList.toggle("show", !!item.time && inPeak(item.time));
     }
+    // item que se repete: o campo mostra a regra da série e aparece a escolha "só este dia / daqui em diante"
+    const serieAberta = serieDoItem(item);
+    $(kind === "event" ? "#evRep" : "#tkRep").value = serieAberta ? serieAberta.regra.freq : "";
+    $("#repEscopoDia").checked = true;
+    pintarRepeticao(kind);
     sosFlag = !!item.sos; $("#" + (kind === "event" ? "evSosBtn" : "tkSosBtn")).classList.toggle("on", sosFlag);
     impMark = markImp(item); urgMark = markUrg(item); aiMark = markAI(item); syncMarkBtns();
     if (aiMark || sosFlag) $(kind === "event" ? "#evMore" : "#tkMore").open = true;
@@ -2993,6 +3507,55 @@
     setTimeout(() => (kind === "event" ? $("#evTitle") : $("#tkTitle")).focus(), 50);
   }
   function closeModal() { $("#overlay").classList.remove("open"); editing = null; }
+  // Salva a edição. Dia de uma série: só ele ou daqui em diante (editarDiaDaSerie). Item avulso que
+  // ganhou repetição vira o primeiro dia de uma série nova. Devolve o dia que a agenda abre depois.
+  function salvarEdicao(it, tipo, modelo, dia, freq, datasAvulso) {
+    const s = serieDoItem(it);
+    let nova = null;
+    if (s) {
+      nova = editarDiaDaSerie(it, s, tipo, modelo, dia, freq, $("#repEscopoSeg").checked ? "seguintes" : "dia", datasAvulso);
+    } else if (freq) {
+      if (tipo === "task") ctxData().tasks = ctxData().tasks.filter(x => x.parentId !== it.id); // a entrega do prazo antigo sai
+      Object.assign(it, modelo, tipo === "event" ? { date: dia } : { start: dia, due: dia });
+      nova = novaSerie(tipo, modelo, dia, freq, it);
+    } else {
+      Object.assign(it, modelo, datasAvulso);
+      reconcileQuad(it);
+    }
+    if (!nova) return dia;
+    const primeiro = primeiroDia(nova, dia);
+    avisarSerie(nova, primeiro);
+    return primeiro;
+  }
+  function itemEmEdicao() {
+    if (!editing) return null;
+    return (editing.kind === "event" ? ctxData().events : ctxData().tasks).find(x => x.id === editing.id) || null;
+  }
+  // editando um dia de uma série e escolhido "só este dia"
+  function soEsteDia() { return !$("#repEscopo").hidden && $("#repEscopoDia").checked; }
+  // o campo "Repeat" diz o dia da semana e do mês da data escolhida; tarefa que se repete não tem prazo
+  function pintarRepeticao(tipo) {
+    const sel = $(tipo === "event" ? "#evRep" : "#tkRep");
+    const ds = $(tipo === "event" ? "#evDate" : "#tkStart").value || selected;
+    sel.querySelector('option[value="week"]').textContent = R.rotulo(R.regraDe("week", ds));
+    sel.querySelector('option[value="month"]').textContent = R.rotulo(R.regraDe("month", ds));
+    if (tipo === "task") {
+      $("#tkDueField").hidden = !!sel.value;
+      $("#tkRepHint").classList.toggle("show", !!sel.value);
+    }
+    pintarEscopo();
+  }
+  // editando um dia de uma série: só este dia ou daqui em diante. Mudar a repetição vale daqui em diante.
+  function pintarEscopo() {
+    const it = itemEmEdicao();
+    const s = it ? serieDoItem(it) : null;
+    $("#repEscopo").hidden = !s;
+    if (!s) return;
+    const mudou = $(editing.kind === "event" ? "#evRep" : "#tkRep").value !== s.regra.freq;
+    $("#repEscopoDia").disabled = mudou;
+    if (mudou) $("#repEscopoSeg").checked = true;
+    $("#repEscopoNota").textContent = mudou ? "A change to how it repeats applies to this and the following days." : "";
+  }
   function setType(type) {
     formType = type;
     document.querySelectorAll(".seg button[data-type]").forEach(b => b.classList.toggle("active", b.dataset.type === type));
@@ -3010,8 +3573,10 @@
       const date = $("#evDate").value || selected;
       const time = $("#evTime").value;
       if (!time) { $("#formMsg").textContent = "Set a time — every event needs one now."; $("#evTime").focus(); return; }
-      // day off: nesse dia só a agenda Pessoal aceita novos itens.
-      if (isDayOff(date) && !isPersonalCtx()) {
+      const freq = $("#evRep").value;
+      // day off: nesse dia só a agenda Pessoal aceita novos itens. O que se repete só pula a folga;
+      // mudar um dia só da rotina vale como item avulso.
+      if ((!freq || soEsteDia()) && isDayOff(date) && !isPersonalCtx()) {
         $("#formMsg").textContent = "Day off: on that day you can only schedule in the Personal planner.";
         return;
       }
@@ -3022,24 +3587,31 @@
         $(formType === "event" ? "#evMore" : "#tkMore").open = true; // o SOS fica à vista
         return;
       }
+      const modelo = { title, time, note: $("#evNote").value.trim(), sos: !!sosFlag, imp: impMark, urg: urgMark, ai: aiMark };
+      let ir = date; // dia que a agenda abre depois de salvar
       if (editing && editing.kind === "event") {
         const it = ctxData().events.find(x => x.id === editing.id);
-        if (it) { Object.assign(it, { title, date, time, note: $("#evNote").value.trim(), sos: !!sosFlag, imp: impMark, urg: urgMark, ai: aiMark }); reconcileQuad(it); }
+        if (it) ir = salvarEdicao(it, "event", modelo, date, freq, { date });
+      } else if (freq) {
+        const s = novaSerie("event", modelo, date, freq);
+        ir = primeiroDia(s, date);
+        avisarSerie(s, ir);
       } else {
-        const ev = { id: uid(), title, date, time, note: $("#evNote").value.trim(), quad: null, done: false, doneAt: null, sos: !!sosFlag, imp: impMark, urg: urgMark, ai: aiMark };
+        const ev = Object.assign({ id: uid(), date, quad: null, done: false, doneAt: null }, modelo);
         ev.quad = naturalQuad(ev);
         ctxData().events.push(ev);
         avisarQuadrante(ev);
       }
-      selected = date; viewMonth = parseISO(date); viewMonth.setDate(1);
+      selected = ir; viewMonth = parseISO(ir); viewMonth.setDate(1);
     } else {
       const title = $("#tkTitle").value.trim(); if (!title) { $("#tkTitle").focus(); return; }
       const start = $("#tkStart").value || selected;
-      const due = $("#tkDue").value || null;
+      const freq = $("#tkRep").value;
+      const due = freq ? start : ($("#tkDue").value || null); // o que se repete vence no próprio dia
       const time = $("#tkTime").value;
       if (!time) { $("#formMsg").textContent = "Set a time — every task needs one now."; $("#tkTime").focus(); return; }
       // day off também restringe tarefas com prazo caído num dia de folga fora da Pessoal.
-      if (due && isDayOff(due) && !isPersonalCtx()) {
+      if ((!freq || soEsteDia()) && due && isDayOff(due) && !isPersonalCtx()) {
         $("#formMsg").textContent = "Day off: on that day you can only schedule in the Personal planner.";
         return;
       }
@@ -3049,9 +3621,15 @@
         $(formType === "event" ? "#evMore" : "#tkMore").open = true; // o SOS fica à vista
         return;
       }
+      const modelo = { title, time: time || "", sos: !!sosFlag, imp: impMark, urg: urgMark, ai: aiMark };
+      let ir = start;
       if (editing && editing.kind === "task") {
         const it = ctxData().tasks.find(x => x.id === editing.id);
-        if (it) { Object.assign(it, { title, start, due, time: time || "", sos: !!sosFlag, imp: impMark, urg: urgMark, ai: aiMark }); reconcileQuad(it); }
+        if (it) ir = salvarEdicao(it, "task", modelo, start, freq, { start, due });
+      } else if (freq) {
+        const s = novaSerie("task", modelo, start, freq);
+        ir = primeiroDia(s, start);
+        avisarSerie(s, ir);
       } else {
         // start = dia em que a tarefa inicia (é onde ela vive na matriz).
         const parentId = uid();
@@ -3067,7 +3645,7 @@
         avisarQuadrante(tk);
       }
       // leva o calendário pro dia de início, pra você ver a tarefa cair na matriz dele.
-      selected = start; viewMonth = parseISO(start); viewMonth.setDate(1);
+      selected = ir; viewMonth = parseISO(ir); viewMonth.setDate(1);
     }
     if (!editing) { try { localStorage.setItem("smartdayz:ultimoTipo", formType); } catch (e) {} }
     save(); closeModal(); render();
@@ -3094,6 +3672,15 @@
   $("#evTime").addEventListener("input", (e) => { $("#peakHint").classList.toggle("show", inPeak(e.target.value)); });
   $("#tkTime").addEventListener("input", (e) => { $("#tkPeakHint").classList.toggle("show", inPeak(e.target.value)); });
   $("#tkDue").addEventListener("input", pintarDestino); // prazo perto conta como urgente
+  // repetição: o rótulo segue a data; tarefa que se repete esconde o prazo; o destino na Matriz muda
+  $("#evRep").addEventListener("change", () => { pintarRepeticao("event"); pintarDestino(); });
+  $("#tkRep").addEventListener("change", () => { pintarRepeticao("task"); pintarDestino(); });
+  $("#evDate").addEventListener("input", () => pintarRepeticao("event"));
+  $("#tkStart").addEventListener("input", () => pintarRepeticao("task"));
+  $("#repDelDia").addEventListener("click", apagarSoEsteDia);
+  $("#repDelSeg").addEventListener("click", apagarDaquiEmDiante);
+  $("#repDelFechar").addEventListener("click", fecharApagar);
+  $("#repDelOverlay").addEventListener("click", (e) => { if (e.target === $("#repDelOverlay")) fecharApagar(); });
   $("#evSosBtn").addEventListener("click", () => { sosFlag = !sosFlag; $("#evSosBtn").classList.toggle("on", sosFlag); $("#formMsg").textContent = ""; });
   $("#tkSosBtn").addEventListener("click", () => { sosFlag = !sosFlag; $("#tkSosBtn").classList.toggle("on", sosFlag); $("#formMsg").textContent = ""; });
   $("#evImpBtn").addEventListener("click", () => { impMark = !impMark; syncMarkBtns(); });
@@ -3177,7 +3764,7 @@
   $("#pwPass").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); pwAuth(); } });
   $("#paywallOverlay").addEventListener("click", (e) => { if (e.target === $("#paywallOverlay")) closePaywall(); });
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") { closeProfile(); closeModal(); closeCtxModal(); closeThemeModal(); closeExportModal(); closeMoveModal(); closePaywall(); $("#upsellOverlay").classList.remove("open"); }
+    if (e.key === "Escape") { closeProfile(); closeModal(); closeCtxModal(); closeThemeModal(); closeExportModal(); closeMoveModal(); fecharApagar(); closePaywall(); $("#upsellOverlay").classList.remove("open"); }
     if (e.key === "Enter" && $("#overlay").classList.contains("open") && e.target.tagName !== "TEXTAREA") saveItem();
   });
   // inbox como dropzone (devolver pra "a classificar")

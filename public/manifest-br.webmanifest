@@ -1,0 +1,24 @@
+{
+  "id": "/br/app",
+  "name": "SmartDayZ",
+  "short_name": "SmartDayZ",
+  "description": "Sua agenda com a matriz de Eisenhower e a cronobiologia: monte o dia em volta do seu pico de energia.",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "start_url": "/br/app",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#efe7d6",
+  "theme_color": "#efe7d6",
+  "categories": ["productivity"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Plano de hoje", "short_name": "Hoje", "url": "/br/app", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

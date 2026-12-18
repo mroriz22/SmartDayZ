@@ -6,6 +6,7 @@ import {
   AccordionTrigger,
 } from "@ui-sdk/react/accordion";
 import { BotaoLink, Check, Eyebrow, Logo, SectionTitle } from "./lp-ui";
+import { rota, type Lingua } from "@/lib/lingua";
 
 /* ───────── Recursos ───────── */
 
@@ -27,7 +28,30 @@ const ICONES = {
   ia: <path d="M8.5 3.5 10 8l4.5 1.5L10 11l-1.5 4.5L7 11 2.5 9.5 7 8zM15 3v3M13.5 4.5h3" />,
 };
 
-const RECURSOS: { icone: keyof typeof ICONES; titulo: string; texto: string }[] = [
+type Recurso = { icone: keyof typeof ICONES; titulo: string; texto: string };
+
+const RECURSOS_PT: Recurso[] = [
+  {
+    icone: "agenda",
+    titulo: "Agenda",
+    texto:
+      "Compromissos e tarefas no mesmo dia, respeitando o tempo que você realmente tem e protegendo seu pico de energia.",
+  },
+  {
+    icone: "matriz",
+    titulo: "Prioridades",
+    texto:
+      "Matriz de Eisenhower com rótulos que se entendem: Fazer agora, Planejar, Delegar ou negociar, Reavaliar. No celular vira uma coluna só, sem quadrantes espremidos.",
+  },
+  {
+    icone: "ia",
+    titulo: "Sugestões de IA",
+    texto:
+      "No Pro, a IA escreve a resposta da tarefa travada e deixa uma dica lendo o seu dia. Ela não mexe na agenda: a decisão continua com você.",
+  },
+];
+
+const RECURSOS: Recurso[] = [
   {
     icone: "agenda",
     titulo: "Planner",
@@ -48,14 +72,20 @@ const RECURSOS: { icone: keyof typeof ICONES; titulo: string; texto: string }[] 
   },
 ];
 
-export function Recursos() {
+export function Recursos({ lingua = "en" }: { lingua?: Lingua }) {
+  const pt = lingua === "pt";
+  const recursos = pt ? RECURSOS_PT : RECURSOS;
   return (
     <section id="recursos" className="scroll-mt-16 border-t border-line bg-canvas">
       <div className="mx-auto w-full max-w-[1200px] px-4 py-16 sm:px-6 lg:py-24">
-        <Eyebrow>Features</Eyebrow>
-        <SectionTitle>Three parts, one routine: capture, decide, organize.</SectionTitle>
+        <Eyebrow>{pt ? "Recursos" : "Features"}</Eyebrow>
+        <SectionTitle>
+          {pt
+            ? "Três partes, uma rotina: registrar, decidir, organizar."
+            : "Three parts, one routine: capture, decide, organize."}
+        </SectionTitle>
         <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2">
-          {RECURSOS.map((r) => (
+          {recursos.map((r) => (
             <article key={r.titulo} className="rounded-[16px] border border-line bg-white p-6 sm:p-7">
               <span className="flex h-10 w-10 items-center justify-center rounded-[10px] bg-canvas text-navy">
                 <svg viewBox="0 0 20 20" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -81,6 +111,25 @@ const GRATUITO = [
   "30-day history",
 ];
 
+const GRATUITO_PT = [
+  "Agenda e tarefas do dia",
+  "Matriz de Eisenhower completa",
+  "1 agenda (Pessoal, Trabalho ou Meta Principal)",
+  "Histórico dos últimos 30 dias",
+];
+
+const PRO_PT = [
+  "Tudo do Gratuito",
+  "Várias agendas, cada uma com seus compromissos e sua matriz",
+  "Histórico ilimitado",
+  "Relatório do pico de energia: dia, semana e 30 dias",
+  "Exportar a agenda (.ics e PDF)",
+  "IA na tarefa travada e sincronia entre aparelhos",
+];
+
+/** Preço do Pro na versão BR. A de fora mostra o preço só quando a cobrança em dólar abrir. */
+export const PRECO_PRO_BR = "R$ 14,90";
+
 const PRO = [
   "Everything in Free",
   "Multiple planners, each with its own schedule and matrix",
@@ -90,7 +139,8 @@ const PRO = [
   "AI help on stuck tasks and sync across devices",
 ];
 
-export function Planos({ trialDias }: { trialDias: number }) {
+export function Planos({ trialDias, lingua = "en" }: { trialDias: number; lingua?: Lingua }) {
+  if (lingua === "pt") return <PlanosPt trialDias={trialDias} />;
   return (
     <section id="planos" className="scroll-mt-16 border-t border-line bg-white">
       <div className="mx-auto w-full max-w-[1200px] px-4 py-16 sm:px-6 lg:py-24">
@@ -146,6 +196,61 @@ export function Planos({ trialDias }: { trialDias: number }) {
   );
 }
 
+function PlanosPt({ trialDias }: { trialDias: number }) {
+  return (
+    <section id="planos" className="scroll-mt-16 border-t border-line bg-white">
+      <div className="mx-auto w-full max-w-[1200px] px-4 py-16 sm:px-6 lg:py-24">
+        <Eyebrow>Planos</Eyebrow>
+        <SectionTitle>Comece grátis. A matriz inteira já está incluída.</SectionTitle>
+        <p className="mt-4 max-w-[60ch] text-lg leading-relaxed text-body">
+          Assinatura mensal. Cancele quando quiser, sem renovação escondida.
+        </p>
+
+        <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2">
+          <div className="flex flex-col rounded-[16px] border border-line bg-canvas p-6 sm:p-8">
+            <p className="font-semibold text-body">SmartDayZ Gratuito</p>
+            <p className="mt-4 text-[44px] font-extrabold leading-none tracking-[-0.03em] text-navy">Grátis</p>
+            <p className="mt-3 text-sm text-soft">para começar a se organizar</p>
+            <ul className="mt-6 flex flex-col gap-2.5">
+              {GRATUITO_PT.map((i) => (
+                <li key={i} className="flex gap-2.5 text-[15px] text-navy">
+                  <Check />
+                  {i}
+                </li>
+              ))}
+            </ul>
+            <BotaoLink href={rota("pt", "quiz")} variante="secundario" className="mt-8 w-full" medir>
+              Começar grátis
+            </BotaoLink>
+          </div>
+
+          <div className="flex flex-col rounded-[16px] bg-navy p-6 text-white sm:p-8">
+            <p className="font-semibold text-orange">SmartDayZ Pro</p>
+            <p className="mt-4 flex items-baseline gap-1">
+              <span className="text-[44px] font-extrabold leading-none tracking-[-0.03em]">{PRECO_PRO_BR}</span>
+              <span className="text-sm text-white/70">/mês</span>
+            </p>
+            <p className="mt-3 text-sm text-white/70">
+              {trialDias > 0 ? `${trialDias} dias grátis, sem cartão · ` : ""}cobrança mensal · cancele quando quiser
+            </p>
+            <ul className="mt-6 flex flex-col gap-2.5">
+              {PRO_PT.map((i) => (
+                <li key={i} className="flex gap-2.5 text-[15px]">
+                  <Check />
+                  {i}
+                </li>
+              ))}
+            </ul>
+            <BotaoLink href={rota("pt", "cadastro")} className="mt-8 w-full" medir>
+              Experimentar o Pro
+            </BotaoLink>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /* ───────── Dúvidas ───────── */
 
 const DUVIDAS = [
@@ -171,21 +276,46 @@ const DUVIDAS = [
   },
 ];
 
-export function Duvidas() {
+const DUVIDAS_PT = [
+  {
+    p: "Já tenho uma agenda. Por que mais um app?",
+    r: "O SmartDayZ não substitui onde você anota. Ele liga o que você anota à decisão do que fazer primeiro. A agenda mostra quando; a matriz mostra o que merece atenção; a sugestão mostra como encaixar no dia.",
+  },
+  {
+    p: "A IA decide por mim?",
+    r: "Não. No Pro, a IA escreve a resposta de uma tarefa travada quando você pede e deixa uma dica no relatório do período. Ela não move nada na sua agenda: o que entra, sai ou muda de horário é você quem decide.",
+  },
+  {
+    p: "O que é o pico de energia?",
+    r: "É a janela do dia em que você rende mais, e o SmartDayZ reserva esse horário para o que é importante. Ela sai das suas respostas no começo: quando você rende melhor e a que horas seu dia começa e termina, mesmo que passe da meia-noite. A agenda destaca esse intervalo, avisa quando algo importante ficou fora dele, e você muda o horário no seu perfil quando quiser.",
+  },
+  {
+    p: "O que acontece se meu dia mudar?",
+    r: "Você arrasta a tarefa para outro quadrante ou muda o horário, e a matriz se ajusta. Tarefa com prazo em até dois dias passa a contar como urgente sozinha.",
+  },
+  {
+    p: "Como funciona o cancelamento do Pro?",
+    r: `O Pro custa ${PRECO_PRO_BR} por mês, com 7 dias de teste sem cartão. Você cancela quando quiser, direto na sua conta, e a agenda continua funcionando no plano gratuito.`,
+  },
+];
+
+export function Duvidas({ lingua = "en" }: { lingua?: Lingua }) {
+  const pt = lingua === "pt";
+  const duvidas = pt ? DUVIDAS_PT : DUVIDAS;
   return (
     <section id="duvidas" className="scroll-mt-16 border-t border-line bg-canvas">
       <div className="mx-auto w-full max-w-[720px] px-4 py-16 sm:px-6 lg:py-24">
-        <Eyebrow>FAQ</Eyebrow>
+        <Eyebrow>{pt ? "Dúvidas" : "FAQ"}</Eyebrow>
         <h2 className="mt-3 text-[32px] font-extrabold tracking-[-0.025em] text-navy sm:text-[36px]">
-          Frequently asked questions
+          {pt ? "Perguntas frequentes" : "Frequently asked questions"}
         </h2>
         <Accordion
           multiple
           hiddenUntilFound
-          defaultValue={[DUVIDAS[0].p]}
+          defaultValue={[duvidas[0].p]}
           className="mt-8 border-t border-line"
         >
-          {DUVIDAS.map((d) => (
+          {duvidas.map((d) => (
             <AccordionItem key={d.p} value={d.p} className="group border-b border-line">
               <AccordionHeader>
                 <AccordionTrigger className="flex w-full cursor-pointer items-center justify-between gap-4 py-5 text-left text-[17px] font-semibold text-navy hover:text-orange-text focus-visible:outline-2 focus-visible:outline-navy">
@@ -209,7 +339,8 @@ export function Duvidas() {
 
 /* ───────── CTA final ───────── */
 
-export function ChamadaFinal() {
+export function ChamadaFinal({ lingua = "en" }: { lingua?: Lingua }) {
+  const pt = lingua === "pt";
   return (
     <section className="bg-canvas">
       <div className="mx-auto w-full max-w-[1200px] px-4 pb-16 sm:px-6 lg:pb-24">
@@ -218,21 +349,22 @@ export function ChamadaFinal() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/lp/cta.jpg"
-              alt="Family laughing and playing in a field"
+              alt={pt ? "Família rindo e brincando num campo" : "Family laughing and playing in a field"}
               className="absolute inset-0 h-full w-full object-cover"
             />
           </div>
           <div className="flex flex-col justify-center p-8 text-white sm:p-10 lg:p-14">
             <Logo claro comNome={false} tamanho="h-10 w-10" />
             <h2 className="mt-6 text-[32px] font-extrabold leading-[1.1] tracking-[-0.025em] sm:text-[36px]">
-              The next step starts with one priority.
+              {pt ? "O próximo passo começa com uma prioridade." : "The next step starts with one priority."}
             </h2>
             <p className="mt-4 text-lg leading-relaxed text-white/75">
-              Add a task, mark it urgent or important, and see your day take
-              shape. It takes less than two minutes.
+              {pt
+                ? "Cadastre uma tarefa, marque se é urgente ou importante e veja seu dia tomar forma. Leva menos de dois minutos."
+                : "Add a task, mark it urgent or important, and see your day take shape. It takes less than two minutes."}
             </p>
-            <BotaoLink href="/quiz" className="mt-8 self-start" medir>
-              Start with your next task
+            <BotaoLink href={rota(lingua, "quiz")} className="mt-8 self-start" medir>
+              {pt ? "Comece pela próxima tarefa" : "Start with your next task"}
             </BotaoLink>
           </div>
         </div>

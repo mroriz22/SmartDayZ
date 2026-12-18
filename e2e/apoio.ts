@@ -2,6 +2,7 @@
  * Ajudantes do teste de ponta a ponta: contas, fotos, largura da tela e uma caixa de e-mail falsa.
  */
 import { test as base, expect, type APIRequestContext, type Browser, type BrowserContext, type Page, type TestInfo } from "@playwright/test";
+import { createServer as servidorHttp } from "node:http";
 import { createServer } from "node:net";
 import { mkdirSync } from "node:fs";
 import path from "node:path";
@@ -70,10 +71,31 @@ export async function entrarPelaTela(page: Page, email: string, senha: string) {
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
 }
 
-/** Cria a conta direto pela API do login (mais rápido, para testes que não são do cadastro). */
+/** Um IP de teste diferente a cada chamada (faixas de documentação), para os limites por IP. */
+export function ipDeTeste() {
+  const n = () => Math.floor(Math.random() * 254) + 1;
+  return `198.51.${n()}.${n()}`;
+}
+
+/**
+ * Cria a conta pela API dentro do navegador da página: o cookie da sessão fica na página, que já
+ * abre a agenda logada. Cada cadastro sai de um IP de teste, para não esbarrar no limite do login.
+ */
+export async function criarContaNaPagina(page: Page, base: string, email: string) {
+  const r = await page.request.post("/api/auth/sign-up/email", {
+    headers: { origin: base, "x-forwarded-for": ipDeTeste() },
+    data: { email, password: SENHA, name: "Ana Test" },
+  });
+  expect(r.ok(), `cadastro pela API respondeu ${r.status()}`).toBeTruthy();
+}
+
+/**
+ * Cria a conta direto pela API do login (mais rápido, para testes que não são do cadastro).
+ * Sai de um IP de teste, para vários cadastros seguidos não esbarrarem no limite do login.
+ */
 export async function criarContaPelaApi(request: APIRequestContext, base: string, email: string) {
   const r = await request.post("/api/auth/sign-up/email", {
-    headers: { origin: base },
+    headers: { origin: base, "x-forwarded-for": ipDeTeste() },
     data: { email, password: SENHA, name: "Ana Test" },
   });
   expect(r.ok(), `cadastro pela API respondeu ${r.status()}`).toBeTruthy();
@@ -195,4 +217,60 @@ function lerMensagem(para: string, bruto: string): Email {
     }
   }
   return { para, assunto, texto: partes["text/plain"] ?? "", html: partes["text/html"] ?? "" };
+}
+
+/**
+ * Gemini falso (só o generateContent) para testar a IA sem a chave de verdade. O app precisa subir
+ * com GEMINI_API_KEY qualquer e GEMINI_API_URL=http://127.0.0.1:<porta> (scripts/e2e-local.sh faz).
+ * O texto da tarefa decide a resposta: "[slow]" demora mais que o tempo máximo da rota (25 s),
+ * "[empty]" volta sem texto e o resto volta "Fake answer: <primeira linha>".
+ */
+export async function abrirIaFalsa(porta: number) {
+  const pedidos: { modelo: string; texto: string; sistema: string; comChave: boolean }[] = [];
+  const servidor = servidorHttp((req, res) => {
+    let corpo = "";
+    req.setEncoding("utf8");
+    req.on("data", (pedaco: string) => (corpo += pedaco));
+    req.on("end", () => {
+      let texto = "";
+      let sistema = "";
+      try {
+        const json = JSON.parse(corpo);
+        texto = json.contents?.[0]?.parts?.[0]?.text ?? "";
+        sistema = json.system_instruction?.parts?.[0]?.text ?? "";
+      } catch {}
+      pedidos.push({
+        modelo: /\/models\/([^:]+):generateContent/.exec(req.url ?? "")?.[1] ?? "",
+        texto,
+        sistema,
+        comChave: !!req.headers["x-goog-api-key"],
+      });
+      const responder = (corpoResposta: unknown) => {
+        if (res.destroyed || res.writableEnded) return;
+        res.writeHead(200, { "content-type": "application/json" });
+        res.end(JSON.stringify(corpoResposta));
+      };
+      const primeira = texto.split("\n")[0] ?? "";
+      if (texto.includes("[slow]")) {
+        const espera = setTimeout(() => responder({ candidates: [{ content: { parts: [{ text: "too late" }] } }] }), 40_000);
+        res.on("close", () => clearTimeout(espera));
+      } else if (texto.includes("[empty]")) {
+        responder({ candidates: [] });
+      } else {
+        responder({ candidates: [{ content: { parts: [{ text: `Fake answer: ${primeira}` }] } }] });
+      }
+    });
+  });
+  await new Promise<void>((ok, falha) => {
+    servidor.once("error", falha);
+    servidor.listen(porta, "127.0.0.1", () => ok());
+  });
+  return {
+    pedidos,
+    fechar: () =>
+      new Promise<void>((ok) => {
+        servidor.closeAllConnections();
+        servidor.close(() => ok());
+      }),
+  };
 }

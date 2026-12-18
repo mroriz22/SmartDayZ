@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import { eq } from "drizzle-orm";
 import { db } from "@/lib/db";
 import { getSessionAccess } from "@/factory";
+import { SNAPSHOT_MAX_BYTES, lerTextoAte } from "@/lib/limites";
 import { snapshot } from "@/lib/product-schema";
 
 export const runtime = "nodejs";
@@ -40,9 +41,21 @@ export async function POST(req: Request) {
     return json({ error: "Cloud sync is part of Pro." }, 402);
   }
 
+  // Corpo lido como texto e medido antes do JSON.parse: um envio gigante não vai para a memória
+  // nem para o banco. A agenda mostra esta mensagem quando recebe 413.
+  const texto = await lerTextoAte(req, SNAPSHOT_MAX_BYTES);
+  if (texto === null) {
+    return json(
+      {
+        error: `Your planner is too big to sync to the cloud (${SNAPSHOT_MAX_BYTES / 1024 / 1024} MB max). Everything is still saved on this device.`,
+      },
+      413,
+    );
+  }
+
   let body: { data?: unknown; device?: unknown };
   try {
-    body = await req.json();
+    body = JSON.parse(texto);
   } catch {
     return json({ error: "invalid request body" }, 400);
   }

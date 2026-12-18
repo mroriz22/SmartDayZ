@@ -62,7 +62,7 @@ export const SITE_JORNADA = "smartdayz";
  * visita neles e o contador de jornada não manda nada sozinho, só o que o app chamar de
  * propósito (cadastro e clique em assinar).
  */
-export const TELAS_INTERNAS = ["/app", "/dashboard", "/paywall"];
+export const TELAS_INTERNAS = ["/app", "/br/app", "/dashboard", "/paywall"];
 
 /**
  * Avisa o contador de jornada do Lab2AppZ. Se o script ainda não chegou, a chamada entra

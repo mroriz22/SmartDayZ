@@ -4,6 +4,10 @@ Decisão da Wanessa em 17/12/2026: o SmartDayZ é só em inglês e cobra o Pro e
 É uma assinatura mensal no cartão (Stripe Billing). O cartão é digitado só na página da Stripe
 (Checkout). A troca de cartão é pelo Customer Portal da Stripe.
 
+Versão BR (`/br`, ver `docs/versao-br.md`): cobra em real, R$ 14,90/mês, por outro provedor. Até ele
+existir, a agenda BR pede `/api/billing/status?lingua=pt` e mostra o Pro "em configuração", sem abrir a
+cobrança em dólar.
+
 Sem as chaves da Stripe no ambiente, a venda fica desligada. O botão de assinar só avisa
 "Payments are being set up", sem erro. O plano grátis segue normal (e, enquanto `TRIAL_DAYS` não
 for 0, o teste antigo do cadastro também).

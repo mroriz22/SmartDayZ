@@ -5,6 +5,8 @@
  * agenda — os nomes são só exibição, então trocar nome não quebra agenda salva.
  */
 
+import type { Lingua } from "@/lib/lingua";
+
 export type QuadId = "q1" | "q2" | "q3" | "q4";
 
 export const QUADRANTES: Record<QuadId, { nome: string; regra: string }> = {
@@ -13,6 +15,18 @@ export const QUADRANTES: Record<QuadId, { nome: string; regra: string }> = {
   q3: { nome: "Delegate or negotiate", regra: "Urgent, not important" },
   q4: { nome: "Reassess", regra: "Neither urgent nor important" },
 };
+
+/** Os mesmos quadrantes na versão em português (/br), com os nomes da agenda de lá. */
+export const QUADRANTES_PT: Record<QuadId, { nome: string; regra: string }> = {
+  q1: { nome: "Fazer agora", regra: "Urgente + importante" },
+  q2: { nome: "Planejar", regra: "Importante, sem urgência" },
+  q3: { nome: "Delegar ou negociar", regra: "Urgente, não importante" },
+  q4: { nome: "Reavaliar", regra: "Nem urgente, nem importante" },
+};
+
+export function quadrantes(lingua: Lingua) {
+  return lingua === "pt" ? QUADRANTES_PT : QUADRANTES;
+}
 
 export const ORDEM_QUADRANTES: QuadId[] = ["q1", "q2", "q3", "q4"];
 
@@ -37,16 +51,20 @@ export const PICO_PADRAO: Pico = { inicio: 15, fim: 22 };
 const DIA_PADRAO: Dia = { inicio: 7, fim: 23 };
 const HORAS_PICO = 5;
 
-/** Hora em formato US de 12 horas (AM/PM). 0, 24 e 48 são meia-noite; 27 é 3 AM. */
-export function formatarHora(h: number) {
+/**
+ * Hora cheia: no formato dos EUA, de 12 horas (3 PM); na versão BR, de 24 horas (15h).
+ * 0, 24 e 48 são meia-noite; 27 é 3 AM (3h).
+ */
+export function formatarHora(h: number, lingua: Lingua = "en") {
   const x = ((h % 24) + 24) % 24;
+  if (lingua === "pt") return `${x}h`;
   const sufixo = x < 12 ? "AM" : "PM";
   const doze = x % 12 === 0 ? 12 : x % 12;
   return `${doze} ${sufixo}`;
 }
 
-export function rotuloPico(p: Pico) {
-  return `${formatarHora(p.inicio)}–${formatarHora(p.fim)}`;
+export function rotuloPico(p: Pico, lingua: Lingua = "en") {
+  return `${formatarHora(p.inicio, lingua)}–${formatarHora(p.fim, lingua)}`;
 }
 
 /** "Não sei" é resposta: as perguntas são obrigatórias, mas ninguém precisa chutar. */
