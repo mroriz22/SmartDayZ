@@ -207,7 +207,7 @@
       <button class="ctx-delete-btn" id="pwApagar2" style="margin-top:0.35rem;margin-left:1rem">Delete my account</button>
 «« pt
       <p class="theme-sub" id="pwActiveMsg">Pro <b>ativo</b> na conta <b id="pwUserEmail2"></b>. Obrigado por apoiar o app.</p>
-      <button class="btn" id="pwSubscribeTrial" style="width:100%;margin-top:0.5rem;display:none">Assinar agora por R$ 14,90/mês</button>
+      <button class="btn" id="pwSubscribeTrial" style="width:100%;margin-top:0.5rem;display:none">Assinar agora por R$ 19,90/mês</button>
       <button class="ctx-delete-btn" id="pwSignOut2">Sair da conta</button>
       <button class="ctx-delete-btn" id="pwApagar2" style="margin-top:0.35rem;margin-left:1rem">Apagar minha conta</button>
 
