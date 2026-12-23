@@ -7,7 +7,7 @@ Você está operando o **template da fábrica**. Objetivo: pegar código externo
 1. **Nunca edite** paths em `.factory/manifest.json` → `protected`.
 2. UI do produto só em `src/app/(product)`, `src/components/product`, `src/lib/product`.
 3. Acesso/billing **só** via `@/factory` (`RequireAccess`, `useAccess`, `trackClient`, `getSessionAccess`).
-4. Pagamento do Pro: camada neutra `src/lib/billing` (núcleo + um provedor por arquivo). A versão em inglês (raiz) cobra em USD pela Stripe (decisão da Wanessa em 17/12/2026, `provedores/stripe.ts`, `BILLING_PROVIDER=stripe`) e a versão BR (`/br`) cobra em real pelo Asaas (conta da Wanessa, `provedores/asaas.ts`, `BILLING_PROVIDER_BR=asaas`, preço em `src/lib/billing/preco-br.ts`; ver `docs/cobranca.md`). A Quack (`/api/webhooks/quack`) fica só para os assinantes antigos. Sem MP/Supabase Auth no runtime; a Stripe só por `src/lib/billing` (sem SDK, sem checkout próprio).
+4. Pagamento do Pro: camada neutra `src/lib/billing` (núcleo + um provedor por arquivo). A versão em inglês (raiz) ainda não cobra: a Stripe em USD está no PR #9, até a Wanessa definir o preço em dólar (não pôr `TRIAL_DAYS=0` antes disso). A versão BR (`/br`) cobra em real pelo Asaas (conta da Wanessa, `provedores/asaas.ts`, `BILLING_PROVIDER_BR=asaas`, preço em `src/lib/billing/preco-br.ts`; ver `docs/cobranca.md`). A Quack (`/api/webhooks/quack`) fica só para os assinantes antigos. Sem MP/Supabase Auth no runtime; provedor só dentro de `src/lib/billing` (sem SDK, sem checkout próprio).
 5. Escritas Quack = **dryRun → preview pro user → confirm**. Nunca pule.
 6. Secrets (`ck_live_`, Coolify token, `whsec_`) **não** commitam.
 

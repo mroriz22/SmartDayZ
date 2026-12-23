@@ -1,4 +1,4 @@
-import { diasDeTesteDoAmbiente } from "@/lib/billing/nucleo";
+import { factoryConfig } from "@/factory/config";
 import { Hero, SiteFooter, SiteNav } from "@/components/product/landing/site";
 import { ComoFunciona } from "@/components/product/landing/como-funciona";
 import {
@@ -38,7 +38,7 @@ export default function HomePage() {
         <Hero />
         <ComoFunciona />
         <Recursos />
-        <Planos trialDias={diasDeTesteDoAmbiente(process.env)} />
+        <Planos trialDias={factoryConfig.trialDays} />
         <Duvidas />
         <ChamadaFinal />
       </main>

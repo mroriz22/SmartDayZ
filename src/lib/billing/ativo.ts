@@ -1,16 +1,14 @@
 import type { Lingua } from "@/lib/lingua";
 import { escolherProvedor, type ProvedorDeCobranca } from "./provedor";
-import { provedorStripe } from "./provedores/stripe";
 import { criarProvedorAsaas } from "./provedores/asaas";
 import { vinculosAsaas } from "./vinculos-asaas";
 import { PRO_BR_CENTAVOS } from "./preco-br";
 
 /**
- * Provedores disponíveis. Versão em inglês: Stripe, em USD (decisão da Wanessa em 17/12/2026).
- * Versão BR (/br): Asaas, em real, na conta do Asaas dela (18/12/2026). Ver docs/cobranca.md.
+ * Provedores disponíveis. Versão BR (/br): Asaas, em real, na conta do Asaas dela (18/12/2026).
+ * Versão em inglês: nenhum até ela decidir o preço em dólar; a Stripe entra pelo PR #9. Ver docs/cobranca.md.
  */
 export const PROVEDORES: Record<string, ProvedorDeCobranca> = {
-  stripe: provedorStripe,
   asaas: criarProvedorAsaas(vinculosAsaas, PRO_BR_CENTAVOS),
 };
 

@@ -144,6 +144,13 @@ test("o cadastro pela versão BR leva à agenda BR com a conta em português", a
   const status = await (await page.request.get("/api/billing/status?lingua=pt")).json();
   expect(status.configurado).toBe(true);
   expect(status.preco).toBe("R$ 19,90/mês");
+  // conta nova da versão BR: sem o teste antigo sem cartão, com os 7 dias pelo Checkout
+  expect(status.ativo).toBe(false);
+  expect(status.diasDeTeste).toBe(7);
+  const eu = await (await page.request.get("/api/factory/me")).json();
+  expect(JSON.stringify(eu)).not.toContain('"status":"trial"');
+  await expect(page.locator("#pwSubscribe")).toHaveText("Começar 7 dias grátis");
+  await expect(page.locator("#pwOferta")).toContainText("Pede o cartão. R$ 19,90/mês depois do teste");
   await semEstouro(page);
   await foto(page, info, "br-conta");
 });
@@ -321,6 +328,7 @@ test("termos e privacidade da versão BR dizem quem opera o app e o foro", async
   await expect(page.locator("main")).toContainText("inscrita no CNPJ 62.561.177/0001-14, com sede em Lins, São Paulo");
   await expect(page.locator("main")).toContainText("foro da comarca de Lins (SP)");
   await expect(page.locator("main")).toContainText("cadastra o cartão na página de pagamento do Asaas");
+  await expect(page.locator("main")).toContainText("custa R$ 19,90 por mês e começa com 7 dias grátis");
   await expect(page.locator("main")).toContainText("só no cartão de crédito");
   await page.goto("/br/privacidade");
   await expect(page.locator("main")).toContainText("CNPJ 62.561.177/0001-14");

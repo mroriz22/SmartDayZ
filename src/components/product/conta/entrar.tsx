@@ -23,10 +23,7 @@ const TEXTO = {
     tituloEntrar: "Sign in to SmartDayZ",
     tituloCriar: "Create your account",
     subEntrar: "Your planner, your daily matrix and the most out of your energy peak.",
-    subCriar: (_trialDias: number, querPro: boolean) =>
-      querPro
-        ? "Create your account, then start your free Pro trial. You add a card on the next step, and nothing is charged during the trial."
-        : "A free account keeps your planner saved and in sync across your devices.",
+    subCriar: () => "7-day free trial, no card needed. Then you decide if you want to keep going.",
     nome: "What should we call you?",
     email: "Email",
     senha: "Password",
@@ -40,7 +37,7 @@ const TEXTO = {
     rotuloConheceu: (o: (typeof COMO_CONHECEU)[number]) => ROTULO_COMO_CONHECEU[o],
     aguarde: "One moment…",
     botaoEntrar: "Sign in",
-    botaoCriar: (_trialDias: number, querPro: boolean) => (querPro ? "Create account and continue" : "Create free account"),
+    botaoCriar: () => "Create account and start trial",
     irCriar: "No account yet? Create one",
     irEntrar: "Already have an account? Sign in",
   },
@@ -55,7 +52,7 @@ const TEXTO = {
     tituloEntrar: "Entrar no SmartDayZ",
     tituloCriar: "Crie sua conta",
     subEntrar: "Sua agenda, sua matriz do dia e o melhor do seu pico de energia.",
-    subCriar: (_trialDias: number, querPro: boolean) =>
+    subCriar: (_dias: number, querPro: boolean) =>
       querPro
         ? "Crie sua conta e depois comece o teste grátis do Pro. O cartão é pedido no passo seguinte, e nada é cobrado durante o teste."
         : "A conta grátis guarda a sua agenda e sincroniza entre os seus aparelhos.",
@@ -73,7 +70,7 @@ const TEXTO = {
     rotuloConheceu: (o: (typeof COMO_CONHECEU)[number]) => o,
     aguarde: "Um momento…",
     botaoEntrar: "Entrar",
-    botaoCriar: (_trialDias: number, querPro: boolean) => (querPro ? "Criar conta e continuar" : "Criar conta grátis"),
+    botaoCriar: (_dias: number, querPro: boolean) => (querPro ? "Criar conta e continuar" : "Criar conta grátis"),
     irCriar: "Ainda não tem conta? Crie uma",
     irEntrar: "Já tem conta? Entre",
   },
@@ -91,6 +88,19 @@ function recado(bruto: string, modo: "login" | "signup", lingua: Lingua) {
   return modo === "login" ? x.falhaEntrar : x.falhaCriar;
 }
 
+type Cadastro = { data?: { user?: { id?: string } }; error?: { message?: string } };
+
+/** Na versão BR a conta nasce no plano grátis, sem o teste antigo sem cartão (/api/conta/cadastro). */
+async function cadastrarBr(dados: { email: string; password: string; name: string }): Promise<Cadastro> {
+  const r = await fetch("/api/conta/cadastro", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify(dados),
+  });
+  const corpo = await r.json().catch(() => ({}));
+  return r.ok ? { data: corpo } : { error: { message: corpo?.message ?? "signup failed" } };
+}
+
 export function Entrar({ lingua = "en", trialDias = 7 }: { lingua?: Lingua; trialDias?: number }) {
   const x = TEXTO[lingua];
   const router = useRouter();
@@ -103,7 +113,7 @@ export function Entrar({ lingua = "en", trialDias = 7 }: { lingua?: Lingua; tria
   // estão trazendo gente, porque esses caminhos não deixam rastro de anúncio.
   const [comoConheceu, setComoConheceu] = useState("");
   const [error, setError] = useState<string | null>(null);
-  // Veio de "Start free trial" (?plano=pro): depois de entrar, a agenda abre a oferta do teste,
+  // Veio de "Começar o teste grátis" (?plano=pro, só na versão BR): depois de entrar, a agenda abre a oferta do teste,
   // que pede o cartão na página do provedor. Sem isso, a conta nasce no plano grátis.
   const [querPro, setQuerPro] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -142,7 +152,8 @@ export function Entrar({ lingua = "en", trialDias = 7 }: { lingua?: Lingua; tria
       if (mode === "signup") {
         // Vai no cookie de origem (lib/origem.ts), que o servidor lê quando a conta nasce.
         guardarResposta(comoConheceu);
-        const res = await authClient.signUp.email({ email, password, name: name || email.split("@")[0] });
+        const dados = { email, password, name: name || email.split("@")[0] };
+        const res = lingua === "pt" ? await cadastrarBr(dados) : await authClient.signUp.email(dados);
         if (res.error) throw new Error(res.error.message ?? "signup failed");
         // Conversão que o anúncio persegue. Fica depois do sucesso: conta que falhou não
         // é conversão, e contar errado ensina o anúncio a buscar a pessoa errada.

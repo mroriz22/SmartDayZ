@@ -68,8 +68,8 @@ test("jornada principal: quiz, cadastro, agenda, outro aparelho e apagar a conta
   await test.step("home → quiz → escolhe o Pro", async () => {
     await fazerQuiz(page);
     await foto(page, info, "01-quiz-planos");
-    await page.getByRole("button", { name: "Start free trial" }).click();
-    await expect(page).toHaveURL(/\/login\?modo=cadastro&plano=pro/);
+    await page.getByRole("button", { name: "Try Pro" }).click();
+    await expect(page).toHaveURL(/\/login\?modo=cadastro/);
   });
 
   await test.step("cria a conta e cai na agenda com o teste do Pro e a tarefa do quiz", async () => {

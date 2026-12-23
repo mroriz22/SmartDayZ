@@ -21,7 +21,7 @@ const TEXTO = {
     subtitulo:
       "Organize tasks, see what’s urgent and what’s important, and get AI suggestions to plan your routine. You always make the final call.",
     comoFunciona: "See how it works",
-    gratis: "The free plan needs no card.",
+    gratis: "Free to start. No card needed.",
     altHero: "Person with a hand on their head in front of a laptop, overwhelmed",
     dicaIa: "AI tip",
     dicaSelo: "Do now · 3:00 PM",

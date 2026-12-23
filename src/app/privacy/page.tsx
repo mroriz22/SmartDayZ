@@ -43,9 +43,9 @@ export default function PrivacyPage() {
           </li>
           <li>
             <strong>Payment, when applicable:</strong> subscription status, plan
-            and billing dates, reported by Stripe, our payment provider. Card
-            details are entered only on Stripe&apos;s page and never reach
-            SmartDayZ.
+            and billing dates, reported by the third-party payment provider
+            named on this page before any charge. Card details are entered only
+            on the provider&apos;s page and never reach SmartDayZ.
           </li>
         </ul>
       </section>
@@ -119,8 +119,9 @@ export default function PrivacyPage() {
             account notices and support replies.
           </li>
           <li>
-            <strong>Payment:</strong> Stripe, which processes your
-            subscription when you subscribe (stripe.com/privacy).
+            <strong>Payment:</strong> the third-party payment provider named on
+            this page before any charge, which processes your subscription when
+            you subscribe.
           </li>
           <li>
             <strong>AI:</strong> when you request a suggestion, the text of the

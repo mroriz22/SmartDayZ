@@ -288,8 +288,8 @@ function textos(lingua: Lingua) {
     p3: "Export your planner (.ics and PDF)",
     p4: "AI help on stuck tasks and sync across devices",
     proNota: (trialDias: number) =>
-      `${trialDias > 0 ? `${trialDias}-day free trial with a card on file. We email you before the first charge. ` : ""}Billed monthly. Cancel anytime, right from your account.`,
-    experimentar: (trialDias: number) => (trialDias > 0 ? "Start free trial" : "Get Pro"),
+      `${trialDias > 0 ? `${trialDias}-day free trial, no card needed. ` : ""}Billed monthly. Cancel anytime, right from your account.`,
+    experimentar: () => "Try Pro",
     abrindo: "Opening your planner…",
     voltar: "Back",
     continuar: "Continue",
@@ -438,9 +438,9 @@ export function OnboardingFlow({ trialDias, lingua = "en" }: { trialDias: number
       agenda_criada: semeou,
     });
     const utm = "utm_source=quiz&utm_medium=onboarding&utm_campaign=lancamento_set2026";
-    // Pro: cadastro e depois a agenda abre a oferta do teste (o cartão é pedido na página do
-    // provedor: Stripe na versão em inglês, Asaas na versão BR).
-    window.location.href = plano === "pro" ? `${rota(lingua, "cadastro")}&plano=pro&${utm}` : rota(lingua, "app");
+    // Na versão BR a agenda abre a oferta do teste depois do cadastro (o cartão é pedido na página do Asaas).
+    const pro = lingua === "pt" ? "&plano=pro" : "";
+    window.location.href = plano === "pro" ? `${rota(lingua, "cadastro")}${pro}&${utm}` : rota(lingua, "app");
   }
 
   const perfilRespondido = !!(r.janela || r.dia);

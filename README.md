@@ -93,8 +93,8 @@ A lista completa está em [`.env.example`](./.env.example), com um comentário p
 | `BETTER_AUTH_SECRET`                         | sim          | segredo de sessão (`openssl rand -base64 32`)       |
 | `QUACK_WEBHOOK_SECRET`                       | em produção  | HMAC do `POST /api/webhooks/quack`                  |
 | `QUACK_CHECKOUT_URL`                         | não          | só assinantes antigos da Quack (telas não usam mais) |
-| `BILLING_PROVIDER`                           | para vender  | `stripe` liga a venda do Pro em USD (vazio = desligada; ver `docs/cobranca.md`) |
-| `STRIPE_SECRET_KEY` `STRIPE_WEBHOOK_SECRET` `STRIPE_PRICE_ID` | com stripe | chave, segredo do webhook e preço do Pro em USD |
+| `BILLING_PROVIDER`                           | não          | provedor do Pro em USD (vazio = venda desligada; ver `docs/cobranca.md`) |
+| `BILLING_PROVIDER_BR` `ASAAS_API_KEY` `ASAAS_WEBHOOK_TOKEN` | para vender em /br | `asaas` liga a venda em real (ver `docs/cobranca.md`) |
 | `QUACK_PRODUCT_ID`                           | não          | product ID principal na Quack                       |
 | `APP_NAME`                                   | não          | nome exibido no app                                 |
 | `SAAS_SLUG`                                  | não          | id estável no admin                                 |

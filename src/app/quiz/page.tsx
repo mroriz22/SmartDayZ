@@ -1,13 +1,13 @@
-import { diasDeTesteDoAmbiente } from "@/lib/billing/nucleo";
+import { factoryConfig } from "@/factory/config";
 import { OnboardingFlow } from "@/components/product/onboarding/onboarding-flow";
 import { metaPublica } from "@/lib/seo";
 
 export const metadata = metaPublica("en", "quiz", {
   title: "Build your first day — SmartDayZ",
   description:
-    "Four short steps: your hours, your planner, and your first task in the daily matrix. Free to start.",
+    "Four short steps: your hours, your planner, and your first task in the daily matrix. No card needed.",
 });
 
 export default function QuizPage() {
-  return <OnboardingFlow trialDias={diasDeTesteDoAmbiente(process.env)} />;
+  return <OnboardingFlow trialDias={factoryConfig.trialDays} />;
 }

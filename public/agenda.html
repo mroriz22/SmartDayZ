@@ -1095,6 +1095,7 @@
 
     <!-- Pro: assinatura pelo provedor de pagamento (rotas /api/billing/*, src/lib/billing) -->
     <div id="proBloco" style="display:none">
+      <p class="theme-sub" id="proEmConfiguracao" style="display:none;margin-top:0.5rem">Payments are being set up. Pro will be available soon. Your free trial and the free plan work as usual.</p>
       <div id="proRecusado" style="display:none;margin-top:0.75rem">
         <p class="theme-sub">Your last payment didn't go through. Update your card to keep Pro.</p>
         <button class="btn" id="proTrocarCartao" style="width:100%;margin-top:0.5rem">Update card</button>
@@ -1776,9 +1777,8 @@
   }
   function daquiADias(n) { return new Date(Date.now() + n * 86400000).toISOString(); }
   // Mostra só o que cabe ao estado da conta: assinar (sem Pro ou no teste antigo do cadastro),
-  // trocar o cartão (cobrança recusada), cancelar (assinatura que renova sozinha). Sem a Stripe
-  // configurada no servidor, o botão de assinar continua e só avisa que o pagamento está sendo
-  // configurado. Teste grátis (17/12/2026): o cartão é cadastrado antes, no Checkout da Stripe;
+  // trocar o cartão (cobrança recusada), cancelar (assinatura que renova sozinha) ou o aviso de
+  // pagamento em configuração. Teste grátis: o cartão é cadastrado antes, no Checkout do provedor;
   // as condições ficam escritas logo abaixo do botão (valor, cartão e até quando cancelar sem pagar).
   function pintarCobranca() {
     const logado = !!authUser, pro = isPro(), emTeste = trialDaysLeft() !== null; // teste antigo, sem cartão
@@ -1787,17 +1787,18 @@
     const recusado = on && !!cobranca.recusado && !!cobranca.podeTrocarCartao;
     const dias = on ? (Number(cobranca.diasDeTeste) || 0) : 0;
     const preco = on && cobranca.preco ? cobranca.preco : "";
-    $("#pwSubscribe").style.display = (logado && !pro && !recusado) ? "" : "none";
+    $("#pwSubscribe").style.display = (logado && on && !pro && !recusado) ? "" : "none";
     $("#pwSubscribe").textContent = dias > 0 ? "Start " + dias + "-day free trial" : "Subscribe to Pro";
     $("#pwOferta").textContent = !on ? "" : dias > 0
       ? "Card required. " + (preco ? preco + " after the trial" : "Billed monthly after the trial")
         + ". Cancel before " + dataEUA(daquiADias(dias)) + " and you pay nothing."
       : (preco ? preco + ", charged today" : "Charged today") + ", then every month until you cancel.";
-    $("#pwSubscribeTrial").style.display = (logado && pro && emTeste) ? "" : "none";
+    $("#pwSubscribeTrial").style.display = (logado && on && pro && emTeste) ? "" : "none";
     $("#pwOfertaTrial").textContent = (on && logado && pro && emTeste)
       ? (preco ? preco + ", charged today" : "Charged today") + ", then every month until you cancel."
       : "";
     $("#proBloco").style.display = logado ? "" : "none";
+    $("#proEmConfiguracao").style.display = (logado && !on && (!pro || emTeste)) ? "" : "none";
     $("#proRecusado").style.display = recusado ? "" : "none";
     $("#proCancelarBox").style.display = (on && pro && !emTeste && cobranca.renovaAutomatico) ? "" : "none";
     $("#proCancelar").textContent = testeCartao ? "Cancel trial" : "Cancel renewal";

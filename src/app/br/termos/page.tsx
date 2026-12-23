@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { PaginaLegal } from "@/components/product/landing/site";
+import { diasDeTesteDoAmbiente } from "@/lib/billing/nucleo";
+import { PRECO_PRO_BR } from "@/lib/billing/preco-br";
 import { metaPublica } from "@/lib/seo";
 
 export const metadata = metaPublica("pt", "termos", {
@@ -8,11 +10,12 @@ export const metadata = metaPublica("pt", "termos", {
     "As regras de uso do SmartDayZ: conta, teste grátis, assinatura, cancelamento e responsabilidades.",
 });
 
+const DIAS = diasDeTesteDoAmbiente(process.env);
 const CONTATO = "lab2appz.contato@gmail.com";
 
 export default function TermosPage() {
   return (
-    <PaginaLegal titulo="Termos de uso" atualizado="18 de dezembro de 2026" lingua="pt">
+    <PaginaLegal titulo="Termos de uso" atualizado="23 de dezembro de 2026" lingua="pt">
       <section>
         <p>
           Estes termos explicam como funciona o uso do SmartDayZ, a agenda
@@ -50,20 +53,21 @@ export default function TermosPage() {
         <h2>3. Teste grátis, assinatura e pagamento</h2>
         <ul>
           <li>
-            O Pro começa com um teste grátis. Os dias aparecem na página de{" "}
-            <Link href="/br/precos">planos</Link> e na página de pagamento. Para
-            começar, você cadastra o cartão na página de pagamento do Asaas.
-            Nada é cobrado durante o teste. Cada pessoa usa o teste grátis uma
-            vez.
+            O Pro custa {PRECO_PRO_BR} por mês
+            {DIAS > 0 ? ` e começa com ${DIAS} dias grátis` : ""}, como na página
+            de <Link href="/br/precos">planos</Link>. Para começar, você cadastra
+            o cartão na página de pagamento do Asaas. Nada é cobrado durante o
+            teste. Cada pessoa usa o teste grátis uma vez: quem já usou, ou já
+            assinou antes, paga ao assinar.
           </li>
           <li>
-            Quando o teste acaba, o cartão é cobrado no valor mensal mostrado na
-            página de planos e na de pagamento, e a assinatura renova sozinha
+            Quando o teste acaba, o cartão é cobrado em {PRECO_PRO_BR}, e a assinatura renova sozinha
             todo mês até você cancelar. Avisamos por e-mail antes da primeira
             cobrança.
           </li>
           <li>
-            Você cancela quando quiser, na sua conta dentro da agenda. Cancelando
+            Você cancela quando quiser, na sua conta dentro da agenda: toque em
+            PRO no topo e escolha cancelar. Cancelando
             no teste, você não paga nada e o Pro continua até o fim do teste.
             Cancelando depois, o Pro continua até o fim do período já pago.
           </li>
