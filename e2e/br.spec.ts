@@ -138,7 +138,10 @@ test("o cadastro pela versão BR leva à agenda BR com a conta em português", a
   await page.waitForURL("**/br/app");
   await esperarAgendaBr(page, true);
 
-  await page.locator("#proBadge").click();
+  // a conta nova é grátis: sem o selo PRO. Quem veio de "Começar o teste grátis" cai na oferta aberta.
+  await expect(page.locator("#proBadge")).toBeHidden();
+  await page.goto("/br/app?pro=assinar");
+  await esperarAgendaBr(page, true);
   await expect(page.locator("#paywallOverlay")).toHaveClass(/open/);
   // a versão BR cobra em real pelo Asaas (falso no teste), nunca pela cobrança em dólar
   const status = await (await page.request.get("/api/billing/status?lingua=pt")).json();
