@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme {
+  /* Identidade SmartDayZ — marinho e laranja da logo sobre papel,
+     mesma paleta que o app usa por dentro. */
+  --color-ink: #23291f;        /* texto principal */
+  --color-slate: #6b6551;      /* texto secundário */
+  --color-mist: #9a9179;       /* texto apagado */
+  --color-cloud: #efe7d6;      /* fundo da página */
+  --color-paper: #fbf7ef;      /* cartão */
+  --color-pebble: #f5efe1;     /* preenchimento sutil */
+  --color-hairline: #dccfb6;   /* borda e divisor */
+
+  --color-deep: #0b1a40;       /* marinho da logo — superfícies escuras */
+  --color-signal: #b3560a;     /* laranja queimada — ação principal */
+  --color-cobalt: #0b1a40;     /* texto sobre badge */
+  --color-badge: #e7ddc9;      /* fundo de badge */
+
+  --color-blob-a: #0b1a40;     /* mancha decorativa marinho */
+  --color-blob-b: #fb7915;     /* mancha decorativa laranja */
+
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+
+  /* Landing e onboarding (design de 23/09/2026): marinho + laranja da logo
+     sobre cinza claro, tipografia Inter. */
+  --font-display: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --color-navy: #0b1a40;       /* títulos e superfícies escuras */
+  --color-navy-soft: #1c2b52;  /* hover sobre marinho */
+  --color-orange: #fb7915;     /* ação principal (texto marinho por cima) */
+  --color-orange-text: #e0650a;/* laranja pra texto pequeno sobre claro */
+  --color-orange-soft: #fff3e8;/* seleção */
+  --color-canvas: #f6f7f9;     /* fundo */
+  --color-line: #e4e7ec;       /* borda */
+  --color-body: #475467;       /* texto corrido */
+  --color-soft: #667085;       /* texto apagado */
+
+  --radius-card: 24px;
+  --radius-product: 16px;
+  --radius-btn: 8px;
+
+  --shadow-card: rgba(35, 41, 31, 0.05) 0px 4px 5px 0px,
+    rgba(35, 41, 31, 0.04) 0px 8px 15px 0px,
+    rgba(35, 41, 31, 0.09) 0px 30px 50px 0px;
+  --shadow-soft: rgba(35, 41, 31, 0.04) 0px 4px 5px 0px,
+    rgba(35, 41, 31, 0.04) 0px 4px 10px 0px,
+    rgba(35, 41, 31, 0.06) 0px 10px 20px 0px;
+  --shadow-btn: rgba(35, 41, 31, 0.05) 0px 4px 5px 0px,
+    rgba(35, 41, 31, 0.04) 0px 8px 15px 0px,
+    rgba(35, 41, 31, 0.07) 0px 15px 30px 0px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: clip;
+  background: var(--color-cloud);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}

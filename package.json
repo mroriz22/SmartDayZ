@@ -1,0 +1,48 @@
+{
+  "name": "saas-smartdayz",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/agenda-br.mjs && next dev",
+    "build": "node scripts/agenda-br.mjs && next build",
+    "start": "next start",
+    "lint": "eslint",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:push": "drizzle-kit push",
+    "db:studio": "drizzle-kit studio",
+    "factory:import": "node scripts/import-external.mjs",
+    "factory:smoke": "bash scripts/smoke-factory.sh",
+    "test:e2e": "playwright test",
+    "test:e2e:local": "bash scripts/e2e-local.sh",
+    "test:smoke": "node scripts/e2e-smoke.mjs",
+    "factory:new": "bash scripts/new-saas.sh"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.22.0",
+    "@ui-sdk/core": "0.1.0-beta.1",
+    "@ui-sdk/react": "0.1.0-beta.1",
+    "better-auth": "^1.6.23",
+    "drizzle-orm": "^0.45.2",
+    "ioredis": "^5.11.1",
+    "next": "16.2.10",
+    "postgres": "^3.4.9",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.58.2",
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "dotenv": "^17.4.2",
+    "drizzle-kit": "^0.31.10",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.10",
+    "prettier": "^3.9.9",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}
