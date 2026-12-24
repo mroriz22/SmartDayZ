@@ -346,3 +346,11 @@ test("o HTML da versão BR já sai do servidor em pt-BR", async ({ request }) =>
   const ingles = await (await request.get("/terms")).text();
   expect(ingles).toMatch(/<html[^>]*\blang="en"/);
 });
+
+test("o cadastro grátis em /br não promete sincronizar entre aparelhos (só o Pro sincroniza)", async ({ page }) => {
+  await page.goto("/br/login?modo=cadastro");
+  await expect(page.getByText("A conta grátis guarda a sua agenda neste aparelho.")).toBeVisible();
+  expect(await page.locator("body").innerText()).not.toMatch(/sincroni/i);
+  await page.goto("/br/privacidade");
+  await expect(page.locator("main")).toContainText("no Pro, deixar sua agenda sincronizada");
+});

@@ -14,7 +14,7 @@ export default function PrivacidadePage() {
   return (
     <PaginaLegal
       titulo="Política de privacidade"
-      atualizado="18 de dezembro de 2026"
+      atualizado="24 de dezembro de 2026"
       lingua="pt"
     >
       <section>
@@ -58,8 +58,8 @@ export default function PrivacidadePage() {
         <h2>2. Para que usamos</h2>
         <ul>
           <li>
-            Criar e manter sua conta e deixar sua agenda sincronizada entre
-            aparelhos (execução do contrato).
+            Criar e manter sua conta e, no Pro, deixar sua agenda sincronizada
+            entre aparelhos (execução do contrato).
           </li>
           <li>
             Liberar o teste grátis e a assinatura e cuidar da cobrança (execução
