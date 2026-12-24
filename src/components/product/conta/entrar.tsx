@@ -52,10 +52,10 @@ const TEXTO = {
     tituloEntrar: "Entrar no SmartDayZ",
     tituloCriar: "Crie sua conta",
     subEntrar: "Sua agenda, sua matriz do dia e o melhor do seu pico de energia.",
-    subCriar: (trialDias: number) =>
-      trialDias > 0
-        ? `${trialDias} dias de Pro grátis, sem cartão. Depois você decide se quer continuar.`
-        : "A agenda e a matriz são grátis. O Pro você experimenta quando quiser.",
+    subCriar: (_dias: number, querPro: boolean) =>
+      querPro
+        ? "Crie sua conta e depois comece o teste grátis do Pro. O cartão é pedido no passo seguinte, e nada é cobrado durante o teste."
+        : "A conta grátis guarda a sua agenda e sincroniza entre os seus aparelhos.",
     nome: "Como podemos te chamar?",
     email: "E-mail",
     senha: "Senha",
@@ -70,7 +70,7 @@ const TEXTO = {
     rotuloConheceu: (o: (typeof COMO_CONHECEU)[number]) => o,
     aguarde: "Um momento…",
     botaoEntrar: "Entrar",
-    botaoCriar: (trialDias: number) => (trialDias > 0 ? "Criar conta e começar o teste" : "Criar conta"),
+    botaoCriar: (_dias: number, querPro: boolean) => (querPro ? "Criar conta e continuar" : "Criar conta grátis"),
     irCriar: "Ainda não tem conta? Crie uma",
     irEntrar: "Já tem conta? Entre",
   },
@@ -88,6 +88,19 @@ function recado(bruto: string, modo: "login" | "signup", lingua: Lingua) {
   return modo === "login" ? x.falhaEntrar : x.falhaCriar;
 }
 
+type Cadastro = { data?: { user?: { id?: string } }; error?: { message?: string } };
+
+/** Na versão BR a conta nasce no plano grátis, sem o teste antigo sem cartão (/api/conta/cadastro). */
+async function cadastrarBr(dados: { email: string; password: string; name: string }): Promise<Cadastro> {
+  const r = await fetch("/api/conta/cadastro", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify(dados),
+  });
+  const corpo = await r.json().catch(() => ({}));
+  return r.ok ? { data: corpo } : { error: { message: corpo?.message ?? "signup failed" } };
+}
+
 export function Entrar({ lingua = "en", trialDias = 7 }: { lingua?: Lingua; trialDias?: number }) {
   const x = TEXTO[lingua];
   const router = useRouter();
@@ -100,6 +113,9 @@ export function Entrar({ lingua = "en", trialDias = 7 }: { lingua?: Lingua; tria
   // estão trazendo gente, porque esses caminhos não deixam rastro de anúncio.
   const [comoConheceu, setComoConheceu] = useState("");
   const [error, setError] = useState<string | null>(null);
+  // Veio de "Começar o teste grátis" (?plano=pro, só na versão BR): depois de entrar, a agenda abre a oferta do teste,
+  // que pede o cartão na página do provedor. Sem isso, a conta nasce no plano grátis.
+  const [querPro, setQuerPro] = useState(false);
   const [loading, setLoading] = useState(false);
   const comecou = useRef(false);
 
@@ -118,7 +134,9 @@ export function Entrar({ lingua = "en", trialDias = 7 }: { lingua?: Lingua; tria
   // (lido depois da hidratação: localStorage e URL só existem no navegador)
   useEffect(() => {
     const t = setTimeout(() => {
-      if (new URLSearchParams(window.location.search).get("modo") === "cadastro") setMode("signup");
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("modo") === "cadastro") setMode("signup");
+      if (params.get("plano") === "pro") setQuerPro(true);
       const r = lerRespostas();
       if (r?.email) setEmail((e) => e || r.email || "");
       if (r?.nome) setName((n) => n || r.nome || "");
@@ -134,7 +152,8 @@ export function Entrar({ lingua = "en", trialDias = 7 }: { lingua?: Lingua; tria
       if (mode === "signup") {
         // Vai no cookie de origem (lib/origem.ts), que o servidor lê quando a conta nasce.
         guardarResposta(comoConheceu);
-        const res = await authClient.signUp.email({ email, password, name: name || email.split("@")[0] });
+        const dados = { email, password, name: name || email.split("@")[0] };
+        const res = lingua === "pt" ? await cadastrarBr(dados) : await authClient.signUp.email(dados);
         if (res.error) throw new Error(res.error.message ?? "signup failed");
         // Conversão que o anúncio persegue. Fica depois do sucesso: conta que falhou não
         // é conversão, e contar errado ensina o anúncio a buscar a pessoa errada.
@@ -146,7 +165,7 @@ export function Entrar({ lingua = "en", trialDias = 7 }: { lingua?: Lingua; tria
         const res = await authClient.signIn.email({ email, password });
         if (res.error) throw new Error(res.error.message ?? "login failed");
       }
-      router.push(rota(lingua, "app"));
+      router.push(querPro ? `${rota(lingua, "app")}?pro=assinar` : rota(lingua, "app"));
       router.refresh();
     } catch (err) {
       const frase = recado(err instanceof Error ? err.message : String(err), mode, lingua);
@@ -171,7 +190,7 @@ export function Entrar({ lingua = "en", trialDias = 7 }: { lingua?: Lingua; tria
         <h1 className="text-2xl font-semibold tracking-tight text-ink">
           {mode === "login" ? x.tituloEntrar : x.tituloCriar}
         </h1>
-        <p className="text-sm text-slate">{mode === "login" ? x.subEntrar : x.subCriar(trialDias)}</p>
+        <p className="text-sm text-slate">{mode === "login" ? x.subEntrar : x.subCriar(trialDias, querPro)}</p>
       </div>
 
       <form onSubmit={onSubmit} onFocus={aoComecar} className="space-y-4" noValidate={false}>
@@ -276,7 +295,7 @@ export function Entrar({ lingua = "en", trialDias = 7 }: { lingua?: Lingua; tria
           disabled={loading}
           className="w-full rounded-btn bg-signal py-2.5 text-sm font-medium text-white hover:opacity-90 disabled:opacity-50"
         >
-          {loading ? x.aguarde : mode === "login" ? x.botaoEntrar : x.botaoCriar(trialDias)}
+          {loading ? x.aguarde : mode === "login" ? x.botaoEntrar : x.botaoCriar(trialDias, querPro)}
         </button>
       </form>
 

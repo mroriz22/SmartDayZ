@@ -203,11 +203,14 @@
 «« en
       <p class="theme-sub" id="pwActiveMsg">Pro is <b>active</b> on <b id="pwUserEmail2"></b>. Thanks for supporting the app.</p>
       <button class="btn" id="pwSubscribeTrial" style="width:100%;margin-top:0.5rem;display:none">Subscribe now</button>
+«« pt
+      <p class="theme-sub" id="pwActiveMsg">Pro <b>ativo</b> na conta <b id="pwUserEmail2"></b>. Obrigado por apoiar o app.</p>
+      <button class="btn" id="pwSubscribeTrial" style="width:100%;margin-top:0.5rem;display:none">Assinar agora</button>
+
+«« en
       <button class="ctx-delete-btn" id="pwSignOut2">Sign out</button>
       <button class="ctx-delete-btn" id="pwApagar2" style="margin-top:0.35rem;margin-left:1rem">Delete my account</button>
 «« pt
-      <p class="theme-sub" id="pwActiveMsg">Pro <b>ativo</b> na conta <b id="pwUserEmail2"></b>. Obrigado por apoiar o app.</p>
-      <button class="btn" id="pwSubscribeTrial" style="width:100%;margin-top:0.5rem;display:none">Assinar agora por R$ 19,90/mês</button>
       <button class="ctx-delete-btn" id="pwSignOut2">Sair da conta</button>
       <button class="ctx-delete-btn" id="pwApagar2" style="margin-top:0.35rem;margin-left:1rem">Apagar minha conta</button>
 
@@ -1218,9 +1221,9 @@ Payments are being set up. Pro will be available soon. Your free trial and the f
 O pagamento do Pro está sendo configurado e logo fica disponível. O teste grátis e o plano grátis seguem normais.
 
 «« en
-Your last renewal payment didn't go through. Update your card to keep Pro.
+Your last payment didn't go through. Update your card to keep Pro.
 «« pt
-O pagamento da última renovação não passou. Atualize o cartão para continuar no Pro.
+O último pagamento não passou. Atualize o cartão para continuar no Pro.
 
 «« en
 id="proTrocarCartao" style="width:100%;margin-top:0.5rem">Update card</button>
@@ -1238,11 +1241,6 @@ d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }
 d.toLocaleDateString("pt-BR", { month: "long", day: "numeric", year: "numeric" });
 
 «« en
-? "Pro is paid through " + dataEUA(cobranca.ateQuando) + ". After that, your planner goes back to the free plan."
-«« pt
-? "O Pro está pago até " + dataEUA(cobranca.ateQuando) + ". Depois disso, a sua agenda volta para o plano grátis."
-
-«« en
 const r = await API.post("/api/billing/checkout", {});
 «« pt
 const r = await API.post("/api/billing/checkout", { lingua: "pt" });
@@ -1253,9 +1251,9 @@ const r = await API.post("/api/billing/checkout", { lingua: "pt" });
 "Não deu para abrir a página de pagamento agora."
 
 «« en
-confirm("Cancel Pro renewal? Pro stays on until the end of the period you already paid for.")
+"Cancel Pro renewal? Pro stays on until the end of the period you already paid for."
 «« pt
-confirm("Cancelar a renovação do Pro? O Pro continua até o fim do período que você já pagou.")
+"Cancelar a renovação do Pro? O Pro continua até o fim do período que você já pagou."
 
 «« en
 "We couldn't cancel right now."
@@ -1653,3 +1651,100 @@ opt("nao-sei", "Não sei", "",
   .brand .today-str { font-size: 0.82rem; color: var(--muted); text-transform: capitalize; }
 «« pt
   .brand .today-str { font-size: 0.82rem; color: var(--muted); }
+
+«« # Cobrança com teste grátis e cartão antes (PR da Stripe, 18/12/2026)
+
+«« en
+"Start " + dias + "-day free trial" : "Subscribe to Pro";
+«« pt
+"Começar " + dias + " dias grátis" : "Assinar o Pro";
+
+«« en
+      ? "Card required. " + (preco ? preco + " after the trial" : "Billed monthly after the trial")
+        + ". Cancel before " + dataEUA(daquiADias(dias)) + " and you pay nothing."
+«« pt
+      ? "Pede o cartão. " + (preco ? preco + " depois do teste" : "Cobrança mensal depois do teste")
+        + ". Cancele antes de " + dataEUA(daquiADias(dias)) + " e você não paga nada."
+
+«« en
+(preco ? preco + ", charged today" : "Charged today") + ", then every month until you cancel."
+«« pt
+(preco ? preco + ", cobrado hoje" : "Cobrado hoje") + " e depois todo mês, até você cancelar."
+
+«« en
+testeCartao ? "Cancel trial" : "Cancel renewal";
+«« pt
+testeCartao ? "Cancelar o teste" : "Cancelar a renovação";
+
+«« en
+      : recusado ? "Pro stays on until " + ate + " while you update your card."
+      : "Your plan renews on " + ate + (preco ? " for " + preco : "") + ". If you cancel, Pro stays on until then.";
+«« pt
+      : recusado ? "O Pro continua até " + ate + " enquanto você atualiza o cartão."
+      : "O plano renova em " + ate + (preco ? " por " + preco : "") + ". Se cancelar, o Pro continua até essa data.";
+
+«« en
+        ? "Your free trial is on until " + fim + ". After that, your card is charged "
+          + escapeHTML(preco || "the monthly Pro price") + ". Cancel before then and you won't be charged."
+        : "Your free trial ends on " + fim + ". You won't be charged. After that, your planner goes back to the free plan.";
+«« pt
+        ? "Seu teste grátis vai até " + fim + ". Depois disso, o cartão é cobrado em "
+          + escapeHTML(preco || "o valor mensal do Pro") + ". Cancele antes e você não paga nada."
+        : "Seu teste grátis acaba em " + fim + ". Você não vai pagar nada. Depois disso, a sua agenda volta para o plano grátis.";
+
+«« en
+"We couldn't open the card page right now."
+«« pt
+"Não deu para abrir a página do cartão agora."
+
+«« en
+"Checkout canceled. Nothing was charged."
+«« pt
+"Pagamento cancelado. Nada foi cobrado."
+
+«« en
+teste ? "Card saved. Starting your free trial…" : "Payment received. Turning on Pro…"
+«« pt
+teste ? "Cartão salvo. Começando o seu teste grátis…" : "Pagamento recebido. Ligando o Pro…"
+
+«« en
+teste ? "Your free trial is on. We'll email you before the first charge." : "Pro is on. Thanks for subscribing!"
+«« pt
+teste ? "Seu teste grátis começou. Avisamos por e-mail antes da primeira cobrança." : "Pro ligado. Obrigado por assinar!"
+
+«« en
+teste ? "Your trial is being confirmed. Pro will turn on in a few minutes." : "Your payment is being confirmed. Pro will turn on in a few minutes."
+«« pt
+teste ? "Seu teste está sendo confirmado. O Pro liga em alguns minutos." : "Seu pagamento está sendo confirmado. O Pro liga em alguns minutos."
+
+«« en
+"Cancel your free trial? You won't be charged, and Pro stays on until " + dataEUA(cobranca.fimDoTeste) + "."
+«« pt
+"Cancelar o teste grátis? Você não paga nada, e o Pro continua até " + dataEUA(cobranca.fimDoTeste) + "."
+
+«« en
+dias > 0 ? "Try Pro free for " + dias + " days" : "Unlock Pro";
+«« pt
+dias > 0 ? "Testar o Pro grátis por " + dias + " dias" : "Desbloquear Pro";
+
+«« # Cobrança em real pelo Asaas (versão BR, 18/12/2026): trocar o cartão e cancelar respondem em português
+
+«« en
+const r = await API.post("/api/billing/card", {});
+«« pt
+const r = await API.post("/api/billing/card", { lingua: "pt" });
+
+«« en
+const r = await API.post("/api/billing/cancel", {});
+«« pt
+const r = await API.post("/api/billing/cancel", { lingua: "pt" });
+
+«« en
+location.href = r.data.url; // Customer Portal da Stripe
+«« pt
+location.href = r.data.url; // fatura do Asaas para pagar com outro cartão
+
+«« en
+location.href = r.data.url; // Checkout da Stripe: o cartão é digitado só lá
+«« pt
+location.href = r.data.url; // Checkout do Asaas: o cartão é digitado só lá
