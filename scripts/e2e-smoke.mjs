@@ -71,7 +71,7 @@ check("login exige senha de 8", /minlength="8"|minLength="8"/i.test(login.corpo)
 
 const preco = await pega("/pricing");
 check("pricing responde 200", preco.status === 200, "status " + preco.status);
-check("pricing tem chamada de acao", /Start your (<!-- -->)?\d+(<!-- -->)?-day free trial/.test(preco.corpo));
+check("pricing diz que e gratis e leva ao quiz", /SmartDayZ is free for now/.test(preco.corpo) && /href="\/quiz"/.test(preco.corpo));
 check("pricing sem preco em reais", !/R\$/.test(preco.corpo));
 
 // 5. Portas fechadas continuam fechadas

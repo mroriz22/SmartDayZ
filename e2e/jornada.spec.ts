@@ -15,6 +15,7 @@ import {
   novoEmail,
   outroAparelho,
   preencherCadastro,
+  criarContaNaPagina,
   semEstouro,
 } from "./apoio";
 
@@ -52,7 +53,7 @@ async function fazerQuiz(page: Page) {
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Your day already has direction.");
   await continuar.click();
 
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Choose how you want to continue.");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Your planner is ready.");
   await semEstouro(page);
 }
 
@@ -60,21 +61,28 @@ function quadrante(page: Page, nome: string) {
   return page.locator(".quad", { has: page.locator(".qname", { hasText: nome }) });
 }
 
-test("jornada principal: quiz, cadastro, agenda, outro aparelho e apagar a conta", async ({ page, browser }, info) => {
+test("jornada principal: quiz, cadastro, agenda, conta grátis e apagar a conta", async ({ page }, info) => {
   const email = novoEmail(info.project.name);
   const tarefa = "Reply to the landlord";
   const compromisso = "Team call";
 
-  await test.step("home → quiz → escolhe o Pro", async () => {
+  await test.step("home → quiz → cadastro, sem oferta do Pro", async () => {
     await fazerQuiz(page);
     await foto(page, info, "01-quiz-planos");
-    await page.getByRole("button", { name: "Try Pro" }).click();
-    await expect(page).toHaveURL(/\/login\?modo=cadastro/);
+    await expect(page.getByText(/\bPro\b|trial/)).toHaveCount(0);
+    await page.getByRole("button", { name: "Start for free" }).click();
+    await page.waitForURL("**/app");
+    await esperarAgenda(page, false);
+    await page.goto("/login?modo=cadastro");
   });
 
-  await test.step("cria a conta e cai na agenda com o teste do Pro e a tarefa do quiz", async () => {
+  await test.step("cria a conta e cai na agenda grátis, com a tarefa do quiz", async () => {
     await preencherCadastro(page, email);
-    await expect(page.locator("#proBadge")).toBeVisible();
+    await expect(page.locator("#proBadge")).toBeHidden();
+    await expect(page.locator("#contaBtn")).toBeVisible();
+    const eu = await (await page.request.get("/api/factory/me")).json();
+    expect(eu.access.status, "a conta nova não gasta o teste").toBe("none");
+    expect(eu.access.trialEndsAt).toBeNull();
     await expect(page.locator("#taskList")).toContainText(TAREFA_DO_QUIZ);
     await semEstouro(page);
     await foto(page, info, "02-agenda-depois-do-quiz");
@@ -123,33 +131,26 @@ test("jornada principal: quiz, cadastro, agenda, outro aparelho e apagar a conta
     await expect(page.locator("#statTasks")).toHaveText("1");
   });
 
-  await test.step("a nuvem guarda tudo: outro aparelho entra e vê os mesmos itens", async () => {
-    await expect(page.locator("#syncChip")).toHaveText("synced", { timeout: 30_000 });
-    const contexto = await outroAparelho(browser, info);
-    const outro = await contexto.newPage();
-    await entrarPelaTela(outro, email, SENHA);
-    await outro.waitForURL("**/app");
-    await esperarAgenda(outro, true);
-    await expect(outro.locator("#taskList")).toContainText(TAREFA_DO_QUIZ);
-    await expect(outro.locator("#taskList")).toContainText(tarefa);
-    await expect(outro.locator("#dayList")).toContainText(compromisso);
-    await contexto.close();
+  await test.step("função travada avisa sem oferecer o Pro nem falar de pagamento", async () => {
+    for (const abrir of ["#exportBtn", ".tabs button[data-view='report']", ".ctx-add"]) {
+      await page.locator(abrir).click();
+      const janela = page.locator("#upsellOverlay");
+      await expect(janela).toHaveClass(/open/);
+      await expect(janela).toContainText("available right now");
+      expect(await janela.innerText()).not.toMatch(/\bpro\b|trial|payment|unlock/i);
+      await expect(page.locator("#upsellCta")).toBeHidden();
+      if (abrir === "#exportBtn") await foto(page, info, "05-travada");
+      await page.locator("#upsellClose").click();
+    }
   });
 
-  await test.step("a janela da conta mostra o teste do Pro", async () => {
-    await page.locator("#proBadge").click();
-    await expect(page.locator("#paywallOverlay")).toHaveClass(/open/);
-    await expect(page.locator("#pwActiveMsg")).toContainText("free Pro trial");
-    const status = await (await page.request.get("/api/billing/status")).json();
-    if (!status.configurado) {
-      // Sem provedor de pagamento: a conta avisa, direto ou ao tocar em assinar, sem erro.
-      const aviso = page.getByText("Payments are being set up").first();
-      if (!(await aviso.isVisible())) {
-        const assinar = page.locator("#pwSubscribe, #pwSubscribeTrial").filter({ visible: true }).first();
-        if (await assinar.count()) await assinar.click();
-      }
-      await expect(aviso).toBeVisible();
-    }
+  await test.step("a janela da conta não oferece o Pro", async () => {
+    await page.locator("#contaBtn").click();
+    const janela = page.locator("#paywallOverlay");
+    await expect(janela).toHaveClass(/open/);
+    await expect(janela).toContainText("SmartDayZ is free");
+    await page.waitForLoadState("networkidle");
+    expect(await janela.innerText()).not.toMatch(/\bpro\b|trial|payment|subscri/i);
     await semEstouro(page);
     await foto(page, info, "06-conta");
   });
@@ -166,6 +167,50 @@ test("jornada principal: quiz, cadastro, agenda, outro aparelho e apagar a conta
     await expect(aviso(page)).toBeVisible();
     await expect(page).toHaveURL(/\/login/);
   });
+});
+
+test("quem já estava no teste segue com tudo até o fim, com a nuvem, sem oferta do Pro", async ({ page, browser }, info) => {
+  const email = novoEmail(`antiga-${info.project.name}`);
+  // o cadastro direto do login ainda dá o teste antigo, como nas contas criadas antes de 24/12/2026
+  await criarContaNaPagina(page, String(info.project.use.baseURL), email);
+  await page.goto("/app");
+  await esperarAgenda(page, true);
+  await page.locator("#addTaskBtn").click();
+  await page.locator("#tkTitle").fill("Reply to the landlord");
+  await page.locator("#tkTime").fill("10:00");
+  await page.locator("#saveBtn").click();
+
+  await test.step("outro aparelho entra e vê a mesma tarefa", async () => {
+    await expect(page.locator("#syncChip")).toHaveText("synced", { timeout: 30_000 });
+    const contexto = await outroAparelho(browser, info);
+    const outro = await contexto.newPage();
+    await entrarPelaTela(outro, email, SENHA);
+    await outro.waitForURL("**/app");
+    await esperarAgenda(outro, true);
+    await expect(outro.locator("#taskList")).toContainText("Reply to the landlord");
+    await contexto.close();
+  });
+
+  await expect(page.locator("#proBadge")).toBeHidden();
+  await page.locator("#contaBtn").click();
+  await expect(page.locator("#pwActiveMsg")).toContainText("Every feature is on for");
+  expect(await page.locator("#paywallOverlay").innerText()).not.toMatch(/\bpro\b|trial|payment|subscri/i);
+  await semEstouro(page);
+  await foto(page, info, "09-conta-antiga");
+});
+
+test("cadastro pela janela da agenda também nasce grátis", async ({ page }, info) => {
+  await page.goto("/app");
+  await esperarAgenda(page, false);
+  await page.locator("#loginBtn").click();
+  await page.locator("#pwToggleMode").click();
+  await expect(page.locator("#pwLoginSub")).toHaveText("Create your SmartDayZ account. It's free.");
+  await page.locator("#pwEmail").fill(novoEmail(`janela-${info.project.name}`));
+  await page.locator("#pwPass").fill(SENHA);
+  await page.locator("#pwAuthBtn").click();
+  await expect(page.locator("#contaBtn")).toBeVisible();
+  const eu = await (await page.request.get("/api/factory/me")).json();
+  expect(eu.access.status).toBe("none");
 });
 
 test("caminho grátis: quiz → Start for free → agenda sem conta", async ({ page }, info) => {

@@ -1,6 +1,10 @@
 import Link from "next/link";
 import { PaginaLegal } from "@/components/product/landing/site";
+import { ofereceOPro } from "@/lib/billing/oferta";
 import { metaPublica } from "@/lib/seo";
+
+// Lê o interruptor da oferta do Pro com o site no ar (o build não recebe BILLING_PROVIDER).
+export const dynamic = "force-dynamic";
 
 export const metadata = metaPublica("en", "privacidade", {
   title: "Privacy Policy · SmartDayZ",
@@ -11,8 +15,9 @@ export const metadata = metaPublica("en", "privacidade", {
 const CONTATO = "lab2appz.contato@gmail.com";
 
 export default function PrivacyPage() {
+  const oferta = ofereceOPro("en");
   return (
-    <PaginaLegal titulo="Privacy Policy" atualizado="December 18, 2026">
+    <PaginaLegal titulo="Privacy Policy" atualizado="December 24, 2026">
       <section>
         <p>
           This policy explains how SmartDayZ, a Lab2AppZ product, handles your
@@ -41,12 +46,14 @@ export default function PrivacyPage() {
             the initial questionnaire and the preferences you save, plus simple
             usage events (for example, that a screen was opened).
           </li>
+          {oferta ? (
           <li>
             <strong>Payment, when applicable:</strong> subscription status, plan
             and billing dates, reported by the third-party payment provider
             named on this page before any charge. Card details are entered only
             on the provider&apos;s page and never reach SmartDayZ.
           </li>
+) : null}
         </ul>
       </section>
 
@@ -54,13 +61,16 @@ export default function PrivacyPage() {
         <h2>2. How we use it</h2>
         <ul>
           <li>
-            Creating and maintaining your account and keeping your schedule in
-            sync across devices (performance of the contract).
+            Creating and maintaining your account and, when it is on for your
+            account, keeping your schedule in sync across devices (performance of
+            the contract).
           </li>
+          {oferta ? (
           <li>
             Enabling the free trial and the subscription and handling billing
             (performance of the contract).
           </li>
+) : null}
           <li>
             Generating the AI suggestions you request, based on the day&apos;s
             tasks (performance of the contract).
@@ -95,10 +105,12 @@ export default function PrivacyPage() {
             Access records: 6 months, as required by Brazil&apos;s Marco Civil da
             Internet (internet civil framework).
           </li>
+          {oferta ? (
           <li>
             Payment records: for the period required by Brazilian tax law,
             generally 5 years.
           </li>
+) : null}
           <li>Backup copies are overwritten in the normal backup cycle.</li>
         </ul>
       </section>
@@ -118,11 +130,13 @@ export default function PrivacyPage() {
             <strong>Email:</strong> the service that sends access messages,
             account notices and support replies.
           </li>
+          {oferta ? (
           <li>
             <strong>Payment:</strong> the third-party payment provider named on
             this page before any charge, which processes your subscription when
             you subscribe.
           </li>
+) : null}
           <li>
             <strong>AI:</strong> when you request a suggestion, the text of the
             tasks involved is sent to the AI provider (Anthropic, maker of Claude) only to
@@ -131,9 +145,9 @@ export default function PrivacyPage() {
           <li>
             <strong>Advertising measurement:</strong> Meta (Facebook and
             Instagram) and Google receive that a visit to a public page happened,
-            a sign-up, or a click to subscribe. When you subscribe, our server
-            tells Meta about the purchase, with the amount and your email in
-            hashed form (a code that cannot be converted back into your email).
+            {oferta
+              ? "a sign-up, or a click to subscribe. When you subscribe, our server tells Meta about the purchase, with the amount and your email in hashed form (a code that cannot be converted back into your email)."
+              : "or a sign-up."}{" "}
             They never receive your tasks or your schedule.
           </li>
         </ul>
@@ -182,12 +196,12 @@ export default function PrivacyPage() {
         </p>
         <p>
           Besides the cookies needed to keep you signed in, the public pages
-          (overview, plans, terms, this policy, the initial questionnaire and
+          (overview, pricing, terms, this policy, the initial questionnaire and
           login) and sign-up use measurement cookies from Meta and Google. They
           help us see which ads and channels bring people who actually use
           SmartDayZ, and they are not used to build a consumer profile of you.
           Inside the app, the screens you open are not sent: Meta and Google only
-          learn that an account was created or that someone clicked to subscribe.
+          learn that an account was created{oferta ? " or that someone clicked to subscribe" : ""}.
           You can block this measurement in your browser or with an ad blocker,
           without losing anything in the app.
         </p>

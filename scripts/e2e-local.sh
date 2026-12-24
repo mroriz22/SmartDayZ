@@ -19,8 +19,8 @@ ASAAS_TOKEN="token-falso-do-teste"
 if [ "${1:-}" = "--sem-build" ]; then shift; else pnpm build; fi
 
 # O app só confia no endereço em que está de pé, manda e-mail para a caixa falsa, pede a IA ao
-# modelo de IA falso do teste e não cobra ninguém: a versão em inglês fica sem provedor ("Payments are
-# being set up") e a versão BR cobra no Asaas falso (scripts/testes/asaas-falso.mjs).
+# modelo de IA falso do teste e não cobra ninguém: a versão em inglês fica sem provedor (grátis, sem
+# oferta do Pro) e a versão BR cobra no Asaas falso (scripts/testes/asaas-falso.mjs).
 export BETTER_AUTH_URL="http://127.0.0.1:${PORTA}"
 # Contadores dos limites (IA, esqueci a senha) começam do zero a cada rodada: chaves novas no Redis.
 export REDIS_PREFIX="${REDIS_PREFIX:-teste:}e2e-$(date +%s)-$$:"

@@ -24,9 +24,9 @@
 <meta name="twitter:description" content="Sua agenda com matriz de Eisenhower e cronobiologia - organize o dia protegendo seu pico de energia.">
 
 «« en
-        <div class="titulo-linha"><h1>SmartDayZ</h1><button class="pro-badge" id="proBadge" style="display:none" title="Your Pro subscription">PRO</button><button class="login-chip" id="loginBtn" title="Sign in to your account">Sign in</button><span class="sync-chip" id="syncChip" style="display:none"></span></div>
+        <div class="titulo-linha"><h1>SmartDayZ</h1><button class="pro-badge" id="proBadge" style="display:none" title="Your Pro subscription">PRO</button><button class="login-chip" id="loginBtn" title="Sign in to your account">Sign in</button><button class="login-chip" id="contaBtn" style="display:none" title="Your account">Account</button><span class="sync-chip" id="syncChip" style="display:none"></span></div>
 «« pt
-        <div class="titulo-linha"><h1>SmartDayZ</h1><button class="pro-badge" id="proBadge" style="display:none" title="Sua assinatura Pro">PRO</button><button class="login-chip" id="loginBtn" title="Entrar na sua conta">Entrar</button><span class="sync-chip" id="syncChip" style="display:none"></span></div>
+        <div class="titulo-linha"><h1>SmartDayZ</h1><button class="pro-badge" id="proBadge" style="display:none" title="Sua assinatura Pro">PRO</button><button class="login-chip" id="loginBtn" title="Entrar na sua conta">Entrar</button><button class="login-chip" id="contaBtn" style="display:none" title="Sua conta">Conta</button><span class="sync-chip" id="syncChip" style="display:none"></span></div>
 
 «« en
       <button data-view="agenda" class="active"><span class="tx-ico"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg></span> Planner</button>
@@ -733,10 +733,10 @@
     btn.disabled = true; btn.textContent = pwMode === "signin" ? "Entrando..." : "Criando...";
 
 «« en
-        if (isPro()) { $("#pwMsg").textContent = "Pro is active. Enjoy!"; $("#pwMsg").className = "pw-msg ok"; setTimeout(closePaywall, 900); }
+        else if (isPro()) { $("#pwMsg").textContent = "Pro is active. Enjoy!"; $("#pwMsg").className = "pw-msg ok"; setTimeout(closePaywall, 900); }
         else { $("#pwMsg").textContent = "Account ready. Pro isn't unlocked on it yet."; $("#pwMsg").className = "pw-msg ok"; }
 «« pt
-        if (isPro()) { $("#pwMsg").textContent = "Pro ativo. Aproveite!"; $("#pwMsg").className = "pw-msg ok"; setTimeout(closePaywall, 900); }
+        else if (isPro()) { $("#pwMsg").textContent = "Pro ativo. Aproveite!"; $("#pwMsg").className = "pw-msg ok"; setTimeout(closePaywall, 900); }
         else { $("#pwMsg").textContent = "Conta pronta. O Pro ainda não está liberado nela."; $("#pwMsg").className = "pw-msg ok"; }
 
 «« en
@@ -1196,9 +1196,9 @@ id="tkRepHint">Cada uma vence no próprio dia.</div>
 «« # Conta e Pro (a cobrança em reais vem com o provedor da versão BR)
 
 «« en
-<p class="theme-sub">You're signed in as <b id="pwUserEmail"></b>. Pro unlocks unlimited history, multiple planners, the energy peak report, all themes, export, and AI.</p>
+<p class="theme-sub" id="pwNoProTexto">You're signed in as <b id="pwUserEmail"></b>. Pro unlocks unlimited history, multiple planners, the energy peak report, all themes, export, and AI.</p>
 «« pt
-<p class="theme-sub">Você entrou como <b id="pwUserEmail"></b>. O Pro libera histórico ilimitado, várias agendas, o relatório do pico de energia, todos os temas, exportação e IA.</p>
+<p class="theme-sub" id="pwNoProTexto">Você entrou como <b id="pwUserEmail"></b>. O Pro libera histórico ilimitado, várias agendas, o relatório do pico de energia, todos os temas, exportação e IA.</p>
 
 «« en
 id="pwSubscribe" style="width:100%;margin-top:0.5rem">Subscribe to Pro</button>
@@ -1748,3 +1748,10 @@ location.href = r.data.url; // fatura do Asaas para pagar com outro cartão
 location.href = r.data.url; // Checkout da Stripe: o cartão é digitado só lá
 «« pt
 location.href = r.data.url; // Checkout do Asaas: o cartão é digitado só lá
+
+«« # A versão BR sempre oferece o Pro: o interruptor é só da versão em inglês (src/lib/billing/oferta.ts)
+
+«« en
+  function vendePro() { return !!cobranca.configurado; }
+«« pt
+  function vendePro() { return true; }

@@ -60,7 +60,7 @@ export type ProvedorDeCobranca = {
 
 /**
  * Provedor ligado agora, ou null. Sem BILLING_PROVIDER (ou "none"), ou com o provedor sem as
- * chaves, a venda do Pro fica desligada e a agenda mostra "Payments are being set up".
+ * chaves, a venda do Pro fica desligada (em inglês, a oferta some do site e da agenda: oferta.ts).
  */
 export function escolherProvedor(
   env: Record<string, string | undefined>,

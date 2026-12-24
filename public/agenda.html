@@ -466,6 +466,7 @@
   }
   /* o chip é pequeno de propósito; a área de toque não: ~40 px de altura no celular */
   .pro-badge::after, .login-chip::after { content: ""; position: absolute; inset: -8px -6px; }
+  .sem-oferta .upsell-badge, .sem-oferta .theme-pro-badge { display: none; }
   .login-chip:hover { background: var(--accent-bg, rgba(168,85,247,0.2)); }
 
   /* status do sync na nuvem (Pro logado). Silencioso quando tudo certo, gritante quando falha. */
@@ -797,7 +798,7 @@
     <div class="brand">
       <div class="logo"><img class="logo-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAZA0lEQVR42u19eXRcZ5Xn73e/96pUWrxL1uLEWZwY3ExDok5CdxLLjt0hYekZFjmEJQMBAodO2JrhDLiTiggJ0D3NTAOHDEt3H5LQgEWapSHDBMeOHJJAEmcBR9DEMLETS94TW1JJqve+e+eP92TJcpUsa7PTrXvOOyot9fTVvfe76++7D5ilWZqlWZqlWZqlWZqlWZqlWZqlGSW+NNaYJ9BJYO8Y6+3wAGxWAJMnAVpTZk+OqZvzCFYlL5Vt0FkBjLmOFgd0KHA0oxYu/LOaYjbbqEQT1NeDqCekxqBZGAIQHgxiMburp2vzv6WfqaTQLI/gVBMGTw1tb/dDP6hovPS0gOGr1fwlBM8DsAywOtA5kiWWbqCEUN//zr5dHXc1NzeHW7dujW7IL5jzXvLWmtBtd54bl9605+kjgmiFawewrh3+ZAsgOHmCb5WE8e2oqrtsMTN4g6m9BbCLQVYLA8AMBk302WI1S16NupcH4Ag3OPKHhfmDucX7c9cvDoiBQfV+fe3W/lD+Zfe84F/4kV3PpDtC2jvBkymI4CQy3tc0rl7uadcb9K2EW0QCZgbTaMj2E6Ckb5XStzQCcGZ21G6eF8FMcRB9OscBgYS8sEpwYdPBKN97S+33u6vl6/zonvuHBHEzgLaTYJpmUACtbojxFQ1rTw8Yf1xh7xW6nKmHWeSHGU13Qrc2gKSV/HxEYAaNigYWTbNEjk7edsYhvM3fWHvPoUr7PD+5fwsA2AY4rpvZ3SAz829aAqDdY9mybGXT6v8ujJ+AuBsAy5lGMWCWMJ1uKv3SiA9HEgIiiAGL+tWjX02Er60ZlI7ezyy+c8cX6s7iOnjLQ8xmzjfKDDh5ATri6oaWS6oKpz0olM8SWJAwHgYwmI5gIFMsfU8mwnAQMBo0j36zKo931L9ojx5oq/sA26AkzDbAvcQFkJfUjuvCM1e3QaQDZPMIjR8v4w0wD1hc+kKc/J5H2e9MBna8DzckiGK/+kyEBQscby/cUnf34Y9VL+I6+JkQgkyfvW/TBcuumDP/jNXfL8buJjMlLNZxMH4EwxPjQQaOEgbJlRn1NciSoTOzcPQOIMeXxAnhIsDiHo1znm/KVVc+tO0ziy/kOvjN+en1k8F0OdtcU8uSwf6BH5LufPVRRCIoH8kAgGnCfHGkcyBh5gGzboP/gxmeJdlt3g5BdAAmIQVVMKsDcRoNuwCgurraAKAYGs0sA+NQRBUcx1YSgiAa0DjM8Jxlg7qp/8a6/5xr23uf5RGwDfFLIBHLC9Cm887406VRsWIjhctMfQQgHJPxBgOdowhM4z6AW0C7V2P3UC7K/PbgwZ8eHndAZInm/93fzVnwngOZp+ZWyBJ4IB40GODJ45sVM/iAcD7n/MFc5t2L/9vOO6dLCJxic6ZLXn1ZU0+3bopjORcWx6nJKWdqFAwcBYAUt6u5r/lBtA/u6Xi2dP5Qrhi3SoG2I0maJVvN9FOLGhDwisPE23Oea8IAiAYMBqhwbPNrBhWCvsJZHOubqm7Z+8PpEAKn8D5saH59Rf/BvgfiopxvGsVgOeabB+goAcz8k5Id/GLl2X/YsOdne/qGd9L9Mpqxk6FifvGFodePeOBq54ho0DwI4Rg8MIOKgHSIX9Dg9Ytu7b53qnMFTl2c3xFXN7XcBQRvN4vHMDvmycAZtM+MbYV5e/4enZ3FEfc5piA3UTID778ZbtWIApzdWHuxArdJwJV+0KAK5Ri7QQ0aOkhf1h3e44KLl61/fpvlIVNV0ONUOd35S1s+EFt4u0bFsTQ/poSBef8Q1N7ft6dj2wjGT2s93/IQdIJM6z52U91HvdptjqwoRuZlDN9gBh9m6CJvnb9rqL3oj/Z1FnAzbLxR1jQKIC9Am81Z0nK2gk+ZWjb1BSzP/Pibfd37rgM6izPB+GNW0QqHDUmyVfzU4guLgf9OlZMzo36Lk0itXKhgcVgdBAci+dqiT3e9f6pM0VTkAaaUL5m5ypSPZZifCVT9/+zr7ngX0BklO6cjnukuFtvhSdhj1yHM3LbnkW3sW+kjuz+sYGA2hoMVBnGfjxcivi5av/AyroO31sknapys6alqXLWG4jYmFcxSRTTzlNCZxnf0dXX81/R9NlV2flKak2qxXdcc+tqdd7usvCEqaNmdoAbNhJTIW+eDYWXzKuwoog3GSSjRJHZAexry6Y0wKx/jM3Bm/sm+rn3vS0xWu54KzAcAroPf0AqHr26NXRC81Rd1S1jBQK20aRFCfGRxmJMV52DwerZBsWFyVkQmrv3QisaVf0q6FjOvpbWfANQL8IHE5nfyVGucr2uHx80g27oLLh54k4+wPRPSmZVWEg84HVCtj+NPHP5kfS3WQSdTPZ2gAJKEyFGuIWWojFDC7gdianf37Lr/l0dK0qcgsQ1qG+D4uZ4D/QHePEAtOIFZCWURgt5DXdbV5sTfQMDQPvFdIBPzGx0xVrRmYHa5mZbrVomZQoAvJe+pO6UhI2kvIKhp2/uryNvHJUuHMruAgGhRDYr3Wr62muugNkF/OgEB5AkAVQf2nwPgjFT5R99HQScw/X+93XWPJGanXXGKE9sQb84jmHPrgdu7vN8SZigGRCUkID6GBlk2+BhvBGDITywimoAA7pekSuyXk06SssKxqQspgGEb0F4c0Rs45WlfZ9Jk3paLP1Z0xjCQ0Buho3cDASish/xQ3vIy0cBiwrbLyEYkMBErXWgDjHYoWWrnSwGBd8Qpax7ymk8e2lrst48iG2/LVsQDmQqKGjHCOTtfNFQ4/slrPn/Hn7ANumECecGE+wEGVnIsP2EAjQsSYax4SUEG2QZLytpXfL3+7GdXvvvsw4/ddlH3gkyFvgZxkI1i9SScAr7CIfhPPX1vAvBI64oT9wMyiQxucIzfipmHERfMn792blrR5FTUc6wVzlrhLD+t/WwjW2XDhrsGXux32c8+2XANb3/VnC8+WfdlVA1sCyvoTKEABJEh5/VKy0PQduKliQl8iCSaMcH2NAGT0vJRLxLURrni25Nd0BxMpn5jBrINynZ4tsOzLYk8prNvu24dfGDuc3MzkczJ+VUf/vmS95x7x8vvRab4/bCKAkA1NviAK56taTiXgJ2oYshEM2A4/7iZ7wOkjIOlmHpVuLbs4kvPBLZGQHN4ojvB8pCh+o2tr19qNy66tLh+0UrLLz6DgHEd/PTASNo9APZ2H/pFpPpbr6ZzK6J5O1+o+Zh8+bzn+jIDd4c5CbxaMVMhQWXRLpoITyeyjRXIS2HnA90AtlCclU7EQEAhxCLn3I9rGlcvT4QASzLpliD5mpd0HaMvbmiFYxu0f33tFXbjop/FiJ8GuCUUdsSR7+y/qe6BHTcvuopMYBZT32JtccDWiOCPSCexIsoGRc0h+FD9l17V3esG7g2zkkFkpsqLZjAKSqIao3x5NCSwhC9QIVco7OGqxlV/Vb3sktpEuzri5GvbUG3oqMssiUh23lj31xVZ/h8I18JQNRiZFSNTArkK2CWnO/nO8/na/00zbNgAQWurOyLglpYgFfAEBZMmj97/NMUMOK+kk6IW4+z1r/re8o44O/g7E2E29ssBADefmB/gZBvwlQ0rfyYuXJvgfco2YhQQoTgQ8T5o/xag8iFveBqQfY7WFykGgAGAYksWvBhuf9qee+62g1ctifWOqF+9GsARLcS0TKDOTN3cMNxrctviT3WtdwS8latfrbBU4CfCH5u7tGVeFPEZgouQOr7QkS/2Sdc/v3H7F65eWvibA5Hu/NJVB5a3vQLFZKnjy3s46WbMaavP8h6PgTYPpn4MXGdqqsRRUgSiKZJShvkEgwIjgUjhW07refO/vu65b7iIjd6blWsbKmABoBrC7txXvfa9G85+V3WFz5hYt8vI74p97vH+6uDX2P7TwRGAMZyAIAjAKhtXdQjdSrM4/YzmnQvd4V58M/7wo/MGLPyLO87ur//gNX1783nIeIG+kwjl2hRolcPPbf69WXwVwCLo3BFAVWnojQPMTCNvWozN4hR7DgcyAzIbuCA7OBA+8aM/f+5lGbIp9jZmz1YAeoOFgQTvqO35CzOe64Ls22DhX/mi+6o4/2hVYXBbdeNlX8zVr7kgWXebphXdcfoBAMZfJyWvIRAwHTRW5+yqjz3W9ISEPmren6lNrNCMdcTaPdDqCt0P3AvEVxqwjxIGMIvLOOYRguBIoNYQ8iFS0CD4eTYXNcNo49miJIgYlsnEK1yom2Kvsfl4wOI4Ttwzl0HkBnH6SFXTmu9XNq1+5VCUM14rQLFnRlsVb2a5LCtuf7TuFb0OT2W9LAaA9s7xWxaZmnCt1fXtemBTDH+xmt7HIAxwpE5k4+n5powwqpFBGL8IsAE6PgapQaDgoMdpC2oG+1QtIC3EUGfLVE3jGGZG8r/Q8MvqxtU3jhC8HM8RE3wu/XOOFIvQIxoIXv3DPRW/tzn9ucTdzDg2NBFCcdeWZwq7Nq9Vi681s05K6CihS32SjgDV+nSHjLqohKkas4AVT9RDZQEPE5b5nAEAJq1Ty0KCT1cvWfOTJFNPs9qxAasvmlmy30ZIQE3NZbDk279aFFXWFXYl7JiRjtjoawhe0uoKz3f8U6Gy4nyYf4vRf8+IvWQgRwC2DBzoBBQBmV4iIDNORLTolsO4E4Jx9Y5JKAIYyGf2H8qcHjggabCX2n10AMw0igB5bTGn/3f+WWvnDp/IKbPLIi2UClzM6HNZ4Be/WRgufyOeBFrdiRx5CiaRJY5N23862AvcDeDuOUsuX+C1eJ6ZnUfiFWY4HbBagjVDmgmDBy1WjQC68FBPpmNutb1/nKmhQcBCIbPRPN9IKuiCLIyJO0qReKNMXmhajCiZiwb7o+8BrVekn01LmkxBXKbwK2YKEq8cPgU0ndXQhtdXVvDwK0trIs3MSGXU39T7FLaepQBw+Pn2gwDuS69hWtpSgQKCWgD7gmpF2KMrqvZq69m1undgjqsKXngik5XzioMWkaWRdmqIs1kGvQX8/j4//1tzqno3ICunY9A1Wxy8DuAVlCBnGumxnTuGpsVIXGZtVf3eT/ft7lhfjomOqEgqHjZqpyR5uAGN1fXdC3p3Y99YR2UnkQekiVfjmvNIPD7m/U0t9nZWCrJNa0VD4No6Ox4sZQjhfPivF7xcHDuqKLXRgMWjyg1mgGUzDIpAf2zaUnXLgUeFgI5YWk3j6uUKrif5zgQ8cIxjT9ZC0pQXFLo3PX60EJLXlU0rrxSE9ySh81GCNIA0swFFtHyg+8GdQ0Dl6fEBVIV5g2m5SwHCOZufCi5d5Mjyw5HFsdRFJlXFOZ85+Jsu2KqC2YNhjkGmgi6ToWQylEyOLlvJQIFnfGRXVt1y4FHLQ9TARFkSf9TTtfnf+ro2XQPTD4IyxBg7WgkNpBNSP5v8aGT/IkVke6lL/C+1jCoPOq0cGNmQmmIT1JauA71BjBiJSSjhuExJJ6aoHVk3Kh9cjIFUyEPYdrATwKWPr5//1hV0r3MeLwPgYdhOw2bn+J3Kz+7vtaRwl2pt28gdJkCz6+3afHtlw6oaccHnjwWR0ZmPlU4un7fskpYXt7d1jDZFDOzc8r0pkmaH+iqKhzGNHTEDgMrQ7R/08YsEa0vzj5ZGamccpUEThYukSOTzb33h2wC+XbZkXb4ZosBWA5rDQvf9f1PZ0HK5SLBmuKRwRIMVENFI3gOgY3Qe4AL/Ko3CNA/g0XFQ0gDcjR0dAydi/ydkgl74w8YeAHsTJpeDxBEgXj5lmJ208WIb4CypBSTf5xEYkkbN8ZXnrPRv3CcM6ktAacRM4YtciaUtFcOZcrsHmsO46JYn7WCylMIZsD31GdPWD7AhRBzNnk0AWaUkbUxLt+djeIzMZAGsxnXwXAfPRAWT79sQjx+X2e4BSKF70+Om+nPScRSiQ2BqoJxeGeFlAIDmpItX87L5zeLcWVAtkzUTMPxqIjteJoKIA/mrI9Iv2QNQAPbK6vpLao+X4MwstSS9AcpPji6sDZd3KI6AJMqzv9oBgA3qZYBjOpfimDwApiBt61E9hOnMhOnwy2PrIqP7weFcuMyq4VE0pwLVpYuWJ1IlKanNBM4GACzq9QCgA/5yqALH1gYNEFH1LwiCJ0YkctMlgMSc5OrtlxDfCxNXph9sAKCq70x+v+oUQcWtGDrEdwBlIZUGmC0AAGzdGmcWrH056S4283Zsr8OUdEbaIz1d9x2YCABNThgOhLzse7RjN4AtKN8PdqaxkXxNTdPKc9KwUHCqkKmMM163oCJ+H8UFpc0P05QRP8YI1OCMQBMtwj+TZW07U3ua8eauTz5oyykggCQnyczVhqRaXkp5CJCHAbByaUs9yXebxgYcA3+xRNGigkf4o9RC6AwIIDFDQRjfoxrvB8qZIThTbwTenWtqWZK+7+QKoWUvAdBiW5Em3VayEGLWBcAY8UOkm5dGS8cmnBIAho0D3Rt3DkWIM4GKMKDVHdr58xdg/G7S3y2ZBBFQpbgaUd52SuyCjlUKwOI+rkxis2OcqgOUktFHquuvqAXlBlOvJbQ/hV8aDfgKZv6ETOLMqLjd1MfDBbdj4yXTyNO5d9ac3vL6pBbUEpy8+XRtVrno0gZQWkw9ShbVVHt6qvZvVQ58hZTqtLTHEmedaeYfL3TXbhxO2GZMAElTu2/P5qfN7AeUQMr3gEkzNe/5jdQUxeNviE95DmAI3LWUoDoFD3C0STHYj+YVGq4WF77FfFQe5UGSylvTbqCcrGOqpAs+bapxmqJbyf9haoRbLCY/WLjwz2qSRedlZrW/Q2sa1yyE8MNmpZwqJdnNsi+O9AumsYIlw9TkpL+PH+7dvfkH6cFDfzJOSXqgVfqe3/hrs/jryS4oVxCjwHxMcc0D2ex3sWJF5sSgIZOlZgdA1fzfirjapGQ+2qyQBl8E7G1mXJAmmSUSr6QG5smPJ053cmcfOHnNymPOkofneS3+GpQGJAlLOcHGlCBQ8xsr+vvefPDgI4en/bR8c3OIrVujuctXXuv7wn8wH3twrKGApbpeI9cfBuqLXyl0d/zlRFqQONbrTy6lAepk8PC/FoKaM7eLuKtThJuUFZh5L3TLNJu5Mjf/rEcGD23uGu48ddrUmp0Wh+6H48qmla9F5O5KekWU40/sKnna35NBYBY/UyhG69B/bQx8ZdLrnQIT0GlASxD33P+boPq0RpHMBTCNywuBAqgHXKN6uyacc2b8x+cueKS7e2PqFFsd0DnZMcgBsMMDO3TROauv87G70xRBWsvnBKyCpVmvV9ob4j0P/AGoE6BTT6F5Qa2CpXvD6li2AO6CZA7oWFvdFKDQBYD5J1T1pkJXx49xFPRlL8cxMyidrn6/pP1mDwANzRef3n8w0+ZjeZd6j0lWZSNKEHqNPtjf1XH70HieU3JiVkXjpac5hA+BXILRXadSmmWmkCDFX+oDEPlq4OKfHNrR8SJKAgNGOr1jISS5ppYlguB9FP+XsGCh+kiZDJ2eBPPDULX494Wujo9MJfOnYWZcOsCj6bI/Ntgmggth3h9/Em6SQ5CBgIRpvAvAJiM3kvp4RX+048CBh3pKvnXJq3PVcfUZ6vwFULyWtCspwRxTD5gex+GOj/mm8d19XZtb07HLOpUBA6dramJl48rziODHJBvNfDy+/nPaoaK4Ib6ZxgbDbhDdAPYD7DGziGTOzGpJawK4hOkuSjLcIy1HTjy4gKeEgWr8vUKXXp0W2myqozVO55zoTNPKcwJzPxBxK0zj+ARAAJbkFJYgqZkM4CVGtWTNYEPHDo60FyfF+CHfhGTOhf9aX9fmD4wHxXEKPj8gEUJ1/SW1KuG3RII/T9BphrHnh5aDrtgI7aMNd+NITN35sBiUgCBU408Wujs+N6LONS15yjRmop0G5KXYe2df1PPst8LqM7IgLyWFI+owHO9ExoTRlFR4MuL1FDA/2UKU0MHseYN/e6G74x9H5Cb2Un6CxhENqmpsWWtw/0vE/ZFpNASalZPYtNdkrkXqP8zutMh/orCvY/dURzsnYQeMzixbXdRzz++jymXfDMV7kOdTggqYMhnAPR3HTMfUeE2m9YZi0MeMem1h1+b/ERV29Caaf4//d/gMmeHaSU3jmnMV+gkA76C4bDInWqfIkZbutKe4zoBMzoyo+d8K8IXeXfpPw2XyqQ0zT8WH+Ix4jAlQXX/ZChW7jsBVFFc/IpTUhGFHygcnskNGMhzJkzSScyBmHgY+CMM3ClL4Lp7/Rf9o5fiP8hSlo56gVNO4ZqEKroDpW8xwiVAWpROgR4SaQy9YRkNtyDknJ/fSYMvUmwHbCNyjInf3P3/fo6N2pZ6seUanAGJtqLwwrH3VDS2LVNwFhF0Ms/MALIexCcKK4R4JR5V3LO2nKwx2CMAOAk8RfNjIB/t2bdp2NCx+6rPal/qT9FKmlDjNvqI1kz2wtzEULDFKI0zrTFwVzDIpAwcB3Q+63TDuZmxdfXs37UHJGder9ARPy+M/6DMuhwZ6TKZ1edQ9OPsow0mOxx9+xiTGwH6usKkaeT9LszRLszRLszRLszRLszRLszRL/w7p/wM5TZoD6+CB+wAAAABJRU5ErkJggg==" alt="SmartDayZ" width="42" height="42" draggable="false"></div>
       <div>
-        <div class="titulo-linha"><h1>SmartDayZ</h1><button class="pro-badge" id="proBadge" style="display:none" title="Your Pro subscription">PRO</button><button class="login-chip" id="loginBtn" title="Sign in to your account">Sign in</button><span class="sync-chip" id="syncChip" style="display:none"></span></div>
+        <div class="titulo-linha"><h1>SmartDayZ</h1><button class="pro-badge" id="proBadge" style="display:none" title="Your Pro subscription">PRO</button><button class="login-chip" id="loginBtn" title="Sign in to your account">Sign in</button><button class="login-chip" id="contaBtn" style="display:none" title="Your account">Account</button><span class="sync-chip" id="syncChip" style="display:none"></span></div>
         <div class="today-str" id="todayStr"></div>
       </div>
     </div>
@@ -1059,7 +1060,7 @@
 <div class="overlay" id="paywallOverlay">
   <div class="modal modal-sm">
     <div class="upsell-badge">PRO</div>
-    <h3>SmartDayZ Pro</h3>
+    <h3 id="pwTitulo">SmartDayZ Pro</h3>
 
     <!-- estado A: não logado -> login/cadastro -->
     <div id="pwLogin">
@@ -1079,7 +1080,8 @@
 
     <!-- estado B: logado, mas sem Pro -->
     <div id="pwNoPro" style="display:none">
-      <p class="theme-sub">You're signed in as <b id="pwUserEmail"></b>. Pro unlocks unlimited history, multiple planners, the energy peak report, all themes, export, and AI.</p>
+      <p class="theme-sub" id="pwNoProTexto">You're signed in as <b id="pwUserEmail"></b>. Pro unlocks unlimited history, multiple planners, the energy peak report, all themes, export, and AI.</p>
+      <p class="theme-sub" id="pwGratisTexto" style="display:none">You're signed in as <b id="pwGratisEmail"></b>. SmartDayZ is free, and your planner is saved on this device.</p>
       <button class="btn" id="pwSubscribe" style="width:100%;margin-top:0.5rem">Subscribe to Pro</button>
       <p class="pw-nota" id="pwOferta"></p>
       <button class="ctx-delete-btn" id="pwSignOut">Sign out</button>
@@ -1771,6 +1773,38 @@
       cobranca = r.ok ? await r.json() : { configurado: false };
     } catch (e) { cobranca = { configurado: false }; }
   }
+  // O interruptor da oferta: em inglês, só com a cobrança ligada no servidor (src/lib/billing/oferta.ts).
+  // Desligado, a agenda é grátis: sem selo PRO, sem botão de assinar e sem falar de teste ou pagamento.
+  function vendePro() { return !!cobranca.configurado; }
+  function pintarOferta() {
+    const vende = vendePro();
+    document.body.classList.toggle("sem-oferta", !vende);
+    $("#contaBtn").style.display = (!vende && authUser) ? "inline-block" : "none";
+    if (!vende) $("#proBadge").style.display = "none";
+  }
+  const SEM_OFERTA = {
+    context: "SmartDayZ comes with 1 planner. Having more than one isn't available right now.",
+    history: "The calendar opens the last 30 days. Older days aren't available right now.",
+    report: "The report isn't available right now. Your planner, tasks and matrix work as usual.",
+    theme: "The other color themes aren't available right now.",
+    export: "Exporting your planner isn't available right now.",
+    ai: "AI help isn't available right now. Your tasks and matrix work as usual."
+  };
+  // A janela da conta sem a oferta: entrar, sair e apagar a conta. Quem ainda tem tudo liberado vê até quando.
+  function pintarContaSemOferta() {
+    const vende = vendePro();
+    $("#pwTitulo").textContent = vende ? "SmartDayZ Pro" : "Your account";
+    $("#pwNoProTexto").style.display = vende ? "" : "none";
+    $("#pwGratisTexto").style.display = vende ? "none" : "";
+    if (vende) return;
+    $("#pwGratisEmail").textContent = authUser ? authUser.email : "";
+    $("#pwLoginSub").textContent = pwMode === "signin" ? "Sign in to your SmartDayZ account." : "Create your SmartDayZ account. It's free.";
+    $("#proEmConfiguracao").style.display = "none";
+    if (authUser && trialDaysLeft() !== null) {
+      $("#pwActiveMsg").innerHTML = "Every feature is on for <b>" + escapeHTML(authUser.email) + "</b> until " + escapeHTML(dataEUA(authAccess.trialEndsAt))
+        + ". After that, you keep using SmartDayZ for free, and your planner stays saved on this device.";
+    }
+  }
   function dataEUA(iso) {
     const d = new Date(iso);
     return isNaN(d.getTime()) ? "" : d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
@@ -1843,7 +1877,7 @@
     params.delete("pro");
     history.replaceState(null, "", location.pathname + (params.toString() ? "?" + params : "") + location.hash);
     if (volta === "cancelado") { toast("Checkout canceled. Nothing was charged."); return; }
-    if (volta === "assinar") { if (authUser && !isPro()) openPaywall(); return; }
+    if (volta === "assinar") { if (vendePro() && authUser && !isPro()) openPaywall(); return; }
     if (volta !== "ok" && volta !== "teste") return;
     const teste = volta === "teste";
     toast(teste ? "Card saved. Starting your free trial…" : "Payment received. Turning on Pro…", "ok");
@@ -2096,7 +2130,7 @@
   }
   async function signUp(email, password) {
     const name = String(email).split("@")[0];
-    const r = await API.post("/api/auth/sign-up/email", { email: email, password: password, name: name });
+    const r = await API.post("/api/conta/cadastro", { email: email, password: password, name: name });
     if (!r.ok) return { ok: false, error: friendlyAuthErr(r.data && (r.data.message || r.data.error)) };
     await syncAuth();
     return { ok: true };
@@ -2332,6 +2366,7 @@
     $("#exportLock").style.display = isPro() ? "none" : "inline";
     $("#proBadge").style.display = isPro() ? "inline-block" : "none";
     $("#loginBtn").style.display = authUser ? "none" : "inline-block";
+    pintarOferta();
     if (currentView === "agenda") { renderCalendar(); renderTimeline(); renderDay(); renderTasks(); }
     else if (currentView === "matrix") { renderMatrix(); }
     else { renderReport(); }
@@ -2387,6 +2422,7 @@
 
       if (locked) {
         el.title = "History beyond 30 days is Pro";
+        if (!vendePro()) el.title = SEM_OFERTA.history;
         el.addEventListener("click", () => showUpsell("history"));
       } else {
         if (isDayOff(ds)) { const o = document.createElement("span"); o.className = "dayoff-badge"; o.innerHTML = '<svg class="ico" aria-hidden="true"><use href="#i-sun"/></svg>'; el.appendChild(o); }
@@ -2827,6 +2863,7 @@
     const add = document.createElement("button");
     add.className = "ctx-add" + (isPro() ? "" : " locked");
     add.textContent = "+"; add.title = isPro() ? "New planner" : "New planner (Pro feature)";
+    if (!vendePro()) add.title = "New planner";
     add.addEventListener("click", () => {
       if (!isPro()) { showUpsell("context"); return; }
       openCtxModal("new");
@@ -2888,12 +2925,17 @@
     export: { title: "Export planner", text: "Take your events to Google, Apple, or Outlook (.ics) or make a PDF of your planner. Available with Pro." },
     ai: { title: "Resolve with AI", text: "Hand tasks to AI: it writes the finished text or lays out step by step so you can get it done right away. Available with Pro." }
   };
+  const NAO_AGORA = $("#upsellClose").textContent;
   function showUpsell(key) {
     const u = UPSELL[key] || UPSELL.context;
     $("#upsellTitle").textContent = u.title;
     $("#upsellText").textContent = u.text;
     const dias = cobranca.configurado ? (Number(cobranca.diasDeTeste) || 0) : 0;
     $("#upsellCta").textContent = dias > 0 ? "Try Pro free for " + dias + " days" : "Unlock Pro";
+    const vende = vendePro();
+    $("#upsellCta").style.display = vende ? "" : "none";
+    $("#upsellClose").textContent = vende ? NAO_AGORA : "Close";
+    if (!vende) $("#upsellText").textContent = SEM_OFERTA[key] || SEM_OFERTA.context;
     $("#upsellOverlay").classList.add("open");
   }
 
@@ -2905,6 +2947,7 @@
     $("#pwEsqueci").style.display = mode === "signin" ? "" : "none";
     $("#pwLoginSub").textContent = (mode === "signin" ? "Sign in" : "Create your account")
       + " to unlock Pro: multiple planners, unlimited history, the energy peak report, themes, and export.";
+    pintarContaSemOferta();
     $("#pwPass").setAttribute("autocomplete", mode === "signin" ? "current-password" : "new-password");
     $("#pwMsg").textContent = "";
     $("#pwMsg").className = "pw-msg";
@@ -2928,7 +2971,8 @@
     }
     else { setAuthMode("signin"); $("#pwPass").value = ""; }
     $("#pwMsg").textContent = ""; $("#pwMsg").className = "pw-msg";
-    pintarCobranca(); refreshCobranca().then(pintarCobranca);
+    const pintar = () => { pintarCobranca(); pintarOferta(); pintarContaSemOferta(); };
+    pintar(); refreshCobranca().then(pintar);
     $("#paywallOverlay").classList.add("open");
   }
   function closePaywall() { $("#paywallOverlay").classList.remove("open"); }
@@ -2955,7 +2999,8 @@
           if (authUser && authUser.id) jornada("conta", authUser.id);
         }
         openPaywall(); // re-renderiza pro estado logado (com ou sem Pro)
-        if (isPro()) { $("#pwMsg").textContent = "Pro is active. Enjoy!"; $("#pwMsg").className = "pw-msg ok"; setTimeout(closePaywall, 900); }
+        if (!vendePro()) { $("#pwMsg").textContent = "You're signed in."; $("#pwMsg").className = "pw-msg ok"; setTimeout(closePaywall, 900); }
+        else if (isPro()) { $("#pwMsg").textContent = "Pro is active. Enjoy!"; $("#pwMsg").className = "pw-msg ok"; setTimeout(closePaywall, 900); }
         else { $("#pwMsg").textContent = "Account ready. Pro isn't unlocked on it yet."; $("#pwMsg").className = "pw-msg ok"; }
       } else {
         $("#pwMsg").textContent = r.error; $("#pwMsg").className = "pw-msg err";
@@ -3754,6 +3799,7 @@
   // paywall / conta
   $("#proBadge").addEventListener("click", openPaywall);
   $("#loginBtn").addEventListener("click", openPaywall);
+  $("#contaBtn").addEventListener("click", openPaywall);
   $("#pwClose").addEventListener("click", closePaywall);
   $("#pwAuthBtn").addEventListener("click", pwAuth);
   // Primeiro toque num campo do cadastro: degrau "começou o cadastro" da jornada.

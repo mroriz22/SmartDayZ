@@ -10,6 +10,9 @@ import {
 import { JsonLd } from "@/components/json-ld";
 import { metaPublica } from "@/lib/seo";
 
+// Lê o interruptor da oferta do Pro com o site no ar (o build não recebe BILLING_PROVIDER).
+export const dynamic = "force-dynamic";
+
 /** A mesma landing em português fica em /br (src/app/br/page.tsx). */
 export const metadata = metaPublica("en", "home", {
   title: "SmartDayZ: plan your day with direction",

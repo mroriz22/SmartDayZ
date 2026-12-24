@@ -4,9 +4,11 @@
  */
 import { aviso, expect, foto, semEstouro, test } from "./apoio";
 
+const OFERTA = /R\$|\bpro\b|\btrial\b|billed|billing|subscri|no card|payment/i;
+
 const PAGINAS = [
   { caminho: "/", nome: "home", titulo: "Your day" },
-  { caminho: "/pricing", nome: "pricing", titulo: "One plan, your whole day in place" },
+  { caminho: "/pricing", nome: "pricing", titulo: "SmartDayZ is free for now" },
   { caminho: "/login", nome: "login", titulo: "Sign in to SmartDayZ" },
   { caminho: "/login?modo=cadastro", nome: "cadastro", titulo: "Create your account" },
   { caminho: "/forgot-password", nome: "esqueci", titulo: "Forgot your password?" },
@@ -23,7 +25,10 @@ for (const p of PAGINAS) {
     expect(resposta?.status()).toBe(200);
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
     await expect(page.getByRole("heading", { level: 1 }).first()).toContainText(p.titulo);
-    expect(await page.locator("body").innerText()).not.toMatch(/R\$/);
+    // grátis por enquanto: nenhuma página em inglês oferece Pro, teste ou cobrança
+    const texto = await page.locator("body").innerText();
+    expect(texto).not.toMatch(OFERTA);
+    expect((await page.locator('meta[name="description"]').getAttribute("content")) ?? "").not.toMatch(OFERTA);
     await semEstouro(page);
     await foto(page, info, `pagina-${p.nome}`, true);
     expect(erros, "erro de JavaScript na página").toEqual([]);

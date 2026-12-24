@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BotaoLink, Logo } from "./lp-ui";
+import { ofereceOPro } from "@/lib/billing/oferta";
 import { rota, type Lingua } from "@/lib/lingua";
 
 /** Os textos da landing nas duas versões: a de fora (en) e a do Brasil, em /br (pt). */
@@ -66,9 +67,27 @@ const TEXTO = {
   },
 } satisfies Record<Lingua, unknown>;
 
+/** Em inglês sem a oferta do Pro (src/lib/billing/oferta.ts): a IA é do Pro, então ela também sai daqui. */
+const SEM_OFERTA = {
+  links: [
+    { label: "Features", href: "#recursos" },
+    { label: "What you get", href: "#planos" },
+    { label: "FAQ", href: "#duvidas" },
+  ],
+  subtitulo:
+    "Organize tasks, see what’s urgent and what’s important, and plan your day around your energy peak. You always make the final call.",
+  gratis: "Free to use. No account needed.",
+  dicaIa: "Example",
+  dicaNota: "You decide: nothing changes in your planner without you.",
+};
+
+function textos(lingua: Lingua) {
+  return ofereceOPro(lingua) ? TEXTO[lingua] : { ...TEXTO[lingua], ...SEM_OFERTA };
+}
+
 /** `base` quando a página não é a home, para as âncoras voltarem às seções da landing. */
 export function SiteNav({ base = "", lingua = "en" }: { base?: string; lingua?: Lingua }) {
-  const t = TEXTO[lingua];
+  const t = textos(lingua);
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-canvas/90 backdrop-blur">
       <nav className="mx-auto flex h-16 w-full max-w-[1200px] items-center justify-between gap-4 px-4 sm:px-6">
@@ -114,7 +133,7 @@ export function SiteNav({ base = "", lingua = "en" }: { base?: string; lingua?: 
 }
 
 export function Hero({ lingua = "en" }: { lingua?: Lingua }) {
-  const t = TEXTO[lingua];
+  const t = textos(lingua);
   return (
     <section className="bg-canvas">
       <div className="mx-auto grid w-full max-w-[1200px] grid-cols-1 items-center gap-12 px-4 pt-12 pb-16 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:pt-20 lg:pb-24">
@@ -167,7 +186,7 @@ export function Hero({ lingua = "en" }: { lingua?: Lingua }) {
 }
 
 export function SiteFooter({ base = "", lingua = "en" }: { base?: string; lingua?: Lingua }) {
-  const t = TEXTO[lingua];
+  const t = textos(lingua);
   return (
     <footer className="bg-navy text-white">
       <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-6 px-4 py-8 sm:px-6 md:flex-row md:items-center md:justify-between">
@@ -225,7 +244,7 @@ export function PaginaLegal({
   lingua?: Lingua;
   children: React.ReactNode;
 }) {
-  const t = TEXTO[lingua];
+  const t = textos(lingua);
   const home = rota(lingua, "home");
   // as âncoras da nav voltam às seções da home desta versão
   const base = home === "/" ? "/" : home;
