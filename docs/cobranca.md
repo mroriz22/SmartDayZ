@@ -3,7 +3,10 @@
 - **Versão BR (`/br`): ligada pelo Asaas**, em real, R$ 19,90/mês, só cartão (sem Pix), com 7 dias grátis
   e o cartão cadastrado antes. Autorizado pela Wanessa ("Sim, com o Asaas"). Conta do Asaas dela.
 - **Versão em inglês: grátis, sem oferta do Pro** (decisão da Wanessa, 24/12/2026: "Deixar grátis por
-  ora"), até ela definir o preço em dólar. A Stripe está pronta no PR #9.
+  ora"), até ela definir o preço em dólar. A Stripe está pronta na branch `smartdayz-stripe`
+  (PR #9). O GitHub mostra o #9 como mesclado, mas a Stripe **não** está na `main`: os commits dele entraram
+  no histórico pelo PR #18, que tirou o código em seguida (commit caf57c2). Para ligar, abrir um PR novo que
+  traga de volta os arquivos dessa branch: mesclar a branch outra vez não traz nada.
 
 ## O interruptor da oferta em inglês
 
