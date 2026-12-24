@@ -57,7 +57,7 @@ const TEXTO = {
     subCriar: (_dias: number, querPro: boolean) =>
       querPro
         ? "Crie sua conta e depois comece o teste grátis do Pro. O cartão é pedido no passo seguinte, e nada é cobrado durante o teste."
-        : "A conta grátis guarda a sua agenda e sincroniza entre os seus aparelhos.",
+        : "A conta grátis guarda a sua agenda neste aparelho.",
     nome: "Como podemos te chamar?",
     email: "E-mail",
     senha: "Senha",
