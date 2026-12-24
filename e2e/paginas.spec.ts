@@ -69,6 +69,10 @@ test("endereço que não existe mostra a página 404", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toContainText("This page doesn’t exist");
 });
 
+test("o aviso antigo da Quack não existe mais", async ({ request }) => {
+  expect((await request.post("/api/webhooks/quack", { data: { id: "x", type: "order.paid" } })).status()).toBe(404);
+});
+
 test("link de troca de senha sem código avisa em vez de quebrar", async ({ page }) => {
   await page.goto("/reset-password");
   await expect(aviso(page)).toContainText("This link is incomplete");

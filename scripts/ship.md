@@ -12,7 +12,6 @@ Pipeline completo: **código externo → SaaS no ar**.
 | `EXTERNAL` | path zip/pasta Lovable (opcional) |
 | `PRICE_CENTS` | `4900` |
 | `TRIAL_DAYS` | `7` |
-| Quack agent token | `ck_live_...` (só provisionamento) |
 | Coolify | `COOLIFY_HOST` + `COOLIFY_API_TOKEN` (fora do git) |
 
 ## Pipeline (ordem fixa — não pule)
@@ -22,7 +21,7 @@ Pipeline completo: **código externo → SaaS no ar**.
 2. import-external   → UI em (product)/  [se houver EXTERNAL]
 3. agent-rewrite     → auth/billing → @/factory  (usa import-report.md)
 4. db:push           → schema no Postgres do SaaS
-5. quack-provision   → product + deliveryUrl + webhook (dryRun → approve)
+5. cobrança          → docs/cobranca.md (com o OK da dona)
 6. coolify-deploy    → app + domain + env
 7. smoke             → build + hmac + /api/factory/me
 8. control-ping      → track import_completed
@@ -45,7 +44,7 @@ node scripts/import-external.mjs "$EXTERNAL"
 # CREATE DATABASE saas_$SLUG no Postgres shared
 pnpm install && pnpm db:push
 
-# 5 — ver scripts/quack-provision.md (dryRun obrigatório)
+# 5 — ver docs/cobranca.md
 
 # 6 — ver scripts/coolify.md
 
@@ -64,13 +63,13 @@ curl -sS -X POST "$FACTORY_CONTROL_URL/api/v1/ingest" \
 - [ ] `pnpm build` green
 - [ ] Signup cria trial
 - [ ] Rota paga bloqueia sem access
-- [ ] Checkout Quack URL abre
+- [ ] Checkout do provedor abre
 - [ ] Webhook test / pagamento real → `active`
 - [ ] Evento no saas-control
 - [ ] HTTPS no domínio
 
 ## Tempo-alvo
 
-| Sem UI externa | ~30–45 min (env + Quack + Coolify) |
+| Sem UI externa | ~30–45 min (env + cobrança + Coolify) |
 | Com Lovable limpo | ~1–2 h (rewrites) |
 | Vibecode com Stripe/Supabase auth | ~2–4 h (strip + rewrite) |

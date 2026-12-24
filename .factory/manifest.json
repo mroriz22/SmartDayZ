@@ -8,10 +8,8 @@
     "src/lib/auth-client.ts",
     "src/lib/db.ts",
     "src/lib/schema.ts",
-    "src/lib/quack.ts",
     "src/lib/redis.ts",
     "src/app/api/auth/**",
-    "src/app/api/webhooks/**",
     "src/app/api/factory/**",
     "Dockerfile",
     "drizzle.config.ts",
@@ -26,7 +24,7 @@
     "login": "/login",
     "app": "/dashboard",
     "paywall": "/paywall",
-    "webhook": "/api/webhooks/quack",
+    "webhook": "/api/billing/webhook/asaas",
     "me": "/api/factory/me",
     "track": "/api/factory/track"
   },
@@ -74,7 +72,7 @@
     },
     {
       "from": "stripe.checkout.sessions",
-      "to": "window.location = factoryConfig.checkoutUrl / QUACK_CHECKOUT_URL"
+      "to": "src/lib/billing (ver docs/cobranca.md)"
     },
     {
       "from": "useUser() from clerk",
@@ -91,8 +89,6 @@
     "DATABASE_URL",
     "BETTER_AUTH_SECRET",
     "BETTER_AUTH_URL",
-    "QUACK_CHECKOUT_URL",
-    "QUACK_WEBHOOK_SECRET",
     "FACTORY_CONTROL_URL",
     "FACTORY_INGEST_KEY"
   ]

@@ -7,14 +7,14 @@ OS da **fábrica de SaaS** — multi-repo, Next only.
 | App        | Next.js (App Router)                |
 | Auth       | Better Auth                         |
 | DB / cache | Postgres + Drizzle · Redis          |
-| Billing    | Quack Checkout + trial + paywall    |
+| Billing    | Asaas (/br) + trial + paywall       |
 | Analytics  | → [`saas-control`](../saas-control) |
 | Deploy     | Coolify / VPS BR                    |
 
 ## Ideia
 
 ```
-src/factory/**     ← NÃO toque (trial, paywall, quack, analytics)
+src/factory/**     ← NÃO toque (trial, paywall, analytics)
 src/app/**         ← UI do produto (Lovable cola aqui)
 ```
 
@@ -39,7 +39,7 @@ cd ../saas-leadflow
 pnpm factory:import /path/to/lovable-export   # ou .zip
 # agente lê .factory/import-report.md e reescreve auth/billing → @/factory
 pnpm factory:smoke
-# depois: Quack + Coolify (scripts/ship.md)
+# depois: Coolify (scripts/ship.md)
 ```
 
 Skill do agente: `saas-factory` · playbook: `scripts/ship.md` · regras: `AGENTS.md`
@@ -60,8 +60,8 @@ cd ../saas-control && pnpm dev
 ```
 signup → trial (TRIAL_DAYS)
        → <RequireAccess> libera app
-       → trial expira → PaywallScreen → QUACK_CHECKOUT_URL
-       → order.paid webhook → status active
+       → trial expira → volta ao plano grátis (assinar fica na conta, em /app)
+       → aviso do Asaas (cobrança paga) → status active
        → eventos → saas-control
 ```
 
@@ -71,7 +71,7 @@ signup → trial (TRIAL_DAYS)
 | -------------------------- | ----------------------------- |
 | `GET /api/factory/me`      | session + access snapshot     |
 | `POST /api/factory/track`  | analytics (proxy pro control) |
-| `POST /api/webhooks/quack` | entrega Quack (HMAC)          |
+| `POST /api/billing/webhook/asaas` | avisos do Asaas        |
 
 ```ts
 import {
@@ -91,11 +91,8 @@ A lista completa está em [`.env.example`](./.env.example), com um comentário p
 | `DATABASE_URL`                               | sim          | Postgres do app, drizzle e `/api/product/setup`     |
 | `BETTER_AUTH_URL`                            | sim          | URL pública do app (baseURL do auth)                |
 | `BETTER_AUTH_SECRET`                         | sim          | segredo de sessão (`openssl rand -base64 32`)       |
-| `QUACK_WEBHOOK_SECRET`                       | em produção  | HMAC do `POST /api/webhooks/quack`                  |
-| `QUACK_CHECKOUT_URL`                         | não          | só assinantes antigos da Quack (telas não usam mais) |
 | `BILLING_PROVIDER`                           | não          | provedor do Pro em USD (vazio = venda desligada; ver `docs/cobranca.md`) |
 | `BILLING_PROVIDER_BR` `ASAAS_API_KEY` `ASAAS_WEBHOOK_TOKEN` | para vender em /br | `asaas` liga a venda em real (ver `docs/cobranca.md`) |
-| `QUACK_PRODUCT_ID`                           | não          | product ID principal na Quack                       |
 | `APP_NAME`                                   | não          | nome exibido no app                                 |
 | `SAAS_SLUG`                                  | não          | id estável no admin                                 |
 | `NODE_ENV`                                   | não          | ambiente (o Next define sozinho)                    |
@@ -109,4 +106,3 @@ A lista completa está em [`.env.example`](./.env.example), com um comentário p
 | `FACTORY_CONTROL_URL` + `FACTORY_INGEST_KEY` | não          | analytics central (saas-control)                    |
 | `BASE` / `E2E_PORT`                          | não          | alvo do smoke `scripts/e2e-smoke.mjs`               |
 
-Agent key Quack **não** entra no runtime do app.

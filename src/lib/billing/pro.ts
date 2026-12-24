@@ -77,7 +77,7 @@ async function historicoDeTeste(userId: string): Promise<{ jaTeveTeste: boolean;
   const ent = await getEntitlement(userId);
   return {
     jaTeveTeste: linhas.some((l) => l.type === "TESTE") || Boolean(ent?.trialEndsAt),
-    // Já teve Pro pago por qualquer caminho (inclusive a Quack antiga): também assina sem teste.
+    // Já teve Pro pago por qualquer provedor: também assina sem teste.
     jaAssinou: linhas.some((l) => l.type === "ASSINATURA" || l.type === "PAGO") || Boolean(ent?.currentPeriodEnd),
   };
 }
@@ -124,8 +124,8 @@ async function aplicar(prov: string, eventoId: string, acao: Acao): Promise<void
     await activatePaid({
       userId: acao.userId,
       plan: "pro",
-      quackEventId: `${prov}:${eventoId}`,
-      quackOrderId: acao.pagamentoId,
+      eventId: `${prov}:${eventoId}`,
+      orderId: acao.pagamentoId,
       totalCents: acao.valorCentavos ?? undefined,
       periodEnd: acao.ate,
     });
@@ -161,7 +161,7 @@ async function aplicar(prov: string, eventoId: string, acao: Acao): Promise<void
     await avisarFimDoTeste(prov, acao);
   } else if (acao.tipo === "folga") {
     // Só estica o fim do acesso: o status segue ativo e cai sozinho quando a folga passar.
-    await activatePaid({ userId: acao.userId, plan: "pro", quackEventId: `${prov}:${eventoId}`, periodEnd: acao.ate });
+    await activatePaid({ userId: acao.userId, plan: "pro", eventId: `${prov}:${eventoId}`, periodEnd: acao.ate });
     await marcar(acao.userId, `${prov}:folga:${acao.pagamentoId}`, "RECUSADO", { pagamentoId: acao.pagamentoId });
   } else if (acao.tipo === "cortar") {
     await markCanceled(acao.userId);

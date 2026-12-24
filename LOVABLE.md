@@ -7,9 +7,9 @@ Regra de ouro: **não sobrescreva `src/factory/**`**.
 
 | Path | Quem mexe |
 |------|-----------|
-| `src/factory/**` | Fábrica (auth access, trial, paywall, analytics, quack) |
-| `src/lib/auth.ts`, `schema.ts`, `db.ts`, `quack.ts` | Fábrica |
-| `src/app/api/auth/**`, `api/webhooks/**`, `api/factory/**` | Fábrica |
+| `src/factory/**` | Fábrica (auth access, trial, paywall, analytics) |
+| `src/lib/auth.ts`, `schema.ts`, `db.ts` | Fábrica |
+| `src/app/api/auth/**`, `api/factory/**` | Fábrica |
 | `src/app/login/**` | Pode trocar UI, manter better-auth client |
 | `src/app/(product)/**` ou páginas suas | **Lovable cola aqui** |
 | `src/app/dashboard/**` | Exemplo — substitua pelo app |
@@ -22,7 +22,7 @@ Regra de ouro: **não sobrescreva `src/factory/**`**.
 gh repo create meu-saas --template SEU/saas-template --clone
 cd meu-saas
 cp .env.example .env
-# SAAS_SLUG, APP_NAME, TRIAL_DAYS, QUACK_*, FACTORY_*
+# SAAS_SLUG, APP_NAME, TRIAL_DAYS, FACTORY_*
 ```
 
 ### 2. Export do Lovable
@@ -33,7 +33,7 @@ cp .env.example .env
   - `src/app/(product)/...`  ou
   - `src/components/product/...`
 
-Ignore do Lovable (se vier): auth próprio, stripe, supabase auth duplicado — a fábrica já tem Better Auth + Quack.
+Ignore do Lovable (se vier): auth próprio, stripe, supabase auth duplicado — a fábrica já tem Better Auth e a cobrança.
 
 ### 3. Proteja rotas pagas
 
@@ -68,21 +68,7 @@ export function PremiumFeature() {
 
 ### 4. CTA de compra
 
-Use o checkout Quack (env), não invente payment form:
-
-```tsx
-<a href={process.env.NEXT_PUBLIC_QUACK_CHECKOUT_URL}>Assinar</a>
-// ou access.checkoutUrl vindo de /api/factory/me
-```
-
-Defina no Coolify:
-
-```bash
-QUACK_CHECKOUT_URL=https://pay.quackcheckout.com/c/org/produto
-# ou URL de offer com slug
-```
-
-> `QUACK_CHECKOUT_URL` é server-side no paywall. Se o Lovable precisar no client, espelhe em `NEXT_PUBLIC_QUACK_CHECKOUT_URL` (mesmo valor).
+Não invente formulário de pagamento: a cobrança fica em `src/lib/billing` (ver `docs/cobranca.md`).
 
 ### 5. Trial
 
@@ -112,8 +98,8 @@ Eventos de sistema (signup, trial, paywall, purchase) já saem sozinhos.
 
 - [ ] Signup cria user + trial
 - [ ] Rota paga mostra conteúdo durante trial
-- [ ] Após trial expira → PaywallScreen + CTA Quack
-- [ ] Webhook `order.paid` → status `active`
+- [ ] Após trial expira → volta ao plano grátis
+- [ ] Aviso de cobrança paga → status `active`
 - [ ] Eventos aparecem no `saas-control`
 - [ ] `src/factory` intacto
 
@@ -122,7 +108,7 @@ Eventos de sistema (signup, trial, paywall, purchase) já saem sozinhos.
 | Não faça | Faça |
 |----------|------|
 | Auth do Lovable + Better Auth | Só Better Auth |
-| Stripe/MercadoPago paralelo | Só Quack |
+| Stripe/MercadoPago paralelo | Só `src/lib/billing` |
 | Soft paywall só no client | `RequireAccess` server |
 | Escrever analytics key no browser | `trackClient` → `/api/factory/track` |
 | Fork profundo do template | Clone e só troque UI |

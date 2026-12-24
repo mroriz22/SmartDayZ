@@ -1,5 +1,7 @@
 # SmartDayZ: o que falta pra alguém conseguir assinar (05/09/2026)
 
+> **Histórico.** A Quack saiu do app em 24/12/2026. A cobrança de hoje está em [cobranca.md](cobranca.md).
+
 Levantamento feito na sessão autônoma do fim de semana. Nada aqui foi executado:
 tudo que envolve dinheiro é decisão da Wanessa.
 

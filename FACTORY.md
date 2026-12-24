@@ -1,7 +1,7 @@
 # Factory deployment map
 
 This bundle is deliberately infrastructure-neutral. Configure your own
-Postgres, Redis, Quack account, control-plane URL, Git host and Coolify (or
+Postgres, Redis, payment provider account, control-plane URL, Git host and Coolify (or
 another container host) through environment variables. Never commit these
 values.
 

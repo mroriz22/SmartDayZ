@@ -22,7 +22,6 @@ export type AccessSnapshot = {
   trialEndsAt: Date | null;
   currentPeriodEnd: Date | null;
   reason?: string;
-  checkoutUrl: string;
 };
 
 function stillValid(ends: Date | null | undefined): boolean {
@@ -32,7 +31,6 @@ function stillValid(ends: Date | null | undefined): boolean {
 
 /** Resolve se o user pode passar do paywall. */
 export function resolveAccess(row: Entitlement | null | undefined): AccessSnapshot {
-  const checkoutUrl = factoryConfig.checkoutUrl;
   if (!row) {
     return {
       status: "none",
@@ -42,7 +40,6 @@ export function resolveAccess(row: Entitlement | null | undefined): AccessSnapsh
       trialEndsAt: null,
       currentPeriodEnd: null,
       reason: "no_entitlement",
-      checkoutUrl,
     };
   }
 
@@ -61,7 +58,6 @@ export function resolveAccess(row: Entitlement | null | undefined): AccessSnapsh
       trialEndsAt,
       currentPeriodEnd,
       reason: ok ? "trial_active" : "trial_expired",
-      checkoutUrl,
     };
   }
 
@@ -75,7 +71,6 @@ export function resolveAccess(row: Entitlement | null | undefined): AccessSnapsh
       trialEndsAt,
       currentPeriodEnd,
       reason: ok ? "paid_active" : "period_ended",
-      checkoutUrl,
     };
   }
 
@@ -89,7 +84,6 @@ export function resolveAccess(row: Entitlement | null | undefined): AccessSnapsh
       trialEndsAt,
       currentPeriodEnd,
       reason: "past_due_grace",
-      checkoutUrl,
     };
   }
 
@@ -101,7 +95,6 @@ export function resolveAccess(row: Entitlement | null | undefined): AccessSnapsh
     trialEndsAt,
     currentPeriodEnd,
     reason: `status_${row.status}`,
-    checkoutUrl,
   };
 }
 
@@ -167,13 +160,15 @@ export async function startTrial(userId: string): Promise<Entitlement | null> {
   return getEntitlement(userId);
 }
 
-/** Aplica pagamento Quack → active. */
+/**
+ * Aplica pagamento → active. As colunas quack_* guardam o aviso e o pedido de qualquer provedor
+ * (nome antigo, da época da Quack; trocar pediria uma migração).
+ */
 export async function activatePaid(opts: {
   userId: string;
   plan?: string;
-  quackEventId: string;
-  quackOrderId?: string;
-  quackProductId?: string;
+  eventId: string;
+  orderId?: string;
   totalCents?: number;
   periodEnd?: Date | null;
 }): Promise<void> {
@@ -188,9 +183,8 @@ export async function activatePaid(opts: {
       .set({
         status: "active",
         plan,
-        quackProductId: opts.quackProductId ?? existing.quackProductId,
-        quackOrderId: opts.quackOrderId ?? existing.quackOrderId,
-        lastQuackEventId: opts.quackEventId,
+        quackOrderId: opts.orderId ?? existing.quackOrderId,
+        lastQuackEventId: opts.eventId,
         totalCents: opts.totalCents ?? existing.totalCents,
         currentPeriodEnd: opts.periodEnd ?? existing.currentPeriodEnd,
         updatedAt: now,
@@ -202,9 +196,8 @@ export async function activatePaid(opts: {
       userId: opts.userId,
       status: "active",
       plan,
-      quackProductId: opts.quackProductId,
-      quackOrderId: opts.quackOrderId,
-      lastQuackEventId: opts.quackEventId,
+      quackOrderId: opts.orderId,
+      lastQuackEventId: opts.eventId,
       totalCents: opts.totalCents,
       currentPeriodEnd: opts.periodEnd ?? null,
       createdAt: now,

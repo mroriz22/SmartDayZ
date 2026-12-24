@@ -16,7 +16,7 @@ Header: `Authorization: Bearer $COOLIFY_API_TOKEN`
 3. **Env** (colar do `.env` de prod):
    - `DATABASE_URL`, `REDIS_URL`, `REDIS_PREFIX`
    - `BETTER_AUTH_*`, `APP_NAME`, `SAAS_SLUG`, `TRIAL_DAYS`
-   - `QUACK_*`, `FACTORY_*`
+   - as da cobrança (`docs/cobranca.md`), `FACTORY_*`
 4. Deploy + wait healthy
 5. SSL automático Coolify
 

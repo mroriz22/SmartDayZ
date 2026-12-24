@@ -10,7 +10,6 @@ export type ClientAccess = {
   trialEndsAt: string | null;
   currentPeriodEnd: string | null;
   reason?: string;
-  checkoutUrl: string;
 };
 
 type MeResponse =
