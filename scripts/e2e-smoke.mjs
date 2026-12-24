@@ -90,7 +90,7 @@ const ia = await fetch(BASE + "/api/product/ai", {
 check("IA sem sessao devolve 401", ia.status === 401, "status " + ia.status);
 
 // 6. Nenhum recado tecnico na tela do cliente
-const tecnico = /QUACK_CHECKOUT_URL|variáveis de ambiente|Cole UI do Lovable|process\.env/;
+const tecnico = /variáveis de ambiente|Cole UI do Lovable|process\.env/;
 for (const [nome, corpo] of [["home", home.corpo], ["app", app.corpo], ["login", login.corpo], ["pricing", preco.corpo]]) {
   check(nome + " sem recado de configuracao", !tecnico.test(corpo));
 }

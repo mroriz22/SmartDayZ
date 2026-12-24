@@ -7,10 +7,6 @@ const serverSchema = z.object({
   REDIS_PREFIX: z.string().default("saas:"),
   BETTER_AUTH_SECRET: z.string().min(16),
   BETTER_AUTH_URL: z.string().url(),
-  /** Segredo do endpoint de webhook na Quack (`whsec_...`). */
-  QUACK_WEBHOOK_SECRET: z.string().min(1).optional(),
-  /** Product ID principal (SKU) neste SaaS — opcional no bootstrap. */
-  QUACK_PRODUCT_ID: z.string().optional(),
   /** Nome exibido no app (troque no clone). */
   APP_NAME: z.string().default("SaaS Template"),
 });

@@ -3,8 +3,8 @@ import { createHash } from "node:crypto";
 /**
  * Aviso de venda do servidor pro Meta (API de Conversões).
  *
- * Por que isso existe: a compra acontece na Quack, fora do nosso site, e o checkout da Quack
- * não tem campo de pixel. O pixel vive no navegador da pessoa e nunca vê esse pagamento, então
+ * Por que isso existe: a compra acontece na página do provedor de pagamento, fora do nosso site.
+ * O pixel vive no navegador da pessoa e nunca vê esse pagamento, então
  * sem este arquivo o anúncio jamais saberia que alguém comprou.
  *
  * A ponte entre o clique no anúncio e a venda é o e-mail, enviado embaralhado (SHA-256, que é
@@ -18,9 +18,6 @@ const PIXEL = process.env.NEXT_PUBLIC_META_PIXEL_ID;
 const TOKEN = process.env.META_CAPI_TOKEN;
 const VERSAO_API = "v21.0";
 
-/** Pro mensal da Quack, R$ 14,90: usado só quando o aviso da Quack (em reais) não traz o valor. */
-const VALOR_PRO = 14.9;
-
 function embaralhar(valor: string) {
   return createHash("sha256").update(valor.trim().toLowerCase()).digest("hex");
 }
@@ -28,10 +25,9 @@ function embaralhar(valor: string) {
 /**
  * Identificador da venda pro Meta descartar repetição.
  *
- * A Quack pode avisar a mesma compra duas vezes com nomes diferentes (`order.paid` e
- * `subscription.activated`), e só o primeiro traz o número do pedido. Por isso o
- * identificador é o e-mail embaralhado + o dia: os dois avisos da mesma compra viram uma
- * venda só no Meta (ele junta eventos com o mesmo event_id em até 48 horas).
+ * O provedor pode avisar a mesma compra mais de uma vez. Por isso o identificador é o e-mail
+ * embaralhado + o dia: os avisos da mesma compra viram uma venda só no Meta (ele junta eventos
+ * com o mesmo event_id em até 48 horas).
  */
 function idDaVenda(email: string, quando: Date) {
   return `compra-${embaralhar(email).slice(0, 24)}-${quando.toISOString().slice(0, 10)}`;
@@ -40,22 +36,21 @@ function idDaVenda(email: string, quando: Date) {
 export async function enviarCompraMeta({
   email,
   totalCents,
-  moeda = "BRL",
+  moeda,
   plano = "pro",
 }: {
   email: string;
   totalCents?: number;
-  /** BRL nos avisos antigos da Quack; o provedor novo manda a moeda dele (USD). */
-  moeda?: string;
+  /** A moeda do provedor (BRL no Asaas). */
+  moeda: string;
   plano?: string;
 }) {
   if (!PIXEL || !TOKEN) return;
-  const temValor = typeof totalCents === "number" && Number.isFinite(totalCents) && totalCents > 0;
-  // Sem valor, só a Quack tem preço conhecido; em outra moeda não dá para chutar.
-  if (!temValor && moeda !== "BRL") return;
+  // Sem valor no aviso não dá para chutar: o anúncio aprenderia com um preço errado.
+  if (typeof totalCents !== "number" || !Number.isFinite(totalCents) || totalCents <= 0) return;
 
   const agora = new Date();
-  const valor = temValor ? Math.round(totalCents) / 100 : VALOR_PRO;
+  const valor = Math.round(totalCents) / 100;
 
   try {
     const ac = new AbortController();
