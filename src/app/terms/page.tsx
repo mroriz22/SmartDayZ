@@ -1,18 +1,24 @@
 import Link from "next/link";
 import { PaginaLegal } from "@/components/product/landing/site";
+import { ofereceOPro } from "@/lib/billing/oferta";
 import { metaPublica } from "@/lib/seo";
+
+// Lê o interruptor da oferta do Pro com o site no ar (o build não recebe BILLING_PROVIDER).
+export const dynamic = "force-dynamic";
 
 export const metadata = metaPublica("en", "termos", {
   title: "Terms of Use · SmartDayZ",
-  description:
-    "The rules for using SmartDayZ: account, free trial, subscription, cancellation and responsibilities.",
+  description: ofereceOPro("en")
+    ? "The rules for using SmartDayZ: account, free trial, subscription, cancellation and responsibilities."
+    : "The rules for using SmartDayZ: account, free use, closing your account and responsibilities.",
 });
 
 const CONTATO = "lab2appz.contato@gmail.com";
 
 export default function TermsPage() {
+  const oferta = ofereceOPro("en");
   return (
-    <PaginaLegal titulo="Terms of Use" atualizado="December 18, 2026">
+    <PaginaLegal titulo="Terms of Use" atualizado="December 24, 2026">
       <section>
         <p>
           These terms explain how to use SmartDayZ, the smart priority scheduler
@@ -48,6 +54,8 @@ export default function TermsPage() {
         </ul>
       </section>
 
+      {oferta ? (
+<>
       <section>
         <h2>3. Free trial, subscription and payment</h2>
         <ul>
@@ -80,6 +88,37 @@ export default function TermsPage() {
           Brazilian Consumer Protection Code.
         </p>
       </section>
+</>
+) : (
+<>
+      <section>
+        <h2>3. Free use</h2>
+        <ul>
+          <li>
+            SmartDayZ is free for now. We don&apos;t ask for a card and nothing
+            is charged.
+          </li>
+          <li>
+            Some features of the app aren&apos;t available right now. Accounts
+            created with every feature on keep them until the date shown in the
+            account, and then continue with free use.
+          </li>
+          <li>
+            If this changes, we announce it in the app or by email first. Nothing
+            is ever charged without you agreeing to it.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>4. Closing your account</h2>
+        <p>
+          You can stop using SmartDayZ at any time and delete your account inside
+          the app. If you need help, write to {CONTATO}.
+        </p>
+      </section>
+</>
+)}
 
       <section>
         <h2>5. Acceptable use</h2>

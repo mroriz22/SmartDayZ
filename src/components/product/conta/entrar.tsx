@@ -38,6 +38,8 @@ const TEXTO = {
     aguarde: "One moment…",
     botaoEntrar: "Sign in",
     botaoCriar: () => "Create account and start trial",
+    subCriarGratis: "SmartDayZ is free. Your planner is saved on this device.",
+    botaoCriarGratis: "Create account",
     irCriar: "No account yet? Create one",
     irEntrar: "Already have an account? Sign in",
   },
@@ -71,6 +73,8 @@ const TEXTO = {
     aguarde: "Um momento…",
     botaoEntrar: "Entrar",
     botaoCriar: (_dias: number, querPro: boolean) => (querPro ? "Criar conta e continuar" : "Criar conta grátis"),
+    subCriarGratis: "A conta é grátis.",
+    botaoCriarGratis: "Criar conta grátis",
     irCriar: "Ainda não tem conta? Crie uma",
     irEntrar: "Já tem conta? Entre",
   },
@@ -90,8 +94,8 @@ function recado(bruto: string, modo: "login" | "signup", lingua: Lingua) {
 
 type Cadastro = { data?: { user?: { id?: string } }; error?: { message?: string } };
 
-/** Na versão BR a conta nasce no plano grátis, sem o teste antigo sem cartão (/api/conta/cadastro). */
-async function cadastrarBr(dados: { email: string; password: string; name: string }): Promise<Cadastro> {
+/** A conta nasce no plano grátis, sem o teste antigo sem cartão (/api/conta/cadastro). */
+async function cadastrar(dados: { email: string; password: string; name: string }): Promise<Cadastro> {
   const r = await fetch("/api/conta/cadastro", {
     method: "POST",
     headers: { "content-type": "application/json" },
@@ -101,7 +105,16 @@ async function cadastrarBr(dados: { email: string; password: string; name: strin
   return r.ok ? { data: corpo } : { error: { message: corpo?.message ?? "signup failed" } };
 }
 
-export function Entrar({ lingua = "en", trialDias = 7 }: { lingua?: Lingua; trialDias?: number }) {
+/** `oferecePro`: o interruptor da oferta (src/lib/billing/oferta.ts), lido no servidor pela página. */
+export function Entrar({
+  lingua = "en",
+  trialDias = 7,
+  oferecePro = true,
+}: {
+  lingua?: Lingua;
+  trialDias?: number;
+  oferecePro?: boolean;
+}) {
   const x = TEXTO[lingua];
   const router = useRouter();
   const [mode, setMode] = useState<"login" | "signup">("login");
@@ -113,7 +126,7 @@ export function Entrar({ lingua = "en", trialDias = 7 }: { lingua?: Lingua; tria
   // estão trazendo gente, porque esses caminhos não deixam rastro de anúncio.
   const [comoConheceu, setComoConheceu] = useState("");
   const [error, setError] = useState<string | null>(null);
-  // Veio de "Começar o teste grátis" (?plano=pro, só na versão BR): depois de entrar, a agenda abre a oferta do teste,
+  // Veio de "Começar o teste grátis" (?plano=pro): depois de entrar, a agenda abre a oferta do teste,
   // que pede o cartão na página do provedor. Sem isso, a conta nasce no plano grátis.
   const [querPro, setQuerPro] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -153,7 +166,7 @@ export function Entrar({ lingua = "en", trialDias = 7 }: { lingua?: Lingua; tria
         // Vai no cookie de origem (lib/origem.ts), que o servidor lê quando a conta nasce.
         guardarResposta(comoConheceu);
         const dados = { email, password, name: name || email.split("@")[0] };
-        const res = lingua === "pt" ? await cadastrarBr(dados) : await authClient.signUp.email(dados);
+        const res = await cadastrar(dados);
         if (res.error) throw new Error(res.error.message ?? "signup failed");
         // Conversão que o anúncio persegue. Fica depois do sucesso: conta que falhou não
         // é conversão, e contar errado ensina o anúncio a buscar a pessoa errada.
@@ -190,7 +203,7 @@ export function Entrar({ lingua = "en", trialDias = 7 }: { lingua?: Lingua; tria
         <h1 className="text-2xl font-semibold tracking-tight text-ink">
           {mode === "login" ? x.tituloEntrar : x.tituloCriar}
         </h1>
-        <p className="text-sm text-slate">{mode === "login" ? x.subEntrar : x.subCriar(trialDias, querPro)}</p>
+        <p className="text-sm text-slate">{mode === "login" ? x.subEntrar : oferecePro ? x.subCriar(trialDias, querPro) : x.subCriarGratis}</p>
       </div>
 
       <form onSubmit={onSubmit} onFocus={aoComecar} className="space-y-4" noValidate={false}>
@@ -295,7 +308,7 @@ export function Entrar({ lingua = "en", trialDias = 7 }: { lingua?: Lingua; tria
           disabled={loading}
           className="w-full rounded-btn bg-signal py-2.5 text-sm font-medium text-white hover:opacity-90 disabled:opacity-50"
         >
-          {loading ? x.aguarde : mode === "login" ? x.botaoEntrar : x.botaoCriar(trialDias, querPro)}
+          {loading ? x.aguarde : mode === "login" ? x.botaoEntrar : oferecePro ? x.botaoCriar(trialDias, querPro) : x.botaoCriarGratis}
         </button>
       </form>
 

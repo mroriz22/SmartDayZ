@@ -14,7 +14,7 @@ import {
   rotuloPico,
   type RespostaDia,
 } from "@/lib/product/matriz";
-import { PRECO_PRO_BR } from "@/components/product/landing/secoes";
+import { PRECO_PRO_BR } from "@/lib/billing/preco-br";
 import { rota, type Lingua } from "@/lib/lingua";
 import {
   lerRespostas,
@@ -359,8 +359,25 @@ function Cabeca({ passo, titulo, texto }: { passo: string; titulo: string; texto
   );
 }
 
-export function OnboardingFlow({ trialDias, lingua = "en" }: { trialDias: number; lingua?: Lingua }) {
-  const x = textos(lingua);
+/** Em inglês sem a oferta do Pro (src/lib/billing/oferta.ts): os passos que falavam dele. */
+const SEM_OFERTA = {
+  t3Texto: "Your planner has its own schedule and matrix. Pick the part of your life you want to sort out first.",
+  t7Titulo: "Your planner is ready.",
+  t7Texto: "SmartDayZ is free for now. Open your planner and start: you don't need an account.",
+  gratuito: "SmartDayZ",
+};
+
+/** `oferecePro`: o interruptor da oferta, lido no servidor pela página. */
+export function OnboardingFlow({
+  trialDias,
+  lingua = "en",
+  oferecePro = true,
+}: {
+  trialDias: number;
+  lingua?: Lingua;
+  oferecePro?: boolean;
+}) {
+  const x = oferecePro ? textos(lingua) : { ...textos(lingua), ...SEM_OFERTA };
   const QUADRANTES = quadrantes(lingua);
   /** "09:00" (horário gravado no dia) para "9 AM" ou "9h". */
   const horaExibida = (hhmm: string) => x.hh(Number(hhmm.split(":")[0]));
@@ -797,7 +814,7 @@ export function OnboardingFlow({ trialDias, lingua = "en" }: { trialDias: number
                   {x.comecarGratis}
                 </button>
               </div>
-              <div className="mt-3 rounded-[14px] border border-line bg-canvas p-5">
+              {oferecePro ? <div className="mt-3 rounded-[14px] border border-line bg-canvas p-5">
                 <div className="flex items-baseline justify-between">
                   <p className="font-bold text-navy">SmartDayZ Pro</p>
                   <p className="text-xl font-extrabold text-navy">{x.precoPro(trialDias)}</p>
@@ -814,7 +831,7 @@ export function OnboardingFlow({ trialDias, lingua = "en" }: { trialDias: number
                 <button type="button" onClick={() => concluir("pro")} className={`${botao.secundario} mt-4 w-full`}>
                   {x.experimentar(trialDias)}
                 </button>
-              </div>
+              </div> : null}
             </section>
           ) : null}
 

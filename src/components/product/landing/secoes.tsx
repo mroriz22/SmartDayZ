@@ -7,6 +7,7 @@ import {
 } from "@ui-sdk/react/accordion";
 import { BotaoLink, Check, Eyebrow, Logo, SectionTitle } from "./lp-ui";
 import { rota, type Lingua } from "@/lib/lingua";
+import { ofereceOPro } from "@/lib/billing/oferta";
 import { PRECO_PRO_BR } from "@/lib/billing/preco-br";
 
 /* ───────── Recursos ───────── */
@@ -73,9 +74,21 @@ const RECURSOS: Recurso[] = [
   },
 ];
 
+/** Em inglês sem a oferta do Pro, a IA (que é do Pro) dá lugar ao pico de energia, que é grátis. */
+const RECURSOS_SEM_OFERTA: Recurso[] = [
+  RECURSOS[0],
+  RECURSOS[1],
+  {
+    icone: "ia",
+    titulo: "Energy peak",
+    texto:
+      "Two answers find the hours when you do your best work. The planner highlights that window every day, so you can save it for what matters most.",
+  },
+];
+
 export function Recursos({ lingua = "en" }: { lingua?: Lingua }) {
   const pt = lingua === "pt";
-  const recursos = pt ? RECURSOS_PT : RECURSOS;
+  const recursos = pt ? RECURSOS_PT : ofereceOPro("en") ? RECURSOS : RECURSOS_SEM_OFERTA;
   return (
     <section id="recursos" className="scroll-mt-16 border-t border-line bg-canvas">
       <div className="mx-auto w-full max-w-[1200px] px-4 py-16 sm:px-6 lg:py-24">
@@ -105,7 +118,7 @@ export function Recursos({ lingua = "en" }: { lingua?: Lingua }) {
 
 /* ───────── Planos ───────── */
 
-const GRATUITO = [
+export const GRATUITO = [
   "Daily planner and tasks",
   "Full Eisenhower matrix",
   "1 planner (Personal, Work, or Main Goal)",
@@ -142,6 +155,7 @@ const PRO = [
 
 export function Planos({ trialDias, lingua = "en" }: { trialDias: number; lingua?: Lingua }) {
   if (lingua === "pt") return <PlanosPt trialDias={trialDias} />;
+  if (!ofereceOPro("en")) return <SoGratis />;
   return (
     <section id="planos" className="scroll-mt-16 border-t border-line bg-white">
       <div className="mx-auto w-full max-w-[1200px] px-4 py-16 sm:px-6 lg:py-24">
@@ -189,6 +203,33 @@ export function Planos({ trialDias, lingua = "en" }: { trialDias: number; lingua
               Try Pro
             </BotaoLink>
           </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Em inglês sem a oferta do Pro: só o que é grátis. */
+function SoGratis() {
+  return (
+    <section id="planos" className="scroll-mt-16 border-t border-line bg-white">
+      <div className="mx-auto w-full max-w-[1200px] px-4 py-16 sm:px-6 lg:py-24">
+        <Eyebrow>What you get</Eyebrow>
+        <SectionTitle>SmartDayZ is free for now. The full matrix is included.</SectionTitle>
+        <div className="mt-10 flex max-w-[588px] flex-col rounded-[16px] border border-line bg-canvas p-6 sm:p-8">
+          <p className="text-[44px] font-extrabold leading-none tracking-[-0.03em] text-navy">Free</p>
+          <p className="mt-3 text-sm text-soft">Open it and start, with or without an account</p>
+          <ul className="mt-6 flex flex-col gap-2.5">
+            {GRATUITO.map((i) => (
+              <li key={i} className="flex gap-2.5 text-[15px] text-navy">
+                <Check />
+                {i}
+              </li>
+            ))}
+          </ul>
+          <BotaoLink href="/quiz" className="mt-8 w-full" medir>
+            Start for free
+          </BotaoLink>
         </div>
       </div>
     </section>
@@ -277,6 +318,26 @@ const DUVIDAS = [
   },
 ];
 
+const DUVIDAS_SEM_OFERTA = [
+  {
+    p: DUVIDAS[0].p,
+    r: "SmartDayZ doesn't replace where you write things down. It connects what you note to the decision of what to do first. The planner shows when; the matrix shows what deserves attention; your energy peak shows the best time for it.",
+  },
+  {
+    p: "Does the app decide for me?",
+    r: "No. You mark what's urgent and what's important, and the matrix shows where each task goes. You decide what gets added, removed, or moved.",
+  },
+  {
+    p: "What is an energy peak?",
+    r: "It's the window in your day when you perform best, so you can save it for what matters most. It comes from your answers at the start: when you do your best work, and when your day starts and ends, even if it runs past midnight. The planner highlights that window, and you can change the time in your profile anytime.",
+  },
+  DUVIDAS[3],
+  {
+    p: "Is SmartDayZ free?",
+    r: "Yes, SmartDayZ is free for now. You get the planner, your tasks and the full matrix, and you can use it without an account. Your planner is saved on your device.",
+  },
+];
+
 const DUVIDAS_PT = [
   {
     p: "Já tenho uma agenda. Por que mais um app?",
@@ -302,7 +363,7 @@ const DUVIDAS_PT = [
 
 export function Duvidas({ lingua = "en" }: { lingua?: Lingua }) {
   const pt = lingua === "pt";
-  const duvidas = pt ? DUVIDAS_PT : DUVIDAS;
+  const duvidas = pt ? DUVIDAS_PT : ofereceOPro("en") ? DUVIDAS : DUVIDAS_SEM_OFERTA;
   return (
     <section id="duvidas" className="scroll-mt-16 border-t border-line bg-canvas">
       <div className="mx-auto w-full max-w-[720px] px-4 py-16 sm:px-6 lg:py-24">

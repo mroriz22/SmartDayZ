@@ -38,7 +38,7 @@ export async function POST(req: Request) {
   const ctx = await getSessionAccess();
   if (!ctx) return json({ error: "unauthenticated" }, 401);
   if (!ctx.access.allowed) {
-    return json({ error: "Cloud sync is part of Pro." }, 402);
+    return json({ error: "Cloud sync isn't available on your account." }, 402);
   }
 
   // Corpo lido como texto e medido antes do JSON.parse: um envio gigante não vai para a memória

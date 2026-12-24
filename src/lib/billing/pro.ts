@@ -405,7 +405,7 @@ async function provedorDaConta(userId: string): Promise<{ prov: ProvedorDeCobran
 
 const TEXTOS = {
   en: {
-    configurando: "Payments are being set up. Pro will be available soon.",
+    configurando: "SmartDayZ is free for now, so there's nothing to subscribe to.",
     semAssinatura: "There's no active subscription to update.",
     semPaginaDoCartao: "We couldn't open the card page right now. Please try again in a few minutes.",
     semPaginaDePagamento: "We couldn't open the payment page right now. Please try again in a few minutes.",

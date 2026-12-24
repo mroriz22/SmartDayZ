@@ -6,7 +6,7 @@ import { PRO_BR_CENTAVOS } from "./preco-br";
 
 /**
  * Provedores disponíveis. Versão BR (/br): Asaas, em real, na conta do Asaas dela (18/12/2026).
- * Versão em inglês: nenhum até ela decidir o preço em dólar; a Stripe entra pelo PR #9. Ver docs/cobranca.md.
+ * Versão em inglês: nenhum, e o SmartDayZ fica grátis até ela decidir o preço em dólar; a Stripe entra pelo PR #9. Ver docs/cobranca.md.
  */
 export const PROVEDORES: Record<string, ProvedorDeCobranca> = {
   asaas: criarProvedorAsaas(vinculosAsaas, PRO_BR_CENTAVOS),

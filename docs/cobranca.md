@@ -2,19 +2,32 @@
 
 - **Versão BR (`/br`): ligada pelo Asaas**, em real, R$ 19,90/mês, só cartão (sem Pix), com 7 dias grátis
   e o cartão cadastrado antes. Autorizado pela Wanessa ("Sim, com o Asaas"). Conta do Asaas dela.
-- **Versão em inglês: sem cobrança** até ela definir o preço em dólar. A Stripe está pronta no PR #9 e
-  fica desligada (`BILLING_PROVIDER` vazio): a conta mostra "Payments are being set up" e o teste de 7
-  dias sem cartão segue normal.
+- **Versão em inglês: grátis, sem oferta do Pro** (decisão da Wanessa, 24/12/2026: "Deixar grátis por
+  ora"), até ela definir o preço em dólar. A Stripe está pronta na branch `smartdayz-stripe`
+  (PR #9). O GitHub mostra o #9 como mesclado, mas a Stripe **não** está na `main`: os commits dele entraram
+  no histórico pelo PR #18, que tirou o código em seguida (commit caf57c2). Para ligar, abrir um PR novo que
+  traga de volta os arquivos dessa branch: mesclar a branch outra vez não traz nada.
+
+## O interruptor da oferta em inglês
+
+`ofereceOPro()` em `src/lib/billing/oferta.ts`: liga quando `BILLING_PROVIDER` tem um provedor com as
+chaves dele. As páginas em inglês
+que usam o interruptor são `force-dynamic`, porque o build não recebe essa variável; variável nova pede deploy.
+
+- **Desligado (hoje):** site, preços, quiz, cadastro, termos e privacidade não falam de Pro, teste nem
+  cobrança. A agenda lê o mesmo interruptor em `/api/billing/status` (`configurado`): sem selo PRO, sem
+  assinar, e função travada só avisa que não está disponível. O botão "Account" leva a sair e apagar.
+- **Ligado:** voltam os textos do Pro. No PR #9, rever os textos do teste, que passa a pedir cartão.
+- A conta grátis não sincroniza entre aparelhos: não prometer isso.
+- A versão BR não usa o interruptor.
 
 ## Os dois testes grátis
 
-- **Inglês:** o teste do cadastro, sem cartão, da fábrica (`TRIAL_DAYS`, hoje 7). **Não pôr
-  `TRIAL_DAYS=0` enquanto o inglês não tiver cobrança:** a variável vale para as duas versões e a conta
-  em inglês ficaria sem teste e sem ter como pagar.
-- **BR:** o teste começa no Checkout do Asaas (`BILLING_TRIAL_DAYS`, padrão 7). O cadastro de
-  `/br/login` passa por `/api/conta/cadastro`, que usa o cadastro normal e desfaz o teste sem cartão da
-  conta nova. O painel da fábrica ainda recebe o evento `trial_started` desse cadastro (o gancho é
-  protegido); o do teste com cartão vem com `cartao: true`.
+- **Cadastro sem cartão, da fábrica** (`TRIAL_DAYS`, hoje 7): ninguém mais ganha. Os cadastros das duas
+  versões passam por `/api/conta/cadastro`, que usa o cadastro normal e desfaz esse teste na conta nova.
+  Quem já estava nele segue até o fim e cai no grátis. O painel da fábrica ainda recebe o evento
+  `trial_started` do cadastro (o gancho é protegido); o do teste com cartão vem com `cartao: true`.
+- **BR, com cartão:** começa no Checkout do Asaas (`BILLING_TRIAL_DAYS`, padrão 7).
 - **Um teste por pessoa:** quem já teve qualquer um dos dois, ou já assinou, paga ao assinar. Conta
   criada antes continua como está.
 

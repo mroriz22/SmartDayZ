@@ -55,7 +55,7 @@ export async function preencherCadastro(page: Page, email: string, nome = "Ana T
   await page.getByLabel("What should we call you?").fill(nome);
   await page.getByLabel("Email", { exact: true }).fill(email);
   await page.getByLabel("Password", { exact: true }).fill(SENHA);
-  await page.getByRole("button", { name: "Create account and start trial" }).click();
+  await page.getByRole("button", { name: "Create account" }).click();
   await page.waitForURL("**/app");
   await esperarAgenda(page, true);
 }
