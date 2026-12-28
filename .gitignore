@@ -15,6 +15,7 @@
 /e2e-resultados/
 /e2e-relatorio/
 /e2e-servidor.log
+/e2e-asaas.log
 
 # next.js
 /.next/

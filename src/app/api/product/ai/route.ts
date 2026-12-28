@@ -60,7 +60,7 @@ const PROMPT_TIP_PT = [
 const ERROS = {
   en: {
     entrar: "Sign in to use AI.",
-    pro: "AI is part of Pro.",
+    pro: "AI isn't available on your account.",
     semChave: "AI isn't set up yet.",
     cota: (dia: string) => `You've used this month's ${IA_POR_MES} AI requests. You can use AI again on ${dia}.`,
     falhou: "AI didn't respond right now. Please try again.",

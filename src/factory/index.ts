@@ -16,9 +16,7 @@ export {
 } from "./billing";
 export { analytics, track } from "./analytics";
 export { getSessionAccess, requireAccess } from "./access";
-export { provisionFromQuack } from "./provision";
 export { RequireAccess } from "./RequireAccess";
-export { PaywallScreen } from "./PaywallScreen";
 export { useAccess, trackClient } from "./useAccess";
 export {
   SuporteWhatsApp,

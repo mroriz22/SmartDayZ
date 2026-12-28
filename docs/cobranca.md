@@ -1,38 +1,76 @@
-# Cobrança do Pro (em dólar)
+# Cobrança do Pro
 
-Estado em 18/12/2026: a versão em inglês vai cobrar em USD. O provedor ainda não foi
-escolhido. A versão BR (`/br`, ver `docs/versao-br.md`) vai cobrar em real, R$ 19,90/mês (decisão da Wanessa em 18/12/2026); até ter o
-provedor dela, a agenda BR pede `/api/billing/status?lingua=pt` e mostra o Pro "em configuração", sem
-abrir a cobrança em dólar. Até lá a venda do Pro fica desligada (`BILLING_PROVIDER` vazio) e a conta, na agenda,
-mostra "Payments are being set up". O teste grátis de 7 dias e o plano grátis seguem normais.
+- **Versão BR (`/br`): ligada pelo Asaas**, em real, R$ 19,90/mês, só cartão (sem Pix), com 7 dias grátis
+  e o cartão cadastrado antes. Autorizado pela Wanessa ("Sim, com o Asaas"). Conta do Asaas dela.
+- **Versão em inglês: grátis, sem oferta do Pro** (decisão da Wanessa, 24/12/2026: "Deixar grátis por
+  ora"), até ela definir o preço em dólar. A Stripe está pronta na branch `smartdayz-stripe`
+  (PR #9). O GitHub mostra o #9 como mesclado, mas a Stripe **não** está na `main`: os commits dele entraram
+  no histórico pelo PR #18, que tirou o código em seguida (commit caf57c2). Para ligar, abrir um PR novo que
+  traga de volta os arquivos dessa branch: mesclar a branch outra vez não traz nada.
 
-O Asaas só cobra em real e saiu do app. O código dele (Pix e cartão recorrente) está guardado nos
-branches `beta-smartdayz-asaas` e `beta-smartdayz-so-asaas`. A Quack segue só para quem já
-assinava por ela (`/api/webhooks/quack`, protegido pela fábrica).
+## O interruptor da oferta em inglês
 
-## Como está montado
+`ofereceOPro()` em `src/lib/billing/oferta.ts`: liga quando `BILLING_PROVIDER` tem um provedor com as
+chaves dele. As páginas em inglês
+que usam o interruptor são `force-dynamic`, porque o build não recebe essa variável; variável nova pede deploy.
 
-- `src/lib/billing/nucleo.ts`: regras do acesso, iguais para qualquer provedor. Cobrança paga
-  libera até o fim do período. Renovação recusada dá 3 dias de folga. Estorno corta na hora.
-  Assinatura encerrada mantém o que já foi pago. Aviso repetido conta uma vez só.
-  Testes: `node --test --no-warnings scripts/testes/cobranca.test.mjs`.
-- `src/lib/billing/provedor.ts`: o formato que o provedor cumpre e a lista `PROVEDORES`.
-- `src/lib/billing/pro.ts`: grava no banco (entitlement da fábrica e rastro em `billing_event`),
-  avisa a venda (e-mail, Meta, painel), estado da conta e cancelamento.
-- Rotas: `GET /api/billing/status`, `POST /api/billing/checkout`, `POST /api/billing/cancel`,
-  `POST /api/billing/webhook/<provedor>`.
-- Agenda (`public/agenda.html`): usa só essas rotas. Não sabe qual é o provedor.
+- **Desligado (hoje):** site, preços, quiz, cadastro, termos e privacidade não falam de Pro, teste nem
+  cobrança. A agenda lê o mesmo interruptor em `/api/billing/status` (`configurado`): sem selo PRO, sem
+  assinar, e função travada só avisa que não está disponível. O botão "Account" leva a sair e apagar.
+- **Ligado:** voltam os textos do Pro. No PR #9, rever os textos do teste, que passa a pedir cartão.
+- A conta grátis não sincroniza entre aparelhos: não prometer isso.
+- A versão BR não usa o interruptor.
 
-## Para ligar o provedor escolhido
+## Os dois testes grátis
 
-1. Criar `src/lib/billing/provedores/<id>.ts` com o formato de `ProvedorDeCobranca`:
-   - `linkDeAssinatura`: página hospedada do provedor, assinatura mensal no cartão em USD, com
-     o id da conta do SmartDayZ no campo de referência (para o aviso voltar à conta certa);
-   - `lerAviso`: confere a assinatura do webhook com o segredo e traduz os eventos para
-     `pago` / `recusado` / `estornado` / `assinatura_encerrada`. Aviso de outro app: lista vazia;
-   - `cancelarRenovacao` e, se houver, `linkDeTrocaDoCartao` (portal do cliente).
-2. Pôr o provedor em `PROVEDORES` (`provedor.ts`) e um teste dele em `scripts/testes/`.
-3. No Coolify: `BILLING_PROVIDER=<id>` e as chaves do provedor.
-4. Cadastrar o webhook no painel do provedor: `https://smartdayz.com/api/billing/webhook/<id>`.
-5. Pôr o preço em USD na página `/pricing`, na landing e no texto dos termos e da privacidade
-   (nome do provedor, que hoje aparece como "third-party payment provider").
+- **Cadastro sem cartão, da fábrica** (`TRIAL_DAYS`, hoje 7): ninguém mais ganha. Os cadastros das duas
+  versões passam por `/api/conta/cadastro`, que usa o cadastro normal e desfaz esse teste na conta nova.
+  Quem já estava nele segue até o fim e cai no grátis. O painel da fábrica ainda recebe o evento
+  `trial_started` do cadastro (o gancho é protegido); o do teste com cartão vem com `cartao: true`.
+- **BR, com cartão:** começa no Checkout do Asaas (`BILLING_TRIAL_DAYS`, padrão 7).
+- **Um teste por pessoa:** quem já teve qualquer um dos dois, ou já assinou, paga ao assinar. Conta
+  criada antes continua como está.
+
+## Regras do acesso
+
+- **Começo do teste:** libera o Pro até o dia da 1ª cobrança e manda o e-mail com data, valor e como
+  cancelar. Não conta como venda.
+- **1ª cobrança paga:** é a venda (e-mail, Meta e painel). Cada cobrança paga estende o Pro.
+- **Cobrança recusada:** 3 dias de folga e o botão de trocar o cartão. Se passar depois, o Pro volta.
+- **Cancelar na conta:** apaga a assinatura no Asaas. O Pro segue até o fim do teste ou do período pago.
+- **Estorno total:** corta na hora. Aviso repetido conta uma vez só. Aviso de outro app da conta: 200
+  sem mexer em nada.
+
+## Onde está
+
+- `src/lib/billing/nucleo.ts` (regras puras), `pro.ts` (banco e e-mails), `ativo.ts` (provedores).
+- Rotas: `/api/billing/{status,checkout,card,cancel}` com `lingua: "pt"` e
+  `/api/billing/webhook/asaas`.
+- `src/lib/billing/provedores/asaas.ts`: Checkout (só `CREDIT_CARD`, `RECURRENT`, mensal, sem
+  `customer`), tradução dos avisos, cancelamento (DELETE na assinatura) e troca de cartão (a fatura
+  recusada abre para pagar com outro cartão). REST com fetch, sem SDK.
+- `src/lib/billing/vinculos-asaas.ts`: Checkout → conta e assinatura → conta, em `billing_event`
+  (`asaas:vinculo:...`), porque a assinatura e as cobranças do Checkout chegam sem referência.
+- `src/lib/billing/preco-br.ts`: o preço da versão BR (`PRO_BR_CENTAVOS`, R$ 19,90 por decisão da Wanessa em 18/12/2026). O site e o
+  Checkout leem daqui: o valor muda só neste arquivo.
+- `src/instrumentation.ts`: de hora em hora, o e-mail antes da 1ª cobrança (o Asaas não tem o aviso
+  de fim do teste que a Stripe tem). Vai para quem tem o teste acabando nas próximas 60 horas, uma vez,
+  salvo se cancelou.
+- Testes com o Asaas simulado (`scripts/testes/asaas-falso.mjs`, no formato do sandbox de 18/12):
+  `node --test --no-warnings scripts/testes/asaas.test.mjs`. O E2E (`scripts/e2e-local.sh`) sobe o
+  Asaas falso e o `e2e/br.spec.ts` assina, recebe o aviso, libera o Pro e cancela.
+
+Como o Asaas liga as coisas (sandbox, 18/12/2026, sessão do DashToken): o `externalReference` do
+Checkout não passa para a assinatura nem para as cobranças; elas trazem `checkoutSession`. O app guarda
+o Checkout ao criar e, quando a assinatura aparece, grava `smartdayz:<conta>` nela e nas cobranças
+pendentes (PUT), para o roteador e os avisos seguintes. O dia da 1ª cobrança é o `dueDate` da cobrança
+gerada (o `nextDueDate` da assinatura já aponta para o mês seguinte).
+
+## Configuração
+
+- **Coolify** (app `smartdayz`): `BILLING_PROVIDER_BR=asaas`, `ASAAS_API_KEY` e `ASAAS_WEBHOOK_TOKEN` (o
+  token do roteador). Variável nova pede deploy, não restart. Para desligar: esvaziar
+  `BILLING_PROVIDER_BR` e publicar.
+- **Avisos:** chegam pelo roteador único (`asaas-roteador` no repositório lab2appz, prefixo
+  `smartdayz`). Não criar outro webhook na conta: o limite é 10.
+- **Falta acontecer:** o primeiro cliente pagar.

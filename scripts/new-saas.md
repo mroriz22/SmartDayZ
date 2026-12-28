@@ -35,7 +35,7 @@ cp .env.example .env
 # SAAS_SLUG=SLUG  APP_NAME=...  TRIAL_DAYS=7
 # DATABASE_URL, REDIS_URL, REDIS_PREFIX=saas_SLUG:
 # BETTER_AUTH_SECRET, BETTER_AUTH_URL=https://app.dominio
-# QUACK_CHECKOUT_URL=...  QUACK_WEBHOOK_SECRET=...  QUACK_PRODUCT_ID=...
+# cobrança: BILLING_PROVIDER_BR, ASAAS_API_KEY, ASAAS_WEBHOOK_TOKEN
 # FACTORY_CONTROL_URL=https://control.dominio  FACTORY_INGEST_KEY=...
 ```
 
@@ -53,21 +53,16 @@ pnpm db:push   # ou db:migrate em prod
 4. Env vars (mesmo `.env` de prod)
 5. Deploy
 
-## 6. Quack (agent API — dryRun → approve)
+## 6. Cobrança
 
-1. `POST /products` com `deliveryUrl=https://app.dominio/login`
-2. Dashboard → Webhooks → `https://app.dominio/api/webhooks/quack`
-   - events: `order.paid`, `subscription.activated`, `subscription.renewed`
-   - copiar secret → `QUACK_WEBHOOK_SECRET`
-3. `QUACK_PRODUCT_ID=<id>`
-4. Redeploy se necessário
+Ver `docs/cobranca.md`.
 
 ## 7. Smoke
 
-1. Link/checkout Quack → pagar (ou evento de teste)
+1. Checkout do provedor → evento de teste no sandbox
 2. Webhook 200 + row em `entitlement`
 3. Login no app → dashboard mostra plan
 
 ## NÃO colocar no runtime do app
 
-- Agent API key (`ck_live_...`) — só no teu agente/CI de provisionamento
+- Chave de produção do provedor de pagamento no repositório: só nas variáveis do Coolify

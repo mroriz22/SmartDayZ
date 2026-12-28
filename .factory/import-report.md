@@ -26,7 +26,7 @@ _nenhum pattern óbvio — ainda assim rode grep por supabase/stripe/clerk_
 4. [ ] Confirmar `src/app/(product)/layout.tsx` usa `<RequireAccess>`
 5. [ ] `pnpm build`
 6. [ ] `./scripts/smoke-factory.sh`
-7. [ ] Preencher env + Quack + Coolify (`./scripts/ship.sh` se configurado)
+7. [ ] Preencher env + Coolify (`./scripts/ship.sh` se configurado)
 8. [ ] Disparar `trackClient('import_completed')` smoke no control
 
 ## Copiados

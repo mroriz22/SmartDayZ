@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { factoryConfig } from "@/factory/config";
+import { diasDeTesteDoAmbiente } from "@/lib/billing/nucleo";
 import { CtaMedido } from "@/components/cta-medido";
 import { PRECO_PRO_BR } from "@/components/product/landing/secoes";
 import { metaPublica } from "@/lib/seo";
@@ -17,9 +17,12 @@ const INCLUI = [
   "Agendas separadas para a vida pessoal e o trabalho",
 ];
 
-/** Preços da versão BR, em reais. A cobrança em reais entra pelo provedor de src/lib/billing. */
+/**
+ * Preços da versão BR, em reais, cobrados no cartão pelo Asaas (src/lib/billing/provedores/asaas.ts).
+ * Teste grátis com o cartão cadastrado antes (pedido de 17/12/2026): BILLING_TRIAL_DAYS, padrão 7.
+ */
 export default function PrecosBr() {
-  const dias = factoryConfig.trialDays;
+  const dias = diasDeTesteDoAmbiente(process.env);
   return (
     <main className="mx-auto flex min-h-full w-full max-w-lg flex-col gap-6 px-6 py-16">
       <Link href="/br" className="text-sm text-slate hover:underline">
@@ -30,8 +33,8 @@ export default function PrecosBr() {
         <h1 className="text-3xl font-semibold tracking-tight">Um plano, o seu dia inteiro no lugar</h1>
         <p className="text-slate">
           {dias > 0
-            ? `Experimente grátis por ${dias} dias. Se não servir para você, é só não continuar.`
-            : "A agenda e a matriz do dia são grátis. O Pro você assina quando quiser."}
+            ? `Experimente o Pro grátis por ${dias} dias. Você cadastra o cartão para começar, nada é cobrado no teste e avisamos por e-mail antes da primeira cobrança.`
+            : "O Pro é uma assinatura mensal no cartão. Cancele quando quiser, na sua conta."}
         </p>
       </div>
 
@@ -42,7 +45,8 @@ export default function PrecosBr() {
           <span className="text-sm text-slate">/mês</span>
         </p>
         <p className="mt-1 text-sm text-slate">
-          {dias > 0 ? `${dias} dias grátis, depois cobrança mensal.` : "Cobrança mensal."} Cancele quando quiser.
+          {dias > 0 ? `${dias} dias grátis, depois cobrança mensal no cartão até você cancelar.` : "Cobrança mensal no cartão até você cancelar."}{" "}
+          O cartão é digitado só na página segura do Asaas.
         </p>
 
         <ul className="mt-5 space-y-2.5">
@@ -57,13 +61,15 @@ export default function PrecosBr() {
         </ul>
 
         <CtaMedido
-          href="/br/login?modo=cadastro"
+          href="/br/login?modo=cadastro&plano=pro"
           className="mt-6 inline-flex w-full justify-center rounded-btn bg-signal px-4 py-3 text-sm font-medium text-white hover:opacity-90"
         >
-          {dias > 0 ? `Começar os ${dias} dias grátis` : "Criar minha conta"}
+          {dias > 0 ? `Começar os ${dias} dias grátis` : "Assinar o Pro"}
         </CtaMedido>
 
-        <p className="mt-3 text-center text-xs text-slate">Você cancela direto na sua conta.</p>
+        <p className="mt-3 text-center text-xs text-slate">
+          {dias > 0 ? "Pede o cartão. Cancele antes do fim do teste e você não paga nada." : "Você cancela direto na sua conta."}
+        </p>
       </div>
 
       <p className="text-sm text-slate">

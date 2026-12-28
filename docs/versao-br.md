@@ -21,7 +21,8 @@ aparelho e na nuvem). A língua vem do endereço, não da conta.
 - O `<html lang>` é um só no layout raiz (`en`); dentro de `/br` o componente `IdiomaDaPagina` troca
   para `pt-BR` e o conteúdo fica num `<div lang="pt-BR">`.
 - E-mail de senha, IA, apagar a conta e cobrança recebem `lingua: "pt"` no pedido e respondem em
-  português.
+  português. A cobrança da versão BR é em real, pelo Asaas (`BILLING_PROVIDER_BR`, ver
+  `docs/cobranca.md`).
 - `next.config.ts`: `/br/app` serve `agenda-br.html`; endereços antigos em português (`/termos`,
   `/esqueci`...) levam à versão BR.
 - `public/manifest-br.webmanifest`: o app instalado pela versão BR abre em `/br/app`. O

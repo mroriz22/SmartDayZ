@@ -78,9 +78,9 @@ export const entitlement = pgTable(
   (t) => [uniqueIndex("entitlement_user_uidx").on(t.userId)],
 );
 
-/** Log de eventos de billing (Quack) — dedup por event id. */
+/** Log de eventos de billing — dedup por event id. */
 export const billingEvent = pgTable("billing_event", {
-  id: text("id").primaryKey(), // quack envelope.id
+  id: text("id").primaryKey(), // provedor:id do aviso
   userId: text("user_id").references(() => user.id, { onDelete: "set null" }),
   type: text("type").notNull(),
   payload: jsonb("payload").$type<Record<string, unknown>>().notNull().default({}),

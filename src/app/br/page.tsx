@@ -1,4 +1,4 @@
-import { factoryConfig } from "@/factory/config";
+import { diasDeTesteDoAmbiente } from "@/lib/billing/nucleo";
 import { Hero, SiteFooter, SiteNav } from "@/components/product/landing/site";
 import { ComoFunciona } from "@/components/product/landing/como-funciona";
 import { ChamadaFinal, Duvidas, Planos, Recursos, PRECO_PRO_BR } from "@/components/product/landing/secoes";
@@ -41,7 +41,7 @@ export default function HomeBr() {
         <Hero lingua="pt" />
         <ComoFunciona lingua="pt" />
         <Recursos lingua="pt" />
-        <Planos trialDias={factoryConfig.trialDays} lingua="pt" />
+        <Planos trialDias={diasDeTesteDoAmbiente(process.env)} lingua="pt" />
         <Duvidas lingua="pt" />
         <ChamadaFinal lingua="pt" />
       </main>

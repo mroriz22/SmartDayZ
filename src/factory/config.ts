@@ -10,8 +10,6 @@ export type PlanDef = {
   label: string;
   /** Features liberadas. `*` = tudo. */
   features: string[];
-  /** Product ID na Quack (se pago). */
-  quackProductId?: string;
 };
 
 function num(v: string | undefined, fallback: number) {
@@ -26,12 +24,6 @@ export const factoryConfig = {
 
   /** 0 = sem trial automático no signup. */
   trialDays: num(process.env.TRIAL_DAYS, 7),
-
-  /** URL do checkout Quack (offer/produto) — CTA do paywall. */
-  checkoutUrl: process.env.QUACK_CHECKOUT_URL ?? "",
-
-  /** Product ID default (mapeia plan "pro"/"default"). */
-  quackProductId: process.env.QUACK_PRODUCT_ID ?? "",
 
   /**
    * Rotas que exigem access (trial ativo OU pago).
@@ -49,7 +41,6 @@ export const factoryConfig = {
     "/pricing",
     "/paywall",
     "/api/auth",
-    "/api/webhooks",
     "/api/factory",
   ],
 
@@ -68,13 +59,11 @@ export const factoryConfig = {
       id: "pro",
       label: "Pro",
       features: ["*"],
-      quackProductId: process.env.QUACK_PRODUCT_ID,
     } satisfies PlanDef,
     default: {
       id: "default",
       label: "Default",
       features: ["*"],
-      quackProductId: process.env.QUACK_PRODUCT_ID,
     } satisfies PlanDef,
   } as Record<string, PlanDef>,
 

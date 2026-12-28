@@ -71,7 +71,7 @@ check("login exige senha de 8", /minlength="8"|minLength="8"/i.test(login.corpo)
 
 const preco = await pega("/pricing");
 check("pricing responde 200", preco.status === 200, "status " + preco.status);
-check("pricing tem chamada de acao", /Start your (<!-- -->)?\d+(<!-- -->)?-day free trial/.test(preco.corpo));
+check("pricing diz que e gratis e leva ao quiz", /SmartDayZ is free for now/.test(preco.corpo) && /href="\/quiz"/.test(preco.corpo));
 check("pricing sem preco em reais", !/R\$/.test(preco.corpo));
 
 // 5. Portas fechadas continuam fechadas
@@ -90,7 +90,7 @@ const ia = await fetch(BASE + "/api/product/ai", {
 check("IA sem sessao devolve 401", ia.status === 401, "status " + ia.status);
 
 // 6. Nenhum recado tecnico na tela do cliente
-const tecnico = /QUACK_CHECKOUT_URL|variáveis de ambiente|Cole UI do Lovable|process\.env/;
+const tecnico = /variáveis de ambiente|Cole UI do Lovable|process\.env/;
 for (const [nome, corpo] of [["home", home.corpo], ["app", app.corpo], ["login", login.corpo], ["pricing", preco.corpo]]) {
   check(nome + " sem recado de configuracao", !tecnico.test(corpo));
 }

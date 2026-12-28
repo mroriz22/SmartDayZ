@@ -14,7 +14,7 @@ import {
   rotuloPico,
   type RespostaDia,
 } from "@/lib/product/matriz";
-import { PRECO_PRO_BR } from "@/components/product/landing/secoes";
+import { PRECO_PRO_BR } from "@/lib/billing/preco-br";
 import { rota, type Lingua } from "@/lib/lingua";
 import {
   lerRespostas,
@@ -167,8 +167,8 @@ function textos(lingua: Lingua) {
       p3: "Exportar a agenda (.ics e PDF)",
       p4: "IA na tarefa travada e sincronia entre aparelhos",
       proNota: (trialDias: number) =>
-        `${trialDias > 0 ? `${trialDias} dias grátis, depois ${PRECO_PRO_BR} por mês. ` : `${PRECO_PRO_BR} por mês. `}Cancele quando quiser, direto na sua conta.`,
-      experimentar: "Experimentar o Pro",
+        `${trialDias > 0 ? `${trialDias} dias grátis com o cartão cadastrado, depois ${PRECO_PRO_BR} por mês. Avisamos por e-mail antes da primeira cobrança. ` : `${PRECO_PRO_BR} por mês no cartão. `}Cancele quando quiser, direto na sua conta.`,
+      experimentar: (trialDias: number) => (trialDias > 0 ? "Começar o teste grátis" : "Assinar o Pro"),
       abrindo: "Abrindo sua agenda…",
       voltar: "Voltar",
       continuar: "Continuar",
@@ -289,7 +289,7 @@ function textos(lingua: Lingua) {
     p4: "AI help on stuck tasks and sync across devices",
     proNota: (trialDias: number) =>
       `${trialDias > 0 ? `${trialDias}-day free trial, no card needed. ` : ""}Billed monthly. Cancel anytime, right from your account.`,
-    experimentar: "Try Pro",
+    experimentar: () => "Try Pro",
     abrindo: "Opening your planner…",
     voltar: "Back",
     continuar: "Continue",
@@ -359,8 +359,25 @@ function Cabeca({ passo, titulo, texto }: { passo: string; titulo: string; texto
   );
 }
 
-export function OnboardingFlow({ trialDias, lingua = "en" }: { trialDias: number; lingua?: Lingua }) {
-  const x = textos(lingua);
+/** Em inglês sem a oferta do Pro (src/lib/billing/oferta.ts): os passos que falavam dele. */
+const SEM_OFERTA = {
+  t3Texto: "Your planner has its own schedule and matrix. Pick the part of your life you want to sort out first.",
+  t7Titulo: "Your planner is ready.",
+  t7Texto: "SmartDayZ is free for now. Open your planner and start: you don't need an account.",
+  gratuito: "SmartDayZ",
+};
+
+/** `oferecePro`: o interruptor da oferta, lido no servidor pela página. */
+export function OnboardingFlow({
+  trialDias,
+  lingua = "en",
+  oferecePro = true,
+}: {
+  trialDias: number;
+  lingua?: Lingua;
+  oferecePro?: boolean;
+}) {
+  const x = oferecePro ? textos(lingua) : { ...textos(lingua), ...SEM_OFERTA };
   const QUADRANTES = quadrantes(lingua);
   /** "09:00" (horário gravado no dia) para "9 AM" ou "9h". */
   const horaExibida = (hhmm: string) => x.hh(Number(hhmm.split(":")[0]));
@@ -438,7 +455,9 @@ export function OnboardingFlow({ trialDias, lingua = "en" }: { trialDias: number
       agenda_criada: semeou,
     });
     const utm = "utm_source=quiz&utm_medium=onboarding&utm_campaign=lancamento_set2026";
-    window.location.href = plano === "pro" ? `${rota(lingua, "cadastro")}&${utm}` : rota(lingua, "app");
+    // Na versão BR a agenda abre a oferta do teste depois do cadastro (o cartão é pedido na página do Asaas).
+    const pro = lingua === "pt" ? "&plano=pro" : "";
+    window.location.href = plano === "pro" ? `${rota(lingua, "cadastro")}${pro}&${utm}` : rota(lingua, "app");
   }
 
   const perfilRespondido = !!(r.janela || r.dia);
@@ -795,7 +814,7 @@ export function OnboardingFlow({ trialDias, lingua = "en" }: { trialDias: number
                   {x.comecarGratis}
                 </button>
               </div>
-              <div className="mt-3 rounded-[14px] border border-line bg-canvas p-5">
+              {oferecePro ? <div className="mt-3 rounded-[14px] border border-line bg-canvas p-5">
                 <div className="flex items-baseline justify-between">
                   <p className="font-bold text-navy">SmartDayZ Pro</p>
                   <p className="text-xl font-extrabold text-navy">{x.precoPro(trialDias)}</p>
@@ -810,9 +829,9 @@ export function OnboardingFlow({ trialDias, lingua = "en" }: { trialDias: number
                   {x.proNota(trialDias)}
                 </p>
                 <button type="button" onClick={() => concluir("pro")} className={`${botao.secundario} mt-4 w-full`}>
-                  {x.experimentar}
+                  {x.experimentar(trialDias)}
                 </button>
-              </div>
+              </div> : null}
             </section>
           ) : null}
 

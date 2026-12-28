@@ -188,8 +188,8 @@ function copyTree(fromDir, toDir, prefixLabel) {
         ["supabase", "use factory db() + better-auth; remove supabase auth"],
         ["@clerk", "useAccess() / getSessionAccess() from @/factory"],
         ["clerk", "useAccess() / getSessionAccess() from @/factory"],
-        ["stripe", "QUACK_CHECKOUT_URL / access.checkoutUrl — sem Stripe"],
-        ["mercadopago", "Quack Checkout only"],
+        ["stripe", "cobrança em src/lib/billing (docs/cobranca.md)"],
+        ["mercadopago", "cobrança em src/lib/billing (docs/cobranca.md)"],
         ["getserversession", "getSessionAccess() from @/factory"],
         ["next-auth", "Better Auth already in factory"],
         ["createbrowserclient", "remove supabase client — use @/lib/db"],
@@ -285,7 +285,7 @@ ${
 4. [ ] Confirmar \`src/app/(product)/layout.tsx\` usa \`<RequireAccess>\`
 5. [ ] \`pnpm build\`
 6. [ ] \`./scripts/smoke-factory.sh\`
-7. [ ] Preencher env + Quack + Coolify (\`./scripts/ship.sh\` se configurado)
+7. [ ] Preencher env + Coolify (\`./scripts/ship.sh\` se configurado)
 8. [ ] Disparar \`trackClient('import_completed')\` smoke no control
 
 ## Copiados

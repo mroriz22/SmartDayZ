@@ -35,7 +35,7 @@ const TRADUCAO: Record<EventoMedicao, { meta: string; metaPadrao: boolean; googl
   // Conta criada. É ESTA a conversão que o anúncio persegue: acontece no mesmo dia do
   // clique, então cabe na janela de atribuição, e dá volume pro Meta aprender.
   cadastro: { meta: "CompleteRegistration", metaPadrao: true, google: "sign_up" },
-  // Clique num botão de assinar, que leva pra Quack. A compra em si acontece fora do site.
+  // Clique num botão de assinar, que leva para a página do provedor de pagamento. A compra em si acontece fora do site.
   checkout_iniciado: { meta: "InitiateCheckout", metaPadrao: true, google: "begin_checkout" },
 };
 
