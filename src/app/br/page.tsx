@@ -6,7 +6,7 @@ import { JsonLd } from "@/components/json-ld";
 import { metaPublica } from "@/lib/seo";
 
 export const metadata = metaPublica("pt", "home", {
-  title: "SmartDayZ: planeje seu dia com direção",
+  title: "SmartDayZ: planeje seu dia com a matriz de Eisenhower",
   description:
     "Organize suas tarefas, veja o que é urgente e o que é importante e monte o dia com a matriz de Eisenhower e o seu pico de energia. A decisão final é sempre sua.",
 });
