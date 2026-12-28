@@ -31,6 +31,7 @@ const TEXTO = {
     lema: "· Your day, with direction.",
     termos: "Terms of use",
     privacidade: "Privacy",
+    precos: "Pricing",
     outraVersao: { href: "/br", label: "Versão em português" },
     feitoPor: "Made by Wanessa Ribeiro",
     atualizado: "Last updated:",
@@ -61,6 +62,7 @@ const TEXTO = {
     lema: "· Seu dia, com direção.",
     termos: "Termos de uso",
     privacidade: "Privacidade",
+    precos: "Preços",
     outraVersao: { href: "/", label: "English version" },
     feitoPor: "Feito por Wanessa Ribeiro",
     atualizado: "Última atualização:",
@@ -206,6 +208,9 @@ export function SiteFooter({ base = "", lingua = "en" }: { base?: string; lingua
           ))}
           <Link href={rota(lingua, "login")} className="text-white/85 hover:text-orange">
             {t.entrar}
+          </Link>
+          <Link href={rota(lingua, "precos")} className="text-white/85 hover:text-orange">
+            {t.precos}
           </Link>
           <Link href={rota(lingua, "termos")} className="text-white/85 hover:text-orange">
             {t.termos}
