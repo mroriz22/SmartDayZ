@@ -14,7 +14,7 @@ export default function PrivacidadePage() {
   return (
     <PaginaLegal
       titulo="Política de privacidade"
-      atualizado="24 de dezembro de 2026"
+      atualizado="28 de dezembro de 2026"
       lingua="pt"
     >
       <section>
@@ -42,8 +42,9 @@ export default function PrivacidadePage() {
           <li>
             <strong>Uso do app:</strong> tarefas, agendas, pico de energia,
             respostas do questionário inicial e as preferências que você salva,
-            além de eventos simples de uso (por exemplo, que uma tela foi
-            aberta).
+            como o nome da cidade que você escolhe para saber dos feriados
+            (não pedimos a localização do aparelho), além de eventos simples de
+            uso (por exemplo, que uma tela foi aberta).
           </li>
           <li>
             <strong>Pagamento, quando houver:</strong> status da assinatura,

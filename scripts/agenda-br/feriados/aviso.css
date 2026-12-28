@@ -1,0 +1,46 @@
+  /* ---------- feriados da cidade (só na agenda BR) ---------- */
+  .fer { margin-bottom: 1.25rem; border-color: var(--gold); }
+  .fer[hidden] { display: none; }
+  .fer .topo { display: flex; align-items: center; gap: 0.45rem; font-size: 0.82rem; font-weight: 600; color: var(--muted); margin-bottom: 0.45rem; }
+  .fer .topo .ico { color: var(--gold); width: 1.15rem; height: 1.15rem; }
+  .fer .topo.ok, .fer .topo.ok .ico { color: var(--green); }
+  .fer h2 { font-size: 1.25rem; letter-spacing: -0.02em; line-height: 1.25; text-wrap: balance; }
+  .fer .dia { font-size: 0.98rem; margin-top: 0.1rem; }
+  .fer p { font-size: 0.88rem; color: var(--muted); line-height: 1.45; margin-top: 0.4rem; }
+  .fer .nota { font-size: 0.82rem; }
+  .fer .selo { display: inline-block; font-size: 0.8rem; font-weight: 700; padding: 0.22rem 0.65rem; border-radius: 999px; margin: 0.6rem 0 0.1rem; border: 1.5px solid var(--accent-2); }
+  .fer .selo.feriado { background: var(--accent-2); color: #fff; }
+  .fer .selo.facultativo { color: var(--accent-2); }
+  .fer .selo.aconferir { border-style: dashed; border-color: var(--line-strong); color: var(--muted); }
+  .fer .acoes { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; margin-top: 0.85rem; }
+  .fer .acoes.uma { grid-template-columns: 1fr; }
+  .fer .acoes button { min-height: 46px; font-size: 0.92rem; font-weight: 600; justify-content: center; text-align: center; }
+  @media (min-width: 881px) { .fer .acoes { max-width: 30rem; } }
+  .fer label.junto, .fer label.lin { display: flex; gap: 0.65rem; cursor: pointer; }
+  .fer label.junto { align-items: center; margin-top: 0.6rem; font-size: 0.9rem; min-height: 44px; }
+  .fer label.lin { align-items: flex-start; padding: 0.7rem 0.75rem; border: 1px solid var(--line); border-radius: 12px; background: var(--card); margin-top: 0.5rem; }
+  .fer label.lin b { display: block; font-size: 0.93rem; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+  .fer label.lin small { display: block; font-size: 0.8rem; color: var(--muted); line-height: 1.35; margin-top: 0.1rem; }
+  .fer input[type="checkbox"] { width: 21px; height: 21px; flex: none; margin: 0; accent-color: var(--accent); }
+  .fer-busca { margin-top: 0.8rem; }
+  .fer-busca input { width: 100%; padding: 0.7rem 0.8rem; border-radius: 11px; border: 1.5px solid var(--line-strong); background: var(--card); color: var(--txt); font: inherit; font-size: 1rem; }
+  .fer-busca input:focus { border-color: var(--accent); outline: 2px solid var(--accent-border); outline-offset: 1px; }
+  .fer-lista { border: 1px solid var(--line); border-radius: 11px; margin-top: 0.4rem; overflow: hidden; background: var(--card); }
+  .fer-lista[hidden] { display: none; }
+  .fer-lista button { display: flex; justify-content: space-between; gap: 0.6rem; width: 100%; min-height: 44px; padding: 0.6rem 0.85rem; border: 0; border-top: 1px solid var(--line); background: none; color: var(--txt); font: inherit; font-size: 0.95rem; text-align: left; cursor: pointer; }
+  .fer-lista button:first-child { border-top: 0; }
+  .fer-lista button.atual, .fer-lista button:hover, .fer-lista button:focus-visible { background: var(--accent-bg); }
+  .fer-lista span { color: var(--muted); font-weight: 500; }
+  .fer-lista p { margin: 0; padding: 0.75rem 0.85rem; font-size: 0.88rem; color: var(--muted); }
+  .fer-link { background: none; border: 0; color: var(--muted); font: inherit; font-size: 0.9rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; min-height: 44px; padding: 0.3rem 0; cursor: pointer; }
+  .fer button:focus-visible, .fer-link:focus-visible, .fer-pf button:focus-visible, .fer-desfazer:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .fer-do-dia { display: flex; gap: 0.4rem; align-items: center; font-size: 0.85rem; font-weight: 600; color: var(--accent-2); margin-top: 0.15rem; }
+  .fer-do-dia[hidden] { display: none; }
+  .fer-do-dia.aconferir { color: var(--muted); }
+  .fer-pf { border-bottom: 1px solid var(--line); margin-bottom: 1rem; padding-bottom: 0.3rem; }
+  .fer-pf .cidade { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; border: 1px solid var(--line-strong); border-radius: 12px; padding: 0.5rem 0.55rem 0.5rem 0.85rem; background: var(--card); }
+  .fer-pf .cidade b { font-size: 1rem; overflow-wrap: anywhere; }
+  .fer-pf .cidade .btn-ghost, .fer-pf .pf-opt { min-height: 44px; }
+  .fer-pf .nota { font-size: 0.8rem; color: var(--muted); line-height: 1.4; margin-top: 0.4rem; }
+  .toast .fer-desfazer { background: none; border: 0; color: inherit; font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; margin-left: 0.4rem; padding: 0.5rem 0.2rem; white-space: nowrap; cursor: pointer; }
+  .toast.show .fer-desfazer { pointer-events: auto; }

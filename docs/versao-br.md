@@ -44,6 +44,9 @@ Mudou um texto em `public/agenda.html`:
 
 Texto novo sem par aparece em inglês na versão BR até ganhar o seu.
 
+Depois da tradução entra o aviso de feriados da cidade, que só existe na agenda BR: ver
+`docs/feriados-br.md`.
+
 ## Falta
 
 - Cobrança em real (R$ 19,90/mês, 7 dias grátis com cartão, sem Pix): próximo passo. Até lá a

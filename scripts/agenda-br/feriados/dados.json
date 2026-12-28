@@ -1,0 +1,3349 @@
+{
+ "sobre": "Datas dos feriados do aviso da agenda BR. Cada uma tem a norma e o endereço de onde foi conferida. Base inicial: github.com/phsa7/feriados-municipais-br (dados CC0). Como usar e conferir: docs/feriados-br.md.",
+ "conferido": "2026-12-28",
+ "nacionais": [
+  {
+   "quando": "01-01",
+   "nome": "Ano Novo",
+   "norma": "Lei nº 662/1949, com a redação da Lei nº 10.607/2002"
+  },
+  {
+   "quando": -2,
+   "nome": "Sexta-feira Santa",
+   "norma": "Portaria MGI nº 11.460/2025 (calendário federal), que lista a Paixão de Cristo como feriado nacional"
+  },
+  {
+   "quando": "04-21",
+   "nome": "Tiradentes",
+   "norma": "Lei nº 662/1949, com a redação da Lei nº 10.607/2002"
+  },
+  {
+   "quando": "05-01",
+   "nome": "Dia do Trabalho",
+   "norma": "Lei nº 662/1949, com a redação da Lei nº 10.607/2002"
+  },
+  {
+   "quando": "09-07",
+   "nome": "Independência do Brasil",
+   "norma": "Lei nº 662/1949, com a redação da Lei nº 10.607/2002"
+  },
+  {
+   "quando": "10-12",
+   "nome": "Nossa Senhora Aparecida",
+   "norma": "Lei nº 6.802/1980"
+  },
+  {
+   "quando": "11-02",
+   "nome": "Finados",
+   "norma": "Lei nº 662/1949, com a redação da Lei nº 10.607/2002"
+  },
+  {
+   "quando": "11-15",
+   "nome": "Proclamação da República",
+   "norma": "Lei nº 662/1949, com a redação da Lei nº 10.607/2002"
+  },
+  {
+   "quando": "11-20",
+   "nome": "Dia da Consciência Negra",
+   "norma": "Lei nº 14.759/2023"
+  },
+  {
+   "quando": "12-25",
+   "nome": "Natal",
+   "norma": "Lei nº 662/1949, com a redação da Lei nº 10.607/2002"
+  }
+ ],
+ "estados": {
+  "AC": {
+   "em": "no Acre",
+   "feriados": [
+    {
+     "quando": "01-20",
+     "nome": "Dia do Católico",
+     "situacao": "muda",
+     "norma": "Lei Estadual nº 3.137, de 2016",
+     "url": "https://www.normasbrasil.com.br/norma/decreto-11610-2024-ac_471689.html",
+     "conferido": "2026-12-14"
+    },
+    {
+     "quando": "01-23",
+     "nome": "Dia do Evangélico",
+     "situacao": "muda",
+     "norma": "Lei Estadual nº 1.538, de 2004",
+     "url": "https://www.normasbrasil.com.br/norma/decreto-11610-2024-ac_471689.html",
+     "conferido": "2026-12-14"
+    },
+    {
+     "quando": "03-08",
+     "nome": "Dia Internacional da Mulher",
+     "situacao": "muda",
+     "norma": "Lei Estadual nº 1.411, de 2001",
+     "url": "https://www.normasbrasil.com.br/norma/decreto-11610-2024-ac_471689.html",
+     "conferido": "2026-12-14"
+    },
+    {
+     "quando": "06-15",
+     "nome": "Aniversário do Acre",
+     "norma": "Lei Estadual nº 14, de 1964",
+     "url": "https://www.normasbrasil.com.br/norma/decreto-11610-2024-ac_471689.html",
+     "conferido": "2026-12-14"
+    },
+    {
+     "quando": "09-05",
+     "nome": "Dia da Amazônia",
+     "situacao": "muda",
+     "norma": "Lei Estadual nº 243, de 1968",
+     "url": "https://www.normasbrasil.com.br/norma/decreto-11610-2024-ac_471689.html",
+     "conferido": "2026-12-14"
+    },
+    {
+     "quando": "11-17",
+     "nome": "Tratado de Petrópolis",
+     "situacao": "muda",
+     "norma": "Lei Estadual nº 57, de 1965",
+     "url": "https://www.normasbrasil.com.br/norma/decreto-11610-2024-ac_471689.html",
+     "conferido": "2026-12-14"
+    }
+   ]
+  },
+  "AL": {
+   "em": "em Alagoas",
+   "feriados": [
+    {
+     "quando": "06-24",
+     "nome": "São João",
+     "norma": "Lei Estadual nº 5.508, de 1993",
+     "url": "https://www.jfal.jus.br/noticias/6685/Portaria%20n.%20199-2025-feriados-2026.pdf",
+     "conferido": "2026-12-14"
+    },
+    {
+     "quando": "06-29",
+     "nome": "São Pedro",
+     "norma": "Lei Estadual nº 5.509, de 1993",
+     "url": "https://www.jfal.jus.br/noticias/6685/Portaria%20n.%20199-2025-feriados-2026.pdf",
+     "conferido": "2026-12-14"
+    },
+    {
+     "quando": "09-16",
+     "nome": "Emancipação de Alagoas",
+     "norma": "Decreto Estadual nº 106.093, de 2025",
+     "url": "https://www.jfal.jus.br/noticias/6685/Portaria%20n.%20199-2025-feriados-2026.pdf",
+     "conferido": "2026-12-14"
+    }
+   ]
+  },
+  "AM": {
+   "em": "no Amazonas",
+   "feriados": [
+    {
+     "quando": "09-05",
+     "nome": "Dia do Amazonas",
+     "norma": "Lei Promulgada nº 25, de 9 de dezembro de 1977",
+     "url": "https://www.normasbrasil.com.br/norma/decreto-2016-am_316229.html",
+     "conferido": "2026-12-15"
+    }
+   ]
+  },
+  "AP": {
+   "em": "no Amapá",
+   "feriados": [
+    {
+     "quando": "03-19",
+     "nome": "São José",
+     "norma": "Portaria SJAP-DIREF nº 2/2025",
+     "url": "https://trf1.jus.br/sjap/conteudo/SEI_22055239_Portaria_SJAP_Diref_2.pdf",
+     "conferido": "2026-12-14"
+    },
+    {
+     "quando": "05-15",
+     "nome": "Dia de Cabralzinho",
+     "norma": "Portaria SJAP-DIREF nº 2/2025",
+     "url": "https://trf1.jus.br/sjap/conteudo/SEI_22055239_Portaria_SJAP_Diref_2.pdf",
+     "conferido": "2026-12-14"
+    },
+    {
+     "quando": "09-13",
+     "nome": "Criação do Amapá",
+     "norma": "Portaria SJAP-DIREF nº 2/2025",
+     "url": "https://trf1.jus.br/sjap/conteudo/SEI_22055239_Portaria_SJAP_Diref_2.pdf",
+     "conferido": "2026-12-14"
+    }
+   ]
+  },
+  "BA": {
+   "em": "na Bahia",
+   "feriados": [
+    {
+     "quando": "07-02",
+     "nome": "Independência da Bahia",
+     "norma": "Constituição do Estado da Bahia, art. 6º, § 3º",
+     "url": "https://www.tjba.jus.br/primeiravice/wp-content/uploads/2018/02/constituicaoestadualbahia.pdf",
+     "conferido": "2026-12-14"
+    }
+   ]
+  },
+  "CE": {
+   "em": "no Ceará",
+   "feriados": [
+    {
+     "quando": "03-25",
+     "nome": "Data Magna do Ceará",
+     "norma": "Constituição do Estado do Ceará, com a Emenda Constitucional nº 73/2011 (DOE de 6 de dezembro de 2011)",
+     "url": "https://portal.tjce.jus.br/uploads/2026/04/PORT-FERIADOS-E-PONTO-FACULTATIVO-2026-1776690769.pdf",
+     "conferido": "2026-12-14"
+    }
+   ]
+  },
+  "DF": {
+   "em": "no Distrito Federal",
+   "feriados": [
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Calendário 2026 de feriados e pontos facultativos do GDF; Lei Distrital nº 72, de 27 de dezembro de 1989, art. 1º, parágrafo único",
+     "url": "https://www.agenciabrasilia.df.gov.br/w/definido-o-calendario-2026-de-feriados-e-pontos-facultativos-no-gdf",
+     "conferido": "2026-12-08"
+    },
+    {
+     "quando": "11-30",
+     "nome": "Dia do Evangélico",
+     "norma": "Calendário 2026 de feriados e pontos facultativos do GDF; Lei Distrital nº 963, de 4 de dezembro de 1995",
+     "url": "https://www.agenciabrasilia.df.gov.br/w/definido-o-calendario-2026-de-feriados-e-pontos-facultativos-no-gdf",
+     "conferido": "2026-12-08"
+    }
+   ]
+  },
+  "ES": {
+   "em": "no Espírito Santo",
+   "feriados": [
+    {
+     "quando": 8,
+     "nome": "Nossa Senhora da Penha",
+     "norma": "Decreto Estadual nº 133-S, de 27 de janeiro de 2025",
+     "url": "https://www.normasbrasil.com.br/norma/decreto-133-2025-es_472660.html",
+     "conferido": "2026-12-14"
+    }
+   ]
+  },
+  "GO": {
+   "em": "em Goiás",
+   "feriados": [],
+   "semFeriado": {
+    "norma": "Lei nº 20.756/2020, art. 269: 26/07, 24/10 e 28/10 são folga das repartições do estado, não feriado para todos",
+    "url": "https://legisla.casacivil.go.gov.br/api/v2/pesquisa/legislacoes/100979/pdf",
+    "conferido": "2026-12-28"
+   }
+  },
+  "MA": {
+   "em": "no Maranhão",
+   "feriados": [
+    {
+     "quando": "07-28",
+     "nome": "Adesão do Maranhão",
+     "norma": "Lei Estadual nº 2.457, publicada no Diário Oficial de 7 de outubro de 1964",
+     "url": "https://www.mpma.mp.br/28-de-julho-adesao-do-maranhao-a-independencia-do-brasil/",
+     "conferido": "2026-12-14"
+    }
+   ]
+  },
+  "MG": {
+   "em": "em Minas Gerais",
+   "feriados": []
+  },
+  "MS": {
+   "em": "em Mato Grosso do Sul",
+   "feriados": [
+    {
+     "quando": "10-11",
+     "nome": "Criação de Mato Grosso do Sul",
+     "norma": "Decreto Estadual \"E\" nº 46, de 24 de novembro de 2025, anexo",
+     "url": "https://agenciadenoticias.ms.gov.br/wp-content/uploads/2025/11/Lista-feriados.pdf",
+     "conferido": "2026-12-14"
+    }
+   ]
+  },
+  "MT": {
+   "em": "em Mato Grosso",
+   "feriados": [],
+   "semFeriado": {
+    "norma": "Decreto nº 1.787/2025 (calendário de 2026): só feriados nacionais e pontos facultativos",
+    "url": "https://www.legisweb.com.br/legislacao/?id=488088",
+    "conferido": "2026-12-28"
+   }
+  },
+  "PA": {
+   "em": "no Pará",
+   "feriados": [
+    {
+     "quando": "08-15",
+     "nome": "Adesão do Pará",
+     "norma": "Decreto Estadual nº 5.122, de 19 de dezembro de 2025, art. 1º",
+     "url": "https://www.normasbrasil.com.br/norma/decreto-5122-2025-pa_488293.html",
+     "conferido": "2026-12-14"
+    }
+   ]
+  },
+  "PB": {
+   "em": "na Paraíba",
+   "feriados": [
+    {
+     "quando": "08-05",
+     "nome": "Fundação da Paraíba",
+     "norma": "Lei Estadual nº 10.601, de 16 de dezembro de 2015",
+     "url": "https://www.tjpb.jus.br/sites/default/files/legislacao/ATO_CONJUNTO_No_04_16102025.pdf",
+     "conferido": "2026-12-14"
+    }
+   ]
+  },
+  "PE": {
+   "em": "em Pernambuco",
+   "feriados": [
+    {
+     "quando": "03-06",
+     "nome": "Data Magna de Pernambuco",
+     "norma": "Lei Estadual nº 16.241, de 2017",
+     "url": "https://www.tre-pe.jus.br/institucional/feriados",
+     "conferido": "2026-12-14"
+    }
+   ]
+  },
+  "PI": {
+   "em": "no Piauí",
+   "feriados": [
+    {
+     "quando": "10-19",
+     "nome": "Dia do Piauí",
+     "norma": "Lei Estadual nº 176, de 1937, c/c Lei Federal nº 9.093/1995",
+     "url": "https://www.tre-pi.jus.br/legislacao/portarias-normativas-tre-pi/portarias-2025/arquivos-2025/portaria-presidencia-tre-pi-no-479-2025",
+     "conferido": "2026-12-14"
+    }
+   ]
+  },
+  "PR": {
+   "em": "no Paraná",
+   "feriados": [],
+   "semFeriado": {
+    "norma": "Decreto nº 12.134/2025 (calendário de 2026): só feriados nacionais, recessos e pontos facultativos",
+    "url": "https://www.parana.pr.gov.br/sites/default/arquivos_restritos/files/documento/2025-12/12134.pdf",
+    "conferido": "2026-12-28"
+   }
+  },
+  "RJ": {
+   "em": "no estado do Rio",
+   "feriados": [
+    {
+     "quando": "04-23",
+     "nome": "São Jorge",
+     "norma": "Lei Estadual nº 5.198, de 5 de março de 2008, consolidada no anexo da Lei Estadual nº 5.645, de 6 de janeiro de 2010",
+     "url": "https://www.normasbrasil.com.br/norma/lei-5645-2010-rj_158379.html",
+     "conferido": "2026-12-14"
+    },
+    {
+     "quando": -47,
+     "nome": "Carnaval",
+     "norma": "Lei Estadual nº 5.243, de 14 de maio de 2008, consolidada no anexo da Lei Estadual nº 5.645, de 6 de janeiro de 2010",
+     "url": "https://www.normasbrasil.com.br/norma/lei-5645-2010-rj_158379.html",
+     "conferido": "2026-12-14"
+    },
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Lei Estadual nº 11.002, de 2025",
+     "url": "https://www.tjrj.jus.br/documents/d/portal-conhecimento/suspensao-prazos-1a-e-2a-instancia_2026_seesc",
+     "conferido": "2026-12-14"
+    }
+   ]
+  },
+  "RN": {
+   "em": "no Rio Grande do Norte",
+   "feriados": [
+    {
+     "quando": "10-03",
+     "nome": "Mártires de Cunhaú e Uruaçu",
+     "norma": "Lei Estadual nº 8.913, de 6 de dezembro de 2006",
+     "url": "https://atos.tjrn.jus.br/files/original14120020240111659ff730308e7.pdf",
+     "conferido": "2026-12-15"
+    }
+   ]
+  },
+  "RO": {
+   "em": "em Rondônia",
+   "feriados": [
+    {
+     "quando": "01-04",
+     "nome": "Instalação de Rondônia",
+     "norma": "Decreto Estadual nº 31.210, de 2026",
+     "url": "https://rondonia.ro.gov.br/wp-content/uploads/2026/01/Decreto_N__31210_-1_260119_183002.pdf",
+     "conferido": "2026-12-15"
+    }
+   ]
+  },
+  "RR": {
+   "em": "em Roraima",
+   "feriados": [
+    {
+     "quando": "10-05",
+     "nome": "Criação de Roraima",
+     "norma": "Constituição do Estado de Roraima, art. 9º; Lei Federal nº 9.093/1995, art. 1º, II",
+     "url": "https://sintse.tse.jus.br/documentos/2025/Jan/7/diario-da-justica-eletronico-tres-destaques/portaria-no-331-2024-dispoe-sobre-os-feriados-e-os-pontos-facultativos-do-exercicio-2025-no-ambito",
+     "conferido": "2026-12-14"
+    }
+   ]
+  },
+  "RS": {
+   "em": "no Rio Grande do Sul",
+   "feriados": [
+    {
+     "quando": "09-20",
+     "nome": "Revolução Farroupilha",
+     "norma": "Lei Federal nº 9.093/1995, art. 1º, II; Decreto Estadual nº 36.180/1995",
+     "url": "https://www.trt4.jus.br/portais/documento-ato/1065334/Texto%20Compilado%20Portaria%208%20de%202025%20Calend%C3%A1rio%20Oficial.pdf",
+     "conferido": "2026-12-14"
+    }
+   ]
+  },
+  "SC": {
+   "em": "em Santa Catarina",
+   "feriados": [],
+   "semFeriado": {
+    "norma": "Lei nº 17.335/2017: a data magna (11/08) é comemorada no domingo seguinte",
+    "url": "https://www.sef.sc.gov.br/noticias/governo-do-estado-divulga-calendario-de-feriados-e-pontos-facultativos-de-2021",
+    "conferido": "2026-12-28"
+   }
+  },
+  "SE": {
+   "em": "em Sergipe",
+   "feriados": [
+    {
+     "quando": "07-08",
+     "nome": "Independência de Sergipe",
+     "norma": "Constituição do Estado de Sergipe, art. 269, com redação dada pela Emenda Constitucional nº 20, de 31 de maio de 2000",
+     "url": "https://www.tre-se.jus.br/legislacao/compilada/portaria-conjunta/2024/portaria-conjunta-no-15-de-11-de-setembro-de-2024",
+     "conferido": "2026-12-05"
+    }
+   ]
+  },
+  "SP": {
+   "em": "no estado de São Paulo",
+   "feriados": [
+    {
+     "quando": "07-09",
+     "nome": "Revolução de 1932",
+     "norma": "Lei Estadual nº 9.497, de 5 de março de 1997, art. 1º",
+     "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1997/compilacao-lei-9497-05.03.1997.html",
+     "conferido": "2026-12-05"
+    }
+   ]
+  },
+  "TO": {
+   "em": "no Tocantins",
+   "feriados": [
+    {
+     "quando": "08-15",
+     "nome": "Senhor do Bonfim",
+     "norma": "Lei Estadual nº 4.509, de 25 de setembro de 2024",
+     "url": "https://trf1.jus.br/sjto/conteudo/impressos/1697-Portaria_SJTO_Diref_21993179.pdf",
+     "conferido": "2026-12-14"
+    },
+    {
+     "quando": "09-08",
+     "nome": "Nossa Senhora da Natividade",
+     "norma": "Lei Estadual nº 627, de 28 de dezembro de 1993",
+     "url": "https://trf1.jus.br/sjto/conteudo/impressos/1697-Portaria_SJTO_Diref_21993179.pdf",
+     "conferido": "2026-12-14"
+    },
+    {
+     "quando": "10-05",
+     "nome": "Criação do Tocantins",
+     "norma": "Lei Estadual nº 98, de 17 de novembro de 1989",
+     "url": "https://trf1.jus.br/sjto/conteudo/impressos/1697-Portaria_SJTO_Diref_21993179.pdf",
+     "conferido": "2026-12-14"
+    }
+   ]
+  }
+ },
+ "cidades": [
+  {
+   "nome": "Rio Branco",
+   "uf": "AC",
+   "ibge": 1200401,
+   "feriados": [
+    {
+     "quando": "12-28",
+     "nome": "Aniversário de Rio Branco",
+     "norma": "Portaria PRESI TJAC nº 6569/2025 (calendário de 2026); Lei Municipal nº 330/1981",
+     "url": "https://webdev.tjac.jus.br/wp-content/uploads/2025/12/Portaria_PRESI_TJAC_6569_2025.pdf",
+     "conferido": "2026-12-08"
+    }
+   ]
+  },
+  {
+   "nome": "Maceió",
+   "uf": "AL",
+   "ibge": 2704302,
+   "feriados": [
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Lei Municipal nº 1.391, de 16 de maio de 1967, art. 1º",
+     "url": "https://preview.jfal.jus.br/noticias/3340/303.pdf",
+     "conferido": "2026-12-07"
+    },
+    {
+     "quando": "06-29",
+     "nome": "São Pedro",
+     "norma": "Decreto Municipal nº 10.234, de 29 de dezembro de 2025 (calendário de 2026), com base na Lei Municipal nº 1.391/1967 e no Decreto nº 5.164/1993",
+     "url": "https://www.normasbrasil.com.br/norma/decreto-10234-2025-maceio_488909.html",
+     "conferido": "2026-12-07"
+    },
+    {
+     "quando": "08-27",
+     "nome": "Nossa Senhora dos Prazeres",
+     "norma": "Lei Municipal nº 1.391, de 16 de maio de 1967, art. 1º",
+     "url": "https://preview.jfal.jus.br/noticias/3340/303.pdf",
+     "conferido": "2026-12-07"
+    },
+    {
+     "quando": "12-08",
+     "nome": "Nossa Senhora da Conceição",
+     "norma": "Lei Municipal nº 1.391, de 16 de maio de 1967, art. 1º",
+     "url": "https://preview.jfal.jus.br/noticias/3340/303.pdf",
+     "conferido": "2026-12-07"
+    }
+   ],
+   "facultativos": [
+    {
+     "quando": -47,
+     "ano": 2026,
+     "norma": "Decreto nº 10.234/2025",
+     "url": "https://www.normasbrasil.com.br/norma/decreto-10234-2025-maceio_488909.html",
+     "conferido": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "nome": "Manaus",
+   "uf": "AM",
+   "ibge": 1302603,
+   "feriados": [
+    {
+     "quando": -47,
+     "nome": "Carnaval",
+     "norma": "Lei Municipal nº 448, de 11 de novembro de 1998",
+     "url": "https://www.normasbrasil.com.br/norma/decreto-2025-manaus_472882.html",
+     "conferido": "2026-12-08"
+    },
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Lei Municipal nº 970, de 11 de maio de 2006",
+     "url": "https://www.normasbrasil.com.br/norma/decreto-2025-manaus_472882.html",
+     "conferido": "2026-12-08"
+    },
+    {
+     "quando": "09-05",
+     "nome": "Dia do Amazonas",
+     "norma": "Lei Orgânica do Município de Manaus, art. 437, inciso I",
+     "url": "https://www.normasbrasil.com.br/norma/decreto-2025-manaus_472882.html",
+     "conferido": "2026-12-08"
+    },
+    {
+     "quando": "10-24",
+     "nome": "Aniversário de Manaus",
+     "norma": "Lei Orgânica do Município de Manaus, art. 437, inciso II",
+     "url": "https://www.normasbrasil.com.br/norma/decreto-2025-manaus_472882.html",
+     "conferido": "2026-12-08"
+    },
+    {
+     "quando": "12-08",
+     "nome": "Nossa Senhora da Conceição",
+     "norma": "Lei Municipal nº 496, de 5 de outubro de 1999",
+     "url": "https://www.normasbrasil.com.br/norma/decreto-2025-manaus_472882.html",
+     "conferido": "2026-12-08"
+    }
+   ]
+  },
+  {
+   "nome": "Macapá",
+   "uf": "AP",
+   "ibge": 1600303,
+   "feriados": [
+    {
+     "quando": "02-04",
+     "nome": "Aniversário de Macapá",
+     "norma": "Lei Orgânica do Município de Macapá, art. 21, com redação dada pela Emenda nº 09, de 12 de junho de 1997",
+     "url": "https://www.gov.br/hubrasil/pt-br/hospitais-universitarios/regiao-norte/hu-unifap/acesso-a-informacao/boletim-de-servico/2024/boletim-de-servico-no-183-03-de-janeiro-de-2024",
+     "conferido": "2026-12-08"
+    },
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "situacao": "aconferir",
+     "norma": "Portaria Presidência nº 250, de 30 de outubro de 2025, do TRE-AP (calendário de 2026)",
+     "url": "https://www.tre-ap.jus.br/legislacao/compilada/portaria-presidencia/2025/portaria-presidencia-no-250-de-30-de-outubro-de-2025",
+     "conferido": "2026-12-10"
+    },
+    {
+     "quando": "12-08",
+     "nome": "Nossa Senhora da Conceição",
+     "norma": "Lei Municipal nº 128, de 1980",
+     "url": "https://www.gov.br/hubrasil/pt-br/hospitais-universitarios/regiao-norte/hu-unifap/acesso-a-informacao/boletim-de-servico/2024/boletim-de-servico-no-183-03-de-janeiro-de-2024",
+     "conferido": "2026-12-08"
+    }
+   ]
+  },
+  {
+   "nome": "Feira de Santana",
+   "uf": "BA",
+   "ibge": 2910800,
+   "feriados": [
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Lei Municipal nº 764, de 9 de maio de 1974, art. 1º, com a redação da Lei nº 851, de 23 de outubro de 1978",
+     "url": "https://www.feiradesantana.ba.gov.br/arquivos/lei851.pdf",
+     "conferido": "2026-12-14"
+    },
+    {
+     "quando": "06-24",
+     "nome": "São João",
+     "norma": "Lei Municipal nº 764, de 9 de maio de 1974, art. 1º, com a redação da Lei nº 851, de 23 de outubro de 1978",
+     "url": "https://www.feiradesantana.ba.gov.br/arquivos/lei851.pdf",
+     "conferido": "2026-12-14"
+    },
+    {
+     "quando": "07-26",
+     "nome": "Senhora Sant'Ana",
+     "norma": "Lei Municipal nº 764, de 9 de maio de 1974, art. 1º, com a redação da Lei nº 851, de 23 de outubro de 1978",
+     "url": "https://www.feiradesantana.ba.gov.br/arquivos/lei851.pdf",
+     "conferido": "2026-12-14"
+    }
+   ],
+   "facultativos": [
+    {
+     "quando": -47,
+     "ano": 2026,
+     "norma": "Decreto nº 14.354/2026, lido na notícia que o cita",
+     "url": "https://jornalgrandebahia.com.br/2026/02/feira-de-santana-governo-ronaldo-decreta-ponto-facultativo-no-carnaval-2026-e-altera-expediente-em-orgaos-municipais/",
+     "conferido": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "nome": "Salvador",
+   "uf": "BA",
+   "ibge": 2927408,
+   "feriados": [
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Lei Municipal nº 1.997, de 21 de junho de 1967",
+     "url": "https://trf1.jus.br/sjba/conteudo/SEI_22091524_Portaria_SJBA_Diref_25.pdf",
+     "conferido": "2026-12-07"
+    },
+    {
+     "quando": "06-24",
+     "nome": "São João",
+     "norma": "Lei Municipal nº 1.997, de 21 de junho de 1967",
+     "url": "https://trf1.jus.br/sjba/conteudo/SEI_22091524_Portaria_SJBA_Diref_25.pdf",
+     "conferido": "2026-12-07"
+    },
+    {
+     "quando": "12-08",
+     "nome": "Nossa Senhora da Conceição da Praia",
+     "norma": "Lei Municipal nº 1.997, de 21 de junho de 1967",
+     "url": "https://trf1.jus.br/sjba/conteudo/SEI_22091524_Portaria_SJBA_Diref_25.pdf",
+     "conferido": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "nome": "Vitória da Conquista",
+   "uf": "BA",
+   "ibge": 2933307,
+   "feriados": [
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "situacao": "anual",
+     "norma": "Decreto Municipal nº 24.007/2025 (feriados e pontos facultativos de 2026), divulgado pela Prefeitura de Vitória da Conquista",
+     "url": "https://www.pmvc.ba.gov.br/prefeitura-divulga-calendario-de-feriados-e-pontos-facultativos-de-2026/",
+     "conferido": "2026-12-15",
+     "ano": 2026
+    },
+    {
+     "quando": "06-24",
+     "nome": "São João",
+     "situacao": "anual",
+     "norma": "Decreto Municipal nº 24.007/2025 (feriados e pontos facultativos de 2026), divulgado pela Prefeitura de Vitória da Conquista",
+     "url": "https://www.pmvc.ba.gov.br/prefeitura-divulga-calendario-de-feriados-e-pontos-facultativos-de-2026/",
+     "conferido": "2026-12-15",
+     "ano": 2026
+    },
+    {
+     "quando": "08-15",
+     "nome": "Nossa Senhora das Vitórias",
+     "situacao": "anual",
+     "norma": "Decreto Municipal nº 24.007/2025 (feriados e pontos facultativos de 2026), divulgado pela Prefeitura de Vitória da Conquista",
+     "url": "https://www.pmvc.ba.gov.br/prefeitura-divulga-calendario-de-feriados-e-pontos-facultativos-de-2026/",
+     "conferido": "2026-12-15",
+     "ano": 2026
+    },
+    {
+     "quando": "11-09",
+     "nome": "Aniversário de Vitória da Conquista",
+     "situacao": "anual",
+     "norma": "Decreto Municipal nº 24.007/2025 (feriados e pontos facultativos de 2026), divulgado pela Prefeitura de Vitória da Conquista",
+     "url": "https://www.pmvc.ba.gov.br/prefeitura-divulga-calendario-de-feriados-e-pontos-facultativos-de-2026/",
+     "conferido": "2026-12-15",
+     "ano": 2026
+    }
+   ]
+  },
+  {
+   "nome": "Fortaleza",
+   "uf": "CE",
+   "ibge": 2304400,
+   "feriados": [
+    {
+     "quando": "03-19",
+     "nome": "São José",
+     "norma": "Lei Municipal nº 8.796, de 9 de dezembro de 2003, art. 1º, a",
+     "url": "https://legislacao.pgm.fortaleza.ce.gov.br/images/6/6d/Lei8796-03.pdf",
+     "conferido": "2026-12-07"
+    },
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Lei Municipal nº 8.796, de 9 de dezembro de 2003, art. 1º, b",
+     "url": "https://legislacao.pgm.fortaleza.ce.gov.br/images/6/6d/Lei8796-03.pdf",
+     "conferido": "2026-12-07"
+    },
+    {
+     "quando": "08-15",
+     "nome": "Nossa Senhora da Assunção",
+     "norma": "Lei Municipal nº 8.796, de 9 de dezembro de 2003, art. 1º, a",
+     "url": "https://legislacao.pgm.fortaleza.ce.gov.br/images/6/6d/Lei8796-03.pdf",
+     "conferido": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "nome": "Sobral",
+   "uf": "CE",
+   "ibge": 2312908,
+   "feriados": [
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Lei Municipal nº 2.338, de 15 de março de 2023, art. 2º, I, b",
+     "url": "https://transparencia.sobral.ce.gov.br/arquivo/nome:9e30df61c0b3c7f656468e5ff25c2f0d.pdf",
+     "conferido": "2026-12-15"
+    },
+    {
+     "quando": "07-05",
+     "nome": "Dia do Município de Sobral",
+     "norma": "Lei Municipal nº 2.338, de 15 de março de 2023, art. 1º",
+     "url": "https://transparencia.sobral.ce.gov.br/arquivo/nome:9e30df61c0b3c7f656468e5ff25c2f0d.pdf",
+     "conferido": "2026-12-15"
+    },
+    {
+     "quando": "12-08",
+     "nome": "Nossa Senhora da Conceição",
+     "norma": "Lei Municipal nº 2.338, de 15 de março de 2023, art. 2º, II, a",
+     "url": "https://transparencia.sobral.ce.gov.br/arquivo/nome:9e30df61c0b3c7f656468e5ff25c2f0d.pdf",
+     "conferido": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "nome": "Brasília",
+   "uf": "DF",
+   "ibge": 5300108,
+   "feriados": [],
+   "facultativos": [
+    {
+     "quando": -47,
+     "ano": 2026,
+     "norma": "Decreto nº 48.117/2025",
+     "url": "https://www.agenciabrasilia.df.gov.br/w/definido-o-calendario-2026-de-feriados-e-pontos-facultativos-no-gdf",
+     "conferido": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "nome": "Serra",
+   "uf": "ES",
+   "ibge": 3205002,
+   "feriados": [
+    {
+     "quando": "06-29",
+     "nome": "São Pedro",
+     "norma": "Lei Municipal nº 4.950, de 16 de janeiro de 2019 (consolidação; origem na Lei nº 228/1967)",
+     "url": "https://legislacao.serra.es.gov.br/Arquivo/Documents/legislacao/html/L49502019.html",
+     "conferido": "2026-12-14"
+    },
+    {
+     "quando": "12-08",
+     "nome": "Nossa Senhora da Conceição",
+     "norma": "Lei Municipal nº 4.950, de 16 de janeiro de 2019 (consolidação; origem na Lei nº 228/1967)",
+     "url": "https://legislacao.serra.es.gov.br/Arquivo/Documents/legislacao/html/L49502019.html",
+     "conferido": "2026-12-14"
+    },
+    {
+     "quando": "12-26",
+     "nome": "Dia do Serrano",
+     "norma": "Lei Municipal nº 4.950, de 16 de janeiro de 2019 (consolidação; origem na Lei nº 228/1967)",
+     "url": "https://legislacao.serra.es.gov.br/Arquivo/Documents/legislacao/html/L49502019.html",
+     "conferido": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nome": "Vila Velha",
+   "uf": "ES",
+   "ibge": 3205200,
+   "feriados": [
+    {
+     "quando": 8,
+     "nome": "Nossa Senhora da Penha",
+     "norma": "Lei Municipal nº 5.622, de 8 de junho de 2015, art. 7º, II",
+     "url": "https://legislacao.vilavelha.es.gov.br/Arquivo/Documents/legislacao/html/l56222015.html",
+     "conferido": "2026-12-14"
+    },
+    {
+     "quando": "05-23",
+     "nome": "Colonização do Solo Espírito-Santense",
+     "norma": "Lei Municipal nº 5.622, de 8 de junho de 2015, art. 7º, III",
+     "url": "https://legislacao.vilavelha.es.gov.br/Arquivo/Documents/legislacao/html/l56222015.html",
+     "conferido": "2026-12-14"
+    },
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "situacao": "aconferir",
+     "norma": "Lei Municipal nº 5.622, de 8 de junho de 2015, art. 7º, IV",
+     "url": "https://legislacao.vilavelha.es.gov.br/Arquivo/Documents/legislacao/html/l56222015.html",
+     "conferido": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nome": "Vitória",
+   "uf": "ES",
+   "ibge": 3205309,
+   "feriados": [
+    {
+     "quando": 8,
+     "nome": "Nossa Senhora da Penha",
+     "norma": "Decreto Municipal nº 23.160/2023 (calendário de feriados do município)",
+     "url": "https://www.vitoria.es.gov.br/prefeitura/calendario-de-feriados-do-municipio",
+     "conferido": "2026-12-07"
+    },
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Decreto Municipal nº 23.160/2023 (calendário de feriados do município)",
+     "url": "https://www.vitoria.es.gov.br/prefeitura/calendario-de-feriados-do-municipio",
+     "conferido": "2026-12-07"
+    },
+    {
+     "quando": "09-08",
+     "nome": "Nossa Senhora da Vitória",
+     "norma": "Decreto Municipal nº 23.160/2023 (calendário de feriados do município)",
+     "url": "https://www.vitoria.es.gov.br/prefeitura/calendario-de-feriados-do-municipio",
+     "conferido": "2026-12-07"
+    }
+   ],
+   "facultativos": [
+    {
+     "quando": -47,
+     "ano": 2026,
+     "norma": "Calendário de 2026, Prefeitura de Vitória",
+     "url": "https://www.vitoria.es.gov.br/prefeitura/calendario-de-feriados-do-municipio",
+     "conferido": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "nome": "Anápolis",
+   "uf": "GO",
+   "ibge": 5201108,
+   "feriados": [
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Lei Municipal nº 93, de 19 de fevereiro de 1968, art. 1º",
+     "url": "https://sapl.anapolis.go.leg.br/norma/3929",
+     "conferido": "2026-12-14"
+    },
+    {
+     "quando": "07-26",
+     "nome": "Sant'Ana",
+     "norma": "Lei Municipal nº 2.901, de 23 de setembro de 2002, art. 1º",
+     "url": "https://sapl.anapolis.go.leg.br/norma/1280",
+     "conferido": "2026-12-14"
+    },
+    {
+     "quando": "07-31",
+     "nome": "Aniversário de Anápolis",
+     "norma": "Lei Municipal nº 93, de 19 de fevereiro de 1968, art. 1º",
+     "url": "https://sapl.anapolis.go.leg.br/norma/3929",
+     "conferido": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nome": "Aparecida de Goiânia",
+   "uf": "GO",
+   "ibge": 5201405,
+   "feriados": [
+    {
+     "quando": "05-11",
+     "nome": "Aniversário de Aparecida de Goiânia",
+     "norma": "Lei Municipal nº 467, de 24 de outubro de 1983",
+     "url": "https://www.tjgo.jus.br/index.php/corregedoria-menusuperior/feriados",
+     "conferido": "2026-12-16"
+    },
+    {
+     "quando": "11-14",
+     "nome": "Emancipação de Aparecida de Goiânia",
+     "norma": "Lei Municipal nº 467, de 24 de outubro de 1983",
+     "url": "https://www.tjgo.jus.br/index.php/corregedoria-menusuperior/feriados",
+     "conferido": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "nome": "Goiânia",
+   "uf": "GO",
+   "ibge": 5208707,
+   "feriados": [
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Lei Municipal nº 100, de 11 de dezembro de 1951, art. 3º",
+     "url": "https://www.goiania.go.gov.br/html/gabinete_civil/sileg/dados/legis/2017/dc_20170612_000001936.html",
+     "conferido": "2026-12-10"
+    },
+    {
+     "quando": "05-24",
+     "nome": "Nossa Senhora Auxiliadora",
+     "norma": "Lei Municipal nº 701, de 30 de agosto de 1956, art. 1º",
+     "url": "https://www.goiania.go.gov.br/html/gabinete_civil/sileg/dados/legis/2001/decreto22392001.pdf",
+     "conferido": "2026-12-10"
+    },
+    {
+     "quando": "10-24",
+     "nome": "Aniversário de Goiânia",
+     "norma": "Lei Municipal nº 6.968, de 19 de junho de 1991, art. 1º",
+     "url": "https://www.goiania.go.gov.br/html/gabinete_civil/sileg/dados/legis/1991/lo_19910619_000006968.html",
+     "conferido": "2026-12-10"
+    }
+   ],
+   "facultativos": [
+    {
+     "quando": -47,
+     "ano": 2026,
+     "norma": "Decreto nº 18/2026, lido na notícia que o cita",
+     "url": "https://tribunadoplanalto.com.br/?p=88426",
+     "conferido": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "nome": "Imperatriz",
+   "uf": "MA",
+   "ibge": 2105302,
+   "feriados": [
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Decreto Municipal nº 109, de 9 de janeiro de 2026 (calendário de feriados de 2026), com base nas Leis Municipais nº 370/1988 e nº 1.867/2021",
+     "url": "https://transparencia.imperatriz.ma.gov.br/upload/decretos/109%20-%20DECRETO%20-%20Estabelece%20o%20calend%C3%A1rio%20de%20Feriados%20e%20Pontos%20Facultativos%20do%20ano%20de%202026.pdf",
+     "conferido": "2026-12-15"
+    },
+    {
+     "quando": "07-16",
+     "nome": "Aniversário de Imperatriz",
+     "norma": "Decreto Municipal nº 109, de 9 de janeiro de 2026 (calendário de feriados de 2026), com base nas Leis Municipais nº 370/1988 e nº 1.867/2021",
+     "url": "https://transparencia.imperatriz.ma.gov.br/upload/decretos/109%20-%20DECRETO%20-%20Estabelece%20o%20calend%C3%A1rio%20de%20Feriados%20e%20Pontos%20Facultativos%20do%20ano%20de%202026.pdf",
+     "conferido": "2026-12-15"
+    },
+    {
+     "quando": "10-15",
+     "nome": "Santa Teresa d'Ávila",
+     "norma": "Decreto Municipal nº 109, de 9 de janeiro de 2026 (calendário de feriados de 2026), com base nas Leis Municipais nº 370/1988 e nº 1.867/2021",
+     "url": "https://transparencia.imperatriz.ma.gov.br/upload/decretos/109%20-%20DECRETO%20-%20Estabelece%20o%20calend%C3%A1rio%20de%20Feriados%20e%20Pontos%20Facultativos%20do%20ano%20de%202026.pdf",
+     "conferido": "2026-12-15"
+    }
+   ],
+   "facultativos": [
+    {
+     "quando": -47,
+     "ano": 2026,
+     "norma": "Decreto nº 109/2026",
+     "url": "https://transparencia.imperatriz.ma.gov.br/upload/decretos/109%20-%20DECRETO%20-%20Estabelece%20o%20calend%C3%A1rio%20de%20Feriados%20e%20Pontos%20Facultativos%20do%20ano%20de%202026.pdf",
+     "conferido": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "nome": "São Luís",
+   "uf": "MA",
+   "ibge": 2111300,
+   "feriados": [
+    {
+     "quando": "06-29",
+     "nome": "São Pedro",
+     "norma": "Decreto Municipal nº 62.168, de 24 de dezembro de 2025 (calendário de feriados de 2026)",
+     "url": "https://diariooficial.saoluis.ma.gov.br/documento/view/48792/decreto-n-62168-de-24-de-dezembro-de-2025",
+     "conferido": "2026-12-07"
+    },
+    {
+     "quando": "09-08",
+     "nome": "Aniversário de São Luís",
+     "norma": "Decreto Municipal nº 62.168, de 24 de dezembro de 2025 (calendário de feriados de 2026)",
+     "url": "https://diariooficial.saoluis.ma.gov.br/documento/view/48792/decreto-n-62168-de-24-de-dezembro-de-2025",
+     "conferido": "2026-12-07"
+    },
+    {
+     "quando": "12-08",
+     "nome": "Nossa Senhora da Conceição",
+     "norma": "Decreto Municipal nº 62.168, de 24 de dezembro de 2025 (calendário de feriados de 2026)",
+     "url": "https://diariooficial.saoluis.ma.gov.br/documento/view/48792/decreto-n-62168-de-24-de-dezembro-de-2025",
+     "conferido": "2026-12-07"
+    }
+   ],
+   "facultativos": [
+    {
+     "quando": -47,
+     "ano": 2027,
+     "norma": "Decreto nº 62.146/2026 (calendário de 2027), lido na notícia que o reproduz",
+     "url": "https://m.imirante.com/noticias/sao-luis/2026/11/30/ipolitica-prefeitura-luis-divulga-calendario-feriados-pontos-facultativos-2027",
+     "conferido": "2026-12-28"
+    },
+    {
+     "quando": 60,
+     "ano": 2027,
+     "norma": "Decreto nº 62.146/2026 (calendário de 2027), lido na notícia que o reproduz",
+     "url": "https://m.imirante.com/noticias/sao-luis/2026/11/30/ipolitica-prefeitura-luis-divulga-calendario-feriados-pontos-facultativos-2027",
+     "conferido": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "nome": "Belo Horizonte",
+   "uf": "MG",
+   "ibge": 3106200,
+   "feriados": [
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Lei Municipal nº 11.397, de 30 de agosto de 2022",
+     "url": "https://www8.tjmg.jus.br/institucional/at/pdf/pc17982026.pdf",
+     "conferido": "2026-12-05"
+    },
+    {
+     "quando": "08-15",
+     "nome": "Assunção de Nossa Senhora",
+     "norma": "Lei Municipal nº 11.397, de 30 de agosto de 2022",
+     "url": "https://www8.tjmg.jus.br/institucional/at/pdf/pc17982026.pdf",
+     "conferido": "2026-12-05"
+    },
+    {
+     "quando": "12-08",
+     "nome": "Imaculada Conceição",
+     "norma": "Lei Municipal nº 11.397, de 30 de agosto de 2022",
+     "url": "https://www8.tjmg.jus.br/institucional/at/pdf/pc17982026.pdf",
+     "conferido": "2026-12-05"
+    }
+   ],
+   "facultativos": [
+    {
+     "quando": -47,
+     "ano": 2026,
+     "norma": "Funcionamento no Carnaval de 2026, Prefeitura de Belo Horizonte",
+     "url": "https://prefeitura.pbh.gov.br/noticias/confira-o-funcionamento-da-prefeitura-durante-o-carnaval-2026",
+     "conferido": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "nome": "Betim",
+   "uf": "MG",
+   "ibge": 3106705,
+   "feriados": [
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Lei Municipal nº 4.731/2008",
+     "url": "https://portal.trt3.jus.br/internet/institucional/calendario/feriados-locais-1/anexo-unico-portaria-trt3-segp-991-de-3-de-novembro-de-2025-ass.pdf",
+     "conferido": "2026-12-14"
+    },
+    {
+     "quando": "07-16",
+     "nome": "Nossa Senhora do Carmo",
+     "norma": "Lei Municipal nº 99/1952",
+     "url": "https://portal.trt3.jus.br/internet/institucional/calendario/feriados-locais-1/anexo-unico-portaria-trt3-segp-991-de-3-de-novembro-de-2025-ass.pdf",
+     "conferido": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nome": "Contagem",
+   "uf": "MG",
+   "ibge": 3118601,
+   "feriados": [
+    {
+     "quando": -9,
+     "nome": "Jubileu de Nossa Senhora das Dores",
+     "norma": "Lei Municipal nº 3.484, de 19 de dezembro de 2001, art. 1º, I",
+     "url": "https://sapl.contagem.mg.leg.br/media/sapl/public/normajuridica/2001/3420/3420_texto_integral.pdf",
+     "conferido": "2026-12-15"
+    },
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Lei Municipal nº 3.484, de 19 de dezembro de 2001, art. 1º, III",
+     "url": "https://sapl.contagem.mg.leg.br/media/sapl/public/normajuridica/2001/3420/3420_texto_integral.pdf",
+     "conferido": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "nome": "Divinópolis",
+   "uf": "MG",
+   "ibge": 3122306,
+   "feriados": [
+    {
+     "quando": "06-01",
+     "nome": "São Firmino",
+     "norma": "Lei Municipal nº 744/1967, citada no Anexo Único da Portaria TRT3/SEGP nº 991/2025",
+     "url": "https://portal.trt3.jus.br/internet/institucional/calendario/feriados-locais-1/feriados-locais-2026",
+     "conferido": "2026-12-15"
+    },
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Lei Municipal nº 744/1967, citada no Anexo Único da Portaria TRT3/SEGP nº 991/2025",
+     "url": "https://portal.trt3.jus.br/internet/institucional/calendario/feriados-locais-1/feriados-locais-2026",
+     "conferido": "2026-12-15"
+    },
+    {
+     "quando": "12-08",
+     "nome": "Imaculada Conceição",
+     "norma": "Lei Municipal nº 744/1967, citada no Anexo Único da Portaria TRT3/SEGP nº 991/2025",
+     "url": "https://portal.trt3.jus.br/internet/institucional/calendario/feriados-locais-1/feriados-locais-2026",
+     "conferido": "2026-12-15"
+    }
+   ],
+   "facultativos": [
+    {
+     "quando": -47,
+     "ano": 2026,
+     "norma": "Feriados e pontos facultativos de 2026, Prefeitura de Divinópolis",
+     "url": "https://www.divinopolis.mg.gov.br/portal/noticias/0/3/27048/feriados-e-pontos-facultativos-2026-veja-quais-sao-as-datas-para-se-programar",
+     "conferido": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "nome": "Governador Valadares",
+   "uf": "MG",
+   "ibge": 3127701,
+   "feriados": [
+    {
+     "quando": "01-30",
+     "nome": "Aniversário de Governador Valadares",
+     "norma": "Lei Municipal nº 3.831/1993, citada no Anexo Único da Portaria TRT3/SEGP nº 991/2025",
+     "url": "https://portal.trt3.jus.br/internet/institucional/calendario/feriados-locais-1/feriados-locais-2026",
+     "conferido": "2026-12-15"
+    },
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Lei Municipal nº 3.831/1993, citada no Anexo Único da Portaria TRT3/SEGP nº 991/2025",
+     "url": "https://portal.trt3.jus.br/internet/institucional/calendario/feriados-locais-1/feriados-locais-2026",
+     "conferido": "2026-12-15"
+    },
+    {
+     "quando": "06-13",
+     "nome": "Santo Antônio",
+     "norma": "Lei Municipal nº 3.831/1993, citada no Anexo Único da Portaria TRT3/SEGP nº 991/2025",
+     "url": "https://portal.trt3.jus.br/internet/institucional/calendario/feriados-locais-1/feriados-locais-2026",
+     "conferido": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "nome": "Ipatinga",
+   "uf": "MG",
+   "ibge": 3131307,
+   "feriados": [
+    {
+     "quando": "04-29",
+     "nome": "Emancipação política de Ipatinga",
+     "norma": "Portaria Conjunta TJMG/CGJ nº 1.798/2026, Anexo Único",
+     "url": "https://www8.tjmg.jus.br/institucional/at/pdf/pc17982026.pdf",
+     "conferido": "2026-12-15"
+    },
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Portaria Conjunta TJMG/CGJ nº 1.798/2026, Anexo Único",
+     "url": "https://www8.tjmg.jus.br/institucional/at/pdf/pc17982026.pdf",
+     "conferido": "2026-12-15"
+    },
+    {
+     "quando": "08-15",
+     "nome": "Assunção de Nossa Senhora",
+     "norma": "Portaria Conjunta TJMG/CGJ nº 1.798/2026, Anexo Único",
+     "url": "https://www8.tjmg.jus.br/institucional/at/pdf/pc17982026.pdf",
+     "conferido": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "nome": "Juiz de Fora",
+   "uf": "MG",
+   "ibge": 3136702,
+   "feriados": [
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Lei Municipal nº 8.733, de 21 de setembro de 1995, art. 1º, III",
+     "url": "https://jflegis.pjf.mg.gov.br/c_norma.php?chave=0000022550",
+     "conferido": "2026-12-15"
+    },
+    {
+     "quando": "06-13",
+     "nome": "Santo Antônio",
+     "norma": "Lei Municipal nº 8.733, de 21 de setembro de 1995, art. 1º, II",
+     "url": "https://jflegis.pjf.mg.gov.br/c_norma.php?chave=0000022550",
+     "conferido": "2026-12-15"
+    }
+   ],
+   "facultativos": [
+    {
+     "quando": -47,
+     "ano": 2026,
+     "norma": "Portaria nº 279-SRH/2025",
+     "url": "https://www.pjf.mg.gov.br/e_atos/e_atos_vis.php?id=137705",
+     "conferido": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "nome": "Montes Claros",
+   "uf": "MG",
+   "ibge": 3143302,
+   "feriados": [
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "situacao": "aconferir",
+     "norma": "Lei Municipal nº 754/1967",
+     "url": "https://portal.trt3.jus.br/internet/institucional/calendario/feriados-locais-1/anexo-unico-portaria-trt3-segp-991-de-3-de-novembro-de-2025-ass.pdf",
+     "conferido": "2026-12-14"
+    },
+    {
+     "quando": "07-03",
+     "nome": "Aniversário de Montes Claros",
+     "norma": "Lei Municipal nº 754/1967",
+     "url": "https://portal.trt3.jus.br/internet/institucional/calendario/feriados-locais-1/anexo-unico-portaria-trt3-segp-991-de-3-de-novembro-de-2025-ass.pdf",
+     "conferido": "2026-12-14"
+    }
+   ],
+   "facultativos": [
+    {
+     "quando": -47,
+     "ano": 2026,
+     "norma": "Decreto nº 5.154/2025",
+     "url": "https://portal.montesclaros.mg.gov.br/decreto/com-numero/decreto-n-5154-08-de-dezembro-de-2025",
+     "conferido": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "nome": "Ribeirão das Neves",
+   "uf": "MG",
+   "ibge": 3154606,
+   "feriados": [
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Lei Orgânica do Município, citada no Anexo Único da Portaria TRT3/SEGP nº 991/2025",
+     "url": "https://portal.trt3.jus.br/internet/institucional/calendario/feriados-locais-1/feriados-locais-2026",
+     "conferido": "2026-12-15"
+    },
+    {
+     "quando": "08-05",
+     "nome": "Nossa Senhora das Neves",
+     "norma": "Lei Orgânica do Município, citada no Anexo Único da Portaria TRT3/SEGP nº 991/2025",
+     "url": "https://portal.trt3.jus.br/internet/institucional/calendario/feriados-locais-1/feriados-locais-2026",
+     "conferido": "2026-12-15"
+    },
+    {
+     "quando": "12-12",
+     "nome": "Emancipação política de Ribeirão das Neves",
+     "norma": "Lei Orgânica do Município, citada no Anexo Único da Portaria TRT3/SEGP nº 991/2025",
+     "url": "https://portal.trt3.jus.br/internet/institucional/calendario/feriados-locais-1/feriados-locais-2026",
+     "conferido": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "nome": "Santa Luzia",
+   "uf": "MG",
+   "ibge": 3157807,
+   "feriados": [
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Lei Municipal nº 633/1973, citada no Anexo Único da Portaria TRT3/SEGP nº 991/2025",
+     "url": "https://portal.trt3.jus.br/internet/institucional/calendario/feriados-locais-1/feriados-locais-2026",
+     "conferido": "2026-12-15"
+    },
+    {
+     "quando": "08-15",
+     "nome": "Assunção de Nossa Senhora",
+     "norma": "Lei Municipal nº 633/1973, citada no Anexo Único da Portaria TRT3/SEGP nº 991/2025",
+     "url": "https://portal.trt3.jus.br/internet/institucional/calendario/feriados-locais-1/feriados-locais-2026",
+     "conferido": "2026-12-15"
+    },
+    {
+     "quando": "12-13",
+     "nome": "Santa Luzia",
+     "norma": "Lei Municipal nº 633/1973, citada no Anexo Único da Portaria TRT3/SEGP nº 991/2025",
+     "url": "https://portal.trt3.jus.br/internet/institucional/calendario/feriados-locais-1/feriados-locais-2026",
+     "conferido": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "nome": "Sete Lagoas",
+   "uf": "MG",
+   "ibge": 3167202,
+   "feriados": [
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Lei Municipal nº 5.332/1997, citada no Anexo Único da Portaria TRT3/SEGP nº 991/2025",
+     "url": "https://portal.trt3.jus.br/internet/institucional/calendario/feriados-locais-1/feriados-locais-2026",
+     "conferido": "2026-12-15"
+    },
+    {
+     "quando": "06-13",
+     "nome": "Santo Antônio",
+     "norma": "Lei Municipal nº 5.332/1997, citada no Anexo Único da Portaria TRT3/SEGP nº 991/2025",
+     "url": "https://portal.trt3.jus.br/internet/institucional/calendario/feriados-locais-1/feriados-locais-2026",
+     "conferido": "2026-12-15"
+    },
+    {
+     "quando": "12-08",
+     "nome": "Imaculada Conceição",
+     "norma": "Lei Municipal nº 5.332/1997, citada no Anexo Único da Portaria TRT3/SEGP nº 991/2025",
+     "url": "https://portal.trt3.jus.br/internet/institucional/calendario/feriados-locais-1/feriados-locais-2026",
+     "conferido": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "nome": "Uberaba",
+   "uf": "MG",
+   "ibge": 3170107,
+   "feriados": [
+    {
+     "quando": "03-02",
+     "nome": "Dia de Uberaba",
+     "norma": "Lei Municipal nº 5.545/1995, citada no Anexo Único da Portaria TRT3/SEGP nº 991/2025",
+     "url": "https://portal.trt3.jus.br/internet/institucional/calendario/feriados-locais-1/feriados-locais-2026",
+     "conferido": "2026-12-15"
+    },
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Lei Municipal nº 5.545/1995, citada no Anexo Único da Portaria TRT3/SEGP nº 991/2025",
+     "url": "https://portal.trt3.jus.br/internet/institucional/calendario/feriados-locais-1/feriados-locais-2026",
+     "conferido": "2026-12-15"
+    },
+    {
+     "quando": "08-15",
+     "nome": "Assunção de Nossa Senhora",
+     "norma": "Lei Municipal nº 5.545/1995, citada no Anexo Único da Portaria TRT3/SEGP nº 991/2025",
+     "url": "https://portal.trt3.jus.br/internet/institucional/calendario/feriados-locais-1/feriados-locais-2026",
+     "conferido": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "nome": "Uberlândia",
+   "uf": "MG",
+   "ibge": 3170206,
+   "feriados": [
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Decreto Municipal nº 2.035/2022",
+     "url": "https://portal.trt3.jus.br/internet/institucional/calendario/feriados-locais-1/anexo-unico-portaria-trt3-segp-991-de-3-de-novembro-de-2025-ass.pdf",
+     "conferido": "2026-12-14"
+    },
+    {
+     "quando": "08-15",
+     "nome": "Nossa Senhora da Abadia",
+     "norma": "Lei Municipal nº 6.892/1996",
+     "url": "https://portal.trt3.jus.br/internet/institucional/calendario/feriados-locais-1/anexo-unico-portaria-trt3-segp-991-de-3-de-novembro-de-2025-ass.pdf",
+     "conferido": "2026-12-14"
+    },
+    {
+     "quando": "08-31",
+     "nome": "Aniversário de Uberlândia",
+     "norma": "Lei Municipal nº 6.892/1996",
+     "url": "https://portal.trt3.jus.br/internet/institucional/calendario/feriados-locais-1/anexo-unico-portaria-trt3-segp-991-de-3-de-novembro-de-2025-ass.pdf",
+     "conferido": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nome": "Campo Grande",
+   "uf": "MS",
+   "ibge": 5002704,
+   "feriados": [
+    {
+     "quando": "06-13",
+     "nome": "Santo Antônio",
+     "situacao": "aconferir",
+     "norma": "Notícia do Correio do Estado sobre os feriados de Campo Grande em 2025",
+     "url": "https://correiodoestado.com.br/cidades/campo-grande-tera-xx-feriados-em-2025/440860/",
+     "conferido": "2026-12-08"
+    },
+    {
+     "quando": "08-26",
+     "nome": "Aniversário de Campo Grande",
+     "norma": "Portaria Presidência TRE-MS nº 240/2025 (calendário de 2026 da Justiça Eleitoral)",
+     "url": "https://sintse.tse.jus.br/documentos/2025/Dez/17/diario-da-justica-eletronico-tres-destaques/portaria-no-240-2025-no-exercicio-de-2026-nao-havera-expediente-na-justica-eleitoral-de",
+     "conferido": "2026-12-08"
+    }
+   ],
+   "facultativos": [
+    {
+     "quando": -47,
+     "ano": 2026,
+     "norma": "Decreto nº 16.469/2025",
+     "url": "https://www.normasbrasil.com.br/norma/decreto-16469-2025-campo-grande_487354.html",
+     "conferido": "2026-12-28"
+    },
+    {
+     "quando": 60,
+     "ano": 2026,
+     "norma": "Decreto nº 16.469/2025",
+     "url": "https://www.normasbrasil.com.br/norma/decreto-16469-2025-campo-grande_487354.html",
+     "conferido": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "nome": "Cuiabá",
+   "uf": "MT",
+   "ibge": 5103403,
+   "feriados": [
+    {
+     "quando": "04-08",
+     "nome": "Aniversário de Cuiabá",
+     "norma": "Lei Municipal nº 1.077/1968",
+     "url": "https://www.tre-mt.jus.br/institucional/conheca-o-tre-mt/feriados",
+     "conferido": "2026-12-07"
+    },
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Lei Municipal nº 1.077/1968",
+     "url": "https://www.tre-mt.jus.br/institucional/conheca-o-tre-mt/feriados",
+     "conferido": "2026-12-07"
+    },
+    {
+     "quando": "12-08",
+     "nome": "Imaculada Conceição",
+     "norma": "Lei Municipal nº 5.576/2012",
+     "url": "https://www.tre-mt.jus.br/institucional/conheca-o-tre-mt/feriados",
+     "conferido": "2026-12-07"
+    }
+   ],
+   "facultativos": [
+    {
+     "quando": -47,
+     "ano": 2026,
+     "norma": "Decreto nº 11.585/2025",
+     "url": "https://www.legisweb.com.br/legislacao/?id=488448",
+     "conferido": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "nome": "Várzea Grande",
+   "uf": "MT",
+   "ibge": 5108402,
+   "feriados": [
+    {
+     "quando": "05-15",
+     "nome": "Aniversário de Várzea Grande",
+     "situacao": "anual",
+     "norma": "Calendário oficial de feriados e pontos facultativos de 2026 da Prefeitura de Várzea Grande (decreto publicado no Diário Oficial Municipal)",
+     "url": "https://www.varzeagrande.mt.gov.br/conteudo/23353/varzea-grande-divulga-calendario-de-feriados-e-de-pontos-facultativos-de-2026",
+     "conferido": "2026-12-15",
+     "ano": 2026
+    },
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "situacao": "anual",
+     "norma": "Calendário oficial de feriados e pontos facultativos de 2026 da Prefeitura de Várzea Grande (decreto publicado no Diário Oficial Municipal)",
+     "url": "https://www.varzeagrande.mt.gov.br/conteudo/23353/varzea-grande-divulga-calendario-de-feriados-e-de-pontos-facultativos-de-2026",
+     "conferido": "2026-12-15",
+     "ano": 2026
+    },
+    {
+     "quando": "12-08",
+     "nome": "Imaculada Conceição",
+     "situacao": "anual",
+     "norma": "Calendário oficial de feriados e pontos facultativos de 2026 da Prefeitura de Várzea Grande (decreto publicado no Diário Oficial Municipal)",
+     "url": "https://www.varzeagrande.mt.gov.br/conteudo/23353/varzea-grande-divulga-calendario-de-feriados-e-de-pontos-facultativos-de-2026",
+     "conferido": "2026-12-15",
+     "ano": 2026
+    }
+   ],
+   "facultativos": [
+    {
+     "quando": -47,
+     "ano": 2026,
+     "norma": "Calendário de 2026, Prefeitura de Várzea Grande",
+     "url": "https://www.varzeagrande.mt.gov.br/conteudo/23353/varzea-grande-divulga-calendario-de-feriados-e-de-pontos-facultativos-de-2026",
+     "conferido": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "nome": "Ananindeua",
+   "uf": "PA",
+   "ibge": 1500800,
+   "feriados": [
+    {
+     "quando": "01-03",
+     "nome": "Aniversário de Ananindeua",
+     "norma": "Decreto Municipal nº 3.380, de 7 de janeiro de 2026",
+     "url": "https://www.ananindeua.pa.gov.br/midias/legislacao/2569_decreto_n_3.380_de_07_de_janeiro_de_2026.pdf",
+     "conferido": "2026-12-14"
+    },
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Decreto Municipal nº 3.380, de 7 de janeiro de 2026",
+     "url": "https://www.ananindeua.pa.gov.br/midias/legislacao/2569_decreto_n_3.380_de_07_de_janeiro_de_2026.pdf",
+     "conferido": "2026-12-14"
+    },
+    {
+     "quando": "12-08",
+     "nome": "Nossa Senhora da Conceição",
+     "norma": "Decreto Municipal nº 3.380, de 7 de janeiro de 2026",
+     "url": "https://www.ananindeua.pa.gov.br/midias/legislacao/2569_decreto_n_3.380_de_07_de_janeiro_de_2026.pdf",
+     "conferido": "2026-12-14"
+    }
+   ],
+   "facultativos": [
+    {
+     "quando": -47,
+     "ano": 2026,
+     "norma": "Decreto nº 3.380/2026",
+     "url": "https://www.ananindeua.pa.gov.br/midias/legislacao/2569_decreto_n_3.380_de_07_de_janeiro_de_2026.pdf",
+     "conferido": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "nome": "Belém",
+   "uf": "PA",
+   "ibge": 1501402,
+   "feriados": [
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Portaria SJPA/Diref nº 17 da Seção Judiciária do Pará (calendário de feriados); Lei Municipal nº 6.306, de 1º de março de 1967",
+     "url": "https://trf1.jus.br/sjpa/conteudo/SEI_22086919_Portaria_SJPA_Diref_17.pdf",
+     "conferido": "2026-12-08"
+    },
+    {
+     "quando": "12-08",
+     "nome": "Nossa Senhora da Conceição",
+     "norma": "Portaria SJPA/Diref nº 17 da Seção Judiciária do Pará (calendário de feriados); Lei Municipal nº 6.306, de 1º de março de 1967",
+     "url": "https://trf1.jus.br/sjpa/conteudo/SEI_22086919_Portaria_SJPA_Diref_17.pdf",
+     "conferido": "2026-12-08"
+    }
+   ]
+  },
+  {
+   "nome": "Campina Grande",
+   "uf": "PB",
+   "ibge": 2504009,
+   "feriados": [
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Lei Municipal nº 7.197, de 4 de junho de 2019, art. 1º, II",
+     "url": "https://sapl.campinagrande.pb.leg.br/norma/7960",
+     "conferido": "2026-12-14"
+    },
+    {
+     "quando": "06-24",
+     "nome": "São João",
+     "norma": "Lei Municipal nº 7.197, de 4 de junho de 2019, art. 1º, IV",
+     "url": "https://sapl.campinagrande.pb.leg.br/norma/7960",
+     "conferido": "2026-12-14"
+    },
+    {
+     "quando": "12-08",
+     "nome": "Nossa Senhora da Conceição",
+     "norma": "Lei Municipal nº 7.197, de 4 de junho de 2019, art. 1º, III",
+     "url": "https://sapl.campinagrande.pb.leg.br/norma/7960",
+     "conferido": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nome": "João Pessoa",
+   "uf": "PB",
+   "ibge": 2507507,
+   "feriados": [
+    {
+     "quando": "06-24",
+     "nome": "São João",
+     "norma": "Portaria nº 12/2025 do TRE-PB (calendário de feriados civis de 2025 da Justiça Eleitoral); Lei Municipal nº 8.805/1999",
+     "url": "https://sintse.tse.jus.br/documentos/2025/Jan/27/diario-da-justica-eletronico-tres-destaques/portaria-no-12-2025-altera-o-calendario-de-feriados-civis-do-exercicio-de-2025-na-justica-eleitoral",
+     "conferido": "2026-12-08"
+    },
+    {
+     "quando": "08-05",
+     "nome": "Nossa Senhora das Neves",
+     "norma": "Portaria nº 12/2025 do TRE-PB (calendário de feriados civis de 2025 da Justiça Eleitoral); Lei Municipal nº 8.805/1999",
+     "url": "https://sintse.tse.jus.br/documentos/2025/Jan/27/diario-da-justica-eletronico-tres-destaques/portaria-no-12-2025-altera-o-calendario-de-feriados-civis-do-exercicio-de-2025-na-justica-eleitoral",
+     "conferido": "2026-12-08"
+    }
+   ]
+  },
+  {
+   "nome": "Caruaru",
+   "uf": "PE",
+   "ibge": 2604106,
+   "feriados": [
+    {
+     "quando": "05-18",
+     "nome": "Emancipação Política de Caruaru",
+     "norma": "Lei Municipal nº 2.959, de 19 de junho de 1985, art. 1º",
+     "url": "https://sapl.caruaru.pe.leg.br/media/sapl/public/normajuridica/1985/6499/lei_2.959_de_junho_de_1985_-_declara_feriado_nos_dias_18_de_maio_24_de_junho_e_15_de_setembro.pdf",
+     "conferido": "2026-12-14"
+    },
+    {
+     "quando": "06-24",
+     "nome": "São João",
+     "norma": "Lei Municipal nº 2.959, de 19 de junho de 1985, art. 1º",
+     "url": "https://sapl.caruaru.pe.leg.br/media/sapl/public/normajuridica/1985/6499/lei_2.959_de_junho_de_1985_-_declara_feriado_nos_dias_18_de_maio_24_de_junho_e_15_de_setembro.pdf",
+     "conferido": "2026-12-14"
+    },
+    {
+     "quando": "09-15",
+     "nome": "Nossa Senhora das Dores",
+     "norma": "Lei Municipal nº 2.959, de 19 de junho de 1985, art. 1º",
+     "url": "https://sapl.caruaru.pe.leg.br/media/sapl/public/normajuridica/1985/6499/lei_2.959_de_junho_de_1985_-_declara_feriado_nos_dias_18_de_maio_24_de_junho_e_15_de_setembro.pdf",
+     "conferido": "2026-12-14"
+    },
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Lei Municipal nº 7.334, de 23 de dezembro de 2024, art. 1º",
+     "url": "https://sapl.caruaru.pe.leg.br/media/sapl/public/normajuridica/2024/9888/lei_7334_-_projeto_de_lei_9995_-_corpus_christi.pdf",
+     "conferido": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nome": "Jaboatão dos Guararapes",
+   "uf": "PE",
+   "ibge": 2607901,
+   "feriados": [
+    {
+     "quando": "01-15",
+     "nome": "Santo Amaro",
+     "norma": "Lei Municipal nº 1.247, de 15 de dezembro de 2015",
+     "url": "https://www.jfpe.jus.br/index.php/feriados.html?view=article&id=217%3Aferiadossubsecoes&catid=274",
+     "conferido": "2026-12-14"
+    },
+    {
+     "quando": 8,
+     "nome": "Nossa Senhora dos Prazeres",
+     "norma": "Lei Municipal nº 1.247, de 15 de dezembro de 2015",
+     "url": "https://www.jfpe.jus.br/index.php/feriados.html?view=article&id=217%3Aferiadossubsecoes&catid=274",
+     "conferido": "2026-12-14"
+    },
+    {
+     "quando": "05-04",
+     "nome": "Aniversário de Jaboatão dos Guararapes",
+     "norma": "Lei Municipal nº 1.247, de 15 de dezembro de 2015",
+     "url": "https://www.jfpe.jus.br/index.php/feriados.html?view=article&id=217%3Aferiadossubsecoes&catid=274",
+     "conferido": "2026-12-14"
+    },
+    {
+     "quando": "06-24",
+     "nome": "São João",
+     "norma": "Lei Municipal nº 1.247, de 15 de dezembro de 2015",
+     "url": "https://www.jfpe.jus.br/index.php/feriados.html?view=article&id=217%3Aferiadossubsecoes&catid=274",
+     "conferido": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nome": "Petrolina",
+   "uf": "PE",
+   "ibge": 2611101,
+   "feriados": [
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Decreto Municipal nº 013, de 3 de fevereiro de 2026 (calendário de feriados de 2026)",
+     "url": "https://petrolina.pe.gov.br/wp-content/uploads/2020/06/Feriados-2026.pdf",
+     "conferido": "2026-12-14"
+    },
+    {
+     "quando": "06-24",
+     "nome": "São João",
+     "norma": "Decreto Municipal nº 013, de 3 de fevereiro de 2026 (calendário de feriados de 2026)",
+     "url": "https://petrolina.pe.gov.br/wp-content/uploads/2020/06/Feriados-2026.pdf",
+     "conferido": "2026-12-14"
+    },
+    {
+     "quando": "08-15",
+     "nome": "Nossa Senhora Rainha dos Anjos",
+     "norma": "Decreto Municipal nº 013, de 3 de fevereiro de 2026 (calendário de feriados de 2026)",
+     "url": "https://petrolina.pe.gov.br/wp-content/uploads/2020/06/Feriados-2026.pdf",
+     "conferido": "2026-12-14"
+    },
+    {
+     "quando": "09-21",
+     "nome": "Emancipação Política de Petrolina",
+     "norma": "Decreto Municipal nº 013, de 3 de fevereiro de 2026 (calendário de feriados de 2026)",
+     "url": "https://petrolina.pe.gov.br/wp-content/uploads/2020/06/Feriados-2026.pdf",
+     "conferido": "2026-12-14"
+    }
+   ],
+   "facultativos": [
+    {
+     "quando": -47,
+     "ano": 2026,
+     "norma": "Decreto nº 13/2026",
+     "url": "https://petrolina.pe.gov.br/wp-content/uploads/2020/06/Feriados-2026.pdf",
+     "conferido": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "nome": "Recife",
+   "uf": "PE",
+   "ibge": 2611606,
+   "feriados": [
+    {
+     "quando": "06-24",
+     "nome": "São João",
+     "norma": "Feriados oficiais nas comarcas de Pernambuco, Tribunal de Justiça de Pernambuco (atualizado em 14/01/2026)",
+     "url": "https://portal.tjpe.jus.br/web/portal/servicos/consulta/feriados/feriados-oficiais-nas-comarca-de-pernambuco",
+     "conferido": "2026-12-07"
+    },
+    {
+     "quando": "07-16",
+     "nome": "Nossa Senhora do Carmo",
+     "norma": "Feriados oficiais nas comarcas de Pernambuco, Tribunal de Justiça de Pernambuco (atualizado em 14/01/2026)",
+     "url": "https://portal.tjpe.jus.br/web/portal/servicos/consulta/feriados/feriados-oficiais-nas-comarca-de-pernambuco",
+     "conferido": "2026-12-07"
+    },
+    {
+     "quando": "12-08",
+     "nome": "Nossa Senhora da Conceição",
+     "norma": "Feriados oficiais nas comarcas de Pernambuco, Tribunal de Justiça de Pernambuco (atualizado em 14/01/2026)",
+     "url": "https://portal.tjpe.jus.br/web/portal/servicos/consulta/feriados/feriados-oficiais-nas-comarca-de-pernambuco",
+     "conferido": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "nome": "Teresina",
+   "uf": "PI",
+   "ibge": 2211001,
+   "feriados": [
+    {
+     "quando": "08-16",
+     "nome": "Aniversário de Teresina",
+     "norma": "Portaria Presidência TRE-PI nº 479/2025 (dias sem expediente em 2026); Lei Municipal nº 2.275/1994",
+     "url": "https://www.tre-pi.jus.br/legislacao/portarias-normativas-tre-pi/portarias-2025/arquivos-2025/portaria-presidencia-tre-pi-no-479-2025",
+     "conferido": "2026-12-08"
+    },
+    {
+     "quando": "12-08",
+     "nome": "Nossa Senhora da Conceição",
+     "norma": "Portaria Presidência TRE-PI nº 479/2025 (dias sem expediente em 2026); Lei Municipal nº 2.275/1994",
+     "url": "https://www.tre-pi.jus.br/legislacao/portarias-normativas-tre-pi/portarias-2025/arquivos-2025/portaria-presidencia-tre-pi-no-479-2025",
+     "conferido": "2026-12-08"
+    },
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Lei Municipal nº 2.275/1994, art. 1º, § 1º, com a redação da Lei Municipal nº 2.847/1999 (conforme a compilação de leis de Teresina da Justiça Federal no Piauí)",
+     "url": "https://trf1.jus.br/sjpi/conteudo/files/leisbasicasTeresina.pdf",
+     "conferido": "2026-12-08"
+    }
+   ],
+   "facultativos": [
+    {
+     "quando": -47,
+     "ano": 2026,
+     "norma": "Decreto nº 28.597/2026",
+     "url": "https://www.legisweb.com.br/legislacao/?id=490744",
+     "conferido": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "nome": "Curitiba",
+   "uf": "PR",
+   "ibge": 4106902,
+   "feriados": [
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Lei Municipal nº 3.015, de 24 de agosto de 1967",
+     "url": "https://mid.curitiba.pr.gov.br/2024/00429306.pdf",
+     "conferido": "2026-12-05"
+    },
+    {
+     "quando": "09-08",
+     "nome": "Nossa Senhora da Luz dos Pinhais",
+     "norma": "Lei Municipal nº 3.015, de 24 de agosto de 1967",
+     "url": "https://mid.curitiba.pr.gov.br/2024/00429306.pdf",
+     "conferido": "2026-12-05"
+    }
+   ],
+   "facultativos": [
+    {
+     "quando": -47,
+     "ano": 2027,
+     "norma": "Calendário de 2027 divulgado pela Prefeitura em 08/12/2026",
+     "url": "https://www.curitiba.pr.gov.br/noticias/prefeitura-de-curitiba-divulga-calendario-de-feriados-e-recessos-de-2027/86359",
+     "conferido": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "nome": "Londrina",
+   "uf": "PR",
+   "ibge": 4113700,
+   "feriados": [
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Lei Municipal nº 13.903, de 27 de dezembro de 2024, art. 4º",
+     "url": "https://portal.londrina.pr.gov.br/feriados-pontos-facultativos",
+     "conferido": "2026-12-14"
+    },
+    {
+     "quando": 68,
+     "nome": "Sagrado Coração de Jesus",
+     "norma": "Lei Municipal nº 13.903, de 27 de dezembro de 2024, art. 4º; Decreto Municipal nº 30/2026",
+     "url": "https://repositorio.londrina.pr.gov.br/index.php/menu-governo/feriados-e-pontos-facultativos/72371-sei-17468050-smg-decreto-municipal-30/file",
+     "conferido": "2026-12-14"
+    },
+    {
+     "quando": "12-10",
+     "nome": "Aniversário de Londrina",
+     "norma": "Lei Municipal nº 13.903, de 27 de dezembro de 2024, art. 4º",
+     "url": "https://portal.londrina.pr.gov.br/feriados-pontos-facultativos",
+     "conferido": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nome": "Maringá",
+   "uf": "PR",
+   "ibge": 4115200,
+   "feriados": [
+    {
+     "quando": "05-10",
+     "nome": "Aniversário de Maringá",
+     "norma": "Lei Municipal nº 5.719, de 3 de maio de 2002, art. 1º",
+     "url": "https://sapl.cmm.pr.gov.br/norma/7500",
+     "conferido": "2026-12-14"
+    },
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Lei Municipal nº 512, de 22 de março de 1967, art. 1º, alínea c (\"Corpo de Deus\")",
+     "url": "https://sapl.cmm.pr.gov.br/norma/2292",
+     "conferido": "2026-12-14"
+    },
+    {
+     "quando": "08-15",
+     "nome": "Nossa Senhora da Glória",
+     "norma": "Lei Municipal nº 512, de 22 de março de 1967, art. 1º, alínea d, incluída pela Lei nº 4.709, de 20 de novembro de 1998",
+     "url": "https://sapl.cmm.pr.gov.br/norma/6490",
+     "conferido": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nome": "São José dos Pinhais",
+   "uf": "PR",
+   "ibge": 4125506,
+   "feriados": [
+    {
+     "quando": "03-19",
+     "nome": "São José",
+     "norma": "Decreto Municipal nº 6.429, de 29 de janeiro de 2025 (calendário de feriados de 2025), divulgado pela Prefeitura de São José dos Pinhais",
+     "url": "https://www.sjp.pr.gov.br/confira-o-calendario-de-feriados-e-pontos-facultativos-de-2025-em-sao-jose-dos-pinhais/",
+     "conferido": "2026-12-15"
+    },
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "situacao": "anual",
+     "norma": "Decreto Municipal nº 6.429, de 29 de janeiro de 2025 (calendário de feriados de 2025), divulgado pela Prefeitura de São José dos Pinhais",
+     "url": "https://www.sjp.pr.gov.br/confira-o-calendario-de-feriados-e-pontos-facultativos-de-2025-em-sao-jose-dos-pinhais/",
+     "conferido": "2026-12-15",
+     "ano": 2025
+    },
+    {
+     "quando": "01-08",
+     "nome": "Aniversário de São José dos Pinhais",
+     "norma": "Decreto Judiciário TJPR nº 693/2026 (feriados locais de 2027)",
+     "url": "https://www.tjpr.jus.br/documents/d/comunicacao/sei_13805327_decreto",
+     "conferido": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "nome": "Campos dos Goytacazes",
+   "uf": "RJ",
+   "ibge": 3301009,
+   "feriados": [
+    {
+     "quando": "01-15",
+     "nome": "Santo Amaro",
+     "norma": "Lei Municipal nº 5.430, de 11 de maio de 1993, art. 1º, com a redação da Lei nº 8.228, de 27 de maio de 2011",
+     "url": "https://atosoficiais.camaracampos.rj.gov.br/ver_documento/c1f4b72e-70d3-5490-9154-19deb7bba736",
+     "conferido": "2026-12-16"
+    },
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Lei Municipal nº 5.430, de 11 de maio de 1993, art. 1º, com a redação da Lei nº 8.228, de 27 de maio de 2011",
+     "url": "https://atosoficiais.camaracampos.rj.gov.br/ver_documento/c1f4b72e-70d3-5490-9154-19deb7bba736",
+     "conferido": "2026-12-16"
+    },
+    {
+     "quando": "08-06",
+     "nome": "São Salvador",
+     "norma": "Lei Municipal nº 5.430, de 11 de maio de 1993, art. 1º, com a redação da Lei nº 8.228, de 27 de maio de 2011",
+     "url": "https://atosoficiais.camaracampos.rj.gov.br/ver_documento/c1f4b72e-70d3-5490-9154-19deb7bba736",
+     "conferido": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "nome": "Duque de Caxias",
+   "uf": "RJ",
+   "ibge": 3301702,
+   "feriados": [
+    {
+     "quando": "06-13",
+     "nome": "Santo Antônio",
+     "norma": "Deliberação nº 1.543, de 16 de abril de 1970, art. 1º",
+     "url": "https://extranet.cmdc.rj.gov.br/legis/deliberacao/1628",
+     "conferido": "2026-12-15"
+    },
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Deliberação nº 1.543, de 16 de abril de 1970, art. 1º",
+     "url": "https://extranet.cmdc.rj.gov.br/legis/deliberacao/1628",
+     "conferido": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "nome": "Rio de Janeiro",
+   "uf": "RJ",
+   "ibge": 3304557,
+   "feriados": [
+    {
+     "quando": "01-20",
+     "nome": "São Sebastião",
+     "norma": "Lei Municipal nº 5.146, de 7 de janeiro de 2010, art. 8º",
+     "url": "https://www.normasbrasil.com.br/norma/lei-5146-2010-rio-de-janeiro_177516.html",
+     "conferido": "2026-12-07"
+    },
+    {
+     "quando": "04-23",
+     "nome": "São Jorge",
+     "norma": "Lei Municipal nº 5.146, de 7 de janeiro de 2010, art. 8º",
+     "url": "https://www.normasbrasil.com.br/norma/lei-5146-2010-rio-de-janeiro_177516.html",
+     "conferido": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "nome": "São Gonçalo",
+   "uf": "RJ",
+   "ibge": 3304904,
+   "feriados": [
+    {
+     "quando": "01-10",
+     "nome": "São Gonçalo do Amarante",
+     "norma": "Lei Municipal nº 291, de 1º de julho de 2010, art. 3º",
+     "url": "https://sistema.pmsg.rj.gov.br/pmsaogoncalo/websis/siapegov/legislativo/leis/lei_documento_anexo.php?id=7825&tipo=32",
+     "conferido": "2026-12-15"
+    },
+    {
+     "quando": "04-23",
+     "nome": "São Jorge",
+     "norma": "Lei Municipal nº 050, de 15 de maio de 2007, art. 1º",
+     "url": "https://sistema.pmsg.rj.gov.br/pmsaogoncalo/websis/siapegov/legislativo/leis/lei_documento_anexo.php?id=273&tipo=32",
+     "conferido": "2026-12-15"
+    },
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Decreto nº 135, de 29 de dezembro de 1967, art. 1º",
+     "url": "https://sistema.pmsg.rj.gov.br/pmsaogoncalo/websis/siapegov/legislativo/leis/lei_documento_anexo.php?id=11274&tipo=32",
+     "conferido": "2026-12-15"
+    },
+    {
+     "quando": "09-22",
+     "nome": "Emancipação de São Gonçalo",
+     "norma": "Decreto nº 135, de 29 de dezembro de 1967, art. 1º",
+     "url": "https://sistema.pmsg.rj.gov.br/pmsaogoncalo/websis/siapegov/legislativo/leis/lei_documento_anexo.php?id=11274&tipo=32",
+     "conferido": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "nome": "Mossoró",
+   "uf": "RN",
+   "ibge": 2408003,
+   "feriados": [
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Decreto Municipal nº 7.492, de 30 de dezembro de 2025 (feriados e pontos facultativos de 2026), Diário Oficial de Mossoró",
+     "url": "https://dom.mossoro.rn.gov.br/dom/ato/30084",
+     "conferido": "2026-12-15"
+    },
+    {
+     "quando": "09-30",
+     "nome": "Libertação dos Escravizados em Mossoró",
+     "norma": "Decreto Municipal nº 7.492, de 30 de dezembro de 2025 (feriados e pontos facultativos de 2026), Diário Oficial de Mossoró",
+     "url": "https://dom.mossoro.rn.gov.br/dom/ato/30084",
+     "conferido": "2026-12-15"
+    },
+    {
+     "quando": "12-13",
+     "nome": "Santa Luzia",
+     "norma": "Decreto Municipal nº 7.492, de 30 de dezembro de 2025 (feriados e pontos facultativos de 2026), Diário Oficial de Mossoró",
+     "url": "https://dom.mossoro.rn.gov.br/dom/ato/30084",
+     "conferido": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "nome": "Natal",
+   "uf": "RN",
+   "ibge": 2408102,
+   "feriados": [
+    {
+     "quando": "01-06",
+     "nome": "Santos Reis",
+     "norma": "Lei Municipal nº 1.617, de 17 de janeiro de 1967, art. 1º, alínea a",
+     "url": "https://sapl.natal.rn.leg.br/media/sapl/public/normajuridica/1967/3397/lei01617-67.pdf",
+     "conferido": "2026-12-15"
+    },
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Lei Municipal nº 1.617, de 17 de janeiro de 1967, art. 1º, alínea c (Corpo de Deus)",
+     "url": "https://sapl.natal.rn.leg.br/media/sapl/public/normajuridica/1967/3397/lei01617-67.pdf",
+     "conferido": "2026-12-15"
+    },
+    {
+     "quando": "11-21",
+     "nome": "Nossa Senhora da Apresentação",
+     "norma": "Lei Municipal nº 1.617, de 17 de janeiro de 1967, art. 1º, alínea d (Padroeira de Natal)",
+     "url": "https://sapl.natal.rn.leg.br/media/sapl/public/normajuridica/1967/3397/lei01617-67.pdf",
+     "conferido": "2026-12-15"
+    }
+   ],
+   "facultativos": [
+    {
+     "quando": -47,
+     "ano": 2027,
+     "norma": "Decreto nº 13.970/2026 (calendário de 2027), lido na notícia que o reproduz",
+     "url": "https://portaln10.com.br/cidades/natal-calendario-feriados-pontos-facultativos-2027-361809/",
+     "conferido": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "nome": "Porto Velho",
+   "uf": "RO",
+   "ibge": 1100205,
+   "feriados": [
+    {
+     "quando": "01-24",
+     "nome": "Instalação de Porto Velho",
+     "norma": "Lei Municipal nº 190, de 14 de outubro de 1980, art. 1º",
+     "url": "https://atos.tjro.jus.br/files/compilado101616202610096ac8f730c40e9.pdf",
+     "conferido": "2026-12-07"
+    },
+    {
+     "quando": "05-24",
+     "nome": "Nossa Senhora Auxiliadora",
+     "norma": "Lei Municipal nº 190, de 14 de outubro de 1980, art. 1º",
+     "url": "https://agencia.portovelho.ro.gov.br/uploads/editor/files/decreto%20feriado%202026-2.pdf",
+     "conferido": "2026-12-07"
+    },
+    {
+     "quando": "10-02",
+     "nome": "Aniversário de Porto Velho",
+     "norma": "Lei Municipal nº 190, de 14 de outubro de 1980, art. 1º",
+     "url": "https://atos.tjro.jus.br/files/compilado101616202610096ac8f730c40e9.pdf",
+     "conferido": "2026-12-07"
+    }
+   ],
+   "facultativos": [
+    {
+     "quando": -47,
+     "ano": 2026,
+     "norma": "Decreto de feriados de 2026, Prefeitura de Porto Velho",
+     "url": "https://agencia.portovelho.ro.gov.br/uploads/editor/files/decreto%20feriado%202026-2.pdf",
+     "conferido": "2026-12-28"
+    },
+    {
+     "quando": 60,
+     "ano": 2026,
+     "norma": "Decreto de feriados de 2026, Prefeitura de Porto Velho",
+     "url": "https://agencia.portovelho.ro.gov.br/uploads/editor/files/decreto%20feriado%202026-2.pdf",
+     "conferido": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "nome": "Boa Vista",
+   "uf": "RR",
+   "ibge": 1400100,
+   "feriados": [
+    {
+     "quando": "01-20",
+     "nome": "São Sebastião",
+     "norma": "Lei Municipal nº 104, de 6 de setembro de 1984, art. 1º",
+     "url": "https://sapl.boavista.rr.leg.br/media/sapl/public/materialegislativa/1984/13374/lei_no_104_de_03_de_setembro_de_1984.pdf",
+     "conferido": "2026-12-07"
+    },
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Calendário de feriados do Tribunal de Justiça de Roraima, 2026 (Portaria TJRR/PR nº 1558, de 19 de dezembro de 2025)",
+     "url": "https://www.tjrr.jus.br/index.php/feriados-locais-2026",
+     "conferido": "2026-12-10"
+    },
+    {
+     "quando": "06-29",
+     "nome": "São Pedro",
+     "norma": "Lei Municipal nº 104, de 6 de setembro de 1984, art. 1º",
+     "url": "https://sapl.boavista.rr.leg.br/media/sapl/public/materialegislativa/1984/13374/lei_no_104_de_03_de_setembro_de_1984.pdf",
+     "conferido": "2026-12-07"
+    },
+    {
+     "quando": "07-09",
+     "nome": "Aniversário de Boa Vista",
+     "norma": "Calendário de feriados do Tribunal de Justiça de Roraima, 2026 (Portaria TJRR/PR nº 1558, de 19 de dezembro de 2025)",
+     "url": "https://www.tjrr.jus.br/index.php/feriados-locais-2026",
+     "conferido": "2026-12-07"
+    },
+    {
+     "quando": "12-08",
+     "nome": "Nossa Senhora da Conceição",
+     "norma": "Lei Municipal nº 104, de 6 de setembro de 1984, art. 1º",
+     "url": "https://sapl.boavista.rr.leg.br/media/sapl/public/materialegislativa/1984/13374/lei_no_104_de_03_de_setembro_de_1984.pdf",
+     "conferido": "2026-12-07"
+    }
+   ],
+   "facultativos": [
+    {
+     "quando": -47,
+     "ano": 2026,
+     "norma": "Decreto nº 123/E/2025",
+     "url": "https://www.normasbrasil.com.br/norma/decreto-123-2025-boa-vista_488028.html",
+     "conferido": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "nome": "Canoas",
+   "uf": "RS",
+   "ibge": 4304606,
+   "feriados": [
+    {
+     "quando": "02-02",
+     "nome": "Nossa Senhora dos Navegantes",
+     "norma": "Lei Municipal nº 1.934/1979, citada no calendário de feriados de 2026 do TRF4 (Rio Grande do Sul)",
+     "url": "https://www.trf4.jus.br/trf4/controlador.php?acao=calendario_feriados_listar&selOrgao=2",
+     "conferido": "2026-12-15"
+    },
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Lei Municipal nº 1.934/1979, citada no calendário de feriados de 2026 do TRF4 (Rio Grande do Sul)",
+     "url": "https://www.trf4.jus.br/trf4/controlador.php?acao=calendario_feriados_listar&selOrgao=2",
+     "conferido": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "nome": "Caxias do Sul",
+   "uf": "RS",
+   "ibge": 4305108,
+   "feriados": [
+    {
+     "quando": "05-26",
+     "nome": "Nossa Senhora de Caravaggio",
+     "norma": "Lei Municipal nº 7.970/2015, art. 1º",
+     "url": "https://www.trf4.jus.br/trf4/controlador.php?acao=calendario_feriados_listar&selOrgao=2",
+     "conferido": "2026-12-14"
+    },
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Lei Municipal nº 7.970/2015, art. 1º",
+     "url": "https://www.trf4.jus.br/trf4/controlador.php?acao=calendario_feriados_listar&selOrgao=2",
+     "conferido": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nome": "Novo Hamburgo",
+   "uf": "RS",
+   "ibge": 4313409,
+   "feriados": [
+    {
+     "quando": "04-05",
+     "nome": "Emancipação de Novo Hamburgo",
+     "norma": "Lei Municipal nº 3.250/2020, citada na página oficial \"Feriados Municipais 2026\" da Prefeitura de Novo Hamburgo",
+     "url": "https://www.novohamburgo.rs.gov.br/feriados",
+     "conferido": "2026-12-15"
+    },
+    {
+     "quando": 39,
+     "nome": "Ascensão do Senhor",
+     "norma": "Lei Municipal nº 3.250/2020, citada na página oficial \"Feriados Municipais 2026\" da Prefeitura de Novo Hamburgo",
+     "url": "https://www.novohamburgo.rs.gov.br/feriados",
+     "conferido": "2026-12-15"
+    },
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Lei Municipal nº 3.250/2020, citada na página oficial \"Feriados Municipais 2026\" da Prefeitura de Novo Hamburgo",
+     "url": "https://www.novohamburgo.rs.gov.br/feriados",
+     "conferido": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "nome": "Porto Alegre",
+   "uf": "RS",
+   "ibge": 4314902,
+   "feriados": [
+    {
+     "quando": "02-02",
+     "nome": "Nossa Senhora dos Navegantes",
+     "norma": "Lei Municipal nº 3.033/1967, art. 1º, a, com a redação da Lei Municipal nº 13.591, de 2 de agosto de 2023",
+     "url": "https://www.camarapoa.rs.gov.br/draco/processos/136951/Lei_13591_-_Promulgada.pdf",
+     "conferido": "2026-12-08"
+    },
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Lei Municipal nº 3.033, de 30 de junho de 1967, art. 1º, b, com a redação da Lei Municipal nº 4.453, de 18 de setembro de 1978",
+     "url": "https://legislacao.portoalegre.rs.gov.br/media/sapl/public/normajuridica/sirel/Norma_4453_19780918_1.html",
+     "conferido": "2026-12-08"
+    }
+   ],
+   "facultativos": [
+    {
+     "quando": -47,
+     "ano": 2026,
+     "norma": "Decreto nº 10.149/1991, citado pela Prefeitura para 2026",
+     "url": "https://prefeitura.poa.br/smap/noticias/prefeitura-tem-ponto-facultativo-no-carnaval-0",
+     "conferido": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "nome": "Chapecó",
+   "uf": "SC",
+   "ibge": 4204202,
+   "feriados": [
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Decreto Municipal nº 50.979, de 5 de janeiro de 2026, com base na Lei Orgânica do Município de Chapecó",
+     "url": "https://www.chapeco.sc.gov.br/noticia/11694/prefeitura-divulga-calendario-de-feriados-para-o-ano-de-2026",
+     "conferido": "2026-12-15"
+    },
+    {
+     "quando": "08-25",
+     "nome": "Aniversário de Chapecó",
+     "norma": "Decreto Municipal nº 50.979, de 5 de janeiro de 2026, com base na Lei Orgânica do Município de Chapecó",
+     "url": "https://www.chapeco.sc.gov.br/noticia/11694/prefeitura-divulga-calendario-de-feriados-para-o-ano-de-2026",
+     "conferido": "2026-12-15"
+    }
+   ],
+   "facultativos": [
+    {
+     "quando": -47,
+     "ano": 2025,
+     "norma": "Decreto nº 49.576/2025",
+     "url": "https://files.clicrdc.com.br/wp-content/uploads/2025/02/d49576-1.pdf",
+     "conferido": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "nome": "Florianópolis",
+   "uf": "SC",
+   "ibge": 4205407,
+   "feriados": [
+    {
+     "quando": "03-23",
+     "nome": "Aniversário de Florianópolis",
+     "norma": "Lei Municipal nº 832, de 27 de junho de 1967, art. 2º",
+     "url": "https://www.normasbrasil.com.br/norma/lei-832-1967-florianopolis_174001.html",
+     "conferido": "2026-12-05"
+    },
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Lei Municipal nº 832, de 27 de junho de 1967, art. 2º",
+     "url": "https://www.normasbrasil.com.br/norma/lei-832-1967-florianopolis_174001.html",
+     "conferido": "2026-12-05"
+    }
+   ]
+  },
+  {
+   "nome": "Joinville",
+   "uf": "SC",
+   "ibge": 4209102,
+   "feriados": [
+    {
+     "quando": "03-09",
+     "nome": "Aniversário de Joinville",
+     "norma": "Lei Municipal nº 2.576/1991",
+     "url": "https://www.joinville.sc.gov.br/publicacoes/calendario-de-feriados-e-pontos-facultativos-do-municipio-de-joinville-2026/",
+     "conferido": "2026-12-14"
+    },
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Lei Municipal nº 2.576/1991; Lei nº 484/1958",
+     "url": "https://www.joinville.sc.gov.br/publicacoes/calendario-de-feriados-e-pontos-facultativos-do-municipio-de-joinville-2026/",
+     "conferido": "2026-12-14"
+    }
+   ],
+   "facultativos": [
+    {
+     "quando": -47,
+     "ano": 2026,
+     "norma": "Decreto nº 68.861/2025",
+     "url": "https://www.joinville.sc.gov.br/publicacoes/calendario-de-feriados-e-pontos-facultativos-do-municipio-de-joinville-2026/",
+     "conferido": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "nome": "São José",
+   "uf": "SC",
+   "ibge": 4216602,
+   "feriados": [
+    {
+     "quando": "03-19",
+     "nome": "Aniversário de São José",
+     "norma": "Decreto Municipal nº 22.180, de 28 de janeiro de 2025 (feriados de 2025)",
+     "url": "https://saojose.sc.gov.br/wp-content/uploads/2025/01/Decreto_22180_2025Feriadoss.pdf",
+     "conferido": "2026-12-15"
+    },
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "situacao": "anual",
+     "norma": "Decreto Municipal nº 23.649/2025 (feriados e pontos facultativos de 2026), divulgado pela Prefeitura de São José",
+     "url": "https://saojose.sc.gov.br/sao-jose-define-calendario-de-feriados-e-pontos-facultativos-para-2026/95037/",
+     "conferido": "2026-12-15",
+     "ano": 2026
+    }
+   ],
+   "facultativos": [
+    {
+     "quando": -47,
+     "ano": 2026,
+     "norma": "Decreto nº 23.649/2025",
+     "url": "https://saojose.sc.gov.br/sao-jose-define-calendario-de-feriados-e-pontos-facultativos-para-2026/95037/",
+     "conferido": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "nome": "Aracaju",
+   "uf": "SE",
+   "ibge": 2800308,
+   "feriados": [
+    {
+     "quando": "03-17",
+     "nome": "Aniversário de Aracaju",
+     "norma": "Lei Municipal nº 3.805/2009",
+     "url": "https://sintse.tse.jus.br/documentos/2025/Ago/29/diario-da-justica-eletronico-tres-destaques/portaria-normativa-conjunta-no-27-2025-divulga-o-calendario-relativo-ao-ano-de-2026",
+     "conferido": "2026-12-07"
+    },
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Lei Municipal nº 3.805/2009",
+     "url": "https://sintse.tse.jus.br/documentos/2025/Ago/29/diario-da-justica-eletronico-tres-destaques/portaria-normativa-conjunta-no-27-2025-divulga-o-calendario-relativo-ao-ano-de-2026",
+     "conferido": "2026-12-07"
+    },
+    {
+     "quando": "06-24",
+     "nome": "São João",
+     "norma": "Lei Municipal nº 3.805/2009",
+     "url": "https://sintse.tse.jus.br/documentos/2025/Ago/29/diario-da-justica-eletronico-tres-destaques/portaria-normativa-conjunta-no-27-2025-divulga-o-calendario-relativo-ao-ano-de-2026",
+     "conferido": "2026-12-07"
+    },
+    {
+     "quando": "12-08",
+     "nome": "Nossa Senhora da Conceição",
+     "norma": "Calendário de 2026 do Tribunal de Justiça de Sergipe (feriado de Aracaju, padroeira)",
+     "url": "https://www.tjse.jus.br/portal/arquivos/documentos/publicacoes/calendarios/calendario-tjse-2026.pdf?v=13032025",
+     "conferido": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "nome": "Americana",
+   "uf": "SP",
+   "ibge": 3501608,
+   "feriados": [
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Lei Municipal nº 939, de 10 de março de 1969, art. 1º (parágrafo único incluído pela Lei nº 2.283/1989)",
+     "url": "https://www.americana.sp.gov.br/legislacao/lei_939_1969.html",
+     "conferido": "2026-12-15"
+    },
+    {
+     "quando": "06-13",
+     "nome": "Santo Antônio",
+     "norma": "Lei Municipal nº 939, de 10 de março de 1969, art. 1º (parágrafo único incluído pela Lei nº 2.283/1989)",
+     "url": "https://www.americana.sp.gov.br/legislacao/lei_939_1969.html",
+     "conferido": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "nome": "Araraquara",
+   "uf": "SP",
+   "ibge": 3503208,
+   "feriados": [
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Lei Municipal nº 1.568, de 5 de abril de 1967, citada na página de feriados da Câmara Municipal de Araraquara",
+     "url": "https://www.camara-arq.sp.gov.br/Pagina/Listar/709",
+     "conferido": "2026-12-15"
+    },
+    {
+     "quando": "07-11",
+     "nome": "São Bento",
+     "norma": "Lei Municipal nº 10.982, de 1º de novembro de 2023, citada na página de feriados da Câmara Municipal de Araraquara",
+     "url": "https://www.camara-arq.sp.gov.br/Pagina/Listar/709",
+     "conferido": "2026-12-15"
+    },
+    {
+     "quando": "08-22",
+     "nome": "Aniversário de Araraquara",
+     "norma": "Lei Municipal nº 1.568, de 5 de abril de 1967, citada na página de feriados da Câmara Municipal de Araraquara",
+     "url": "https://www.camara-arq.sp.gov.br/Pagina/Listar/709",
+     "conferido": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "nome": "Barueri",
+   "uf": "SP",
+   "ibge": 3505708,
+   "feriados": [
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Decreto Municipal nº 10.264, de 3 de novembro de 2025 (dias sem expediente em 2026), art. 1º",
+     "url": "https://portal.barueri.sp.gov.br/arquivos/sites/sadm/Feriados_de_2026(2).pdf",
+     "conferido": "2026-12-15"
+    },
+    {
+     "quando": "06-24",
+     "nome": "São João Batista",
+     "norma": "Decreto Municipal nº 10.264, de 3 de novembro de 2025 (dias sem expediente em 2026), art. 1º",
+     "url": "https://portal.barueri.sp.gov.br/arquivos/sites/sadm/Feriados_de_2026(2).pdf",
+     "conferido": "2026-12-15"
+    }
+   ],
+   "facultativos": [
+    {
+     "quando": -47,
+     "ano": 2026,
+     "norma": "Feriados de 2026, Prefeitura de Barueri",
+     "url": "https://portal.barueri.sp.gov.br/arquivos/sites/sadm/Feriados_de_2026(2).pdf",
+     "conferido": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "nome": "Bauru",
+   "uf": "SP",
+   "ibge": 3506003,
+   "feriados": [
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Calendário oficial de feriados e pontos facultativos de 2026 da Prefeitura Municipal de Bauru",
+     "url": "https://www2.bauru.sp.gov.br/feriados.aspx",
+     "conferido": "2026-12-15"
+    },
+    {
+     "quando": "08-01",
+     "nome": "Aniversário de Bauru",
+     "norma": "Calendário oficial de feriados e pontos facultativos de 2026 da Prefeitura Municipal de Bauru",
+     "url": "https://www2.bauru.sp.gov.br/feriados.aspx",
+     "conferido": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "nome": "Campinas",
+   "uf": "SP",
+   "ibge": 3509502,
+   "feriados": [
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Lei Municipal nº 3.902, de 25 de setembro de 1970, art. 1º",
+     "url": "https://sapl.campinas.sp.leg.br/media/sapl/public/normajuridica/1970/14328/lei_no_3.902-1970.pdf",
+     "conferido": "2026-12-15"
+    },
+    {
+     "quando": "08-12",
+     "nome": "Dia do Evangélico",
+     "norma": "Lei Municipal nº 16.785, de 1º de setembro de 2025, art. 1º",
+     "url": "https://sapl.campinas.sp.leg.br/media/sapl/public/normajuridica/2025/56894/lei_no_16.785-2025.pdf",
+     "conferido": "2026-12-15"
+    },
+    {
+     "quando": "12-08",
+     "nome": "Nossa Senhora da Conceição",
+     "norma": "Lei Municipal nº 3.902, de 25 de setembro de 1970, art. 1º",
+     "url": "https://sapl.campinas.sp.leg.br/media/sapl/public/normajuridica/1970/14328/lei_no_3.902-1970.pdf",
+     "conferido": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "nome": "Diadema",
+   "uf": "SP",
+   "ibge": 3513801,
+   "feriados": [
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Lei Municipal nº 280, de 29 de março de 1967, art. 1º, item 2",
+     "url": "https://arquivosanexos.diadema.sp.gov.br/arquivos_gedpmd/2/15972.pdf",
+     "conferido": "2026-12-14"
+    },
+    {
+     "quando": "12-08",
+     "nome": "Imaculada Conceição",
+     "norma": "Lei Municipal nº 280, de 29 de março de 1967, art. 1º, item 4",
+     "url": "https://arquivosanexos.diadema.sp.gov.br/arquivos_gedpmd/2/15972.pdf",
+     "conferido": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nome": "Franca",
+   "uf": "SP",
+   "ibge": 3516200,
+   "feriados": [
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Lei Municipal nº 1.547/1967, citada na página oficial de feriados da Prefeitura de Franca",
+     "url": "https://www3.franca.sp.gov.br/noticia/31843/feriados.html",
+     "conferido": "2026-12-15"
+    },
+    {
+     "quando": "11-28",
+     "nome": "Aniversário de Franca",
+     "norma": "Lei Municipal nº 1.547/1967, citada na página oficial de feriados da Prefeitura de Franca",
+     "url": "https://www3.franca.sp.gov.br/noticia/31843/feriados.html",
+     "conferido": "2026-12-15"
+    },
+    {
+     "quando": "12-08",
+     "nome": "Nossa Senhora da Conceição",
+     "norma": "Lei Municipal nº 1.547/1967, citada na página oficial de feriados da Prefeitura de Franca",
+     "url": "https://www3.franca.sp.gov.br/noticia/31843/feriados.html",
+     "conferido": "2026-12-15"
+    }
+   ],
+   "facultativos": [
+    {
+     "quando": -47,
+     "ano": 2025,
+     "norma": "Feriados do município, Prefeitura de Franca",
+     "url": "https://www3.franca.sp.gov.br/noticia/31843/feriados.html",
+     "conferido": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "nome": "Guarulhos",
+   "uf": "SP",
+   "ibge": 3518800,
+   "feriados": [
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Lei Municipal nº 7.470, de 4 de maio de 2016, art. 7º, parágrafo único, II",
+     "url": "https://www.guarulhos.sp.gov.br/06_prefeitura/leis/leis_download/07470lei.pdf",
+     "conferido": "2026-12-14"
+    },
+    {
+     "quando": "12-08",
+     "nome": "Aniversário de Guarulhos",
+     "norma": "Lei Municipal nº 7.470, de 4 de maio de 2016, art. 7º, parágrafo único, IV",
+     "url": "https://www.guarulhos.sp.gov.br/06_prefeitura/leis/leis_download/07470lei.pdf",
+     "conferido": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nome": "Hortolândia",
+   "uf": "SP",
+   "ibge": 3519071,
+   "feriados": [
+    {
+     "quando": "05-19",
+     "nome": "Aniversário de Hortolândia",
+     "norma": "Decreto Municipal nº 5.745, de 7 de novembro de 2025 (Diário Oficial de Hortolândia nº 2610), anexo único",
+     "url": "https://www.hortolandia.sp.gov.br/arquivos/CALEND%C3%81RIOS/DOMH-ED2610-%2007-11-2025.pdf",
+     "conferido": "2026-12-15"
+    },
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Decreto Municipal nº 5.745, de 7 de novembro de 2025 (Diário Oficial de Hortolândia nº 2610), anexo único",
+     "url": "https://www.hortolandia.sp.gov.br/arquivos/CALEND%C3%81RIOS/DOMH-ED2610-%2007-11-2025.pdf",
+     "conferido": "2026-12-15"
+    }
+   ],
+   "facultativos": [
+    {
+     "quando": -47,
+     "ano": 2026,
+     "norma": "Calendário de 2026, Diário Oficial de 07/11/2025",
+     "url": "https://www.hortolandia.sp.gov.br/arquivos/CALEND%C3%81RIOS/DOMH-ED2610-%2007-11-2025.pdf",
+     "conferido": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "nome": "Indaiatuba",
+   "uf": "SP",
+   "ibge": 3520509,
+   "feriados": [
+    {
+     "quando": "02-02",
+     "nome": "Nossa Senhora da Candelária",
+     "norma": "Decreto Municipal nº 15.809/2026 (feriados de 2027), com base na Lei Municipal nº 8.241, de 23 de outubro de 2024",
+     "url": "https://www.indaiatuba.sp.gov.br/comunicacao/imprensa/noticias/36309/",
+     "conferido": "2026-12-15"
+    },
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Decreto Municipal nº 15.809/2026 (feriados de 2027), com base na Lei Municipal nº 8.241, de 23 de outubro de 2024",
+     "url": "https://www.indaiatuba.sp.gov.br/comunicacao/imprensa/noticias/36309/",
+     "conferido": "2026-12-15"
+    },
+    {
+     "quando": "12-09",
+     "nome": "Aniversário de Indaiatuba",
+     "norma": "Decreto Municipal nº 15.809/2026 (feriados de 2027), com base na Lei Municipal nº 8.241, de 23 de outubro de 2024; alterada em 2026 (Imprensa Oficial nº 3.731, de 2 de outubro de 2026)",
+     "url": "https://www.indaiatuba.sp.gov.br/comunicacao/imprensa/noticias/36182/",
+     "conferido": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "nome": "Jundiaí",
+   "uf": "SP",
+   "ibge": 3525904,
+   "feriados": [
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Decreto Municipal nº 35.682, de 6 de novembro de 2025, art. 1º",
+     "url": "https://jundiai.sp.gov.br/a-cidade/wp-content/uploads/sites/31/2025/12/sei_2738970_decreto_n__35-682__de_06_de_novembro_de_2025-1.pdf",
+     "conferido": "2026-12-14"
+    },
+    {
+     "quando": "08-15",
+     "nome": "Nossa Senhora do Desterro",
+     "norma": "Decreto Municipal nº 35.682, de 6 de novembro de 2025, art. 1º",
+     "url": "https://jundiai.sp.gov.br/a-cidade/wp-content/uploads/sites/31/2025/12/sei_2738970_decreto_n__35-682__de_06_de_novembro_de_2025-1.pdf",
+     "conferido": "2026-12-14"
+    }
+   ],
+   "facultativos": [
+    {
+     "quando": -47,
+     "ano": 2027,
+     "norma": "Decreto nº 36.753/2026 (calendário de 2027)",
+     "url": "https://jundiai.sp.gov.br/a-cidade/wp-content/uploads/sites/31/2026/10/decreto-feriados-2027.pdf",
+     "conferido": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "nome": "Limeira",
+   "uf": "SP",
+   "ibge": 3526902,
+   "feriados": [
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Lei Municipal nº 1.038/1968 e alterações, citada na página oficial de feriados municipais de 2026 da Prefeitura de Limeira",
+     "url": "https://www.limeira.sp.gov.br/secretarias/ceprosom/feriados-municipais-e-pontos-facultativos",
+     "conferido": "2026-12-15"
+    },
+    {
+     "quando": "09-15",
+     "nome": "Aniversário de Limeira",
+     "norma": "Lei Municipal nº 1.038/1968 e alterações, citada na página oficial de feriados municipais de 2026 da Prefeitura de Limeira",
+     "url": "https://www.limeira.sp.gov.br/secretarias/ceprosom/feriados-municipais-e-pontos-facultativos",
+     "conferido": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "nome": "Lins",
+   "uf": "SP",
+   "ibge": 3527108,
+   "feriados": [
+    {
+     "quando": -47,
+     "nome": "Carnaval",
+     "situacao": "anual",
+     "ano": 2026,
+     "norma": "Decreto nº 14.573/2025 (calendário de 2026)",
+     "url": "https://www.lins.sp.gov.br/portal/servicos/217/feriados-municipais-e-pontos-facultativos-2025/",
+     "conferido": "2026-12-28"
+    },
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "situacao": "anual",
+     "ano": 2026,
+     "norma": "Decreto nº 14.573/2025 (calendário de 2026)",
+     "url": "https://www.lins.sp.gov.br/portal/servicos/217/feriados-municipais-e-pontos-facultativos-2025/",
+     "conferido": "2026-12-28"
+    },
+    {
+     "quando": "04-21",
+     "nome": "Aniversário de Lins",
+     "norma": "Decreto nº 14.573/2025 (calendário de 2026), data magna do município",
+     "url": "https://www.lins.sp.gov.br/portal/servicos/217/feriados-municipais-e-pontos-facultativos-2025/",
+     "conferido": "2026-12-28"
+    },
+    {
+     "quando": "06-13",
+     "nome": "Santo Antônio",
+     "situacao": "anual",
+     "ano": 2026,
+     "norma": "Decreto nº 14.573/2025 (calendário de 2026)",
+     "url": "https://www.lins.sp.gov.br/portal/servicos/217/feriados-municipais-e-pontos-facultativos-2025/",
+     "conferido": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "nome": "Mauá",
+   "uf": "SP",
+   "ibge": 3529401,
+   "feriados": [
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Portaria nº 08, de 12 de janeiro de 2026, da Mesa da Câmara Municipal de Mauá",
+     "url": "https://dom.maua.sp.gov.br/public/docs/4bca91237f0a1e6e7d49c8b8529516c4.pdf",
+     "conferido": "2026-12-14"
+    },
+    {
+     "quando": "12-08",
+     "nome": "Aniversário de Mauá",
+     "norma": "Portaria nº 08, de 12 de janeiro de 2026, da Mesa da Câmara Municipal de Mauá",
+     "url": "https://dom.maua.sp.gov.br/public/docs/4bca91237f0a1e6e7d49c8b8529516c4.pdf",
+     "conferido": "2026-12-14"
+    }
+   ],
+   "facultativos": [
+    {
+     "quando": -47,
+     "ano": 2026,
+     "norma": "Portaria nº 08/2026 da Câmara de Mauá",
+     "url": "https://dom.maua.sp.gov.br/public/docs/4bca91237f0a1e6e7d49c8b8529516c4.pdf",
+     "conferido": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "nome": "Mogi das Cruzes",
+   "uf": "SP",
+   "ibge": 3530607,
+   "feriados": [
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Lei Municipal nº 3.433, de 10 de maio de 1989, com a redação dada pela Lei nº 5.816/2005, conforme o Decreto nº 24.034, de 11 de dezembro de 2025",
+     "url": "https://diario-oficial.mogidascruzes.sp.gov.br/media/diarios/2025/12/15/EXECUTIVO_155_-_16.12.2025_-_conformidade.pdf",
+     "conferido": "2026-12-14"
+    },
+    {
+     "quando": "07-26",
+     "nome": "Sant'Ana",
+     "norma": "Lei Municipal nº 3.433, de 10 de maio de 1989, com a redação dada pela Lei nº 5.816/2005, conforme o Decreto nº 24.034, de 11 de dezembro de 2025",
+     "url": "https://diario-oficial.mogidascruzes.sp.gov.br/media/diarios/2025/12/15/EXECUTIVO_155_-_16.12.2025_-_conformidade.pdf",
+     "conferido": "2026-12-14"
+    },
+    {
+     "quando": "09-01",
+     "nome": "Aniversário de Mogi das Cruzes",
+     "norma": "Lei Municipal nº 3.433, de 10 de maio de 1989, com a redação dada pela Lei nº 5.816/2005, conforme o Decreto nº 24.034, de 11 de dezembro de 2025",
+     "url": "https://diario-oficial.mogidascruzes.sp.gov.br/media/diarios/2025/12/15/EXECUTIVO_155_-_16.12.2025_-_conformidade.pdf",
+     "conferido": "2026-12-14"
+    }
+   ],
+   "facultativos": [
+    {
+     "quando": -47,
+     "ano": 2026,
+     "norma": "Decreto do calendário de 2026, Diário Oficial de 16/12/2025",
+     "url": "https://diario-oficial.mogidascruzes.sp.gov.br/media/diarios/2025/12/15/EXECUTIVO_155_-_16.12.2025_-_conformidade.pdf",
+     "conferido": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "nome": "Osasco",
+   "uf": "SP",
+   "ibge": 3534401,
+   "feriados": [
+    {
+     "quando": "02-19",
+     "nome": "Aniversário de Osasco",
+     "norma": "Decreto Municipal nº 14.952, de 9 de dezembro de 2025, art. 2º",
+     "url": "https://osasco.sp.gov.br/wp-content/uploads/2025/12/iomo-2937.pdf",
+     "conferido": "2026-12-14"
+    },
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Decreto Municipal nº 14.952, de 9 de dezembro de 2025, art. 2º",
+     "url": "https://osasco.sp.gov.br/wp-content/uploads/2025/12/iomo-2937.pdf",
+     "conferido": "2026-12-14"
+    },
+    {
+     "quando": "06-13",
+     "nome": "Santo Antônio",
+     "norma": "Decreto Municipal nº 14.952, de 9 de dezembro de 2025, art. 2º",
+     "url": "https://osasco.sp.gov.br/wp-content/uploads/2025/12/iomo-2937.pdf",
+     "conferido": "2026-12-14"
+    }
+   ],
+   "facultativos": [
+    {
+     "quando": -47,
+     "ano": 2026,
+     "norma": "Decreto do calendário de 2026, Imprensa Oficial nº 2937",
+     "url": "https://osasco.sp.gov.br/wp-content/uploads/2025/12/iomo-2937.pdf",
+     "conferido": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "nome": "Piracicaba",
+   "uf": "SP",
+   "ibge": 3538709,
+   "feriados": [
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Lei Municipal nº 1.470/1967",
+     "url": "https://piracicaba.sp.gov.br/servicos/calendario-de-feriados-e-pontos-facultativos-2026/",
+     "conferido": "2026-12-14"
+    },
+    {
+     "quando": "06-13",
+     "nome": "Santo Antônio",
+     "norma": "Lei Municipal nº 1.925/1972",
+     "url": "https://piracicaba.sp.gov.br/servicos/calendario-de-feriados-e-pontos-facultativos-2026/",
+     "conferido": "2026-12-14"
+    },
+    {
+     "quando": "12-08",
+     "nome": "Imaculada Conceição",
+     "norma": "Lei Municipal nº 1.470/1967",
+     "url": "https://piracicaba.sp.gov.br/servicos/calendario-de-feriados-e-pontos-facultativos-2026/",
+     "conferido": "2026-12-14"
+    }
+   ],
+   "facultativos": [
+    {
+     "quando": -47,
+     "ano": 2026,
+     "norma": "Decreto nº 20.804/2025",
+     "url": "https://piracicaba.sp.gov.br/servicos/calendario-de-feriados-e-pontos-facultativos-2026/",
+     "conferido": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "nome": "Presidente Prudente",
+   "uf": "SP",
+   "ibge": 3541406,
+   "feriados": [
+    {
+     "quando": "01-20",
+     "nome": "São Sebastião",
+     "norma": "Decreto Municipal nº 37.274, de 4 de dezembro de 2025 (calendário de feriados de 2026)",
+     "url": "https://diario.presidenteprudente.sp.gov.br/uploads/caderno/26907/bEsm1tUTjqVczZx3Dh0Ycc5RGpNqSsXf.pdf",
+     "conferido": "2026-12-15"
+    },
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Decreto Municipal nº 37.274, de 4 de dezembro de 2025 (calendário de feriados de 2026)",
+     "url": "https://diario.presidenteprudente.sp.gov.br/uploads/caderno/26907/bEsm1tUTjqVczZx3Dh0Ycc5RGpNqSsXf.pdf",
+     "conferido": "2026-12-15"
+    },
+    {
+     "quando": "09-14",
+     "nome": "Aniversário de Presidente Prudente",
+     "norma": "Decreto Municipal nº 37.274, de 4 de dezembro de 2025 (calendário de feriados de 2026)",
+     "url": "https://diario.presidenteprudente.sp.gov.br/uploads/caderno/26907/bEsm1tUTjqVczZx3Dh0Ycc5RGpNqSsXf.pdf",
+     "conferido": "2026-12-15"
+    },
+    {
+     "quando": "12-08",
+     "nome": "Imaculada Conceição",
+     "norma": "Decreto Municipal nº 37.274, de 4 de dezembro de 2025 (calendário de feriados de 2026)",
+     "url": "https://diario.presidenteprudente.sp.gov.br/uploads/caderno/26907/bEsm1tUTjqVczZx3Dh0Ycc5RGpNqSsXf.pdf",
+     "conferido": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "nome": "Ribeirão Preto",
+   "uf": "SP",
+   "ibge": 3543402,
+   "feriados": [
+    {
+     "quando": "01-20",
+     "nome": "São Sebastião",
+     "norma": "Lei Municipal nº 11.919, de 10 de março de 2009, art. 1º (nova redação do art. 1º da Lei nº 2.311/1969), inciso IV",
+     "url": "https://www.ribeiraopreto.sp.gov.br/legislacao-municipal/pesquisa/lei/32092",
+     "conferido": "2026-12-15"
+    },
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Lei Municipal nº 11.919, de 10 de março de 2009, art. 1º (nova redação do art. 1º da Lei nº 2.311/1969), inciso III",
+     "url": "https://www.ribeiraopreto.sp.gov.br/legislacao-municipal/pesquisa/lei/32092",
+     "conferido": "2026-12-15"
+    },
+    {
+     "quando": "06-19",
+     "nome": "Aniversário de Ribeirão Preto",
+     "norma": "Lei Municipal nº 11.919, de 10 de março de 2009, art. 1º (nova redação do art. 1º da Lei nº 2.311/1969), inciso II",
+     "url": "https://www.ribeiraopreto.sp.gov.br/legislacao-municipal/pesquisa/lei/32092",
+     "conferido": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "nome": "Santo André",
+   "uf": "SP",
+   "ibge": 3547809,
+   "feriados": [
+    {
+     "quando": "04-08",
+     "nome": "Aniversário de Santo André",
+     "norma": "Lei Municipal nº 2.634, de 3 de março de 1967, art. 1º, IV",
+     "url": "https://basis.trt2.jus.br/bitstream/handle/123456789/17686/2025_port0050_gp.pdf?sequence=4&isAllowed=y",
+     "conferido": "2026-12-14"
+    },
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Lei Municipal nº 2.634, de 3 de março de 1967, art. 1º, II",
+     "url": "https://basis.trt2.jus.br/bitstream/handle/123456789/17686/2025_port0050_gp.pdf?sequence=4&isAllowed=y",
+     "conferido": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nome": "Santos",
+   "uf": "SP",
+   "ibge": 3548500,
+   "feriados": [
+    {
+     "quando": "01-26",
+     "nome": "Aniversário de Santos",
+     "norma": "Decreto Municipal nº 11.111, de 22 de dezembro de 2025, Anexo Único; Lei Orgânica do Município, art. 245 (Emenda nº 49/2006)",
+     "url": "https://egov.santos.sp.gov.br/legis/documents/11769/view",
+     "conferido": "2026-12-14"
+    },
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Decreto Municipal nº 11.111, de 22 de dezembro de 2025, Anexo Único; Lei Orgânica do Município, art. 245 (Emenda nº 49/2006)",
+     "url": "https://egov.santos.sp.gov.br/legis/documents/11769/view",
+     "conferido": "2026-12-14"
+    },
+    {
+     "quando": "09-08",
+     "nome": "Nossa Senhora do Monte Serrat",
+     "norma": "Decreto Municipal nº 11.111, de 22 de dezembro de 2025, Anexo Único; Lei Orgânica do Município, art. 245 (Emenda nº 49/2006)",
+     "url": "https://egov.santos.sp.gov.br/legis/documents/11769/view",
+     "conferido": "2026-12-14"
+    }
+   ],
+   "facultativos": [
+    {
+     "quando": -47,
+     "ano": 2026,
+     "norma": "Calendário de 2026, Prefeitura de Santos",
+     "url": "https://egov.santos.sp.gov.br/legis/documents/11769/view",
+     "conferido": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "nome": "Sorocaba",
+   "uf": "SP",
+   "ibge": 3552205,
+   "feriados": [
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Decreto Municipal nº 30.713, de 27 de novembro de 2025, conforme a Portaria SAAE nº 790/2025",
+     "url": "https://noticias.sorocaba.sp.gov.br/wp-content/uploads/2025/12/noticias.sorocaba.sp.gov.br-3859-17-de-dezembro-de-2025.pdf",
+     "conferido": "2026-12-14"
+    },
+    {
+     "quando": "08-15",
+     "nome": "Aniversário de Sorocaba",
+     "norma": "Decreto Municipal nº 30.713, de 27 de novembro de 2025, conforme a Portaria SAAE nº 790/2025",
+     "url": "https://noticias.sorocaba.sp.gov.br/wp-content/uploads/2025/12/noticias.sorocaba.sp.gov.br-3859-17-de-dezembro-de-2025.pdf",
+     "conferido": "2026-12-14"
+    }
+   ],
+   "facultativos": [
+    {
+     "quando": -47,
+     "ano": 2026,
+     "norma": "Decreto nº 30.713/2025, na Portaria SAAE nº 790/2025",
+     "url": "https://noticias.sorocaba.sp.gov.br/wp-content/uploads/2025/12/noticias.sorocaba.sp.gov.br-3859-17-de-dezembro-de-2025.pdf",
+     "conferido": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "nome": "Suzano",
+   "uf": "SP",
+   "ibge": 3552502,
+   "feriados": [
+    {
+     "quando": "01-20",
+     "nome": "São Sebastião",
+     "norma": "Lei Municipal nº 4.319, de 9 de outubro de 2009, citada no art. 1º do Decreto Municipal nº 10.013, de 23 de janeiro de 2024",
+     "url": "https://suzano.sp.gov.br/wp-content/uploads/2024/03/10013-GP-FERIADOSEPONTOSFACULTATIVOS2024.pdf",
+     "conferido": "2026-12-15"
+    },
+    {
+     "quando": "04-02",
+     "nome": "São Francisco de Paula",
+     "norma": "Lei Municipal nº 4.319, de 9 de outubro de 2009, citada no art. 1º do Decreto Municipal nº 10.013, de 23 de janeiro de 2024",
+     "url": "https://suzano.sp.gov.br/wp-content/uploads/2024/03/10013-GP-FERIADOSEPONTOSFACULTATIVOS2024.pdf",
+     "conferido": "2026-12-15"
+    },
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Lei Municipal nº 4.319, de 9 de outubro de 2009, citada no art. 1º do Decreto Municipal nº 10.013, de 23 de janeiro de 2024",
+     "url": "https://suzano.sp.gov.br/wp-content/uploads/2024/03/10013-GP-FERIADOSEPONTOSFACULTATIVOS2024.pdf",
+     "conferido": "2026-12-15"
+    }
+   ],
+   "facultativos": [
+    {
+     "quando": -47,
+     "ano": 2024,
+     "norma": "Decreto nº 10.013/2024",
+     "url": "https://suzano.sp.gov.br/wp-content/uploads/2024/03/10013-GP-FERIADOSEPONTOSFACULTATIVOS2024.pdf",
+     "conferido": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "nome": "São Bernardo do Campo",
+   "uf": "SP",
+   "ibge": 3548708,
+   "feriados": [
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Lei Municipal nº 1.493, de 9 de março de 1967, conforme o Decreto nº 23.107, de 27 de novembro de 2025",
+     "url": "https://www.saobernardo.sp.gov.br/documents/10181/2045904/NM+2579+de+28.11.2025+-+Conteu%CC%81do+Integral.pdf/67d62ca5-f668-f4f1-5f41-d0704a625ac7",
+     "conferido": "2026-12-14"
+    },
+    {
+     "quando": "08-20",
+     "nome": "Aniversário de São Bernardo do Campo",
+     "norma": "Lei Municipal nº 1.493, de 9 de março de 1967, conforme o Decreto nº 23.107, de 27 de novembro de 2025",
+     "url": "https://www.saobernardo.sp.gov.br/documents/10181/2045904/NM+2579+de+28.11.2025+-+Conteu%CC%81do+Integral.pdf/67d62ca5-f668-f4f1-5f41-d0704a625ac7",
+     "conferido": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nome": "São Carlos",
+   "uf": "SP",
+   "ibge": 3548906,
+   "feriados": [
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Portaria nº 2.083, de 15 de dezembro de 2025 (feriados de 2026); feriados religiosos pela Lei Municipal nº 10.257/1990",
+     "url": "https://www.saocarlos.sp.gov.br/index.php/conheca-sao-carlos/115443-feriados.html",
+     "conferido": "2026-12-15"
+    },
+    {
+     "quando": "08-15",
+     "nome": "Nossa Senhora da Babilônia",
+     "norma": "Portaria nº 2.083, de 15 de dezembro de 2025 (feriados de 2026); feriados religiosos pela Lei Municipal nº 10.257/1990",
+     "url": "https://www.saocarlos.sp.gov.br/index.php/conheca-sao-carlos/115443-feriados.html",
+     "conferido": "2026-12-15"
+    },
+    {
+     "quando": "11-04",
+     "nome": "Aniversário de São Carlos",
+     "norma": "Portaria nº 2.083, de 15 de dezembro de 2025 (feriados de 2026)",
+     "url": "https://www.saocarlos.sp.gov.br/index.php/conheca-sao-carlos/115443-feriados.html",
+     "conferido": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "nome": "São José do Rio Preto",
+   "uf": "SP",
+   "ibge": 3549805,
+   "feriados": [
+    {
+     "quando": "03-19",
+     "nome": "São José",
+     "norma": "Lei Municipal nº 13.042, de 31 de outubro de 2018, art. 1º, I",
+     "url": "https://www.riopreto.sp.leg.br/Consulta/Documentos/Documento/274383",
+     "conferido": "2026-12-14"
+    },
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Lei Municipal nº 13.042, de 31 de outubro de 2018, art. 1º, III",
+     "url": "https://www.riopreto.sp.leg.br/Consulta/Documentos/Documento/274383",
+     "conferido": "2026-12-14"
+    },
+    {
+     "quando": "12-08",
+     "nome": "Imaculada Conceição",
+     "norma": "Lei Municipal nº 13.042, de 31 de outubro de 2018, art. 1º, V",
+     "url": "https://www.riopreto.sp.leg.br/Consulta/Documentos/Documento/274383",
+     "conferido": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nome": "São José dos Campos",
+   "uf": "SP",
+   "ibge": 3549904,
+   "feriados": [
+    {
+     "quando": "03-19",
+     "nome": "São José",
+     "norma": "Lei Municipal nº 8.821, de 27 de novembro de 2012, art. 1º",
+     "url": "https://servicos.sjc.sp.gov.br/Legislacao/Arquivos/Leis/2012/LE_2012_00008821.pdf",
+     "conferido": "2026-12-14"
+    },
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Lei Municipal nº 1.324, de 23 de fevereiro de 1967, art. 1º, item 2",
+     "url": "https://servicos.sjc.sp.gov.br/Legislacao/Arquivos/Leis/1967/LE_1967_00001324.pdf",
+     "conferido": "2026-12-15"
+    },
+    {
+     "quando": "07-27",
+     "nome": "Aniversário de São José dos Campos",
+     "norma": "Lei Municipal nº 1.324, de 23 de fevereiro de 1967, art. 1º, item 3",
+     "url": "https://servicos.sjc.sp.gov.br/Legislacao/Arquivos/Leis/1967/LE_1967_00001324.pdf",
+     "conferido": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "nome": "São Paulo",
+   "uf": "SP",
+   "ibge": 3550308,
+   "feriados": [
+    {
+     "quando": "01-25",
+     "nome": "Aniversário de São Paulo",
+     "norma": "Lei Municipal nº 14.485, de 19 de julho de 2007, art. 10",
+     "url": "https://saopaulo.sp.leg.br/iah/fulltext/leis/L14485.pdf",
+     "conferido": "2026-12-05"
+    },
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Lei Municipal nº 14.485, de 19 de julho de 2007, art. 10",
+     "url": "https://saopaulo.sp.leg.br/iah/fulltext/leis/L14485.pdf",
+     "conferido": "2026-12-05"
+    }
+   ],
+   "facultativos": [
+    {
+     "quando": -47,
+     "ano": 2027,
+     "norma": "Decreto nº 65.814/2026 (calendário de 2027)",
+     "url": "https://prefeitura.sp.gov.br/web/gestao/w/prefeitura-de-s%C3%A3o-paulo-define-calend%C3%A1rio-de-feriados-e-pontos-facultativos-para-2027",
+     "conferido": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "nome": "São Vicente",
+   "uf": "SP",
+   "ibge": 3551009,
+   "feriados": [
+    {
+     "quando": "01-22",
+     "nome": "Aniversário de São Vicente",
+     "norma": "Lei Municipal nº 1.332/1967, citada no Calendário Municipal (Decreto nº 6.953/2025) da Prefeitura de São Vicente",
+     "url": "https://www.saovicente.sp.gov.br/institucional/calendario",
+     "conferido": "2026-12-15"
+    },
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Lei Municipal nº 1.332/1967, citada no Calendário Municipal (Decreto nº 6.953/2025) da Prefeitura de São Vicente",
+     "url": "https://www.saovicente.sp.gov.br/institucional/calendario",
+     "conferido": "2026-12-15"
+    }
+   ],
+   "facultativos": [
+    {
+     "quando": -47,
+     "ano": 2026,
+     "norma": "Calendário de 2026, Prefeitura de São Vicente",
+     "url": "https://www.saovicente.sp.gov.br/institucional/calendario",
+     "conferido": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "nome": "Taubaté",
+   "uf": "SP",
+   "ibge": 3554102,
+   "feriados": [
+    {
+     "quando": "02-05",
+     "nome": "Aniversário de Taubaté",
+     "norma": "Leis Municipais nº 4.128/2007, nº 4.562/2011 e nº 5.912/2024, citadas na lista oficial de feriados municipais de 2025 da Prefeitura de Taubaté",
+     "url": "https://taubate.sp.gov.br/anexos/FERIADOS_2025.pdf",
+     "conferido": "2026-12-15"
+    },
+    {
+     "quando": 1,
+     "nome": "São Benedito",
+     "norma": "Leis Municipais nº 4.128/2007, nº 4.562/2011 e nº 5.912/2024, citadas na lista oficial de feriados municipais de 2025 da Prefeitura de Taubaté",
+     "url": "https://taubate.sp.gov.br/anexos/FERIADOS_2025.pdf",
+     "conferido": "2026-12-15"
+    },
+    {
+     "quando": 60,
+     "nome": "Corpus Christi",
+     "norma": "Leis Municipais nº 4.128/2007, nº 4.562/2011 e nº 5.912/2024, citadas na lista oficial de feriados municipais de 2025 da Prefeitura de Taubaté",
+     "url": "https://taubate.sp.gov.br/anexos/FERIADOS_2025.pdf",
+     "conferido": "2026-12-15"
+    },
+    {
+     "quando": "10-04",
+     "nome": "São Francisco",
+     "norma": "Leis Municipais nº 4.128/2007, nº 4.562/2011 e nº 5.912/2024, citadas na lista oficial de feriados municipais de 2025 da Prefeitura de Taubaté",
+     "url": "https://taubate.sp.gov.br/anexos/FERIADOS_2025.pdf",
+     "conferido": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "nome": "Palmas",
+   "uf": "TO",
+   "ibge": 1721000,
+   "feriados": [
+    {
+     "quando": "03-19",
+     "nome": "São José",
+     "norma": "Lei Municipal nº 577, de 2 de abril de 1996, art. 1º, III",
+     "url": "https://legislativo.palmas.to.gov.br/media/leis/LEI%20ORDINARIA%20N%C2%BA%20577%20de%2002-04-1996%2013-18-58.pdf",
+     "conferido": "2026-12-15"
+    },
+    {
+     "quando": "05-20",
+     "nome": "Aniversário de Palmas",
+     "norma": "Lei Municipal nº 577, de 2 de abril de 1996, art. 2º (mantém o feriado previsto na Lei nº 108/1991)",
+     "url": "https://legislativo.palmas.to.gov.br/media/leis/LEI%20ORDINARIA%20N%C2%BA%20577%20de%2002-04-1996%2013-18-58.pdf",
+     "conferido": "2026-12-15"
+    }
+   ]
+  }
+ ]
+}
