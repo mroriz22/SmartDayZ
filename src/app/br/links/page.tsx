@@ -32,7 +32,7 @@ const partes = [
   },
   {
     titulo: "Prioridades",
-    texto: "Matriz de Eisenhower com rótulos que se entendem: Fazer agora, Planejar, Delegar ou negociar, Reavaliar.",
+    texto: "Matriz de Eisenhower com rótulos que se entendem: Fazer agora, Planejar, Delegar ou negociar, Reavaliar. No celular vira uma coluna só, sem quadrantes espremidos.",
   },
   {
     titulo: "Sugestões de IA",
@@ -67,7 +67,9 @@ export default function LinksBr() {
       {/* 2. Frase e 3. botão principal, ambos na primeira tela */}
       <section className="flex flex-col gap-5">
         <h1 className="text-[34px] font-extrabold leading-[1.1] tracking-tight">
-          Seu dia, <span className="text-orange">com direção.</span>
+          Seu dia,
+          <br />
+          com <span className="text-orange">direção</span>.
         </h1>
         <p className="text-[16px] leading-relaxed text-body">
           Organize tarefas, veja o que é urgente e o que é importante e receba sugestões de IA para planejar a rotina. A
