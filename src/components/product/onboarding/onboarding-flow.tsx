@@ -150,7 +150,7 @@ function textos(lingua: Lingua) {
       pico: "Pico",
       sugestao: "Sugestão",
       t6Sugestao: (titulo: string, hora: string) =>
-        `“${titulo}” ficou às ${hora}. Se o dia mudar, é só arrastar na agenda e a matriz se ajusta.`,
+        `“${titulo}” ficou às ${hora}. Se o dia mudar, abra a tarefa na Matriz e troque o horário.`,
       t6Livre: "Nada importante para hoje: o pico fica livre para o que aparecer.",
       t6Base: "Com base em: os prazos que você marcou e o seu pico de energia. Dá para mudar tudo no app.",
       t7Passo: "Quase lá",
