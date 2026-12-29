@@ -20,6 +20,10 @@
  *   node scripts/agenda-br.mjs --conferir não grava nada; falha se algum trecho não acha mais
  *                                         o inglês (alguém mudou a agenda.html sem traduzir)
  *
+ * Depois da tradução entra o aviso de feriados da cidade (scripts/agenda-br/feriados.mjs), que só
+ * existe na versão BR. Se a agenda mudar e ele não achar o lugar de entrar, o build publica a
+ * agenda sem o aviso e o --conferir falha.
+ *
  * Mudou um texto em public/agenda.html? Rode com --conferir, ache o par que ficou sem casar e
  * atualize os dois lados dele. Texto novo em inglês que não está no dicionário aparece em
  * inglês na versão BR até ganhar o seu par.
@@ -27,6 +31,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { porFeriados } from "./agenda-br/feriados.mjs";
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), "..");
 const ORIGEM = join(RAIZ, "public/agenda.html");
@@ -92,15 +97,22 @@ function principal() {
     const inicio = p.en.split("\n")[0].trim().slice(0, 100);
     console.warn(`[agenda-br] o par da linha ${p.linha} do dicionário não achou o inglês: ${inicio}`);
   }
+  let final = saida;
+  let semFeriados = "";
+  try {
+    final = porFeriados(saida);
+  } catch (e) {
+    semFeriados = e instanceof Error ? e.message : String(e);
+    console.warn(`[agenda-br] o aviso de feriados ficou de fora: ${semFeriados}`);
+  }
   if (conferir) {
-    if (semPar.length) {
-      console.error(`[agenda-br] ${semPar.length} par(es) sem o inglês: atualize scripts/agenda-br/dicionario.txt`);
-      process.exit(1);
-    }
+    if (semPar.length) console.error(`[agenda-br] ${semPar.length} par(es) sem o inglês: atualize scripts/agenda-br/dicionario.txt`);
+    if (semFeriados) console.error("[agenda-br] o aviso de feriados não entrou: acerte scripts/agenda-br/feriados.mjs");
+    if (semPar.length || semFeriados) process.exit(1);
     console.log(`[agenda-br] ${pares.length} pares, todos casam`);
     return;
   }
-  writeFileSync(DESTINO, saida);
+  writeFileSync(DESTINO, final);
   console.log(`[agenda-br] public/agenda-br.html gerado (${pares.length} pares, ${semPar.length} sem casar)`);
 }
 
