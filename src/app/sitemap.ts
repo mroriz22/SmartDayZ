@@ -12,7 +12,11 @@ const PAGINAS_PUBLICAS: { rota: Rota; priority: number }[] = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return PAGINAS_PUBLICAS.flatMap(({ rota, priority }) => {
+  // Só em português, por isso sem a outra língua.
+  const soEmPortugues: MetadataRoute.Sitemap = [
+    { url: urlAbsoluta("/br/matriz-de-eisenhower"), changeFrequency: "monthly", priority: 0.7 },
+  ];
+  const nasDuasLinguas = PAGINAS_PUBLICAS.flatMap(({ rota, priority }) => {
     const alternates = {
       languages: {
         en: urlAbsoluta(ROTAS.en[rota]),
@@ -27,4 +31,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates,
     }));
   });
+  return [...nasDuasLinguas, ...soEmPortugues];
 }
