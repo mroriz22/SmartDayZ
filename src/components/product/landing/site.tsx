@@ -212,6 +212,11 @@ export function SiteFooter({ base = "", lingua = "en" }: { base?: string; lingua
           <Link href={rota(lingua, "precos")} className="text-white/85 hover:text-orange">
             {t.precos}
           </Link>
+          {lingua === "pt" ? (
+            <Link href="/br/matriz-de-eisenhower" className="text-white/85 hover:text-orange">
+              Matriz de Eisenhower
+            </Link>
+          ) : null}
           <Link href={rota(lingua, "termos")} className="text-white/85 hover:text-orange">
             {t.termos}
           </Link>
