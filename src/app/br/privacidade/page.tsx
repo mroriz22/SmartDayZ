@@ -50,6 +50,14 @@ export default function PrivacidadePage() {
             termina).
           </li>
           <li>
+            <strong>Lembretes, se você ligar:</strong> o endereço de aviso que o
+            navegador cria para o aparelho e os horários dos próximos 30 dias. O
+            que você escreveu fica no aparelho. No Pro, o título vai junto, para
+            um aparelho avisar do que você marcou em outro. Cada horário é
+            apagado quando o aviso sai, e desligar o lembrete apaga os que
+            faltam.
+          </li>
+          <li>
             <strong>Pagamento, quando houver:</strong> status da assinatura,
             plano e datas de cobrança, informados pelo Asaas, o nosso provedor de
             pagamento. Os dados do cartão são digitados só na página do Asaas e
@@ -126,6 +134,11 @@ export default function PrivacidadePage() {
           <li>
             <strong>E-mail:</strong> o serviço que envia mensagens de acesso,
             avisos da conta e respostas de suporte.
+          </li>
+          <li>
+            <strong>Lembretes:</strong> quem entrega é o serviço de avisos do seu
+            navegador (Google, Apple, Mozilla ou Microsoft). O conteúdo vai
+            cifrado, e só o seu aparelho consegue ler.
           </li>
           <li>
             <strong>Pagamento:</strong> o Asaas, que processa a assinatura quando

@@ -2,7 +2,9 @@
  * Ajudantes do teste de ponta a ponta: contas, fotos, largura da tela e uma caixa de e-mail falsa.
  */
 import { test as base, expect, type APIRequestContext, type Browser, type BrowserContext, type Page, type TestInfo } from "@playwright/test";
+import { createECDH, randomBytes, type ECDH } from "node:crypto";
 import { createServer as servidorHttp } from "node:http";
+import { createRequire } from "node:module";
 import { createServer } from "node:net";
 import { mkdirSync } from "node:fs";
 import path from "node:path";
@@ -99,7 +101,7 @@ export async function criarContaPelaApi(request: APIRequestContext, base: string
 }
 
 /** Abre outro "aparelho": um navegador limpo com a mesma tela do projeto. */
-export async function outroAparelho(browser: Browser, info: TestInfo) {
+export async function outroAparelho(browser: Browser, info: TestInfo, timezoneId?: string) {
   const u = info.project.use;
   const contexto = await browser.newContext({
     baseURL: u.baseURL,
@@ -109,7 +111,7 @@ export async function outroAparelho(browser: Browser, info: TestInfo) {
     userAgent: u.userAgent,
     deviceScaleFactor: u.deviceScaleFactor,
     locale: u.locale,
-    timezoneId: u.timezoneId,
+    timezoneId: timezoneId ?? u.timezoneId,
   });
   await bloquearRastreio(contexto);
   return contexto;
@@ -287,6 +289,62 @@ export async function abrirIaFalsa(porta: number) {
   });
   return {
     pedidos,
+    fechar: () =>
+      new Promise<void>((ok) => {
+        servidor.closeAllConnections();
+        servidor.close(() => ok());
+      }),
+  };
+}
+
+// http_ece vem junto com o web-push (é ele que cifra do lado do servidor).
+const exigir = createRequire(`${process.cwd()}/package.json`);
+const ece = exigir(exigir.resolve("http_ece", { paths: [exigir.resolve("web-push")] })) as {
+  decrypt: (b: Buffer, o: { version: string; privateKey: ECDH; authSecret: string }) => Buffer;
+};
+
+export type Aviso = { i: string; e: number; l: string; t?: string; c?: string };
+
+/**
+ * Serviço de avisos falso (no lugar do Google, da Apple e da Mozilla): guarda o que o servidor manda e
+ * decifra com a chave de cada aparelho, como o navegador faria. O app precisa subir com
+ * LEMBRETE_HOST_DE_TESTE=127.0.0.1:<porta> (scripts/e2e-local.sh faz).
+ */
+export async function abrirServicoDeAvisos(porta: number) {
+  const aparelhos = new Map<string, { ecdh: ECDH; auth: string; respostas: number[]; avisos: { dados: Aviso; em: number; comChave: boolean }[] }>();
+  const servidor = servidorHttp((req, res) => {
+    const partes: Buffer[] = [];
+    req.on("data", (p: Buffer) => partes.push(p));
+    req.on("end", () => {
+      const a = aparelhos.get(String(req.url).slice(1));
+      if (!a) return void res.writeHead(404).end();
+      const status = a.respostas.shift() ?? 201;
+      if (status === 201) {
+        const dados = JSON.parse(ece.decrypt(Buffer.concat(partes), { version: "aes128gcm", privateKey: a.ecdh, authSecret: a.auth }).toString("utf8"));
+        a.avisos.push({ dados, em: Date.now(), comChave: /^vapid t=/.test(String(req.headers.authorization)) });
+      }
+      res.writeHead(status).end();
+    });
+  });
+  await new Promise<void>((ok, falha) => {
+    servidor.once("error", falha);
+    servidor.listen(porta, "127.0.0.1", () => ok());
+  });
+  return {
+    /** Um aparelho novo. `respostas`: o que o serviço responde nas primeiras vezes (depois, 201). */
+    aparelho(respostas: number[] = []) {
+      const id = randomBytes(9).toString("hex");
+      const ecdh = createECDH("prime256v1");
+      ecdh.generateKeys();
+      const auth = randomBytes(16).toString("base64url");
+      const guardado = { ecdh, auth, respostas, avisos: [] as { dados: Aviso; em: number; comChave: boolean }[] };
+      aparelhos.set(id, guardado);
+      return {
+        assinatura: { endpoint: `http://127.0.0.1:${porta}/${id}`, keys: { p256dh: ecdh.getPublicKey().toString("base64url"), auth } },
+        avisos: guardado.avisos,
+        respostas,
+      };
+    },
     fechar: () =>
       new Promise<void>((ok) => {
         servidor.closeAllConnections();

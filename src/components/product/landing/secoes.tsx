@@ -121,6 +121,7 @@ export function Recursos({ lingua = "en" }: { lingua?: Lingua }) {
 
 export const GRATUITO = [
   "Daily planner and tasks",
+  "A reminder at the time of each task, even with the planner closed",
   "Full Eisenhower matrix",
   "1 planner (Personal, Work, or Main Goal)",
   "30-day history",
@@ -128,6 +129,7 @@ export const GRATUITO = [
 
 const GRATUITO_PT = [
   "Agenda e tarefas do dia",
+  "Lembrete na hora de cada tarefa, mesmo com a agenda fechada",
   "Matriz de Eisenhower completa",
   "1 agenda (Pessoal, Trabalho ou Meta Principal)",
   "Histórico dos últimos 30 dias",
@@ -135,6 +137,7 @@ const GRATUITO_PT = [
 
 const PRO_PT = [
   "Tudo do Gratuito",
+  "O celular lembra do que você marcou no computador",
   "Várias agendas, cada uma com seus compromissos e sua matriz",
   "Histórico ilimitado",
   "Relatório do pico de energia: dia, semana e 30 dias",

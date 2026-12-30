@@ -49,6 +49,15 @@ export default function PrivacyPage() {
             planner keeps the result (your peak and the hours your day starts
             and ends).
           </li>
+          <li>
+            <strong>Reminders, if you turn them on:</strong> the notification
+            address your browser creates for this device and the times of the
+            next 30 days. What you wrote stays on the device. If your account
+            syncs across devices, the title goes along too, so a device can
+            remind you of something you planned on another one. Each time is
+            deleted once the reminder goes out, and turning reminders off
+            deletes the rest.
+          </li>
           {oferta ? (
           <li>
             <strong>Payment, when applicable:</strong> subscription status, plan
@@ -132,6 +141,11 @@ export default function PrivacyPage() {
           <li>
             <strong>Email:</strong> the service that sends access messages,
             account notices and support replies.
+          </li>
+          <li>
+            <strong>Reminders:</strong> your browser&apos;s notification service
+            (Google, Apple, Mozilla or Microsoft) delivers them. The content is
+            encrypted, and only your device can read it.
           </li>
           {oferta ? (
           <li>

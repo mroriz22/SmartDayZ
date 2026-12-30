@@ -19,7 +19,7 @@ const INCLUI = [
   "Unlimited planner and tasks, with a matrix for every day",
   "Your energy peak highlighted in the planner, estimated from your sleep times",
   "Daily, weekly and 30-day reports",
-  "Sync between computer and phone",
+  "Sync between computer and phone, with reminders on time",
   "Separate planners for personal and work",
 ];
 

@@ -39,11 +39,13 @@
 
 «« en
       <button class="icon-btn lockable" id="exportBtn" title="Export"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span class="mini-lock" id="exportLock"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg></span></button>
+      <button class="icon-btn" id="lembBtn" title="Reminders" aria-label="Reminders"><svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg></button>
       <button class="icon-btn" id="profileBtn" title="Your profile" aria-label="Your profile"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg></button>
       <button class="icon-btn" id="installBtn" title="Install the app" aria-label="Install the app" hidden><svg class="ico" aria-hidden="true"><use href="#i-install"/></svg></button>
       <button class="icon-btn settings-btn" id="settingsBtn" title="Customize theme"><svg class="ico" aria-hidden="true"><use href="#i-gear"/></svg></button>
 «« pt
       <button class="icon-btn lockable" id="exportBtn" title="Exportar"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span class="mini-lock" id="exportLock"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg></span></button>
+      <button class="icon-btn" id="lembBtn" title="Lembretes" aria-label="Lembretes"><svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg></button>
       <button class="icon-btn" id="profileBtn" title="Seu perfil" aria-label="Seu perfil"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg></button>
       <button class="icon-btn" id="installBtn" title="Instalar o app" aria-label="Instalar o app" hidden><svg class="ico" aria-hidden="true"><use href="#i-install"/></svg></button>
       <button class="icon-btn settings-btn" id="settingsBtn" title="Personalizar tema"><svg class="ico" aria-hidden="true"><use href="#i-gear"/></svg></button>
@@ -1741,3 +1743,182 @@ location.href = r.data.url; // Checkout do Asaas: o cartão é digitado só lá
   function vendePro() { return !!cobranca.configurado; }
 «« pt
   function vendePro() { return true; }
+
+«« # Lembrete na hora (30/12/2026)
+
+«« en
+            <p>Want a notice when it's time?</p>
+«« pt
+            <p>Quer um aviso na hora?</p>
+
+«« en
+id="lembNao">Not now</button>
+«« pt
+id="lembNao">Agora não</button>
+
+«« en
+id="lembSim">Turn on reminders</button>
+«« pt
+id="lembSim">Ligar lembrete</button>
+
+«« en
+<h3 id="lembTitle">Reminders</h3>
+«« pt
+<h3 id="lembTitle">Lembretes</h3>
+
+«« en
+A notice at the time of each event and task, even with the planner closed.
+«« pt
+Um aviso na hora de cada compromisso e tarefa, mesmo com a agenda fechada.
+
+«« en
+<label for="lembAntes">When to remind you</label>
+«« pt
+<label for="lembAntes">Quando avisar</label>
+
+«« en
+<option value="0">At the time</option>
+«« pt
+<option value="0">Na hora</option>
+
+«« en
+<option value="5">5 minutes before</option>
+«« pt
+<option value="5">5 minutos antes</option>
+
+«« en
+<option value="10">10 minutes before</option>
+«« pt
+<option value="10">10 minutos antes</option>
+
+«« en
+<option value="15">15 minutes before</option>
+«« pt
+<option value="15">15 minutos antes</option>
+
+«« en
+<option value="30">30 minutes before</option>
+«« pt
+<option value="30">30 minutos antes</option>
+
+«« en
+<option value="60">1 hour before</option>
+«« pt
+<option value="60">1 hora antes</option>
+
+«« en
+id="lembClose">Close</button>
+«« pt
+id="lembClose">Fechar</button>
+
+«« en
+id="lembTestar" hidden>Send a test</button>
+«« pt
+id="lembTestar" hidden>Testar</button>
+
+«« en
+id="lembLigar">Turn on</button>
+«« pt
+id="lembLigar">Ligar</button>
+
+«« en
+corpo: "At " + i.hora
+«« pt
+corpo: "Às " + i.hora
+
+«« en
+titulo: "Reminders are working", corpo: "This is how SmartDayZ will let you know."
+«« pt
+titulo: "O lembrete está funcionando", corpo: "É assim que o SmartDayZ vai avisar você."
+
+«« en
+      lingua: "en",
+      assinatura:
+«« pt
+      lingua: "pt",
+      assinatura:
+
+«« en
+"To get reminders, allow notifications when your browser asks."
+«« pt
+"Para receber lembretes, permita as notificações quando o navegador perguntar."
+
+«« en
+"Reminders are on for this device."
+«« pt
+"Lembrete ligado neste aparelho."
+
+«« en
+"Couldn't turn on reminders right now. Check your connection and try again."
+«« pt
+"Não deu para ligar o lembrete agora. Confira a internet e tente de novo."
+
+«« en
+"Couldn't turn off reminders right now. Check your connection and try again."
+«« pt
+"Não deu para desligar o lembrete agora. Confira a internet e tente de novo."
+
+«« en
+"You've sent a lot of tests. Try again in an hour."
+«« pt
+"Você já fez muitos testes. Tente de novo daqui a uma hora."
+
+«« en
+"Test sent. If nothing shows up, check whether your device allows notifications from this browser."
+«« pt
+"Teste enviado. Se nada aparecer, veja se o aparelho permite notificações deste navegador."
+
+«« en
+"Couldn't send the test right now. Check your connection and try again."
+«« pt
+"Não deu para mandar o teste agora. Confira a internet e tente de novo."
+
+«« en
+"This browser can't show reminders. Try Chrome, Edge, or Firefox."
+«« pt
+"Este navegador não mostra lembretes. Tente o Chrome, o Edge ou o Firefox."
+
+«« en
+"On iPhone, reminders only work in the installed app. In Safari, tap Share, then \"Add to Home Screen\". Open SmartDayZ from its icon and turn on reminders there."
+«« pt
+"No iPhone, o lembrete só funciona no app instalado. No Safari, toque em Compartilhar e em \"Adicionar à Tela de Início\". Abra o SmartDayZ pelo ícone e ligue o lembrete lá."
+
+«« en
+"On iPhone, reminders need iOS 16.4 or later. Update your iPhone and come back here."
+«« pt
+"No iPhone, o lembrete precisa do iOS 16.4 ou mais novo. Atualize o iPhone e volte aqui."
+
+«« en
+"Notifications are blocked for SmartDayZ. Allow them in your browser's site settings and come back here."
+«« pt
+"As notificações estão bloqueadas para o SmartDayZ. Permita nas configurações do site, no navegador, e volte aqui."
+
+«« en
+s === "ligado" ? "On for this device." : s === "desligado" ? "Off on this device." : ""
+«« pt
+s === "ligado" ? "Ligado neste aparelho." : s === "desligado" ? "Desligado neste aparelho." : ""
+
+«« en
+"Next: " + prox.titulo + ", " + quandoComeca(prox.dia) + " at " + prox.hora + "." : "Nothing coming up with a set time."
+«« pt
+"Próximo: " + prox.titulo + ", " + quandoComeca(prox.dia) + " às " + prox.hora + "." : "Nada com hora marcada pela frente."
+
+«« en
+"What you plan on your other devices also shows up here."
+«« pt
+"O que você marca nos outros aparelhos também avisa aqui."
+
+«« en
+"Only the times go to our server. What you wrote stays on this device."
+«« pt
+"Só os horários vão para o nosso servidor. O que você escreveu fica neste aparelho."
+
+«« en
+" On a computer, the browser has to be open."
+«« pt
+" No computador, o navegador precisa estar aberto."
+
+«« en
+s === "ligado" ? "Turn off" : "Turn on"
+«« pt
+s === "ligado" ? "Desligar" : "Ligar"
