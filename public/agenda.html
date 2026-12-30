@@ -586,6 +586,22 @@
   .pf-links a.btn-ghost { text-decoration: none; }
   .pf-estudos { text-decoration: underline; text-underline-offset: 3px; padding: 0.6rem 0; }
   .pf-why { font-size: 0.8rem; color: var(--muted); line-height: 1.45; margin: -0.3rem 0 0.6rem; }
+  /* lembrete na hora */
+  .icon-btn#lembBtn.on { color: var(--gold); border-color: var(--gold); }
+  .lemb-estado { font-size: 0.92rem; font-weight: 600; margin: 0 0 0.9rem; line-height: 1.45; }
+  .lemb-estado small { display: block; font-size: 0.8rem; font-weight: 500; color: var(--muted); margin-top: 0.15rem; }
+  .lemb-acoes { flex-wrap: wrap; }
+  #lembOverlay [hidden] { display: none; }
+  #lembMsg.ok { color: #1f5236; }
+  .lemb-convite { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem 0.6rem; padding: 0.7rem 0.85rem; margin-bottom: 0.9rem; border-radius: 12px; border: 1px solid var(--line-strong); background: var(--card); }
+  .lemb-convite[hidden] { display: none; }
+  .lemb-convite .ico { color: var(--gold); flex-shrink: 0; }
+  .lemb-convite p { flex: 1 1 9rem; margin: 0; font-size: 0.88rem; font-weight: 600; }
+  .lemb-convite-acoes { display: flex; gap: 0.4rem; margin-left: auto; }
+  @media (pointer: coarse) {
+    #lembBtn { width: 44px; height: 44px; }
+    #lembOverlay button, #lembOverlay select, .lemb-convite button { min-height: 44px; }
+  }
   .theme-sub { font-size: 0.85rem; color: var(--muted); margin: 0.2rem 0 1rem; line-height: 1.45; }
   .theme-pro-badge { font-size: 0.6rem; font-weight: 800; letter-spacing: 0.05em; color: #2b1200; background: linear-gradient(135deg, #fb7915, #d1600a); padding: 0.1rem 0.4rem; border-radius: 999px; vertical-align: middle; margin-left: 0.35rem; }
   .theme-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
@@ -796,6 +812,7 @@
 <symbol id="i-empty-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9.5 15.5h5"/></symbol>
 <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M8.4 12.2l2.6 2.6 4.6-5.2"/></symbol>
 <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M17 3.5l3 3-3 3"/><path d="M4 11.5v-1a4 4 0 0 1 4-4h12"/><path d="M7 20.5l-3-3 3-3"/><path d="M20 12.5v1a4 4 0 0 1-4 4H4"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6.2 10a5.8 5.8 0 0 1 11.6 0c0 5 2 6.4 2 6.4H4.2s2-1.4 2-6.4"/><path d="M10 19.6a2.2 2.2 0 0 0 4 0"/></symbol>
 </defs></svg>
 <div class="wrap">
   <header>
@@ -822,6 +839,7 @@
     </div>
     <div class="topbar-actions">
       <button class="icon-btn lockable" id="exportBtn" title="Export"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span class="mini-lock" id="exportLock"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg></span></button>
+      <button class="icon-btn" id="lembBtn" title="Reminders" aria-label="Reminders"><svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg></button>
       <button class="icon-btn" id="profileBtn" title="Your profile" aria-label="Your profile"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg></button>
       <button class="icon-btn" id="installBtn" title="Install the app" aria-label="Install the app" hidden><svg class="ico" aria-hidden="true"><use href="#i-install"/></svg></button>
       <button class="icon-btn settings-btn" id="settingsBtn" title="Customize theme"><svg class="ico" aria-hidden="true"><use href="#i-gear"/></svg></button>
@@ -867,6 +885,15 @@
               <span class="lg"><span class="sw" style="background:var(--accent-2)"></span> Regular event</span>
             </div>
             <div class="timeline" id="timeline"></div>
+          </div>
+
+          <div class="lemb-convite" id="lembConvite" hidden>
+            <svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg>
+            <p>Want a notice when it's time?</p>
+            <div class="lemb-convite-acoes">
+              <button class="btn-ghost btn-sm" id="lembNao">Not now</button>
+              <button class="btn btn-sm" id="lembSim">Turn on reminders</button>
+            </div>
           </div>
 
           <div id="dayList"></div>
@@ -1224,6 +1251,33 @@
   </div>
 </div>
 
+<!-- MODAL LEMBRETES -->
+<div class="overlay" id="lembOverlay">
+  <div class="modal modal-sm" role="dialog" aria-labelledby="lembTitle">
+    <h3 id="lembTitle">Reminders</h3>
+    <p class="theme-sub">A notice at the time of each event and task, even with the planner closed.</p>
+    <p class="lemb-estado" id="lembEstado" role="status"></p>
+    <p class="pf-why" id="lembAjuda" hidden></p>
+    <div class="field" id="lembAntesCampo"><label for="lembAntes">When to remind you</label>
+      <select class="pf-sel" id="lembAntes">
+        <option value="0">At the time</option>
+        <option value="5">5 minutes before</option>
+        <option value="10">10 minutes before</option>
+        <option value="15">15 minutes before</option>
+        <option value="30">30 minutes before</option>
+        <option value="60">1 hour before</option>
+      </select>
+    </div>
+    <p class="pf-why" id="lembNota"></p>
+    <p class="form-msg" id="lembMsg" role="alert"></p>
+    <div class="modal-actions lemb-acoes">
+      <button class="btn-ghost" id="lembClose">Close</button>
+      <button class="btn-ghost" id="lembTestar" hidden>Send a test</button>
+      <button class="btn" id="lembLigar">Turn on</button>
+    </div>
+  </div>
+</div>
+
 <!-- MODAL THEME -->
 <div class="overlay" id="themeOverlay">
   <div class="modal modal-sm">
@@ -1377,6 +1431,55 @@
   raiz.SmartRepeat = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);
 </script>
+<script id="lembretes">
+/*
+ * Lembrete na hora: que avisos esta agenda pede, sem tela e sem rede. Os testes de unidade
+ * (scripts/testes/lembretes.test.mjs) leem este mesmo bloco.
+ *
+ * Entra tudo que tem hora e não foi feito, de todas as agendas, nos próximos 30 dias. O que se repete
+ * só vira item uma semana antes; daí em diante, o aviso sai direto da regra da série, com o mesmo id
+ * que o item vai ter.
+ */
+(function (raiz) {
+  "use strict";
+  const DIAS = 30, MAXIMO = 400;
+
+  /**
+   * opcoes.R: as regras de repetição; opcoes.antes: minutos de antecedência; opcoes.minutos(hora):
+   * os minutos da hora no dia da pessoa (01:00 de quem vai até 3h são 25 horas: a madrugada seguinte).
+   */
+  function montar(store, agora, opcoes) {
+    const { R, antes, minutos } = opcoes;
+    const hoje = R.iso(new Date(agora)), ontem = R.somaDias(hoje, -1), fim = R.somaDias(hoje, DIAS);
+    const folgas = Array.isArray(store.daysOff) ? store.daysOff : [];
+    const lista = [];
+    store.contexts.forEach((c) => {
+      const d = store.data[c.id];
+      if (!d) return;
+      const poe = (id, dia, hora, titulo) => {
+        if (!dia || !hora || dia < ontem || dia > fim) return;
+        const [ano, mes, n] = dia.split("-").map(Number);
+        const em = new Date(ano, mes - 1, n, 0, minutos(hora) - antes).getTime();
+        if (em > agora) lista.push({ id, em, dia, hora, titulo, agenda: c.name });
+      };
+      const existem = new Set();
+      d.events.forEach((e) => { existem.add(e.id); if (!e.done) poe(e.id, e.date, e.time, e.title); });
+      d.tasks.forEach((t) => { existem.add(t.id); if (!t.done) poe(t.id, t.start || t.due, t.time, t.title); });
+      (d.series || []).forEach((s) => {
+        R.dias(s.de > ontem ? s.de : ontem, fim).forEach((dia) => {
+          const id = s.id + "." + dia;
+          if (existem.has(id) || !R.ocorre(s, dia)) return;
+          if (c.name !== "Pessoal" && folgas.includes(dia)) return; // folga: a rotina não aparece nesse dia
+          poe(id, dia, s.modelo.time, s.modelo.title);
+        });
+      });
+    });
+    return lista.sort((a, b) => a.em - b.em).slice(0, MAXIMO);
+  }
+
+  raiz.SmartLembretes = { DIAS, MAXIMO, montar };
+})(typeof globalThis !== "undefined" ? globalThis : this);
+</script>
 <script>
 (function () {
   "use strict";
@@ -1507,6 +1610,7 @@
     store.updatedAt = Date.now();
     localStorage.setItem(KEY, JSON.stringify(store));
     schedulePush();
+    agendarLembretes();
   }
   // grava o store SEM carimbar/republicar: usado ao aplicar o que veio da nuvem
   // (senão o dado baixado viraria "mais novo" e voltaria pra nuvem num laço).
@@ -1929,6 +2033,7 @@
     }
     render();
     cloudSync("auth"); // não bloqueia a UI: o app já está usável com o dado local
+    lembConta();
   }
 
   // ---------- sync na nuvem (Pro) ----------
@@ -2009,6 +2114,7 @@
     selected = iso(new Date());
     render();
     setSync("ok");
+    agendarLembretes();
   }
 
   // Decide quem vence e resolve. Roda no login, no boot e ao voltar o foco pra aba.
@@ -2036,6 +2142,216 @@
     } finally {
       pulling = false;
     }
+  }
+
+  // ---------- lembrete na hora ----------
+  // A agenda manda ao servidor a lista de horários (bloco <script id="lembretes">), e ele avisa pelo
+  // serviço de avisos do navegador, com a agenda fechada. Sem o Pro, vai só o código e a hora de cada
+  // item: o título fica no aparelho, onde o service worker o acha na hora do aviso. No Pro a lista é da
+  // conta e toca em todos os aparelhos com o lembrete ligado.
+  const LEMB_LIGADO = "smartdayz:lembrete", LEMB_NAO = "smartdayz:lembrete:agora-nao";
+  const LEMB_ANTES = [0, 5, 10, 15, 30, 60];
+  const lemb = { sub: null, chave: "", aparelhos: 0, contaVistaEm: 0, timer: null, enviando: null, ultimo: "", ocupado: false };
+
+  function lembSuporte() {
+    const iphone = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    if (location.protocol === "file:" || !("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) {
+      if (!iphone) return "sem";
+      return window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true ? "iphone-antigo" : "iphone-instalar";
+    }
+    if (Notification.permission === "denied") return "bloqueado";
+    return lemb.sub ? "ligado" : "desligado";
+  }
+  function lembAntes() { return LEMB_ANTES.includes(store.reminderBefore) ? store.reminderBefore : 0; }
+  function lembLista() {
+    const varias = store.contexts.length > 1;
+    return window.SmartLembretes.montar(store, Date.now(), { R, antes: lembAntes(), minutos: (h) => extMin(timeToMin(h)) })
+      .map((i) => Object.assign(i, { corpo: "At " + i.hora + (varias ? " · " + ctxLabel(i.agenda) : "") }));
+  }
+  // Os textos ficam no aparelho, onde o service worker (public/sw.js) os lê na hora do aviso.
+  async function lembGuardarTextos(lista) {
+    const textos = { teste: { titulo: "Reminders are working", corpo: "This is how SmartDayZ will let you know.", dia: todayISO } };
+    lista.forEach((i) => { textos[i.id] = { titulo: i.titulo, corpo: i.corpo, dia: i.dia }; });
+    const cache = await caches.open("smartdayz-lembretes");
+    await cache.put("/lembretes.json", new Response(JSON.stringify(textos), { headers: { "content-type": "application/json" } }));
+  }
+  async function lembMandar(saindo) {
+    const conta = canSync();
+    // sem aviso ligado aqui, só interessa contar o que mudou se outro aparelho da conta avisa
+    if (!lemb.sub && !(conta && lemb.aparelhos > 0)) return false;
+    const lista = lembLista();
+    if (lemb.sub) await lembGuardarTextos(lista);
+    const corpo = JSON.stringify({
+      lingua: "en",
+      assinatura: lemb.sub ? lemb.sub.toJSON() : null,
+      itens: lista.map((i) => (conta ? { id: i.id, em: i.em, titulo: i.titulo, corpo: i.corpo } : { id: i.id, em: i.em })),
+    });
+    if (corpo === lemb.ultimo) return true;
+    const r = await fetch("/api/lembretes", {
+      method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: corpo,
+      keepalive: !!saindo && corpo.length < 60000 // ao sair da aba, o navegador termina o envio
+    });
+    if (!r.ok) return false;
+    lemb.ultimo = corpo;
+    const dados = await r.json().catch(() => null);
+    if (conta && dados) lemb.aparelhos = dados.aparelhos || 0;
+    return true;
+  }
+  // um envio por vez, na ordem: o último a chegar no servidor é sempre o mais novo
+  function lembEnviar(saindo) {
+    if (lemb.timer) { clearTimeout(lemb.timer); lemb.timer = null; }
+    lemb.enviando = Promise.resolve(lemb.enviando).then(() => lembMandar(saindo)).catch(() => false);
+    return lemb.enviando;
+  }
+  function agendarLembretes() {
+    if (lemb.timer) clearTimeout(lemb.timer);
+    lemb.timer = setTimeout(() => lembEnviar(), 2000);
+  }
+  async function lembLerServidor() {
+    const r = await fetch("/api/lembretes", { credentials: "same-origin" });
+    if (!r.ok) throw new Error("status " + r.status);
+    const dados = await r.json();
+    lemb.chave = dados.chave; lemb.aparelhos = dados.aparelhos || 0;
+  }
+  // Depois de conferir a conta: no Pro, vê se algum aparelho dela tem o lembrete ligado (no máximo a cada 5 min).
+  async function lembConta() {
+    if (canSync() && !lemb.sub && Date.now() - lemb.contaVistaEm > 300000) {
+      lemb.contaVistaEm = Date.now();
+      try { await lembLerServidor(); } catch (e) {}
+    }
+    agendarLembretes();
+  }
+  function lembBytes(chave) {
+    const b = atob(chave.replace(/-/g, "+").replace(/_/g, "/") + "=".repeat((4 - (chave.length % 4)) % 4));
+    return Uint8Array.from(b, (c) => c.charCodeAt(0));
+  }
+  async function lembAssinar() {
+    if (!lemb.chave) await lembLerServidor();
+    await navigator.serviceWorker.register("/sw.js");
+    const reg = await navigator.serviceWorker.ready;
+    const opcoes = { userVisibleOnly: true, applicationServerKey: lembBytes(lemb.chave) };
+    try {
+      return await reg.pushManager.subscribe(opcoes); // já assinado com a mesma chave: devolve a mesma assinatura
+    } catch (e) {
+      const velha = await reg.pushManager.getSubscription(); // assinada com outra chave: troca
+      if (!velha) throw e;
+      await velha.unsubscribe();
+      return reg.pushManager.subscribe(opcoes);
+    }
+  }
+  async function lembLigar() {
+    if (lemb.ocupado) return;
+    lemb.ocupado = true; lembLimparMsg(); lembPintar();
+    try {
+      if ((await Notification.requestPermission()) !== "granted") {
+        if (Notification.permission !== "denied") $("#lembMsg").textContent = "To get reminders, allow notifications when your browser asks.";
+        lembAbrir();
+        return;
+      }
+      lemb.sub = await lembAssinar();
+      lemb.ultimo = "";
+      if (!(await lembEnviar())) throw new Error("envio");
+      localStorage.setItem(LEMB_LIGADO, "1");
+      toast("Reminders are on for this device.", "ok");
+    } catch (e) {
+      if (lemb.sub) { lemb.sub.unsubscribe().catch(() => {}); lemb.sub = null; }
+      $("#lembMsg").textContent = "Couldn't turn on reminders right now. Check your connection and try again.";
+      lembAbrir();
+    } finally {
+      lemb.ocupado = false; lembPintar(); lembConvidar();
+    }
+  }
+  async function lembDesligar() {
+    if (lemb.ocupado || !lemb.sub) return;
+    lemb.ocupado = true; lembLimparMsg(); lembPintar();
+    const sub = lemb.sub;
+    try {
+      const r = await fetch("/api/lembretes", {
+        method: "DELETE", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify({ endpoint: sub.endpoint })
+      });
+      if (!r.ok) throw new Error("status " + r.status);
+      await sub.unsubscribe().catch(() => {});
+      lemb.sub = null; lemb.ultimo = ""; lemb.contaVistaEm = 0;
+      localStorage.removeItem(LEMB_LIGADO);
+      localStorage.setItem(LEMB_NAO, "1"); // quem desligou não quer ser convidado de novo
+      caches.delete("smartdayz-lembretes").catch(() => {});
+      lembConta();
+    } catch (e) {
+      $("#lembMsg").textContent = "Couldn't turn off reminders right now. Check your connection and try again.";
+    } finally {
+      lemb.ocupado = false; lembPintar();
+    }
+  }
+  async function lembTestar() {
+    if (lemb.ocupado || !lemb.sub) return;
+    lemb.ocupado = true; lembLimparMsg(); lembPintar();
+    try {
+      await lembEnviar();
+      const r = await API.post("/api/lembretes/teste", { endpoint: lemb.sub.endpoint });
+      if (r.status === 429) $("#lembMsg").textContent = "You've sent a lot of tests. Try again in an hour.";
+      else if (!r.ok) throw new Error("status " + r.status);
+      else { $("#lembMsg").textContent = "Test sent. If nothing shows up, check whether your device allows notifications from this browser."; $("#lembMsg").classList.add("ok"); }
+    } catch (e) {
+      $("#lembMsg").textContent = "Couldn't send the test right now. Check your connection and try again.";
+    } finally {
+      lemb.ocupado = false; lembPintar();
+    }
+  }
+  function lembLimparMsg() { $("#lembMsg").textContent = ""; $("#lembMsg").classList.remove("ok"); }
+  function lembPintar() {
+    const s = lembSuporte();
+    $("#lembBtn").classList.toggle("on", s === "ligado");
+    if (!$("#lembOverlay").classList.contains("open")) return;
+    const AJUDA = {
+      "sem": "This browser can't show reminders. Try Chrome, Edge, or Firefox.",
+      "iphone-instalar": "On iPhone, reminders only work in the installed app. In Safari, tap Share, then \"Add to Home Screen\". Open SmartDayZ from its icon and turn on reminders there.",
+      "iphone-antigo": "On iPhone, reminders need iOS 16.4 or later. Update your iPhone and come back here.",
+      "bloqueado": "Notifications are blocked for SmartDayZ. Allow them in your browser's site settings and come back here."
+    };
+    const estado = $("#lembEstado");
+    estado.textContent = s === "ligado" ? "On for this device." : s === "desligado" ? "Off on this device." : "";
+    if (s === "ligado") {
+      const prox = lembLista()[0], small = document.createElement("small");
+      small.textContent = prox ? "Next: " + prox.titulo + ", " + quandoComeca(prox.dia) + " at " + prox.hora + "." : "Nothing coming up with a set time.";
+      estado.appendChild(small);
+    }
+    estado.hidden = !estado.textContent;
+    $("#lembAjuda").hidden = !AJUDA[s]; $("#lembAjuda").textContent = AJUDA[s] || "";
+    $("#lembAntesCampo").hidden = !!AJUDA[s];
+    $("#lembAntes").value = String(lembAntes());
+    $("#lembNota").hidden = !!AJUDA[s];
+    $("#lembNota").textContent = (canSync()
+      ? "What you plan on your other devices also shows up here."
+      : "Only the times go to our server. What you wrote stays on this device.") +
+      (window.matchMedia("(pointer: coarse)").matches ? "" : " On a computer, the browser has to be open.");
+    const botao = $("#lembLigar");
+    botao.hidden = !!AJUDA[s]; botao.disabled = lemb.ocupado;
+    botao.textContent = s === "ligado" ? "Turn off" : "Turn on";
+    botao.className = s === "ligado" ? "btn-ghost" : "btn";
+    $("#lembTestar").hidden = s !== "ligado"; $("#lembTestar").disabled = lemb.ocupado;
+  }
+  function lembAbrir() { $("#lembOverlay").classList.add("open"); lembPintar(); }
+  function lembFechar() { $("#lembOverlay").classList.remove("open"); lembLimparMsg(); }
+  // Convite no painel do dia: só para quem já marcou alguma coisa com hora e ainda não disse "agora não".
+  function lembConvidar() {
+    const s = lembSuporte();
+    let nao = false; try { nao = localStorage.getItem(LEMB_NAO) === "1"; } catch (e) {}
+    $("#lembConvite").hidden = nao || (s !== "desligado" && s !== "iphone-instalar") || !lembLista().length;
+  }
+  function lembIrParaDia(ds) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(ds || "") || isLockedDay(ds)) return;
+    selected = ds; viewMonth = parseISO(ds); viewMonth.setDate(1);
+    setView("agenda"); mostrarDiaNoCelular();
+  }
+  // No boot: retoma a assinatura deste aparelho. O navegador às vezes a descarta; com a permissão ainda
+  // de pé e o lembrete ligado, assina de novo sem perguntar.
+  async function lembRetomar() {
+    if (lembSuporte() !== "desligado" || Notification.permission !== "granted" || localStorage.getItem(LEMB_LIGADO) !== "1") return;
+    try {
+      const reg = await navigator.serviceWorker.getRegistration("/");
+      lemb.sub = (reg && (await reg.pushManager.getSubscription())) || (await lembAssinar());
+      lembPintar(); lembConvidar(); agendarLembretes();
+    } catch (e) {} // sem rede: tenta na próxima vez que a agenda abrir
   }
 
   // ---------- medição de anúncio (Meta, Google e jornada do Lab2AppZ) ----------
@@ -2145,6 +2461,7 @@
     authUser = null; authPro = false; authAccess = null;
     setSync("off");
     render();
+    agendarLembretes(); // sem a conta, a lista volta a ser só deste aparelho
   }
   function friendlyAuthErr(msg) {
     if (!msg) return "Couldn't sign you in. Please try again.";
@@ -2477,6 +2794,7 @@
     offBtn.classList.toggle("on", off);
     offBtn.innerHTML = '<svg class="ico" aria-hidden="true"><use href="#i-sun"/></svg> Day off' + (off ? " ✓" : "");
 
+    lembConvidar();
     const list = $("#dayList");
     list.innerHTML = "";
     if (off) {
@@ -3790,9 +4108,17 @@
   $("#pwPass").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); pwAuth(); } });
   $("#paywallOverlay").addEventListener("click", (e) => { if (e.target === $("#paywallOverlay")) closePaywall(); });
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") { closeProfile(); closeModal(); closeCtxModal(); closeThemeModal(); closeExportModal(); closeMoveModal(); fecharApagar(); closePaywall(); $("#upsellOverlay").classList.remove("open"); }
+    if (e.key === "Escape") { closeProfile(); lembFechar(); closeModal(); closeCtxModal(); closeThemeModal(); closeExportModal(); closeMoveModal(); fecharApagar(); closePaywall(); $("#upsellOverlay").classList.remove("open"); }
     if (e.key === "Enter" && $("#overlay").classList.contains("open") && e.target.tagName !== "TEXTAREA") saveItem();
   });
+  $("#lembBtn").addEventListener("click", lembAbrir);
+  $("#lembClose").addEventListener("click", lembFechar);
+  $("#lembOverlay").addEventListener("click", (e) => { if (e.target === $("#lembOverlay")) lembFechar(); });
+  $("#lembLigar").addEventListener("click", () => (lemb.sub ? lembDesligar() : lembLigar()));
+  $("#lembTestar").addEventListener("click", lembTestar);
+  $("#lembAntes").addEventListener("change", (e) => { store.reminderBefore = +e.target.value; save(); lembPintar(); });
+  $("#lembSim").addEventListener("click", () => (lembSuporte() === "desligado" ? lembLigar() : lembAbrir()));
+  $("#lembNao").addEventListener("click", () => { try { localStorage.setItem(LEMB_NAO, "1"); } catch (e) {} lembConvidar(); });
   // inbox como dropzone (devolver pra "a classificar")
   makeDropzone($("#inbox"), null);
 
@@ -3817,7 +4143,7 @@
   // sync: ao voltar pra aba, puxa o que outro aparelho gravou (throttle de 15s pra não
   // martelar o servidor a cada alt-tab). Ao sair/esconder, manda o que estiver pendente.
   document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "hidden") { flushPush(); return; }
+    if (document.visibilityState === "hidden") { flushPush(); if (lemb.timer) lembEnviar(true); return; }
     if (canSync() && Date.now() - lastPullAt > 15000) cloudSync("focus");
   });
   window.addEventListener("pagehide", flushPush);
@@ -3826,6 +4152,8 @@
   // Em file:// ou http sem TLS o navegador não registra; aí o app segue como sempre.
   if ("serviceWorker" in navigator && location.protocol !== "file:") {
     window.addEventListener("load", () => { navigator.serviceWorker.register("/sw.js").catch(() => {}); });
+    // toque num lembrete com a agenda já aberta
+    navigator.serviceWorker.addEventListener("message", (e) => { if (e.data && e.data.tipo === "lembrete") lembIrParaDia(e.data.dia); });
   }
   // botão "Instalar o app": Chrome/Edge/Android usam o prompt nativo; no iPhone não existe
   // prompt, então o botão explica o caminho pelo Compartilhar. Some quando já está instalado.
@@ -3850,6 +4178,11 @@
     }
     if (isIOS) toast("In Safari, tap Share, then \"Add to Home Screen\".");
   });
+
+  // toque num lembrete com a agenda fechada: ela abre em ?dia=AAAA-MM-DD
+  const _diaParam = new URLSearchParams(location.search).get("dia");
+  if (_diaParam) { lembIrParaDia(_diaParam); history.replaceState(null, "", location.pathname); }
+  lembRetomar();
 
   render();
 })();

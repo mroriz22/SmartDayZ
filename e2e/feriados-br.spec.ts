@@ -227,7 +227,7 @@ test("desligar o aviso e só feriado", async ({ page }) => {
 
 test("agora não: o convite some de vez e a cidade continua no perfil", async ({ page }) => {
   await abrir(page, agendaDeQuemJaUsa());
-  await page.getByRole("button", { name: "Agora não" }).click();
+  await cartao(page).getByRole("button", { name: "Agora não" }).click();
   await expect(cartao(page)).toBeHidden();
   await page.reload();
   await expect(page.locator("#todayStr")).not.toBeEmpty();
