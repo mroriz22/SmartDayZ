@@ -28,7 +28,7 @@ const partes = [
   {
     titulo: "Agenda",
     texto:
-      "Compromissos e tarefas no mesmo dia, respeitando o tempo que você realmente tem e protegendo seu pico de energia.",
+      "Compromissos e tarefas no mesmo dia, com o seu pico de energia em destaque. Ele é estimado pelos seus horários de sono.",
   },
   {
     titulo: "Prioridades",

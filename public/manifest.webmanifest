@@ -2,7 +2,7 @@
   "id": "/app",
   "name": "SmartDayZ",
   "short_name": "SmartDayZ",
-  "description": "Your planner with the Eisenhower matrix and chronobiology: plan your day around your energy peak.",
+  "description": "Your planner with the Eisenhower matrix and your energy peak, estimated from your sleep times.",
   "lang": "en",
   "dir": "ltr",
   "start_url": "/app",

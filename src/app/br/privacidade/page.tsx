@@ -14,7 +14,7 @@ export default function PrivacidadePage() {
   return (
     <PaginaLegal
       titulo="Política de privacidade"
-      atualizado="28 de dezembro de 2026"
+      atualizado="30 de dezembro de 2026"
       lingua="pt"
     >
       <section>
@@ -44,7 +44,10 @@ export default function PrivacidadePage() {
             respostas do questionário inicial e as preferências que você salva,
             como o nome da cidade que você escolhe para saber dos feriados
             (não pedimos a localização do aparelho), além de eventos simples de
-            uso (por exemplo, que uma tela foi aberta).
+            uso (por exemplo, que uma tela foi aberta). Os horários de sono que
+            você responde no questionário ficam só no seu aparelho: a agenda
+            guarda o resultado (o pico e as horas em que seu dia começa e
+            termina).
           </li>
           <li>
             <strong>Pagamento, quando houver:</strong> status da assinatura,

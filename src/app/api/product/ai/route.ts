@@ -37,7 +37,9 @@ const PROMPT_RESOLVE = [
 ].join(" ");
 
 const PROMPT_TIP = [
-  "You are a time management advisor grounded in chronobiology.",
+  "You are a time management advisor.",
+  "The energy peak in the summary is an estimate based on the person's sleep times or on their own choice: treat it as a good place for important work, not as a certainty.",
+  "Never promise results, never cite a study or a number that is not in the summary, and give no medical advice.",
   "You get a summary of a period from someone's planner and return ONE practical tip.",
   "Always reply in US English, 120 words at most, no em dashes, without repeating what the summary already points out.",
 ].join(" ");
@@ -52,7 +54,9 @@ const PROMPT_RESOLVE_PT = [
 ].join(" ");
 
 const PROMPT_TIP_PT = [
-  "Você é uma consultora de gestão do tempo com base em cronobiologia.",
+  "Você é uma consultora de gestão do tempo.",
+  "O pico de energia do resumo é uma estimativa pelos horários de sono da pessoa ou uma escolha dela: trate como um bom lugar para o que é importante, não como certeza.",
+  "Nunca prometa resultado, nunca cite estudo ou número que não esteja no resumo e não dê conselho de saúde.",
   "Você recebe o resumo de um período da agenda de uma pessoa e devolve UMA dica prática.",
   "Responda sempre em português do Brasil, com no máximo 120 palavras, sem travessões e sem repetir o que o resumo já aponta.",
 ].join(" ");

@@ -15,6 +15,7 @@ const PAGINAS = [
   { caminho: "/terms", nome: "termos", titulo: "Terms of Use" },
   { caminho: "/privacy", nome: "privacidade", titulo: "Privacy" },
   { caminho: "/quiz", nome: "quiz", titulo: "Your day, with direction." },
+  { caminho: "/science", nome: "estudos", titulo: "The studies behind SmartDayZ" },
 ];
 
 for (const p of PAGINAS) {

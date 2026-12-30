@@ -32,6 +32,7 @@ const TEXTO = {
     termos: "Terms of use",
     privacidade: "Privacy",
     precos: "Pricing",
+    estudos: "The studies",
     outraVersao: { href: "/br", label: "Versão em português" },
     feitoPor: "Made by Wanessa Ribeiro",
     atualizado: "Last updated:",
@@ -63,6 +64,7 @@ const TEXTO = {
     termos: "Termos de uso",
     privacidade: "Privacidade",
     precos: "Preços",
+    estudos: "Os estudos",
     outraVersao: { href: "/", label: "English version" },
     feitoPor: "Feito por Wanessa Ribeiro",
     atualizado: "Última atualização:",
@@ -211,6 +213,9 @@ export function SiteFooter({ base = "", lingua = "en" }: { base?: string; lingua
           </Link>
           <Link href={rota(lingua, "precos")} className="text-white/85 hover:text-orange">
             {t.precos}
+          </Link>
+          <Link href={rota(lingua, "estudos")} className="text-white/85 hover:text-orange">
+            {t.estudos}
           </Link>
           {lingua === "pt" ? (
             <Link href="/br/matriz-de-eisenhower" className="text-white/85 hover:text-orange">

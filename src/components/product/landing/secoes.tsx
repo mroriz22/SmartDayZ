@@ -1,3 +1,4 @@
+import Link from "next/link";
 import {
   Accordion,
   AccordionHeader,
@@ -37,7 +38,7 @@ const RECURSOS_PT: Recurso[] = [
     icone: "agenda",
     titulo: "Agenda",
     texto:
-      "Compromissos e tarefas no mesmo dia, respeitando o tempo que você realmente tem e protegendo seu pico de energia.",
+      "Compromissos e tarefas no mesmo dia, com o seu pico de energia em destaque. Ele é estimado pelos seus horários de sono.",
   },
   {
     icone: "matriz",
@@ -58,7 +59,7 @@ const RECURSOS: Recurso[] = [
     icone: "agenda",
     titulo: "Planner",
     texto:
-      "Appointments and tasks for the same day, respecting the time you really have and protecting your energy peak.",
+      "Appointments and tasks for the same day, with your energy peak highlighted. We estimate it from your sleep times.",
   },
   {
     icone: "matriz",
@@ -82,7 +83,7 @@ const RECURSOS_SEM_OFERTA: Recurso[] = [
     icone: "ia",
     titulo: "Energy peak",
     texto:
-      "Two answers find the hours when you do your best work. The planner highlights that window every day, so you can save it for what matters most.",
+      "Your sleep times give an estimate of your best hours. The planner highlights that window every day, so you can use it for what matters most.",
   },
 ];
 
@@ -306,11 +307,12 @@ const DUVIDAS = [
   },
   {
     p: "What is an energy peak?",
-    r: "It's the window in your day when you perform best, and SmartDayZ saves that time for what matters most. It comes from your answers at the start: when you do your best work, and when your day starts and ends, even if it runs past midnight. The planner highlights that window, points out when something important falls outside it, and you can change the time in your profile anytime.",
+    r: "It's the time of day when you tend to do your best work. We estimate it from when you sleep and wake up, using the same math researchers use to tell whether a person runs earlier or later. The planner highlights that window, and the Pro report shows what important work fell outside it. It's an estimate, and you can change the time in your profile anytime.",
+    estudos: true,
   },
   {
     p: "What happens if my day changes?",
-    r: "Drag the task to another quadrant or change its time, and the matrix adjusts. A task due within two days counts as urgent on its own.",
+    r: "Move the task to another quadrant or change its time in the Matrix. An important task due within two days goes straight to Do now when you create it.",
   },
   {
     p: "How does canceling Pro work?",
@@ -321,7 +323,7 @@ const DUVIDAS = [
 const DUVIDAS_SEM_OFERTA = [
   {
     p: DUVIDAS[0].p,
-    r: "SmartDayZ doesn't replace where you write things down. It connects what you note to the decision of what to do first. The planner shows when; the matrix shows what deserves attention; your energy peak shows the best time for it.",
+    r: "SmartDayZ doesn't replace where you write things down. It connects what you note to the decision of what to do first. The planner shows when; the matrix shows what deserves attention; your energy peak shows a good time for it.",
   },
   {
     p: "Does the app decide for me?",
@@ -329,7 +331,8 @@ const DUVIDAS_SEM_OFERTA = [
   },
   {
     p: "What is an energy peak?",
-    r: "It's the window in your day when you perform best, so you can save it for what matters most. It comes from your answers at the start: when you do your best work, and when your day starts and ends, even if it runs past midnight. The planner highlights that window, and you can change the time in your profile anytime.",
+    r: "It's the time of day when you tend to do your best work. We estimate it from when you sleep and wake up, using the same math researchers use to tell whether a person runs earlier or later. The planner highlights that window every day. It's an estimate, and you can change the time in your profile anytime.",
+    estudos: true,
   },
   DUVIDAS[3],
   {
@@ -349,11 +352,12 @@ const DUVIDAS_PT = [
   },
   {
     p: "O que é o pico de energia?",
-    r: "É a janela do dia em que você rende mais, e o SmartDayZ reserva esse horário para o que é importante. Ela sai das suas respostas no começo: quando você rende melhor e a que horas seu dia começa e termina, mesmo que passe da meia-noite. A agenda destaca esse intervalo, avisa quando algo importante ficou fora dele, e você muda o horário no seu perfil quando quiser.",
+    r: "É o horário em que você tende a render mais. Ele é estimado pelas horas em que você dorme e acorda, com a mesma conta que pesquisadores usam para saber se uma pessoa funciona mais cedo ou mais tarde. A agenda destaca esse intervalo, e o relatório do Pro mostra o que é importante e ficou fora dele. É uma estimativa: você muda o horário no seu perfil quando quiser.",
+    estudos: true,
   },
   {
     p: "O que acontece se meu dia mudar?",
-    r: "Você arrasta a tarefa para outro quadrante ou muda o horário, e a matriz se ajusta. Tarefa com prazo em até dois dias passa a contar como urgente sozinha.",
+    r: "Você passa a tarefa para outro quadrante ou muda o horário dela na Matriz. Tarefa importante com prazo em até dois dias já entra em Fazer agora quando você cria.",
   },
   {
     p: "Como funciona o cancelamento do Pro?",
@@ -389,7 +393,17 @@ export function Duvidas({ lingua = "en" }: { lingua?: Lingua }) {
                 </AccordionTrigger>
               </AccordionHeader>
               <AccordionPanel>
-                <p className="pb-5 text-[15px] leading-relaxed text-body">{d.r}</p>
+                <p className="pb-5 text-[15px] leading-relaxed text-body">
+                  {d.r}
+                  {"estudos" in d ? (
+                    <>
+                      {" "}
+                      <Link href={rota(lingua, "estudos")} className="font-semibold text-navy underline underline-offset-4 hover:text-orange-text">
+                        {pt ? "Ver os estudos" : "See the studies"}
+                      </Link>
+                    </>
+                  ) : null}
+                </p>
               </AccordionPanel>
             </AccordionItem>
           ))}

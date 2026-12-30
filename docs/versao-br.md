@@ -7,7 +7,7 @@ O SmartDayZ tem duas versões no mesmo app e no mesmo banco:
 | Endereço | `/` | `/br` |
 | Agenda | `/app` (`public/agenda.html`) | `/br/app` (`public/agenda-br.html`, gerada) |
 | Preço | USD | R$ 19,90/mês (decisão da Wanessa em 18/12/2026) |
-| Páginas | `/pricing`, `/login`, `/forgot-password`, `/reset-password`, `/terms`, `/privacy`, `/quiz` | `/br/precos`, `/br/login`, `/br/esqueci-a-senha`, `/br/nova-senha`, `/br/termos`, `/br/privacidade`, `/br/quiz` |
+| Páginas | `/pricing`, `/login`, `/forgot-password`, `/reset-password`, `/terms`, `/privacy`, `/quiz`, `/science` | `/br/precos`, `/br/login`, `/br/esqueci-a-senha`, `/br/nova-senha`, `/br/termos`, `/br/privacidade`, `/br/quiz`, `/br/estudos` |
 
 A conta é uma só: quem entra pela versão BR usa a mesma conta e a mesma agenda guardada (no
 aparelho e na nuvem). A língua vem do endereço, não da conta.

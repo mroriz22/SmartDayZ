@@ -2,7 +2,7 @@
   "id": "/br/app",
   "name": "SmartDayZ",
   "short_name": "SmartDayZ",
-  "description": "Sua agenda com a matriz de Eisenhower e a cronobiologia: monte o dia em volta do seu pico de energia.",
+  "description": "Sua agenda com a matriz de Eisenhower e o seu pico de energia, estimado pelos seus horários de sono.",
   "lang": "pt-BR",
   "dir": "ltr",
   "start_url": "/br/app",

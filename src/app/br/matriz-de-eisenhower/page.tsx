@@ -116,8 +116,8 @@ export default function MatrizDeEisenhowerBr() {
           <div className="pg-casca">
             <h2>Para não preencher do zero todo dia</h2>
             <p>
-              No SmartDayZ, a matriz fica junto da sua agenda, e a tarefa com prazo em até dois dias
-              passa a contar como urgente sozinha. A matriz inteira está no plano gratuito, que não
+              No SmartDayZ, a matriz fica junto da sua agenda, e a tarefa importante com prazo em
+              até dois dias já entra em Fazer agora. A matriz inteira está no plano gratuito, que não
               pede cartão.
             </p>
             <BotaoLink href="/br/quiz" medir className="mt-6">

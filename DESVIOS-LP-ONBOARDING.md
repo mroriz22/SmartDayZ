@@ -23,21 +23,25 @@ e o que ficou no lugar. Regra: vale o que o app (`public/agenda.html`) faz hoje.
   (grid de 1 coluna abaixo de 760px).
 
 ## Pico de energia
-- Desde 25/09/2026 o pico é de cada pessoa. O passo 1 pergunta quando ela rende melhor e, a
-  mais do design, "Meu dia começa às X e termina às Y" (termina ≤ começa = dia seguinte, então
-  um dia das 12h às 3h vale). As duas são obrigatórias (sem "Pular" nesse passo), com "Não sei"
-  em cada uma. `definirPico` (`src/lib/product/matriz.ts`) cruza as respostas e mostra o
-  resultado na hora ("Seu pico 22h–3h").
-- Cards: Manhã 6h–12h, Tarde 12h–17h, Tarde/Noite 17h–23h, Madrugada 23h–5h. O pico (5h) fica
-  dentro do card escolhido, recortado pelo dia da pessoa; se o card nem cabe no dia, vai para a
-  parte do dia mais perto dele. Só o período: o começo do card. Só o dia: 3h depois de começar.
-  Os dois "Não sei": 15h–22h.
-- Horários passam de 24 quando atravessam a meia-noite (`{ inicio: 22, fim: 27 }` = 22h–3h).
-  A agenda grava `store.peak` (com as respostas) e `store.day` (null = "Não sei"), e usa o dia
-  como janela da linha do tempo, do relatório e da ordem dos compromissos: para quem vai até
-  3h, 01:00 vem depois de 23:00 e conta como pico.
-- No app, o botão de perfil (ícone de pessoa, ao lado da engrenagem) refaz as perguntas ou
-  ajusta início e fim do pico na mão. A conta está espelhada em `FAIXA_PICO` no agenda.html.
+- Desde 30/12/2026 (pedido da Wanessa: promessas baseadas em estudos e quiz de verdade) o passo 1
+  pergunta a que horas a pessoa dorme e acorda, nos dias com hora para acordar e nos dias livres,
+  e se usa despertador na folga. `lerSono` (`src/lib/product/sono.ts`) acha o meio do sono nos dias
+  livres pela fórmula publicada (MSFsc), o tipo pelos cortes de 4h e 5h e o pico pelas horas depois
+  de acordar em que cada grupo rendeu melhor no estudo de 2018. As fontes, os limites e o que é
+  regra nossa estão em `/br/estudos` e `/science` (`src/components/product/estudos.tsx`). As
+  perguntas são nossas: o app não diz que aplica o questionário oficial (MCTQ).
+- Sem dia livre, com sono de menos de 3 ou mais de 14 horas ou com o meio do sono fora da faixa dos
+  estudos, a conta não sai. Quem trabalha em turnos ou prefere escolher responde o período e as
+  horas do dia (`definirPico`, em `src/lib/product/matriz.ts`), e a tela diz que é escolha da pessoa.
+- Sem resposta nenhuma, a agenda usa 10h–15h: a média do grupo do estudo para quem acorda às 7h.
+- Os horários de sono ficam só em `smartdayz:onboarding`, no aparelho, e não entram na medição. A
+  agenda grava `store.peak` (`inicio`, `fim`, `origem`: sono, escolha, padrao ou mao, e `tipo`) e
+  `store.day` (null = "Não sei").
+- Horários passam de 24 quando atravessam a meia-noite (`{ inicio: 22, fim: 27 }` = 22h–3h). A
+  agenda usa `store.day` como janela da linha do tempo, do relatório e da ordem dos compromissos:
+  para quem vai até 3h, 01:00 vem depois de 23:00 e conta como pico.
+- No app, o botão de perfil (ícone de pessoa) mostra de onde o pico veio, leva às perguntas do sono
+  (`/br/quiz?refazer=1`) e deixa ajustar o dia e o pico na mão.
 
 ## IA
 - O app não tem sugestão com **Aceitar / Editar / Recusar / desfazer**. A IA (Pro) escreve

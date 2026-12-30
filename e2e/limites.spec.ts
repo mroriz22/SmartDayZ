@@ -156,18 +156,18 @@ test.describe("salvar na nuvem com limite de tamanho", () => {
 });
 
 test("fim do pico: a hora em que o pico acaba já fica fora dele", async ({ page }) => {
-  // Sem perfil e sem quiz, o pico é o padrão: 3 PM–10 PM.
+  // Sem perfil e sem quiz, o pico é o horário médio do estudo: 10 AM–3 PM.
   await page.goto("/app");
   await esperarAgenda(page, false);
   await page.locator("#addTaskBtn").click();
   const dica = page.locator("#tkPeakHint");
-  await expect(dica).toContainText("3 PM–10 PM");
+  await expect(dica).toContainText("10 AM–3 PM");
   for (const [hora, dentro] of [
-    ["14:59", false],
-    ["15:00", true],
-    ["21:59", true],
-    ["22:00", false],
-    ["22:30", false],
+    ["09:59", false],
+    ["10:00", true],
+    ["14:59", true],
+    ["15:00", false],
+    ["15:30", false],
   ] as const) {
     await page.locator("#tkTime").fill(hora);
     if (dentro) await expect(dica, hora).toHaveClass(/show/);

@@ -11,7 +11,7 @@ export const metadata = metaPublica("pt", "precos", {
 
 const INCLUI = [
   "Agenda e tarefas sem limite, com a matriz de cada dia",
-  "O dia montado em volta do seu pico de energia, nas horas em que você rende melhor",
+  "Seu pico de energia em destaque na agenda, estimado pelos seus horários de sono",
   "Relatórios do dia, da semana e dos últimos 30 dias",
   "Sincronia entre computador e celular",
   "Agendas separadas para a vida pessoal e o trabalho",

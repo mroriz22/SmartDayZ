@@ -17,7 +17,7 @@ export const metadata = metaPublica("en", "precos", {
 
 const INCLUI = [
   "Unlimited planner and tasks, with a matrix for every day",
-  "Plan around your energy peak, at the hours you do your best work",
+  "Your energy peak highlighted in the planner, estimated from your sleep times",
   "Daily, weekly and 30-day reports",
   "Sync between computer and phone",
   "Separate planners for personal and work",

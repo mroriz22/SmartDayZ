@@ -22,7 +22,7 @@ const TEXTO = {
     voltar: "← back",
     tituloEntrar: "Sign in to SmartDayZ",
     tituloCriar: "Create your account",
-    subEntrar: "Your planner, your daily matrix and the most out of your energy peak.",
+    subEntrar: "Your planner, your daily matrix and your energy peak.",
     subCriar: () => "7-day free trial, no card needed. Then you decide if you want to keep going.",
     nome: "What should we call you?",
     email: "Email",
@@ -53,7 +53,7 @@ const TEXTO = {
     voltar: "← voltar",
     tituloEntrar: "Entrar no SmartDayZ",
     tituloCriar: "Crie sua conta",
-    subEntrar: "Sua agenda, sua matriz do dia e o melhor do seu pico de energia.",
+    subEntrar: "Sua agenda, sua matriz do dia e o seu pico de energia.",
     subCriar: (_dias: number, querPro: boolean) =>
       querPro
         ? "Crie sua conta e depois comece o teste grátis do Pro. O cartão é pedido no passo seguinte, e nada é cobrado durante o teste."
