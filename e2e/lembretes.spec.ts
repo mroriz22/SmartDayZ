@@ -3,6 +3,7 @@
  * inteiro roda aqui: a agenda manda os horários, o servidor avisa na hora e o service worker mostra.
  * Só roda com E2E_AVISOS_PORT e o app com LEMBRETE_HOST_DE_TESTE nessa porta (scripts/e2e-local.sh).
  */
+import postgres from "postgres";
 import type { Page, TestInfo } from "@playwright/test";
 import { abrirServicoDeAvisos, criarContaNaPagina, expect, foto, ipDeTeste, novoEmail, outroAparelho, semEstouro, test } from "./apoio";
 
@@ -271,16 +272,31 @@ async function mandarLista(page: Page, aparelho: Aparelho | null, itens: unknown
 }
 
 test("servidor: falha passageira tenta de novo, aparelho que saiu é esquecido e item tirado não avisa", async ({ page }) => {
+  test.skip(!process.env.DATABASE_URL, "precisa do banco para envelhecer um aparelho");
   const instavel = servico.aparelho([503]), saiu = servico.aparelho([410]), mudou = servico.aparelho();
   const em = Date.now() + 4000;
   for (const a of [instavel, saiu, mudou]) expect((await mandarLista(page, a, [{ id: "x", em, titulo: "Segredo" }])).status()).toBe(200);
   expect((await mandarLista(page, mudou, [])).status()).toBe(200);
+  const banco = postgres(process.env.DATABASE_URL!, { max: 1 });
+  const velhos = await banco`UPDATE lembrete_aparelho SET visto_em = now() - interval '1 hour' WHERE endpoint = ${saiu.assinatura.endpoint} RETURNING id`;
+  await banco.end();
+  expect(velhos).toHaveLength(1);
   await expect.poll(() => instavel.avisos.length, { timeout: 30_000 }).toBe(1);
   expect(instavel.avisos[0].dados, "sem conta, o título é jogado fora mesmo que venha").toEqual({ i: "x", e: em, l: "pt" });
   const teste = await page.request.post("/api/lembretes/teste", { data: { endpoint: saiu.assinatura.endpoint } });
   expect(teste.status()).toBe(502);
   expect(saiu.respostas).toHaveLength(0);
   expect(mudou.avisos).toHaveLength(0);
+});
+
+test("servidor: aparelho que acabou de ligar não é esquecido quando o Google ainda não o conhece", async ({ page }) => {
+  const novo = servico.aparelho([410, 410]);
+  expect((await mandarLista(page, novo, [{ id: "x", em: Date.now() + 60 * 60_000 }])).status()).toBe(200);
+  for (const vez of [1, 2]) {
+    const teste = await page.request.post("/api/lembretes/teste", { data: { endpoint: novo.assinatura.endpoint } });
+    expect(teste.status()).toBe(200);
+    expect(novo.avisos.map((a) => a.dados.i)).toEqual(Array(vez).fill("teste"));
+  }
 });
 
 test("servidor: recusa endereço que não é de aviso, lista sem dono e corpo grande", async ({ page }) => {

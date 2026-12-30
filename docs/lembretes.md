@@ -21,6 +21,9 @@ Um aviso na hora de cada compromisso e tarefa, com a agenda fechada (Web Push). 
 A linha some quando o aviso sai. Aparelho que o navegador diz que não existe mais (404 ou 410) é apagado, e aparelho sem
 conta que não abre a agenda há 90 dias também.
 
+**Aparelho que acabou de ligar:** o Google responde 410 por até uns 10 segundos antes de aceitar o endereço novo. Quem deu
+sinal há menos de 10 minutos não é apagado: o envio insiste por cerca de 18 segundos.
+
 ## Cuidados
 
 - As chaves que assinam os avisos (VAPID) nascem na primeira vez e ficam na tabela `lembrete_chave`. Apagar essa linha derruba

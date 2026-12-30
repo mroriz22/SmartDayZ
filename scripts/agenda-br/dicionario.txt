@@ -1864,6 +1864,11 @@ titulo: "O lembrete está funcionando", corpo: "É assim que o SmartDayZ vai avi
 "Você já fez muitos testes. Tente de novo daqui a uma hora."
 
 «« en
+"Sending the test. The first one can take a few seconds."
+«« pt
+"Mandando o teste. O primeiro pode levar alguns segundos."
+
+«« en
 "Test sent. If nothing shows up, check whether your device allows notifications from this browser."
 «« pt
 "Teste enviado. Se nada aparecer, veja se o aparelho permite notificações deste navegador."
