@@ -1650,7 +1650,7 @@ L.push("Responda em português.");
         + ". Cancel before " + dataEUA(daquiADias(dias)) + " and you pay nothing."
 «« pt
       ? "Pede o cartão. " + (preco ? preco + " depois do teste" : "Cobrança mensal depois do teste")
-        + ". Cancele antes de " + dataEUA(daquiADias(dias)) + " e você não paga nada."
+        + ". Cancele antes de " + dataEUA(daquiADias(dias)) + " e você não paga nada. A página do Asaas mostra “Pagar” e “Pagamento confirmado”: é só o cadastro do cartão, e hoje nada é cobrado."
 
 «« en
 (preco ? preco + ", charged today" : "Charged today") + ", then every month until you cancel."
