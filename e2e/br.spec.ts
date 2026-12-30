@@ -156,6 +156,7 @@ test("o cadastro pela versão BR leva à agenda BR com a conta em português", a
   expect(JSON.stringify(eu)).not.toContain('"status":"trial"');
   await expect(page.locator("#pwSubscribe")).toHaveText("Começar 7 dias grátis");
   await expect(page.locator("#pwOferta")).toContainText("Pede o cartão. R$ 19,90/mês depois do teste");
+  await expect(page.locator("#pwOferta")).toContainText("é só o cadastro do cartão, e hoje nada é cobrado");
   await semEstouro(page);
   await foto(page, info, "br-conta");
 });
