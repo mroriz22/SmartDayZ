@@ -19,6 +19,14 @@ const ATRASO_MAXIMO_MS = 10 * 60_000;
 /** Celular sem rede: o serviço de aviso guarda por até uma hora. */
 const VALIDADE_S = 60 * 60;
 const MUDO_POR_DIAS = 90;
+/**
+ * O Google responde 410 ("não existe mais") para um aparelho que acabou de ligar, por até uns 10
+ * segundos, e depois passa a aceitar (medido em 30/12/2026). Por isso quem deu sinal há pouco não é
+ * esquecido: o envio insiste por cerca de 18 segundos.
+ */
+const NOVO_POR_MS = 10 * 60_000;
+const INSISTE_NO_NOVO = 7;
+const PAUSA_MS = 3000;
 
 type Aparelho = typeof lembreteAparelho.$inferSelect;
 
@@ -130,8 +138,8 @@ export async function tirarAparelho(endpoint: string): Promise<void> {
 
 type Aviso = { item: string; em: number; titulo?: string | null; corpo?: string | null };
 
-/** Manda um aviso para um aparelho. Endereço que não existe mais (404, 410) é esquecido. */
-async function mandar(a: Aparelho, aviso: Aviso, tentativas = 2): Promise<boolean> {
+/** Manda um aviso para um aparelho. Endereço que não existe mais (404, 410) é esquecido, menos o que acabou de ligar. */
+async function mandar(a: Aparelho, aviso: Aviso, tentativas = 2, jaForam = 0): Promise<boolean> {
   const { publica, privada } = await chavesDoAviso();
   const carga = JSON.stringify({
     i: aviso.item,
@@ -154,10 +162,12 @@ async function mandar(a: Aparelho, aviso: Aviso, tentativas = 2): Promise<boolea
     });
     if (r.ok) return true;
     if (r.status === 404 || r.status === 410) {
-      await tirarAparelho(a.endpoint);
-      return false;
-    }
-    if (r.status !== 429 && r.status < 500) {
+      if (Date.now() - a.vistoEm.getTime() > NOVO_POR_MS) {
+        await tirarAparelho(a.endpoint);
+        return false;
+      }
+      tentativas = INSISTE_NO_NOVO - jaForam;
+    } else if (r.status !== 429 && r.status < 500) {
       console.error(`[lembrete] o serviço de aviso recusou (${r.status})`);
       return false;
     }
@@ -165,8 +175,8 @@ async function mandar(a: Aparelho, aviso: Aviso, tentativas = 2): Promise<boolea
     if (tentativas <= 1) console.error("[lembrete] envio", e instanceof Error ? e.message : e);
   }
   if (tentativas <= 1) return false;
-  await new Promise((f) => setTimeout(f, 3000));
-  return mandar(a, aviso, tentativas - 1);
+  await new Promise((f) => setTimeout(f, PAUSA_MS));
+  return mandar(a, aviso, tentativas - 1, jaForam + 1);
 }
 
 /** O aviso de teste do botão "Testar". Só para um aparelho que já está ligado. */

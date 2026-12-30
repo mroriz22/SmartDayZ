@@ -2285,7 +2285,9 @@
   async function lembTestar() {
     if (lemb.ocupado || !lemb.sub) return;
     lemb.ocupado = true; lembLimparMsg(); lembPintar();
+    $("#lembMsg").textContent = "Sending the test. The first one can take a few seconds.";
     try {
+      lemb.ultimo = ""; // manda a lista de novo: se o servidor esqueceu este aparelho, ele volta
       await lembEnviar();
       const r = await API.post("/api/lembretes/teste", { endpoint: lemb.sub.endpoint });
       if (r.status === 429) $("#lembMsg").textContent = "You've sent a lot of tests. Try again in an hour.";
