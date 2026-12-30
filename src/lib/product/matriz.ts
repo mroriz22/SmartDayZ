@@ -46,10 +46,16 @@ export type Pico = { inicio: number; fim: number };
 /** O dia da pessoa (acorda → dorme), no mesmo formato: 12h às 3h é { inicio: 12, fim: 27 }. */
 export type Dia = { inicio: number; fim: number };
 
-/** Só para quem respondeu "Não sei" nas duas perguntas. */
-export const PICO_PADRAO: Pico = { inicio: 15, fim: 22 };
+/**
+ * Enquanto a pessoa não responde: 3 a 8 horas depois de acordar às 7h. É a média do grupo todo no
+ * estudo de 2018 (raciocínio 4,9 h e reação 7,4 h depois de acordar; ver sono.ts). O mesmo valor
+ * está em PEAK_PADRAO, em public/agenda.html.
+ */
+export const PICO_PADRAO: Pico = { inicio: 10, fim: 15 };
 const DIA_PADRAO: Dia = { inicio: 7, fim: 23 };
 const HORAS_PICO = 5;
+/** Sem saber o tipo da pessoa, a janela começa 3 h depois de acordar (a média do grupo, acima). */
+const HORAS_DEPOIS_DE_ACORDAR = 3;
 
 /**
  * Hora cheia: no formato dos EUA, de 12 horas (3 PM); na versão BR, de 24 horas (15h).
@@ -80,8 +86,7 @@ export function normalizarDia(r: { comeca: number; termina: number }): Dia {
 
 /**
  * A faixa de cada período, que é o horário escrito no card. Madrugada vai das
- * 23h às 5h (29 = 5h do dia seguinte). Espelhada em public/agenda.html
- * (FAIXA_PICO); mudou aqui, muda lá.
+ * 23h às 5h (29 = 5h do dia seguinte).
  */
 export const FAIXA: Record<PeriodoRende, { de: number; ate: number }> = {
   manha: { de: 6, ate: 12 },
@@ -91,7 +96,8 @@ export const FAIXA: Record<PeriodoRende, { de: number; ate: number }> = {
 };
 
 /**
- * O pico da pessoa: dentro do período em que ela rende, recortado pelo dia dela.
+ * O pico de quem prefere escolher o horário, ou não tem dia livre para a conta do sono (sono.ts):
+ * dentro do período em que a pessoa diz que rende, recortado pelo dia dela.
  * Se o período nem cabe no dia (rende de manhã, mas acorda ao meio-dia), fica
  * na parte do dia mais perto dele. Sem período, algumas horas depois de acordar;
  * sem o dia, o começo da faixa.
@@ -107,7 +113,7 @@ export function definirPico(periodo: RespostaPeriodo | null, dia: RespostaDia | 
   const cabe = (inicio: number) => Math.min(d.fim - horas, Math.max(d.inicio, inicio));
   let inicio: number;
   if (!p) {
-    inicio = cabe(d.inicio + 3);
+    inicio = cabe(d.inicio + HORAS_DEPOIS_DE_ACORDAR);
   } else {
     // a faixa pode estar "ontem" ou "amanhã" em relação ao dia: fica a que mais encosta nele
     const sobra = (de: number, ate: number) => Math.min(ate, d.fim) - Math.max(de, d.inicio);

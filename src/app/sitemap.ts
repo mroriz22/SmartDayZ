@@ -7,6 +7,7 @@ const PAGINAS_PUBLICAS: { rota: Rota; priority: number }[] = [
   { rota: "home", priority: 1 },
   { rota: "precos", priority: 0.8 },
   { rota: "quiz", priority: 0.7 },
+  { rota: "estudos", priority: 0.5 },
   { rota: "termos", priority: 0.3 },
   { rota: "privacidade", priority: 0.3 },
 ];

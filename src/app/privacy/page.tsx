@@ -17,7 +17,7 @@ const CONTATO = "lab2appz.contato@gmail.com";
 export default function PrivacyPage() {
   const oferta = ofereceOPro("en");
   return (
-    <PaginaLegal titulo="Privacy Policy" atualizado="December 24, 2026">
+    <PaginaLegal titulo="Privacy Policy" atualizado="December 30, 2026">
       <section>
         <p>
           This policy explains how SmartDayZ, a Lab2AppZ product, handles your
@@ -44,7 +44,10 @@ export default function PrivacyPage() {
           <li>
             <strong>App use:</strong> tasks, schedules, energy peak, answers to
             the initial questionnaire and the preferences you save, plus simple
-            usage events (for example, that a screen was opened).
+            usage events (for example, that a screen was opened). The sleep
+            times you enter in the questionnaire stay on your device only: the
+            planner keeps the result (your peak and the hours your day starts
+            and ends).
           </li>
           {oferta ? (
           <li>

@@ -17,10 +17,10 @@ import {
 import { PRECO_PRO_BR } from "@/lib/billing/preco-br";
 import { rota, type Lingua } from "@/lib/lingua";
 import {
+  gravarPerfilNaAgenda,
   lerRespostas,
   montarDia,
-  diaDoPerfil,
-  picoDoPerfil,
+  perfilDe,
   salvarRespostas,
   semearAgenda,
   type Contexto,
@@ -28,9 +28,13 @@ import {
   type RespostasOnboarding,
   type TarefaOnboarding,
 } from "@/lib/product/onboarding";
+import { SonoPerguntas } from "./sono-perguntas";
 
 /**
  * Onboarding de primeira entrada (/quiz e /br/quiz) — design de 23/09/2026, 7 telas.
+ * O passo 1 acha o pico pelos horários de sono (sono-perguntas.tsx); quem trabalha em turnos ou
+ * prefere escolher responde o período e as horas do dia, que é o quiz de antes.
+ * Com ?refazer=1 (perfil da agenda) só o passo 1 aparece, e a pessoa volta para a agenda.
  * Textos em inglês ou português (função textos); os ids gravados (janela, dia, contexto) são os mesmos.
  * As escolhas ficam no aparelho e o dia montado vira a agenda de /app.
  * Desvios do design registrados em DESVIOS-LP-ONBOARDING.md.
@@ -69,15 +73,15 @@ function textos(lingua: Lingua) {
         { id: "tarde", nome: "Tarde", horas: faixa("tarde") },
         { id: "tarde-noite", nome: "Fim da tarde e noite", horas: faixa("tarde-noite") },
         { id: "madrugada", nome: "Madrugada", horas: faixa("madrugada") },
-        { id: NAO_SEI, nome: "Não sei", horas: "A agenda usa o seu dia para achar o pico" },
+        { id: NAO_SEI, nome: "Não sei", horas: "A agenda usa a média do estudo: 3 a 8 horas depois de acordar" },
       ] as { id: Janela; nome: string; horas: string }[],
       motivoDoPico(janela: Janela | null, dia: RespostaDia | null) {
         const partes = [
           dia && dia !== NAO_SEI ? `seu dia vai das ${hh(dia.comeca)} às ${hh(dia.termina)}` : "",
           janela && janela !== NAO_SEI ? `você rende melhor ${RENDE[janela]}` : "",
         ].filter(Boolean);
-        if (!partes.length) return "Sem as respostas, a agenda começa neste horário. Você muda o pico no seu perfil quando quiser.";
-        return `Como ${partes.join(" e ")}, é aqui que a agenda guarda o que é importante. Dá para mudar no seu perfil.`;
+        if (!partes.length) return "Sem as respostas, a agenda começa neste horário médio. Você muda o pico no seu perfil quando quiser.";
+        return `Como ${partes.join(" e ")}, é este horário que a agenda destaca. Ele vem da sua escolha, não da conta do sono. Dá para mudar no seu perfil.`;
       },
       contextos: [
         { id: "pessoal", sigla: "P", texto: "Casa, saúde, estudos e compromissos seus." },
@@ -89,8 +93,8 @@ function textos(lingua: Lingua) {
         { titulo: "Estudar para a certificação", urgente: false, importante: true },
       ] as TarefaOnboarding[],
       motivo: {
-        q1: "Urgente e importante: logo no começo do seu pico.",
-        q2: "Importante, sem prazo: protegida dentro do pico, antes de virar urgência.",
+        q1: "Urgente e importante: no começo do seu pico.",
+        q2: "Importante, sem prazo: com hora marcada no pico, antes de virar urgência.",
         q3: "Urgente, mas pouco importante: fora do pico. Dá para delegar.",
         q4: "Nem urgente, nem importante: fora do pico. Veja se precisa mesmo estar aqui.",
       } as Record<string, string>,
@@ -105,10 +109,16 @@ function textos(lingua: Lingua) {
       t1NomeExemplo: "Seu nome",
       t1Email: "E-mail",
       t1EmailExemplo: "voce@exemplo.com",
-      t1EmailAjuda: "Usamos só para salvar sua agenda e você continuar de onde parou. Nada de newsletter sem você pedir.",
+      t1EmailAjuda: "Se quiser, deixe aqui: ele já aparece preenchido quando você criar a conta. Até lá, fica só neste aparelho.",
       t2Passo: "Passo 1 de 4",
+      t2TituloSono: "A que horas você dorme e acorda?",
+      t2TextoSono: "Pelo seu sono dá para estimar o seu pico de energia: as horas em que você tende a render mais. A agenda destaca esse horário para o que é importante.",
+      t2Voltar: "Voltar para as perguntas do sono",
+      refazerPasso: "Seu pico de energia",
+      refazerSalvar: "Salvar",
+      refazerCancelar: "Cancelar",
       t2Titulo: "Quando você rende melhor?",
-      t2Texto: "Com estas duas respostas, a agenda acha o seu pico de energia: o horário que ela protege para o que é importante. Não sabe? Escolha “Não sei”.",
+      t2Texto: "Escolha o período em que você sente que rende mais e as horas do seu dia. Não sabe? Escolha “Não sei”.",
       t2Grupo: "Quando você rende melhor",
       t2Dia: "E o seu dia, vai de que horas a que horas?",
       t2Comeca: "Meu dia começa às",
@@ -124,12 +134,12 @@ function textos(lingua: Lingua) {
       t3Grupo: "Agenda",
       t4Passo: "Antes do passo 3",
       t4Titulo: "Urgente e importante são perguntas diferentes.",
-      t4Texto: "Urgente é quando tem prazo ou alguém esperando. Importante é quando muda algo que importa para você. Teste neste exemplo:",
+      t4Texto: "Urgente é quando tem prazo ou alguém esperando. Importante é quando muda algo que importa para você. Em cinco experimentos, as pessoas tenderam a escolher a tarefa urgente mesmo quando a outra valia mais (Zhu, Yang e Hsee, 2018). Teste neste exemplo:",
       t4Exemplo: "Estudar para a prova do mês que vem",
       urgente: "Urgente",
       importante: "Importante",
       t4VaiPara: "Vai para:",
-      t4Q2: "Ainda falta um mês, mas a prova importa. Planejar reserva tempo antes que vire urgência.",
+      t4Q2: "Ainda falta um mês, mas a prova importa. Marque um horário antes que vire urgência.",
       t4Q1: "Se a prova fosse amanhã, entraria aqui: faça logo, de preferência no seu pico.",
       t4Q3: "Com prazo e pouca importância, dá para passar para alguém ou negociar.",
       t4Q4: "Sem prazo e sem importância, ela sai da lista de hoje.",
@@ -144,7 +154,7 @@ function textos(lingua: Lingua) {
       t5Vazio: "Nenhuma tarefa ainda. Uma já basta para montar o dia.",
       t6Passo: "Passo 4 de 4",
       t6Titulo: "Seu dia já tem direção.",
-      t6Texto: (pico: string) => `O que é importante ficou dentro do seu pico (${pico}). O resto ficou fora dele. Tudo pode ser ajustado.`,
+      t6Texto: (pico: string) => `O que é importante ficou no seu pico (${pico}). O resto ficou sem hora, para você encaixar. Tudo pode ser ajustado.`,
       hoje: "Hoje",
       exemplo: " · exemplo",
       pico: "Pico",
@@ -152,7 +162,7 @@ function textos(lingua: Lingua) {
       t6Sugestao: (titulo: string, hora: string) =>
         `“${titulo}” ficou às ${hora}. Se o dia mudar, abra a tarefa na Matriz e troque o horário.`,
       t6Livre: "Nada importante para hoje: o pico fica livre para o que aparecer.",
-      t6Base: "Com base em: os prazos que você marcou e o seu pico de energia. Dá para mudar tudo no app.",
+      t6Base: "Com base em: o que você marcou como urgente e importante e o seu pico de energia. Dá para mudar tudo no app.",
       t7Passo: "Quase lá",
       t7Titulo: "Escolha como quer seguir.",
       t7Texto: "A matriz do dia completa é grátis. O Pro traz mais recursos, sem pressa para decidir.",
@@ -189,7 +199,7 @@ function textos(lingua: Lingua) {
       { id: "tarde", nome: "Afternoon", horas: faixa("tarde") },
       { id: "tarde-noite", nome: "Evening", horas: faixa("tarde-noite") },
       { id: "madrugada", nome: "Late night", horas: faixa("madrugada") },
-      { id: NAO_SEI, nome: "Not sure", horas: "The planner uses your day to find your peak" },
+      { id: NAO_SEI, nome: "Not sure", horas: "The planner uses the study's average: 3 to 8 hours after waking up" },
     ] as { id: Janela; nome: string; horas: string }[],
     /** Por que o pico ficou onde ficou, com as palavras das respostas. */
     motivoDoPico(janela: Janela | null, dia: RespostaDia | null) {
@@ -197,8 +207,8 @@ function textos(lingua: Lingua) {
         dia && dia !== NAO_SEI ? `your day runs from ${hh(dia.comeca)} to ${hh(dia.termina)}` : "",
         janela && janela !== NAO_SEI ? `you do your best work ${RENDE[janela]}` : "",
       ].filter(Boolean);
-      if (!partes.length) return "Without your answers, the planner starts with this time. You can change your peak in your profile anytime.";
-      return `Since ${partes.join(" and ")}, this is where the planner keeps what matters most. You can change it in your profile.`;
+      if (!partes.length) return "Without your answers, the planner starts with this average time. You can change your peak in your profile anytime.";
+      return `Since ${partes.join(" and ")}, this is the time the planner highlights. It comes from your choice, not from the sleep math. You can change it in your profile.`;
     },
     contextos: [
       { id: "pessoal", sigla: "P", texto: "Home, health, study, and your own appointments." },
@@ -210,10 +220,10 @@ function textos(lingua: Lingua) {
       { titulo: "Study for certification", urgente: false, importante: true },
     ] as TarefaOnboarding[],
     motivo: {
-      q1: "Urgent and important — early in your peak.",
-      q2: "Important, no deadline — protected inside your peak, before it turns urgent.",
-      q3: "Urgent but not very important — outside your peak. You can delegate it.",
-      q4: "Neither urgent nor important — outside your peak. Reassess whether it needs to be here.",
+      q1: "Urgent and important: early in your peak.",
+      q2: "Important, no deadline: a set time in your peak, before it turns urgent.",
+      q3: "Urgent but not very important: outside your peak. You can delegate it.",
+      q4: "Neither urgent nor important: outside your peak. Reassess whether it needs to be here.",
     } as Record<string, string>,
     sim: "yes",
     nao: "no",
@@ -226,10 +236,16 @@ function textos(lingua: Lingua) {
     t1NomeExemplo: "Your name",
     t1Email: "E-mail",
     t1EmailExemplo: "you@example.com",
-    t1EmailAjuda: "We only use it to save your planner and let you pick up where you left off. No newsletters unless you ask.",
+    t1EmailAjuda: "Optional. It will be filled in for you if you create an account. Until then it stays on this device only.",
     t2Passo: "Step 1 of 4",
+    t2TituloSono: "When do you sleep and wake up?",
+    t2TextoSono: "Your sleep can give an estimate of your energy peak: the hours when you tend to do your best work. The planner highlights that time for what matters most.",
+    t2Voltar: "Back to the sleep questions",
+    refazerPasso: "Your energy peak",
+    refazerSalvar: "Save",
+    refazerCancelar: "Cancel",
     t2Titulo: "When do you do your best work?",
-    t2Texto: "With these two answers, the planner finds your energy peak: the time it protects for what matters most. Not sure? Choose “Not sure”.",
+    t2Texto: "Pick the part of the day when you feel you do your best work, and your day’s hours. Not sure? Choose “Not sure”.",
     t2Grupo: "When do you do your best work",
     t2Dia: "And what are your day’s hours?",
     t2Comeca: "My day starts at",
@@ -245,12 +261,12 @@ function textos(lingua: Lingua) {
     t3Grupo: "Planner",
     t4Passo: "Before step 3",
     t4Titulo: "Urgent and important are different questions.",
-    t4Texto: "Urgent means there's a deadline or someone is waiting. Important means it changes something that matters to you. Try it on this example:",
+    t4Texto: "Urgent means there's a deadline or someone is waiting. Important means it changes something that matters to you. In five experiments, people tended to pick the urgent task even when the other one was worth more (Zhu, Yang and Hsee, 2018). Try it on this example:",
     t4Exemplo: "Study for next month’s exam",
     urgente: "Urgent",
     importante: "Important",
     t4VaiPara: "Goes to:",
-    t4Q2: "There's still a month to go, but the exam matters. Planning blocks time before it turns urgent.",
+    t4Q2: "There's still a month to go, but the exam matters. Set a time for it before it turns urgent.",
     t4Q1: "If the exam were tomorrow, it would go here: do it now, ideally in your peak.",
     t4Q3: "With a deadline but little importance, you can hand it off or negotiate.",
     t4Q4: "No deadline and not important, so it comes off today's list.",
@@ -265,15 +281,15 @@ function textos(lingua: Lingua) {
     t5Vazio: "No tasks yet. One is enough to set up your day.",
     t6Passo: "Step 4 of 4",
     t6Titulo: "Your day already has direction.",
-    t6Texto: (pico: string) => `What matters most sits inside your peak (${pico}). The rest sits outside it. You can adjust anything.`,
+    t6Texto: (pico: string) => `What matters most sits in your peak (${pico}). The rest has no set time yet, so you can fit it in. You can adjust anything.`,
     hoje: "Today",
     exemplo: " · example",
     pico: "Peak",
     sugestao: "Suggestion",
     t6Sugestao: (titulo: string, hora: string) =>
-      `“${titulo}” is set for ${hora}. If your day changes, just drag it in the planner and the matrix adjusts.`,
+      `“${titulo}” is set for ${hora}. If your day changes, open the task in the Matrix and change the time.`,
     t6Livre: "Nothing important for today: the peak stays open for whatever comes up.",
-    t6Base: "Based on: the deadlines you set and your energy peak. You can change everything in the app.",
+    t6Base: "Based on: what you marked as urgent and important, and your energy peak. You can change everything in the app.",
     t7Passo: "Almost there",
     t7Titulo: "Choose how you want to continue.",
     t7Texto: "The full daily matrix is free. Pro adds more depth, with no rush to decide.",
@@ -296,7 +312,7 @@ function textos(lingua: Lingua) {
   };
 }
 
-const vazio: RespostasOnboarding = { nome: "", email: "", janela: null, dia: null, contexto: null, tarefas: [] };
+const vazio: RespostasOnboarding = { nome: "", email: "", modo: "sono", sono: null, janela: null, dia: null, contexto: null, tarefas: [] };
 
 function Escolha({
   selecionado,
@@ -367,21 +383,23 @@ const SEM_OFERTA = {
   gratuito: "SmartDayZ",
 };
 
-/** `oferecePro`: o interruptor da oferta, lido no servidor pela página. */
+/** `oferecePro`: o interruptor da oferta, lido no servidor pela página. `refazer`: só o passo do pico. */
 export function OnboardingFlow({
   trialDias,
   lingua = "en",
   oferecePro = true,
+  refazer = false,
 }: {
   trialDias: number;
   lingua?: Lingua;
   oferecePro?: boolean;
+  refazer?: boolean;
 }) {
   const x = oferecePro ? textos(lingua) : { ...textos(lingua), ...SEM_OFERTA };
   const QUADRANTES = quadrantes(lingua);
   /** "09:00" (horário gravado no dia) para "9 AM" ou "9h". */
   const horaExibida = (hhmm: string) => x.hh(Number(hhmm.split(":")[0]));
-  const [tela, setTela] = useState(1);
+  const [tela, setTela] = useState(refazer ? 2 : 1);
   const [r, setR] = useState<RespostasOnboarding>(vazio);
   const [erroEmail, setErroEmail] = useState("");
   // passo 4 (exemplo) e passo 5 (rascunho da tarefa)
@@ -401,7 +419,8 @@ export function OnboardingFlow({
     return () => clearTimeout(t);
   }, []);
 
-  const pico = picoDoPerfil(r);
+  const perfil = perfilDe(r);
+  const pico = perfil.pico;
 
   // o dia só vale com as duas horas escolhidas; até lá fica no rascunho
   const [diaRasc, setDiaRasc] = useState<{ comeca: number | null; termina: number | null }>({
@@ -440,15 +459,32 @@ export function OnboardingFlow({
     setRascunho({ titulo: "", urgente: true, importante: true });
   }
 
-  function concluir(plano: "gratuito" | "pro") {
-    setTela(TOTAL + 1);
-    salvarRespostas({ ...r, concluidoEm: new Date().toISOString() });
-    const semeou = semearAgenda(r.contexto, r.tarefas, pico, diaDoPerfil(r));
-    void trackClient("onboarding_concluido", {
-      plano,
+  /** O que vai para a medição: o resultado. Os horários de sono não saem do aparelho. */
+  function medidaDoPerfil() {
+    if (r.modo !== "escolha") return { modo: "sono", tipo: perfil.tipo, pico: rotuloPico(pico) };
+    return {
+      modo: "escolha",
       janela: r.janela,
       dia: r.dia && r.dia !== NAO_SEI ? `${r.dia.comeca}-${r.dia.termina}` : r.dia,
       pico: rotuloPico(pico),
+    };
+  }
+
+  function salvarPico() {
+    setTela(TOTAL + 1);
+    salvarRespostas(r);
+    gravarPerfilNaAgenda(perfil);
+    void trackClient("pico_refeito", { ...medidaDoPerfil(), lingua });
+    window.location.href = rota(lingua, "app");
+  }
+
+  function concluir(plano: "gratuito" | "pro") {
+    setTela(TOTAL + 1);
+    salvarRespostas({ ...r, concluidoEm: new Date().toISOString() });
+    const semeou = semearAgenda(r.contexto, r.tarefas, perfil);
+    void trackClient("onboarding_concluido", {
+      plano,
+      ...medidaDoPerfil(),
       lingua,
       contexto: r.contexto,
       tarefas: r.tarefas.length,
@@ -461,8 +497,9 @@ export function OnboardingFlow({
   }
 
   const perfilRespondido = !!(r.janela || r.dia);
-  // o pico precisa das duas respostas ("Não sei" conta) antes de seguir
-  const faltaPerfil = tela === 2 && (!r.janela || !r.dia);
+  // o pico precisa das respostas ("Não sei" conta, para quem escolhe o horário) antes de seguir
+  const faltaPerfil = tela === 2 && !perfil.completo;
+  const peloSono = r.modo !== "escolha";
   const dia = montarDia(r.tarefas.length ? r.tarefas : x.exemploDia, pico);
   const primeiraNoPico = dia.find((t) => t.hora);
   const alvoRascunho = quadrante(rascunho.urgente, rascunho.importante);
@@ -477,7 +514,7 @@ export function OnboardingFlow({
             <Logo tamanho="h-6 w-6" />
           </Link>
           <p className="justify-self-center text-sm text-body" aria-live="polite">
-            {tela <= TOTAL ? `${tela} / ${TOTAL}` : ""}
+            {tela <= TOTAL && !refazer ? `${tela} / ${TOTAL}` : ""}
           </p>
           {tela < TOTAL && tela !== 2 ? (
             <button
@@ -491,12 +528,14 @@ export function OnboardingFlow({
             <span />
           )}
         </div>
-        <div className="mt-5 h-1.5 w-full overflow-hidden rounded-full bg-canvas">
-          <div
-            className="h-full rounded-full bg-orange transition-[width] duration-300"
-            style={{ width: `${(Math.min(tela, TOTAL + 1) - 1) * (100 / TOTAL)}%` }}
-          />
-        </div>
+        {refazer ? null : (
+          <div className="mt-5 h-1.5 w-full overflow-hidden rounded-full bg-canvas">
+            <div
+              className="h-full rounded-full bg-orange transition-[width] duration-300"
+              style={{ width: `${(Math.min(tela, TOTAL + 1) - 1) * (100 / TOTAL)}%` }}
+            />
+          </div>
+        )}
 
         <div className="mt-7 flex flex-1 flex-col">
           {tela === 1 ? (
@@ -537,13 +576,35 @@ export function OnboardingFlow({
             </section>
           ) : null}
 
-          {tela === 2 ? (
+          {tela === 2 && peloSono ? (
+            <section>
+              <Cabeca passo={refazer ? x.refazerPasso : x.t2Passo} titulo={x.t2TituloSono} texto={x.t2TextoSono} />
+              <SonoPerguntas
+                valor={r.sono}
+                aoMudar={(sono) => atualizar({ sono })}
+                aoEscolherHorario={() => {
+                  atualizar({ modo: "escolha" });
+                  window.scrollTo({ top: 0 });
+                }}
+                lingua={lingua}
+              />
+            </section>
+          ) : null}
+
+          {tela === 2 && !peloSono ? (
             <section>
               <Cabeca
-                passo={x.t2Passo}
+                passo={refazer ? x.refazerPasso : x.t2Passo}
                 titulo={x.t2Titulo}
                 texto={x.t2Texto}
               />
+              <button
+                type="button"
+                onClick={() => atualizar({ modo: "sono" })}
+                className="mt-3 rounded-md py-1 text-left text-sm font-semibold text-navy underline underline-offset-4 hover:text-orange-text focus-visible:outline-2 focus-visible:outline-navy"
+              >
+                {x.t2Voltar}
+              </button>
               <div role="radiogroup" aria-label={x.t2Grupo} className="mt-6 flex flex-col gap-2.5">
                 {x.janelas.map((j) => (
                   <Escolha key={j.id} selecionado={r.janela === j.id} aoEscolher={() => atualizar({ janela: j.id })}>
@@ -845,7 +906,12 @@ export function OnboardingFlow({
           {/* rodapé de navegação */}
           {tela <= TOTAL ? (
             <div className="mt-auto flex items-center gap-3 pt-8">
-              {tela > 1 ? (
+              {refazer ? (
+                <Link href={rota(lingua, "app")} className={`${botao.secundario} flex-1 sm:flex-none`}>
+                  {x.refazerCancelar}
+                </Link>
+              ) : null}
+              {tela > 1 && !refazer ? (
                 <button type="button" onClick={() => setTela(tela - 1)} className={`${botao.secundario} flex-1 sm:flex-none`}>
                   {x.voltar}
                 </button>
@@ -853,11 +919,11 @@ export function OnboardingFlow({
               {tela < TOTAL ? (
                 <button
                   type="button"
-                  onClick={avancar}
+                  onClick={refazer ? salvarPico : avancar}
                   disabled={faltaPerfil}
                   className={`${botao.primario} flex-1 disabled:cursor-not-allowed disabled:opacity-50`}
                 >
-                  {x.continuar}
+                  {refazer ? x.refazerSalvar : x.continuar}
                 </button>
               ) : null}
             </div>

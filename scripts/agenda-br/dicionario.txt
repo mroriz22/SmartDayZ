@@ -9,19 +9,19 @@
 <html lang="pt-BR">
 
 «« en
-<meta name="description" content="SmartDayZ — your planner with an Eisenhower matrix and chronobiology: plan your day around your energy peak.">
+<meta name="description" content="SmartDayZ: your planner with an Eisenhower matrix and your energy peak, estimated from your sleep times.">
 «« pt
-<meta name="description" content="SmartDayZ — sua agenda com matriz de Eisenhower e cronobiologia: organize o dia protegendo seu pico de energia.">
+<meta name="description" content="SmartDayZ: sua agenda com matriz de Eisenhower e o seu pico de energia, estimado pelos seus horários de sono.">
 
 «« en
-<meta property="og:description" content="Your planner with an Eisenhower matrix and chronobiology - plan your day around your energy peak.">
+<meta property="og:description" content="Your planner with an Eisenhower matrix and your energy peak, estimated from your sleep times.">
 «« pt
-<meta property="og:description" content="Sua agenda com matriz de Eisenhower e cronobiologia - organize o dia protegendo seu pico de energia.">
+<meta property="og:description" content="Sua agenda com matriz de Eisenhower e o seu pico de energia, estimado pelos seus horários de sono.">
 
 «« en
-<meta name="twitter:description" content="Your planner with an Eisenhower matrix and chronobiology - plan your day around your energy peak.">
+<meta name="twitter:description" content="Your planner with an Eisenhower matrix and your energy peak, estimated from your sleep times.">
 «« pt
-<meta name="twitter:description" content="Sua agenda com matriz de Eisenhower e cronobiologia - organize o dia protegendo seu pico de energia.">
+<meta name="twitter:description" content="Sua agenda com matriz de Eisenhower e o seu pico de energia, estimado pelos seus horários de sono.">
 
 «« en
         <div class="titulo-linha"><h1>SmartDayZ</h1><button class="pro-badge" id="proBadge" style="display:none" title="Your Pro subscription">PRO</button><button class="login-chip" id="loginBtn" title="Sign in to your account">Sign in</button><button class="login-chip" id="contaBtn" style="display:none" title="Your account">Account</button><span class="sync-chip" id="syncChip" style="display:none"></span></div>
@@ -71,10 +71,10 @@
               <button class="btn-ghost btn-sm" id="addEventBtn">+ Compromisso</button>
 
 «« en
-              <span class="lg"><span class="sw" style="background:var(--gold)"></span> Energy peak <span class="peak-rot">3 PM–10 PM</span></span>
+              <span class="lg"><span class="sw" style="background:var(--gold)"></span> Energy peak <span class="peak-rot">10 AM–3 PM</span></span>
               <span class="lg"><span class="sw" style="background:var(--accent-2)"></span> Regular event</span>
 «« pt
-              <span class="lg"><span class="sw" style="background:var(--gold)"></span> Pico de energia <span class="peak-rot">15h–22h</span></span>
+              <span class="lg"><span class="sw" style="background:var(--gold)"></span> Pico de energia <span class="peak-rot">10h–15h</span></span>
               <span class="lg"><span class="sw" style="background:var(--accent-2)"></span> Compromisso comum</span>
 
 «« en
@@ -98,10 +98,10 @@
 
 «« en
         <h2 class="report-title">Energy peak use</h2>
-        <p class="report-sub">How much of your important work (Do now / Plan) fell in your energy peak, <span class="peak-rot">3 PM–10 PM</span>.</p>
+        <p class="report-sub">How much of your important work (Do now / Plan) fell in your energy peak, <span class="peak-rot">10 AM–3 PM</span>.</p>
 «« pt
         <h2 class="report-title">Aproveitamento do pico</h2>
-        <p class="report-sub">Quanto do seu trabalho importante (Fazer agora / Planejar) caiu no pico de energia <span class="peak-rot">15h–22h</span>.</p>
+        <p class="report-sub">Quanto do seu trabalho importante (Fazer agora / Planejar) caiu no pico de energia <span class="peak-rot">10h–15h</span>.</p>
 
 «« en
           <button data-range="1">This day</button>
@@ -132,9 +132,9 @@
           <button type="button" class="mark-btn" id="evUrgBtn" data-mark="urg">Urgente</button>
 
 «« en
-        <div class="hint" id="tkPeakHint"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg> Inside your energy peak (<span class="peak-rot">3 PM–10 PM</span>)</div>
+        <div class="hint" id="tkPeakHint"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg> Inside your energy peak (<span class="peak-rot">10 AM–3 PM</span>)</div>
 «« pt
-        <div class="hint" id="tkPeakHint"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg> Dentro do seu pico de energia (<span class="peak-rot">15h–22h</span>)</div>
+        <div class="hint" id="tkPeakHint"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg> Dentro do seu pico de energia (<span class="peak-rot">10h–15h</span>)</div>
 
 «« en
           <button type="button" class="mark-btn" id="tkImpBtn" data-mark="imp">Important</button>
@@ -291,18 +291,18 @@
 
 «« en
     <h3 id="pfTitle">Your profile</h3>
-    <p class="theme-sub">Your energy peak is the time the planner protects for what matters most. Retake the quiz or adjust it by hand.</p>
-    <div class="pf-now"><span>Your peak</span><b id="pfPreview">3 PM–10 PM</b></div>
+    <p class="theme-sub">Your energy peak is an estimate of the hours when you tend to do your best work. The planner highlights that time for what matters most.</p>
+    <div class="pf-now"><span>Your peak</span><b id="pfPreview">10 AM–3 PM</b></div>
 «« pt
     <h3 id="pfTitle">Seu perfil</h3>
-    <p class="theme-sub">O pico de energia é o horário que a agenda protege para o que é importante. Responda de novo ou ajuste na mão.</p>
-    <div class="pf-now"><span>Seu pico</span><b id="pfPreview">15h–22h</b></div>
+    <p class="theme-sub">O pico de energia é uma estimativa das horas em que você tende a render mais. A agenda destaca esse horário para o que é importante.</p>
+    <div class="pf-now"><span>Seu pico</span><b id="pfPreview">10h–15h</b></div>
 
 «« en
-    <div class="field"><label id="pfPeriodoLbl">When do you work best?</label><div class="pf-grid" id="pfPeriodo" role="radiogroup" aria-labelledby="pfPeriodoLbl"></div></div>
+    <div class="pf-links"><a class="btn-ghost" id="pfRefazer" href="/quiz?refazer=1">Answer the sleep questions</a><a class="pf-estudos" href="/science" target="_blank" rel="noopener">See the studies</a></div>
     <div class="field"><label id="pfDiaLbl">Your day</label>
 «« pt
-    <div class="field"><label id="pfPeriodoLbl">Quando você rende melhor?</label><div class="pf-grid" id="pfPeriodo" role="radiogroup" aria-labelledby="pfPeriodoLbl"></div></div>
+    <div class="pf-links"><a class="btn-ghost" id="pfRefazer" href="/br/quiz?refazer=1">Responder sobre o meu sono</a><a class="pf-estudos" href="/br/estudos" target="_blank" rel="noopener">Ver os estudos</a></div>
     <div class="field"><label id="pfDiaLbl">Seu dia</label>
 
 «« en
@@ -373,18 +373,18 @@
       <button class="btn" id="upsellCta">Desbloquear Pro</button>
 
 «« en
-  let PEAK_START = 15 * 60, PEAK_END = 22 * 60, PEAK_LABEL = "3 PM–10 PM";
+  let PEAK_START = 10 * 60, PEAK_END = 15 * 60, PEAK_LABEL = "10 AM–3 PM";
 «« pt
-  let PEAK_START = 15 * 60, PEAK_END = 22 * 60, PEAK_LABEL = "15h–22h";
+  let PEAK_START = 10 * 60, PEAK_END = 15 * 60, PEAK_LABEL = "10h–15h";
 
 «« en
-    q1: { name: "Do now", tag: "1", sub: "Urgent + Important", color: "var(--q1)", important: true, tip: "Critical — fit it into your peak if it needs focus" },
-    q2: { name: "Plan", tag: "2", sub: "Important + Not urgent", color: "var(--q2)", important: true, get tip() { return "Where the work that moves the needle lives — protect your peak, " + PEAK_LABEL; } },
+    q1: { name: "Do now", tag: "1", sub: "Urgent + Important", color: "var(--q1)", important: true, tip: "Fit it into your peak if it needs focus" },
+    q2: { name: "Plan", tag: "2", sub: "Important + Not urgent", color: "var(--q2)", important: true, get tip() { return "Set a time for it before it turns urgent. A good place is your peak, " + PEAK_LABEL; } },
     q3: { name: "Delegate or negotiate", tag: "3", sub: "Urgent + Not important", color: "var(--q3)", important: false, tip: "" },
     q4: { name: "Reassess", tag: "4", sub: "Neither urgent nor important", color: "var(--q4)", important: false, tip: "" }
 «« pt
-    q1: { name: "Fazer agora", tag: "1", sub: "Urgente + Importante", color: "var(--q1)", important: true, tip: "Crítico — encaixe no pico se exigir cabeça" },
-    q2: { name: "Planejar", tag: "2", sub: "Importante + Não urgente", color: "var(--q2)", important: true, get tip() { return "Onde mora o que muda o jogo — proteja o pico " + PEAK_LABEL; } },
+    q1: { name: "Fazer agora", tag: "1", sub: "Urgente + Importante", color: "var(--q1)", important: true, tip: "Encaixe no pico se exigir concentração" },
+    q2: { name: "Planejar", tag: "2", sub: "Importante + Não urgente", color: "var(--q2)", important: true, get tip() { return "Marque um horário antes que vire urgência. Um bom lugar é o seu pico, " + PEAK_LABEL; } },
     q3: { name: "Delegar ou negociar", tag: "3", sub: "Urgente + Não importante", color: "var(--q3)", important: false, tip: "" },
     q4: { name: "Reavaliar", tag: "4", sub: "Nem urgente nem importante", color: "var(--q4)", important: false, tip: "" }
 
@@ -461,24 +461,20 @@
   const WEEKDAYS = ["domingo","segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado"];
 
 «« en
-    manha: { nome: "Morning", de: 6, ate: 12, rende: "in the morning" },
-    tarde: { nome: "Afternoon", de: 12, ate: 17, rende: "in the afternoon" },
-    "tarde-noite": { nome: "Evening", de: 17, ate: 23, rende: "from late afternoon into the evening" },
-    madrugada: { nome: "Late night", de: 23, ate: 29, rende: "late at night" },
+  const TIPO_SONO = { cedo: "you lean toward mornings", meio: "you're in the middle, neither morning nor evening", tarde: "you lean toward evenings" };
 «« pt
-    manha: { nome: "Manhã", de: 6, ate: 12, rende: "de manhã" },
-    tarde: { nome: "Tarde", de: 12, ate: 17, rende: "à tarde" },
-    "tarde-noite": { nome: "Tarde/Noite", de: 17, ate: 23, rende: "do fim da tarde à noite" },
-    madrugada: { nome: "Madrugada", de: 23, ate: 29, rende: "de madrugada" },
+  const TIPO_SONO = { cedo: "você é mais da manhã", meio: "você fica no meio, nem da manhã nem da noite", tarde: "você é mais da noite" };
 
 «« en
-    $("#pfWhy").textContent = naMao ? "Set by hand." : partes.length
-      ? "Based on " + partes.join(" and ") + ", this is where the planner keeps what matters most."
-      : "Without your answers, the planner uses the default hours.";
+      ? "Estimated from your sleep times" + (tipo ? ": " + tipo : "") + "."
+      : origem === "escolha" ? "You chose this time. The sleep questions can give an estimate."
+      : origem === "mao" ? "Set by hand."
+      : "This is an average time, not yours yet. Answer the sleep questions to estimate your peak.";
 «« pt
-    $("#pfWhy").textContent = naMao ? "Ajustado na mão." : partes.length
-      ? "Como " + partes.join(" e ") + ", é aqui que a agenda guarda o que é importante."
-      : "Sem as respostas, a agenda usa o horário padrão.";
+      ? "Estimado pelos seus horários de sono" + (tipo ? ": " + tipo : "") + "."
+      : origem === "escolha" ? "Você escolheu este horário. As perguntas sobre o sono dão uma estimativa."
+      : origem === "mao" ? "Ajustado na mão."
+      : "Este é um horário médio, ainda não é o seu. Responda sobre o seu sono para estimar o pico.";
 
 «« en
     if (s === todayISO) return "Today";
@@ -696,14 +692,14 @@
 «« en
     context: { title: "Multiple planners", text: "Keep Personal, each business, and each project in separate planners and matrices. The free plan includes 1 planner." },
     history: { title: "Unlimited history", text: "The free plan gives you the last 30 days. With Pro, your full history stays available, with no time limit." },
-    report: { title: "Chronobiology report", text: "See each week how much of your important work landed in your energy peak, with actionable insights and a breakdown by time of day. Available with Pro." },
+    report: { title: "Energy peak report", text: "See how much of your important work landed in your energy peak, with suggestions and a breakdown by time of day. Available with Pro." },
     theme: { title: "Themes", text: "Switch the app's color palette between several looks. The free plan stays on the default theme." },
     export: { title: "Export planner", text: "Take your events to Google, Apple, or Outlook (.ics) or make a PDF of your planner. Available with Pro." },
     ai: { title: "Resolve with AI", text: "Hand tasks to AI: it writes the finished text or lays out step by step so you can get it done right away. Available with Pro." }
 «« pt
     context: { title: "Múltiplos contextos", text: "Separe Pessoal, cada negócio e cada projeto em agendas e matrizes independentes. No plano grátis você tem 1 contexto." },
     history: { title: "Histórico ilimitado", text: "No plano grátis você acessa os últimos 30 dias. Com o Pro, todo o seu histórico fica disponível — sem limite de tempo." },
-    report: { title: "Relatório cronobiológico", text: "Veja toda semana quanto do seu trabalho importante caiu no seu pico, com insight acionável e distribuição por horário. Disponível no Pro." },
+    report: { title: "Relatório do pico de energia", text: "Veja quanto do seu trabalho importante caiu no seu pico, com sugestões e a distribuição por horário. Disponível no Pro." },
     theme: { title: "Temas", text: "Troque a paleta do app entre várias vibes. No plano grátis você fica no tema Roxo padrão." },
     export: { title: "Exportar agenda", text: "Leve seus compromissos pro Google, Apple ou Outlook (.ics) ou gere um PDF da sua agenda. Disponível no Pro." },
     ai: { title: "Resolver com IA", text: "Delegue tarefas para a IA: ela redige o texto pronto ou monta o passo-a-passo pra você resolver na hora. Disponível no Pro." }
@@ -820,9 +816,9 @@
     if (!w) { alert("Permita pop-ups para gerar o PDF."); return; }
 
 «« en
-        out.push({ type: "time", text: "“" + escapeHTML(x.title) + "” isn't important and sits in your peak at " + x.time + ". Move it out — " + PEAK_LABEL + " is for what moves the needle." });
+        out.push({ type: "time", text: "“" + escapeHTML(x.title) + "” isn't important and sits in your peak at " + x.time + ". Consider moving it, so " + PEAK_LABEL + " stays open for what matters most." });
 «« pt
-        out.push({ type: "time", text: "“" + escapeHTML(x.title) + "” não é importante e está no pico às " + x.time + ". Tire do pico — " + PEAK_LABEL + " é pro que muda o jogo." });
+        out.push({ type: "time", text: "“" + escapeHTML(x.title) + "” não é importante e está no pico às " + x.time + ". Vale mudar o horário e deixar " + PEAK_LABEL + " para o que é importante." });
 
 «« en
           out.push({ type: "time", text: "“" + escapeHTML(x.title) + "” is important and urgent but sits off peak at " + x.time + ". Bring it into " + PEAK_LABEL + " (3 max in peak)." });
@@ -862,21 +858,21 @@
 
 «« en
       html = '<div class="panel"><div class="empty"><svg class="ico ico-lg" aria-hidden="true"><use href="#i-target"/></svg>' + 'No important items ' + scopeLabel + '.<br>' +
-        'Sort events and tasks into <b>Do now</b> or <b>Plan</b> in the Matrix to track how much of the work that moves the needle lands in your peak.</div></div>';
+        'Sort events and tasks into <b>Do now</b> or <b>Plan</b> in the Matrix to track how much of your important work lands in your peak.</div></div>';
 «« pt
       html = '<div class="panel"><div class="empty"><svg class="ico ico-lg" aria-hidden="true"><use href="#i-target"/></svg>' + 'Sem atividades importantes ' + scopeLabel + '.<br>' +
-        'Classifique compromissos e tarefas como <b>Fazer agora</b> ou <b>Planejar</b> na Matriz pra acompanhar quanto do seu trabalho que muda o jogo cai no pico.</div></div>';
+        'Classifique compromissos e tarefas como <b>Fazer agora</b> ou <b>Planejar</b> na Matriz para acompanhar quanto do seu trabalho importante cai no pico.</div></div>';
 
 «« en
       if (d.pct === null) { insight = "Your important items don't have times yet. Add times to see how many land in your peak."; cls = "neutral"; }
-      else if (d.pct >= 70) { insight = "You're protecting your peak. Keep it up."; cls = "good"; }
+      else if (d.pct >= 70) { insight = "Most of your important work is in your peak."; cls = "good"; }
       else if (d.pct >= 40) { insight = "A good share of your important work is off peak. Try moving it into " + PEAK_LABEL + "."; cls = "warn"; }
-      else { insight = "Most of what moves the needle is off peak. Reshuffle to build momentum."; cls = "bad"; }
+      else { insight = "Most of your important work is off peak. Try moving one item into " + PEAK_LABEL + "."; cls = "bad"; }
 «« pt
       if (d.pct === null) { insight = "Suas atividades importantes estão sem horário. Defina horários pra ver quanto cai no pico."; cls = "neutral"; }
-      else if (d.pct >= 70) { insight = "Você está protegendo seu pico. Mantenha o ritmo."; cls = "good"; }
+      else if (d.pct >= 70) { insight = "A maior parte do seu trabalho importante está no pico."; cls = "good"; }
       else if (d.pct >= 40) { insight = "Boa parte do trabalho importante está fora do pico. Tente remarcar pro intervalo " + PEAK_LABEL + "."; cls = "warn"; }
-      else { insight = "A maior parte do que muda o jogo está fora do pico. Reorganize pra ganhar tração."; cls = "bad"; }
+      else { insight = "A maior parte do seu trabalho importante está fora do pico. Tente passar uma atividade para " + PEAK_LABEL + "."; cls = "bad"; }
 
 «« en
         return '<div class="hb-col"><div class="hb' + (peak ? " peak" : "") + '" style="height:' + hpx + '%" title="' + horaRot(h) + ': ' + c + '"></div></div>';
@@ -968,9 +964,9 @@
         $("#formMsg").textContent = "Dia de folga (day off): nesse dia só dá pra agendar na agenda Pessoal.";
 
 «« en
-        $("#formMsg").textContent = "On the Personal planner, your " + PEAK_LABEL + " peak is reserved for work that moves the needle. Pick another time — or mark it SOS if it's an emergency.";
+        $("#formMsg").textContent = "On the Personal planner, your " + PEAK_LABEL + " peak is kept for work on your other planners. Pick another time, or mark it SOS if it's an emergency.";
 «« pt
-        $("#formMsg").textContent = "Na agenda Pessoal, o pico " + PEAK_LABEL + " é reservado pro trabalho que muda o jogo. Escolha outro horário — ou marque como SOS se for emergência.";
+        $("#formMsg").textContent = "Na agenda Pessoal, o pico " + PEAK_LABEL + " fica guardado para as suas outras agendas. Escolha outro horário, ou marque como SOS se for emergência.";
 
 «« en
       if (!time) { $("#formMsg").textContent = "Set a time — every task needs one now."; $("#tkTime").focus(); return; }
@@ -1039,9 +1035,9 @@ Items labeled <b>Important</b> or <b>Urgent</b> land in their quadrant on their 
 O que você marca como <b>Importante</b> ou <b>Urgente</b> cai sozinho no quadrante certo. O que fica sem marcação espera em <b>A classificar</b>: arraste ou toque em ⇢ para encaixar.
 
 «« en
-Important work pulls toward your <span style="color:var(--gold)">energy peak <span class="peak-rot">3 PM–10 PM</span></span>, especially in <b>Plan</b>, where the work that moves the needle lives.
+Important work pulls toward your <span style="color:var(--gold)">energy peak <span class="peak-rot">10 AM–3 PM</span></span>, especially in <b>Plan</b>: it has no rush, so it only gets done with a set time.
 «« pt
-O trabalho importante vai para o seu <span style="color:var(--gold)">pico de energia <span class="peak-rot">15h–22h</span></span>, principalmente em <b>Planejar</b>, onde fica o que muda o jogo.
+O trabalho importante vai para o seu <span style="color:var(--gold)">pico de energia <span class="peak-rot">10h–15h</span></span>, principalmente em <b>Planejar</b>: sem pressa, ele só sai com horário marcado.
 
 «« en
 <label for="evTitle">Title</label>
@@ -1069,9 +1065,9 @@ placeholder="Reunião, call, deep work..."
 <label for="tkTime">Hora</label>
 
 «« en
-Inside your energy peak (<span class="peak-rot">3 PM–10 PM</span>)
+Inside your energy peak (<span class="peak-rot">10 AM–3 PM</span>)
 «« pt
-Dentro do seu pico de energia (<span class="peak-rot">15h–22h</span>)
+Dentro do seu pico de energia (<span class="peak-rot">10h–15h</span>)
 
 «« en
 <label for="evRep">Repeat</label>
@@ -1149,9 +1145,9 @@ class="sos-btn">SOS — emergency</button>
 class="sos-btn">SOS — emergência</button>
 
 «« en
-<div class="sos-hint">Only for an emergency that has to land in your peak (<span class="peak-rot">3 PM–10 PM</span>) on your Personal planner.</div>
+<div class="sos-hint">Only for an emergency that has to land in your peak (<span class="peak-rot">10 AM–3 PM</span>) on your Personal planner.</div>
 «« pt
-<div class="sos-hint">Só para emergência que precisa cair no pico (<span class="peak-rot">15h–22h</span>) da agenda Pessoal.</div>
+<div class="sos-hint">Só para emergência que precisa cair no pico (<span class="peak-rot">10h–15h</span>) da agenda Pessoal.</div>
 
 «« en
 <label for="tkTitle">What needs doing</label>
@@ -1486,11 +1482,6 @@ function horaRot(h) { return (h === 24 ? 24 : h % 24) + "h"; }
 : "Pode passar da meia-noite: começa ao meio-dia e termina às 3h, por exemplo.";
 
 «« en
-temDia ? "your day runs " + horaRot(pf.dia.comeca) + " to " + horaRot(pf.dia.termina) : "", f ? "you work best " + f.rende : ""
-«« pt
-temDia ? "o seu dia vai das " + horaRot(pf.dia.comeca) + " às " + horaRot(pf.dia.termina) : "", f ? "você rende mais " + f.rende : ""
-
-«« en
 <use href="#i-sun"/></svg> Day off' + (off ? " ✓" : "");
 «« pt
 <use href="#i-sun"/></svg> Dia de folga' + (off ? " ✓" : "");
@@ -1625,11 +1616,6 @@ L.push("Responda em português.");
 "PRODID:-//SmartDayZ//EN//"
 «« pt
 "PRODID:-//SmartDayZ//PT-BR//"
-
-«« en
-opt("nao-sei", "Not sure", "",
-«« pt
-opt("nao-sei", "Não sei", "",
 
 «« en
 /** Para o campo "Repeat" do formulário: "Every week on Thursday". */

@@ -31,10 +31,17 @@ async function fazerQuiz(page: Page) {
   await page.getByPlaceholder("Your name").fill("Ana");
   await continuar.click();
 
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("When do you do your best work?");
-  await page.getByRole("radio", { name: /^Morning/ }).click();
-  await page.getByLabel("My day starts at").selectOption("8");
-  await page.getByLabel("and ends at").selectOption("18");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("When do you sleep and wake up?");
+  await expect(continuar).toBeDisabled();
+  await page.getByRole("radio", { name: "5", exact: true }).click();
+  const [comHora, livres] = [page.getByRole("group", { name: "On those days" }), page.getByRole("group", { name: "On your free days" })];
+  await comHora.getByLabel("I fall asleep at").selectOption({ label: "11:00 PM" });
+  await comHora.getByLabel("I wake up at").selectOption({ label: "7:00 AM" });
+  await livres.getByLabel("I fall asleep at").selectOption({ label: "11:30 PM" });
+  await livres.getByLabel("I wake up at").selectOption({ label: "7:30 AM" });
+  await page.getByRole("radio", { name: "No", exact: true }).click();
+  await expect(page.getByText("You lean toward mornings")).toBeVisible();
+  await expect(page.getByText("9 AM–2 PM")).toBeVisible();
   await continuar.click();
 
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Which planner");

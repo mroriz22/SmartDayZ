@@ -9,9 +9,13 @@ export const dynamic = "force-dynamic";
 export const metadata = metaPublica("en", "quiz", {
   title: "Build your first day — SmartDayZ",
   description:
-    "Four short steps: your hours, your planner, and your first task in the daily matrix. Free to use.",
+    "Four short steps: your sleep times, your planner, and your first task in the daily matrix. Free to use.",
 });
 
-export default function QuizPage() {
-  return <OnboardingFlow trialDias={factoryConfig.trialDays} oferecePro={ofereceOPro("en")} />;
+/** `?refazer=1` vem do perfil da agenda: só as perguntas do pico. */
+export default async function QuizPage({ searchParams }: { searchParams: Promise<{ refazer?: string }> }) {
+  const { refazer } = await searchParams;
+  return (
+    <OnboardingFlow trialDias={factoryConfig.trialDays} oferecePro={ofereceOPro("en")} refazer={refazer === "1"} />
+  );
 }

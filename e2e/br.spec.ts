@@ -26,6 +26,8 @@ const PAGINAS = [
   { caminho: "/br/termos", nome: "termos", titulo: "Termos de uso" },
   { caminho: "/br/privacidade", nome: "privacidade", titulo: "Política de privacidade" },
   { caminho: "/br/quiz", nome: "quiz", titulo: "Seu dia, com direção." },
+  { caminho: "/br/estudos", nome: "estudos", titulo: "Os estudos por trás do SmartDayZ" },
+  { caminho: "/br/links", nome: "links", titulo: "Seu dia," },
 ];
 
 /** Preço em dólar ("$9", "US$ 9"), sem pegar o "R$" do real. */

@@ -8,6 +8,7 @@ import {
   type Pico,
   type QuadId,
 } from "./matriz";
+import { lerSono, type RespostaSono, type TipoSono } from "./sono";
 
 /**
  * Persistência do onboarding (/quiz).
@@ -18,8 +19,10 @@ import {
  *   agenda, gravamos o store `agenda.v3` no formato que public/agenda.html lê.
  *   Com `updatedAt: 0`, qualquer agenda que já exista na nuvem vence o merge
  *   (o app guarda backup do local antes), então o onboarding nunca apaga dado.
- * - O pico sai do perfil (quando rende + o dia da pessoa; "não sei" vale). Vai no store como
- *   `peak`; se a agenda já existia, o app lê daqui (`pico`) e adota.
+ * - O pico sai dos horários de sono (sono.ts) ou, para quem prefere, da escolha da pessoa. Vai no
+ *   store como `peak`, com a origem; se a agenda já existia, o app lê daqui (`pico`) e adota.
+ * - Os horários de sono ficam só aqui, neste aparelho. A agenda guarda o resultado: o pico, de onde
+ *   ele veio e as horas em que o dia começa e termina.
  */
 
 export const CHAVE_ONBOARDING = "smartdayz:onboarding";
@@ -35,9 +38,14 @@ export type TarefaOnboarding = {
   importante: boolean;
 };
 
+/** Como o pico foi achado: pela conta do sono ou pela escolha da pessoa. */
+export type Modo = "sono" | "escolha";
+
 export type RespostasOnboarding = {
   nome: string;
   email: string;
+  modo: Modo;
+  sono: RespostaSono | null;
   janela: Janela | null;
   dia: RespostaDia | null;
   contexto: Contexto | null;
@@ -57,13 +65,41 @@ export type TarefaNoDia = TarefaOnboarding & {
   hora: string;
 };
 
-export function picoDoPerfil(r: Pick<RespostasOnboarding, "janela" | "dia">): Pico {
-  return definirPico(r.janela ?? null, r.dia ?? null);
+/** De onde veio o pico gravado em `store.peak.origem`. "mao" é o ajuste no perfil da agenda. */
+export type OrigemPico = "sono" | "escolha" | "padrao" | "mao";
+
+export type Perfil = {
+  /** As perguntas obrigatórias foram respondidas. */
+  completo: boolean;
+  pico: Pico;
+  origem: OrigemPico;
+  tipo: TipoSono | null;
+  /** O dia no formato da agenda (fim passa de 24 se atravessa a meia-noite), ou null. */
+  dia: { inicio: number; fim: number } | null;
+};
+
+/** O que as respostas dizem até agora: o pico, de onde ele veio e o dia da pessoa. */
+export function perfilDe(r: Pick<RespostasOnboarding, "modo" | "sono" | "janela" | "dia">): Perfil {
+  if (r.modo !== "escolha") {
+    const s = lerSono(r.sono);
+    if (typeof s === "string") {
+      return { completo: false, pico: definirPico(null, null), origem: "padrao", tipo: null, dia: null };
+    }
+    return { completo: true, pico: s.pico, origem: "sono", tipo: s.tipo, dia: normalizarDia(s.dia) };
+  }
+  const escolheu = !!r.janela && r.janela !== NAO_SEI;
+  return {
+    completo: !!r.janela && !!r.dia,
+    pico: definirPico(r.janela ?? null, r.dia ?? null),
+    origem: escolheu ? "escolha" : "padrao",
+    tipo: null,
+    dia: r.dia && r.dia !== NAO_SEI ? normalizarDia(r.dia) : null,
+  };
 }
 
-/** O dia no formato da agenda (fim passa de 24 se atravessa a meia-noite), ou null. */
-export function diaDoPerfil(r: Pick<RespostasOnboarding, "dia">) {
-  return r.dia && r.dia !== NAO_SEI ? normalizarDia(r.dia) : null;
+/** O pico como a agenda grava em `store.peak`. */
+function picoGravado(p: Perfil) {
+  return { ...p.pico, origem: p.origem, ...(p.tipo ? { tipo: p.tipo } : {}) };
 }
 
 /** Monta o dia: o importante entra no pico em blocos de 2h; o resto fica sem hora, fora dele. */
@@ -83,7 +119,10 @@ export function montarDia(tarefas: TarefaOnboarding[], pico: Pico): TarefaNoDia[
 
 export function salvarRespostas(r: RespostasOnboarding & { concluidoEm?: string }) {
   try {
-    localStorage.setItem(CHAVE_ONBOARDING, JSON.stringify({ ...r, pico: picoDoPerfil(r), diaAgenda: diaDoPerfil(r) }));
+    const p = perfilDe(r);
+    // sem o perfil completo não vai pico: a agenda adotaria o horário médio como se fosse o da pessoa
+    const achado = p.completo ? { pico: picoGravado(p), diaAgenda: p.dia } : {};
+    localStorage.setItem(CHAVE_ONBOARDING, JSON.stringify({ ...r, pico: undefined, diaAgenda: undefined, ...achado }));
   } catch {
     /* modo anônimo ou armazenamento cheio: o fluxo segue sem guardar */
   }
@@ -133,13 +172,12 @@ function agendaTemConteudo(): boolean {
 export function semearAgenda(
   contexto: Contexto | null,
   tarefas: TarefaOnboarding[],
-  pico: Pico,
-  dia: { inicio: number; fim: number } | null,
+  perfil: Perfil,
 ): boolean {
   if (agendaTemConteudo()) return false;
   const id = uid();
   const hoje = hojeISO();
-  const tasks = montarDia(tarefas, pico).map((t) => ({
+  const tasks = montarDia(tarefas, perfil.pico).map((t) => ({
     id: uid(),
     title: t.titulo,
     start: hoje,
@@ -158,8 +196,8 @@ export function semearAgenda(
     active: id,
     data: { [id]: { events: [], tasks } },
     daysOff: [],
-    peak: pico,
-    ...(dia ? { day: dia } : {}),
+    ...(perfil.completo ? { peak: picoGravado(perfil) } : {}),
+    ...(perfil.dia ? { day: perfil.dia } : {}),
     updatedAt: 0,
   };
   try {
@@ -167,5 +205,25 @@ export function semearAgenda(
     return true;
   } catch {
     return false;
+  }
+}
+
+/**
+ * Refazer as perguntas pelo perfil da agenda: troca só o pico e o dia da agenda deste aparelho. O
+ * carimbo novo faz a mudança subir para a nuvem quando a agenda abrir (no Pro). Sem agenda aqui,
+ * não faz nada: a agenda adota o que ficou em `smartdayz:onboarding`.
+ */
+export function gravarPerfilNaAgenda(perfil: Perfil) {
+  try {
+    const bruto = localStorage.getItem(CHAVE_AGENDA);
+    if (!bruto) return;
+    const store = JSON.parse(bruto) as Record<string, unknown>;
+    store.peak = picoGravado(perfil);
+    // null é o "Não sei" do perfil da agenda
+    store.day = perfil.dia;
+    store.updatedAt = Date.now();
+    localStorage.setItem(CHAVE_AGENDA, JSON.stringify(store));
+  } catch {
+    /* store ilegível ou armazenamento bloqueado: fica o pico de antes */
   }
 }

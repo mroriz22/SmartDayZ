@@ -279,7 +279,8 @@ test("compromisso de segunda a sexta: só nos dias úteis, com etiqueta, e o .ic
   await test.step("o relatório não trata o dia da rotina como prazo", async () => {
     await page.locator("#addTaskBtn").click();
     await page.locator("#tkTitle").fill("Water plants");
-    await page.locator("#tkTime").fill("10:00");
+    // fora do pico padrão (10h às 15h), para só o prazo poder virar sugestão
+    await page.locator("#tkTime").fill("08:00");
     await page.locator("#tkRep").selectOption("day");
     await page.locator("#saveBtn").click();
     await expect(page.locator("#overlay")).not.toHaveClass(/open/);
