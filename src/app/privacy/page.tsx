@@ -17,7 +17,7 @@ const CONTATO = "lab2appz.contato@gmail.com";
 export default function PrivacyPage() {
   const oferta = ofereceOPro("en");
   return (
-    <PaginaLegal titulo="Privacy Policy" atualizado="December 30, 2026">
+    <PaginaLegal titulo="Privacy Policy" atualizado="December 31, 2026">
       <section>
         <p>
           This policy explains how SmartDayZ, a Lab2AppZ product, handles your
@@ -57,6 +57,14 @@ export default function PrivacyPage() {
             remind you of something you planned on another one. Each time is
             deleted once the reminder goes out, and turning reminders off
             deletes the rest.
+          </li>
+          <li>
+            <strong>Copy of your planner:</strong> the file or text you save
+            from the app is made on your device and does not go through our
+            server. It stays wherever you put it. When you bring a copy back,
+            the planner that was on the device is kept there for 7 days, so
+            you can undo it. If your account syncs across devices, the planner
+            you bring also goes to your account.
           </li>
           {oferta ? (
           <li>
@@ -181,7 +189,11 @@ export default function PrivacyPage() {
         <ul>
           <li>confirmation that we process your data and access to it;</li>
           <li>correction of incomplete or outdated data;</li>
-          <li>export of your data in an open format (portability);</li>
+          <li>
+            export of your data in an open format (portability). You can export
+            your planner yourself, with the Copy and export button in the app,
+            with or without an account;
+          </li>
           <li>
             deletion of your account and data, except what the law requires us
             to keep;
@@ -231,7 +243,7 @@ export default function PrivacyPage() {
           example, &quot;email&quot;). It helps us find where a page confuses
           people and who gives up, and it stays in Lab2AppZ&apos;s internal
           dashboard. Inside the app, it also does not receive the screens you
-          open.
+          open{oferta ? ": besides sign-up and the click to subscribe, it only counts taps on Save it for me, in the copy of your planner" : ""}.
         </p>
         <p>
           One cookie from us stores, for 90 days, only where your first visit came

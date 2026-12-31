@@ -125,6 +125,7 @@ export const GRATUITO = [
   "Full Eisenhower matrix",
   "1 planner (Personal, Work, or Main Goal)",
   "30-day history",
+  "A copy of your planner to keep and bring back whenever you need",
 ];
 
 const GRATUITO_PT = [
@@ -133,6 +134,7 @@ const GRATUITO_PT = [
   "Matriz de Eisenhower completa",
   "1 agenda (Pessoal, Trabalho ou Meta Principal)",
   "Histórico dos últimos 30 dias",
+  "Uma cópia da agenda para guardar e trazer de volta quando precisar",
 ];
 
 const PRO_PT = [

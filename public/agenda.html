@@ -602,6 +602,26 @@
     #lembBtn { width: 44px; height: 44px; }
     #lembOverlay button, #lembOverlay select, .lemb-convite button { min-height: 44px; }
   }
+  /* cópia da agenda */
+  #exportOverlay [hidden] { display: none; }
+  .copia-acoes { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .copia-msg { font-size: 0.85rem; line-height: 1.45; margin: 0.7rem 0 0.9rem; }
+  .copia-iphone { padding: 0.8rem 0.9rem; margin-bottom: 1rem; border-radius: 12px; border: 1px solid var(--line-strong); font-size: 0.85rem; line-height: 1.45; }
+  .copia-iphone p { margin: 0; }
+  .copia-iphone ol { margin: 0.5rem 0 0.8rem; padding-left: 1.2rem; }
+  .copia-iphone li { margin-bottom: 0.25rem; }
+  .copia-iphone .copia-msg:empty { display: none; }
+  .copia-iphone .copia-msg { margin: 0.7rem 0 0; }
+  .copia-trazer { margin-top: 0.8rem; padding-left: 0.9rem; border-left: 2px solid var(--line-strong); font-size: 0.88rem; line-height: 1.45; }
+  .copia-trazer .field { margin: 0.8rem 0 0.6rem; }
+  .copia-trazer #copiaConfere p { margin: 0 0 0.7rem; }
+  #copiaDesfaz { margin-top: 0.6rem; }
+  .copia-pro, .copia-export { margin-top: 1.1rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+  .copia-pro p { font-size: 0.85rem; line-height: 1.45; margin: 0 0 0.6rem; }
+  .copia-export h4 { margin: 0; font-size: 0.95rem; }
+  .empty-first .copia-ja { margin-top: 1rem; font-size: 0.82rem; }
+  .copia-link { background: none; border: 0; padding: 0.4rem 0; font: inherit; color: var(--txt); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  @media (pointer: coarse) { #exportOverlay button, .copia-link { min-height: 44px; } }
   .theme-sub { font-size: 0.85rem; color: var(--muted); margin: 0.2rem 0 1rem; line-height: 1.45; }
   .theme-pro-badge { font-size: 0.6rem; font-weight: 800; letter-spacing: 0.05em; color: #2b1200; background: linear-gradient(135deg, #fb7915, #d1600a); padding: 0.1rem 0.4rem; border-radius: 999px; vertical-align: middle; margin-left: 0.35rem; }
   .theme-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
@@ -838,7 +858,7 @@
       <button data-view="report"><span class="tx-ico"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg></span> Report <span class="tab-lock" id="reportLock"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg></span></button>
     </div>
     <div class="topbar-actions">
-      <button class="icon-btn lockable" id="exportBtn" title="Export"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span class="mini-lock" id="exportLock"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg></span></button>
+      <button class="icon-btn" id="exportBtn" title="Copy and export" aria-label="Copy and export"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg></button>
       <button class="icon-btn" id="lembBtn" title="Reminders" aria-label="Reminders"><svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg></button>
       <button class="icon-btn" id="profileBtn" title="Your profile" aria-label="Your profile"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg></button>
       <button class="icon-btn" id="installBtn" title="Install the app" aria-label="Install the app" hidden><svg class="ico" aria-hidden="true"><use href="#i-install"/></svg></button>
@@ -893,6 +913,15 @@
             <div class="lemb-convite-acoes">
               <button class="btn-ghost btn-sm" id="lembNao">Not now</button>
               <button class="btn btn-sm" id="lembSim">Turn on reminders</button>
+            </div>
+          </div>
+
+          <div class="lemb-convite" id="copiaConvite" hidden>
+            <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>
+            <p>Your planner is only in this browser. Want to save a copy?</p>
+            <div class="lemb-convite-acoes">
+              <button class="btn-ghost btn-sm" id="copiaNao">Not now</button>
+              <button class="btn btn-sm" id="copiaSim">Save a copy</button>
             </div>
           </div>
 
@@ -1187,19 +1216,62 @@
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-<!-- MODAL EXPORT -->
+<!-- MODAL COPY AND EXPORT -->
 <div class="overlay" id="exportOverlay">
-  <div class="modal modal-sm">
-    <h3>Export <span class="theme-pro-badge">PRO</span></h3>
-    <p class="theme-sub">Exports the <b id="exportCtxName">Personal</b> planner (events and tasks).</p>
-    <button class="export-opt" id="exportIcs">
-      <span class="eo-ic"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg></span>
-      <span class="eo-txt"><b>Calendar (.ics)</b><small>Import into Google, Apple, or Outlook</small></span>
-    </button>
-    <button class="export-opt" id="exportPdf">
-      <span class="eo-ic"><svg class="ico" aria-hidden="true"><use href="#i-printer"/></svg></span>
-      <span class="eo-txt"><b>PDF / Print</b><small>Save as PDF from the print window</small></span>
-    </button>
+  <div class="modal modal-sm" role="dialog" aria-labelledby="copiaTitulo">
+    <h3 id="copiaTitulo">A copy of your planner</h3>
+    <p class="theme-sub" id="copiaSub"></p>
+    <div class="copia-iphone" id="copiaIphone" hidden>
+      <p><b>The installed app opens empty: it can't see what you did in Safari. Take your planner along.</b></p>
+      <ol>
+        <li>Tap Copy my planner, below.</li>
+        <li>In Safari, tap Share, then Add to Home Screen.</li>
+        <li>Open SmartDayZ from its icon, tap Bring my copy, and paste.</li>
+      </ol>
+      <button class="btn-ghost" id="copiaLevar">Copy my planner</button>
+      <p class="copia-msg" id="copiaLevou" role="status"></p>
+    </div>
+    <div class="copia-acoes">
+      <button class="btn" id="copiaGuardar">Save a copy</button>
+      <button class="btn-ghost" id="copiaTexto">Copy as text</button>
+    </div>
+    <p class="copia-msg" id="copiaMsg" role="status"></p>
+    <button class="btn-ghost" id="copiaTrazer" aria-expanded="false" aria-controls="copiaTrazerBox">Bring my copy</button>
+    <div class="copia-trazer" id="copiaTrazerBox" hidden>
+      <div id="copiaEntrada">
+        <input type="file" id="copiaArquivo" accept=".json,.txt,application/json,text/plain" hidden>
+        <button class="btn-ghost" id="copiaEscolher">Choose the file</button>
+        <div class="field"><label for="copiaColar">Or paste the text of your copy here</label>
+          <textarea id="copiaColar" rows="3" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></div>
+        <button class="btn-ghost" id="copiaLer">Read the copy</button>
+      </div>
+      <p class="form-msg" id="copiaErro" role="alert"></p>
+      <div id="copiaConfere" hidden>
+        <p id="copiaTem"></p>
+        <p id="copiaTroca"></p>
+        <div class="copia-acoes">
+          <button class="btn" id="copiaConfirma">Bring this copy</button>
+          <button class="btn-ghost" id="copiaCancela">Cancel</button>
+        </div>
+      </div>
+    </div>
+    <button class="btn-ghost" id="copiaDesfaz" hidden>Undo the last copy I brought</button>
+    <div class="copia-pro" id="copiaPro" hidden>
+      <p id="copiaProTexto"></p>
+      <button class="btn-ghost" id="copiaSozinho">Save it for me</button>
+    </div>
+    <div class="copia-export" id="copiaExport">
+      <h4>Export <span class="theme-pro-badge">PRO</span></h4>
+      <p class="theme-sub">Exports the <b id="exportCtxName">Personal</b> planner (events and tasks).</p>
+      <button class="export-opt" id="exportIcs">
+        <span class="eo-ic"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg></span>
+        <span class="eo-txt"><b>Calendar (.ics)</b><small>Import into Google, Apple, or Outlook</small></span>
+      </button>
+      <button class="export-opt" id="exportPdf">
+        <span class="eo-ic"><svg class="ico" aria-hidden="true"><use href="#i-printer"/></svg></span>
+        <span class="eo-txt"><b>PDF / Print</b><small>Save as PDF from the print window</small></span>
+      </button>
+    </div>
     <div class="modal-actions">
       <button class="btn-ghost" id="exportClose">Close</button>
     </div>
@@ -1258,6 +1330,7 @@
     <p class="theme-sub">A notice at the time of each event and task, even with the planner closed.</p>
     <p class="lemb-estado" id="lembEstado" role="status"></p>
     <p class="pf-why" id="lembAjuda" hidden></p>
+    <button class="btn-ghost" id="lembLevar" hidden>Take my planner along</button>
     <div class="field" id="lembAntesCampo"><label for="lembAntes">When to remind you</label>
       <select class="pf-sel" id="lembAntes">
         <option value="0">At the time</option>
@@ -1480,6 +1553,100 @@
   raiz.SmartLembretes = { DIAS, MAXIMO, montar };
 })(typeof globalThis !== "undefined" ? globalThis : this);
 </script>
+<script id="copia">
+/*
+ * Cópia da agenda: o arquivo que a pessoa guarda e traz de volta, sem tela e sem rede. Os testes de
+ * unidade (scripts/testes/copia.test.mjs) leem este mesmo bloco.
+ *
+ * O arquivo pode vir de qualquer lugar, e a agenda monta parte da tela com HTML. Só o que a pessoa
+ * escreveu (título, nota, nome da agenda) pode ter qualquer sinal: a tela põe esses como texto. No
+ * resto, um sinal de HTML tira o item. Item que não dá para ler fica de fora e é contado.
+ */
+(function (raiz) {
+  "use strict";
+  const DIA = 86400000, MAXIMO = 8000000;
+  const SINAIS = /[<>"&]/, DATA = /^\d{4}-\d{2}-\d{2}$/;
+  const objeto = (x) => typeof x === "object" && x !== null && !Array.isArray(x);
+  const lista = (x) => (Array.isArray(x) ? x : []);
+
+  /** Nada com sinal de HTML, em nenhum nível; `livres` são os campos de texto da pessoa. */
+  function limpo(x, livres) {
+    if (typeof x === "string") return !SINAIS.test(x);
+    if (Array.isArray(x)) return x.every((v) => limpo(v, livres));
+    if (!objeto(x)) return true;
+    return Object.keys(x).every((k) => k !== "__proto__" && !SINAIS.test(k) &&
+      (livres.includes(k) && typeof x[k] === "string" ? true : limpo(x[k], livres)));
+  }
+  const codigo = (x) => typeof x === "string" && x !== "" && x !== "__proto__" && !SINAIS.test(x);
+  const dia = (x) => typeof x === "string" && DATA.test(x);
+  const opcional = (x, tipo) => x === undefined || x === null || typeof x === tipo;
+  const livresDoItem = ["title", "note"];
+  const itemOk = (x) => objeto(x) && codigo(x.id) && typeof x.title === "string" && opcional(x.time, "string") &&
+    opcional(x.note, "string") && limpo(x, livresDoItem);
+  const eventoOk = (x) => itemOk(x) && dia(x.date);
+  const tarefaOk = (x) => itemOk(x) && [x.start, x.due].every((d) => d === undefined || d === null || d === "" || dia(d));
+  const serieOk = (x) => objeto(x) && codigo(x.id) && objeto(x.regra) && dia(x.de) && objeto(x.modelo) &&
+    typeof x.modelo.title === "string" && limpo(x, livresDoItem);
+
+  function monta(store, feitaEm) { return JSON.stringify({ app: "smartdayz", copia: 1, feitaEm, store }); }
+
+  /**
+   * { ok: true, store, feitaEm, fora } ou { ok: false, erro: "vazia" | "ilegivel" | "outra" | "nova" | "grande" }
+   * serieVale(serie): se a agenda sabe repetir esta série (a que não sabe também conta em `fora`).
+   */
+  function le(texto, serieVale) {
+    const t = String(texto || "").replace(/^\uFEFF/, "").trim();
+    if (!t) return { ok: false, erro: "vazia" };
+    if (t.length > MAXIMO) return { ok: false, erro: "grande" };
+    let cru;
+    try { cru = JSON.parse(t); } catch (e) { return { ok: false, erro: "ilegivel" }; }
+    if (objeto(cru) && typeof cru.app === "string" && cru.app !== "smartdayz") return { ok: false, erro: "outra" };
+    if (objeto(cru) && cru.app === "smartdayz" && Number(cru.copia) > 1) return { ok: false, erro: "nova" };
+    if (!objeto(cru) || cru.app !== "smartdayz" || !objeto(cru.store) || !Array.isArray(cru.store.contexts)) return { ok: false, erro: "ilegivel" };
+
+    const de = cru.store, dados = objeto(de.data) ? de.data : {};
+    let fora = 0;
+    const passa = (l, ok) => lista(l).filter((x) => ok(x) || (fora++, false));
+    const contexts = [], data = {};
+    lista(de.contexts).forEach((c) => {
+      if (!objeto(c) || !codigo(c.id) || typeof c.name !== "string" || !limpo(c, ["name"]) || Object.hasOwn(data, c.id)) { fora++; return; }
+      const d = Object.hasOwn(dados, c.id) && objeto(dados[c.id]) ? dados[c.id] : {};
+      contexts.push(c);
+      data[c.id] = { events: passa(d.events, eventoOk), tasks: passa(d.tasks, tarefaOk), series: passa(d.series, (x) => serieOk(x) && (!serieVale || serieVale(x))) };
+    });
+    if (!contexts.length) return { ok: false, erro: "ilegivel" };
+    const store = { contexts, active: codigo(de.active) ? de.active : contexts[0].id, data, daysOff: lista(de.daysOff).filter(dia) };
+    // preferências (pico, dia, antecedência do lembrete, cidade): a que não dá para ler volta ao padrão
+    Object.keys(de).forEach((k) => {
+      if (k === "__proto__" || Object.hasOwn(store, k) || SINAIS.test(k)) return;
+      if (limpo(de[k], [])) store[k] = de[k];
+    });
+    const feitaEm = typeof cru.feitaEm === "string" && !isNaN(Date.parse(cru.feitaEm)) ? cru.feitaEm : null;
+    return { ok: true, store, feitaEm, fora };
+  }
+
+  /** O que a pessoa marcou. O que se repete conta uma vez só, e a entrega vem da tarefa dela. */
+  function conta(store) {
+    const n = { agendas: store.contexts.length, compromissos: 0, tarefas: 0, repetidos: 0 };
+    store.contexts.forEach((c) => {
+      const d = store.data[c.id] || {};
+      n.compromissos += lista(d.events).filter((e) => !e.serie).length;
+      n.tarefas += lista(d.tasks).filter((t) => !t.serie && !t.entrega).length;
+      n.repetidos += lista(d.series).length;
+    });
+    n.total = n.compromissos + n.tarefas + n.repetidos;
+    return n;
+  }
+
+  const passou = (desde, dias, agora) => !desde || isNaN(Date.parse(desde)) || agora - Date.parse(desde) >= dias * DIA;
+  /** O convite: só para quem já tem o que perder, e no máximo uma vez por mês. */
+  function convida(store, { ultima, agoraNao, agora }) {
+    return conta(store).total >= 5 && passou(ultima, 30, agora) && passou(agoraNao, 30, agora);
+  }
+
+  raiz.SmartCopia = { monta, le, conta, convida, passou };
+})(typeof globalThis !== "undefined" ? globalThis : this);
+</script>
 <script>
 (function () {
   "use strict";
@@ -1487,6 +1654,8 @@
   const OLD_KEYS = ["agenda.v2", "agenda.v1"];
   const $ = (s) => document.querySelector(s);
   const R = window.SmartRepeat; // regras de repetição (bloco <script id="repeticao"> acima)
+  const standalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 
   // ---------- eisenhower config ----------
   // pico de energia e dia da pessoa (minutos). Saem do perfil do onboarding (/quiz):
@@ -2319,6 +2488,7 @@
     }
     estado.hidden = !estado.textContent;
     $("#lembAjuda").hidden = !AJUDA[s]; $("#lembAjuda").textContent = AJUDA[s] || "";
+    $("#lembLevar").hidden = s !== "iphone-instalar" || canSync() || isEmptyStore(store); // o app instalado abre vazio
     $("#lembAntesCampo").hidden = !!AJUDA[s];
     $("#lembAntes").value = String(lembAntes());
     $("#lembNota").hidden = !!AJUDA[s];
@@ -2339,6 +2509,7 @@
     const s = lembSuporte();
     let nao = false; try { nao = localStorage.getItem(LEMB_NAO) === "1"; } catch (e) {}
     $("#lembConvite").hidden = nao || (s !== "desligado" && s !== "iphone-instalar") || !lembLista().length;
+    copiaConvidar();
   }
   function lembIrParaDia(ds) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(ds || "") || isLockedDay(ds)) return;
@@ -2654,7 +2825,6 @@
     renderHeader();
     renderContexts();
     $("#reportLock").style.display = isPro() ? "none" : "inline";
-    $("#exportLock").style.display = isPro() ? "none" : "inline";
     $("#proBadge").style.display = isPro() ? "inline-block" : "none";
     $("#loginBtn").style.display = authUser ? "none" : "inline-block";
     pintarOferta();
@@ -2883,8 +3053,15 @@
     if (!ctxData().tasks.length) {
       list.innerHTML = '<div class="empty empty-first"><svg class="ico ico-lg" aria-hidden="true"><use href="#i-check-circle"/></svg>' +
         "<b>No tasks yet</b><span>Add what’s on your mind. Label it Important or Urgent and it goes straight to the right spot in your Matrix.</span>" +
-        '<button type="button" class="btn-ghost btn-sm" id="emptyAddTask">+ Add your first task</button></div>';
+        '<button type="button" class="btn-ghost btn-sm" id="emptyAddTask">+ Add your first task</button><p class="copia-ja" id="copiaJa" hidden></p></div>';
       $("#emptyAddTask").addEventListener("click", () => openModal("task"));
+      if (isEmptyStore(store)) {
+        const ja = $("#copiaJa"), trazer = document.createElement("button");
+        ja.textContent = (isIOS && standalone ? "Used SmartDayZ in Safari? The installed app opens empty, but you can bring your planner." : "Already have a copy of your planner?") + " ";
+        trazer.type = "button"; trazer.className = "copia-link"; trazer.textContent = "Bring my copy";
+        trazer.addEventListener("click", () => { openExportModal(); copiaTrazerAbrir(true); });
+        ja.appendChild(trazer); ja.hidden = false;
+      }
       return;
     }
     list.innerHTML = "";
@@ -3568,8 +3745,159 @@
     setTimeout(() => w.print(), 350);
     closeExportModal();
   }
-  function openExportModal() { $("#exportCtxName").textContent = ctxLabel(activeCtx().name); $("#exportOverlay").classList.add("open"); }
-  function closeExportModal() { $("#exportOverlay").classList.remove("open"); }
+  function openExportModal() {
+    $("#exportCtxName").textContent = ctxLabel(activeCtx().name);
+    copiaLimparTrazer(); copiaPintar();
+    $("#exportOverlay").classList.add("open");
+  }
+  function closeExportModal() { $("#exportOverlay").classList.remove("open"); copiaLimparTrazer(); }
+
+  // ---------- cópia da agenda ----------
+  // Sem o Pro, a agenda existe só neste navegador: limpar os dados, trocar de aparelho ou instalar no
+  // iPhone (o app instalado abre vazio, separado do Safari) apaga tudo. A cópia é um arquivo ou um
+  // texto que a pessoa guarda onde quiser e traz de volta (contas no bloco <script id="copia">).
+  const C = window.SmartCopia;
+  const COPIA_ULTIMA = "smartdayz:copia:ultima", COPIA_NAO = "smartdayz:copia:agora-nao", COPIA_ANTES = KEY + ".antes";
+  let copiaLida = null, copiaAntes = null;
+  function copiaPega(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function copiaPoe(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+  // a agenda de antes de trazer uma cópia: dá para voltar por 7 dias, e depois ela some
+  function copiaLeAntes() {
+    const l = C.le(copiaAntes || copiaPega(COPIA_ANTES), serieValida);
+    if (l.ok && l.feitaEm && !C.passou(l.feitaEm, 7, Date.now())) return l;
+    copiaAntes = null; copiaPoe(COPIA_ANTES, null);
+    return null;
+  }
+  function copiaResumo(s) {
+    const n = C.conta(s), partes = [];
+    if (n.agendas > 1) partes.push(n.agendas + " planners");
+    if (n.compromissos) partes.push(n.compromissos + (n.compromissos === 1 ? " event" : " events"));
+    if (n.tarefas) partes.push(n.tarefas + (n.tarefas === 1 ? " task" : " tasks"));
+    if (n.repetidos) partes.push(n.repetidos + (n.repetidos === 1 ? " repeating item" : " repeating items"));
+    if (!n.total) return "nothing planned yet";
+    return partes.length === 1 ? partes[0] : partes.slice(0, -1).join(", ") + " and " + partes[partes.length - 1];
+  }
+  function copiaDia(texto) { return prettyDateFull(iso(new Date(texto))); }
+  function copiaHora(texto) { return new Date(texto).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }); }
+  function copiaMsg(t) { $("#copiaMsg").textContent = t; }
+
+  function copiaPintar() {
+    const vazia = isEmptyStore(store), naNuvem = canSync(), noSafari = isIOS && !standalone && !naNuvem;
+    $("#copiaSub").textContent = naNuvem
+      ? "Your planner is already saved to your account. The copy is an extra that stays with you."
+      : "Your planner exists only in this browser. Clearing its data or switching devices erases everything, and a copy brings it back." +
+        (noSafari ? " On iPhone, Safari also erases on its own the data of a site you don't use for 7 days." : "");
+    $("#copiaIphone").hidden = !noSafari || vazia; $("#copiaLevou").textContent = "";
+    $("#copiaGuardar").parentElement.hidden = vazia;
+    const ultima = copiaPega(COPIA_ULTIMA);
+    if (vazia) copiaMsg("");
+    else copiaMsg(ultima && !isNaN(Date.parse(ultima)) ? "Last copy: " + copiaDia(ultima) + "." : "You haven't saved a copy yet.");
+    $("#copiaDesfaz").hidden = !copiaLeAntes();
+    const oferece = vendePro() && !isPro();
+    $("#copiaPro").hidden = !oferece;
+    $("#copiaProTexto").textContent = "Don't want to remember this? With Pro, your planner saves itself and opens on your other devices" + (cobranca.preco ? ", for " + cobranca.preco.replace(" ", "\u00a0") : "") + ".";
+    // Exportar é do Pro. Sem a oferta (versão em inglês), quem não tem não vê: seriam dois botões que não fazem nada.
+    $("#copiaExport").hidden = !isPro() && !vendePro();
+  }
+  function copiaTrazerAbrir(abrir) {
+    $("#copiaTrazerBox").hidden = !abrir;
+    $("#copiaTrazer").setAttribute("aria-expanded", String(abrir));
+  }
+  function copiaLimparTrazer() {
+    copiaLida = null; copiaTrazerAbrir(false);
+    $("#copiaColar").value = ""; $("#copiaArquivo").value = ""; $("#copiaErro").textContent = "";
+    $("#copiaEntrada").hidden = false; $("#copiaConfere").hidden = true;
+  }
+
+  // O arquivo. No iPhone vai pela janela de compartilhar (Salvar em Arquivos, e-mail, WhatsApp), que
+  // também funciona no app instalado; nos outros, baixa. Devolve o aviso, ou "" se a pessoa desistiu.
+  async function copiaGuardarArquivo() {
+    const agora = new Date(), nome = "smartdayz-" + iso(agora) + ".json", texto = C.monta(store, agora.toISOString());
+    let aviso = "Copy downloaded. Send the file to your email or your cloud: if it's only on this device, it goes away with it.";
+    let compartilhou = false;
+    if (isIOS && navigator.canShare) {
+      try {
+        const arquivo = new File([texto], nome, { type: "application/json" });
+        if (navigator.canShare({ files: [arquivo] })) { await navigator.share({ files: [arquivo] }); compartilhou = true; aviso = "Copy saved."; }
+      } catch (e) { if (e && e.name === "AbortError") return ""; }
+    }
+    if (!compartilhou) download(nome, texto, "application/json");
+    copiaPoe(COPIA_ULTIMA, agora.toISOString());
+    copiaConvidar(); copiaPedirParaNaoApagar();
+    return aviso;
+  }
+  async function copiaComoTexto(aviso, onde) {
+    const agora = new Date().toISOString();
+    try { await navigator.clipboard.writeText(C.monta(store, agora)); }
+    catch (e) { $(onde).textContent = "Couldn't copy. Use Save a copy."; return; }
+    copiaPoe(COPIA_ULTIMA, agora); copiaConvidar(); copiaPedirParaNaoApagar();
+    copiaPintar(); $(onde).textContent = aviso;
+  }
+  function copiaLerTexto(texto) {
+    const ERROS = {
+      vazia: "Nothing came through. Choose the file or paste the whole text.",
+      ilegivel: "I couldn't read this copy. The text may have been cut off: copy it again, from start to finish.",
+      outra: "This copy is from another app.",
+      nova: "This copy is from a newer version of SmartDayZ. Refresh the page and try again.",
+      grande: "This file is too big to be a SmartDayZ copy."
+    };
+    const l = C.le(texto, serieValida);
+    $("#copiaErro").textContent = l.ok ? "" : ERROS[l.erro];
+    copiaLida = l.ok ? l : null;
+    $("#copiaEntrada").hidden = l.ok; $("#copiaConfere").hidden = !l.ok;
+    if (!l.ok) return;
+    $("#copiaTem").textContent = (l.feitaEm ? "Copy from " + copiaDia(l.feitaEm) + " at " + copiaHora(l.feitaEm) + ": " : "This copy has: ") + copiaResumo(l.store) + "." +
+      (l.fora ? " Damaged items left out: " + l.fora + "." : "");
+    const vazia = isEmptyStore(store);
+    $("#copiaTroca").hidden = vazia && !canSync();
+    $("#copiaTroca").textContent = (vazia ? "" : "It replaces what's on this device: " + copiaResumo(store) + ". You can undo it for 7 days.") +
+      (canSync() ? " Your other devices get this copy too." : "");
+    $("#copiaConfirma").focus();
+  }
+  // Troca a agenda inteira pela de `novo`. Sem espaço no navegador, tudo volta a ser como era.
+  function copiaTrocar(novo) {
+    const daqui = store;
+    store = normalize(novo);
+    try { save(); } catch (e) {
+      store = daqui;
+      try { saveLocalOnly(); } catch (e2) {}
+      return false;
+    }
+    applyPeak();
+    selected = iso(new Date()); viewMonth = new Date(); viewMonth.setDate(1);
+    render();
+    return true;
+  }
+  function copiaConfirmar() {
+    if (!copiaLida) return;
+    const tinha = !isEmptyStore(store), daqui = C.monta(store, new Date().toISOString());
+    if (!copiaTrocar(copiaLida.store)) { $("#copiaErro").textContent = "There's no room in this browser for this copy. Nothing was changed."; return; }
+    // guardada na memória também: sem espaço para as duas, o desfazer vale até fechar a agenda
+    copiaAntes = tinha ? daqui : null;
+    copiaPoe(COPIA_ANTES, copiaAntes);
+    copiaLimparTrazer(); copiaPintar(); copiaPedirParaNaoApagar();
+    copiaMsg("Done. Your planner is on this device.");
+  }
+  function copiaDesfazer() {
+    const l = copiaLeAntes();
+    if (!l || !copiaTrocar(l.store)) return;
+    copiaAntes = null; copiaPoe(COPIA_ANTES, null);
+    copiaLimparTrazer(); copiaPintar();
+    copiaMsg("Undone. Your planner is back to how it was.");
+  }
+  // Chrome e Safari decidem sem perguntar se guardam os dados do site mesmo com pouco espaço; o
+  // Firefox abriria uma pergunta, e por isso fica de fora.
+  async function copiaPedirParaNaoApagar() {
+    try {
+      if (/firefox/i.test(navigator.userAgent) || (await navigator.storage.persisted())) return;
+      await navigator.storage.persist();
+    } catch (e) {}
+  }
+  // Convite no painel do dia, no máximo uma vez por mês e nunca junto do convite do lembrete.
+  function copiaConvidar() {
+    $("#copiaConvite").hidden = canSync() || !$("#lembConvite").hidden ||
+      !C.convida(store, { ultima: copiaPega(COPIA_ULTIMA), agoraNao: copiaPega(COPIA_NAO), agora: Date.now() });
+  }
 
   // ---------- report (pico de energia) ----------
   function reportData() {
@@ -4068,10 +4396,27 @@
   $("#moveClose").addEventListener("click", closeMoveModal);
   $("#moveOverlay").addEventListener("click", (e) => { if (e.target === $("#moveOverlay")) closeMoveModal(); });
   // export
-  $("#exportBtn").addEventListener("click", () => { if (!isPro()) { showUpsell("export"); return; } openExportModal(); });
+  $("#exportBtn").addEventListener("click", openExportModal);
   $("#exportClose").addEventListener("click", closeExportModal);
-  $("#exportIcs").addEventListener("click", exportICS);
-  $("#exportPdf").addEventListener("click", exportPDF);
+  const soNoPro = (faz) => () => { if (isPro()) { faz(); return; } closeExportModal(); showUpsell("export"); };
+  $("#exportIcs").addEventListener("click", soNoPro(exportICS));
+  $("#exportPdf").addEventListener("click", soNoPro(exportPDF));
+  // cópia
+  $("#copiaGuardar").addEventListener("click", async () => { const aviso = await copiaGuardarArquivo(); if (aviso) copiaMsg(aviso); });
+  $("#copiaTexto").addEventListener("click", () => copiaComoTexto("Copied. Paste it into an email or a note of yours.", "#copiaMsg"));
+  $("#copiaLevar").addEventListener("click", () => copiaComoTexto("Copied. Now step 2.", "#copiaLevou"));
+  $("#copiaTrazer").addEventListener("click", () => { const abrir = $("#copiaTrazerBox").hidden; copiaLimparTrazer(); copiaTrazerAbrir(abrir); });
+  $("#copiaEscolher").addEventListener("click", () => $("#copiaArquivo").click());
+  $("#copiaArquivo").addEventListener("change", async (e) => { const f = e.target.files[0]; if (f) copiaLerTexto(await f.text().catch(() => "")); e.target.value = ""; });
+  $("#copiaLer").addEventListener("click", () => copiaLerTexto($("#copiaColar").value));
+  $("#copiaColar").addEventListener("input", (e) => { if (C.le(e.target.value).ok) copiaLerTexto(e.target.value); });
+  $("#copiaConfirma").addEventListener("click", copiaConfirmar);
+  $("#copiaCancela").addEventListener("click", copiaLimparTrazer);
+  $("#copiaDesfaz").addEventListener("click", copiaDesfazer);
+  // "Guardar sozinho": o toque é contado (só ele, sem nada da agenda) e abre a oferta do Pro
+  $("#copiaSozinho").addEventListener("click", () => { jornada("evento", "guardar_sozinho"); closeExportModal(); openPaywall(); });
+  $("#copiaNao").addEventListener("click", () => { copiaPoe(COPIA_NAO, new Date().toISOString()); copiaConvidar(); });
+  $("#copiaSim").addEventListener("click", async () => { const aviso = await copiaGuardarArquivo(); if (aviso) toast(aviso, "ok"); });
   $("#exportOverlay").addEventListener("click", (e) => { if (e.target === $("#exportOverlay")) closeExportModal(); });
   // tema
   $("#settingsBtn").addEventListener("click", openThemeModal);
@@ -4118,6 +4463,7 @@
   $("#lembOverlay").addEventListener("click", (e) => { if (e.target === $("#lembOverlay")) lembFechar(); });
   $("#lembLigar").addEventListener("click", () => (lemb.sub ? lembDesligar() : lembLigar()));
   $("#lembTestar").addEventListener("click", lembTestar);
+  $("#lembLevar").addEventListener("click", () => { lembFechar(); openExportModal(); });
   $("#lembAntes").addEventListener("change", (e) => { store.reminderBefore = +e.target.value; save(); lembPintar(); });
   $("#lembSim").addEventListener("click", () => (lembSuporte() === "desligado" ? lembLigar() : lembAbrir()));
   $("#lembNao").addEventListener("click", () => { try { localStorage.setItem(LEMB_NAO, "1"); } catch (e) {} lembConvidar(); });
@@ -4159,8 +4505,6 @@
   }
   // botão "Instalar o app": Chrome/Edge/Android usam o prompt nativo; no iPhone não existe
   // prompt, então o botão explica o caminho pelo Compartilhar. Some quando já está instalado.
-  const standalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
-  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   let installPrompt = null;
   const installBtn = $("#installBtn");
   window.addEventListener("beforeinstallprompt", (e) => {
@@ -4178,13 +4522,18 @@
       installPrompt = null;
       return;
     }
-    if (isIOS) toast("In Safari, tap Share, then \"Add to Home Screen\".");
+    // com a agenda só neste navegador, os passos incluem levar a cópia: o app instalado abre vazio
+    if (isIOS && !canSync() && !isEmptyStore(store)) openExportModal();
+    else if (isIOS) toast("In Safari, tap Share, then \"Add to Home Screen\".");
   });
 
   // toque num lembrete com a agenda fechada: ela abre em ?dia=AAAA-MM-DD
   const _diaParam = new URLSearchParams(location.search).get("dia");
   if (_diaParam) { lembIrParaDia(_diaParam); history.replaceState(null, "", location.pathname); }
   lembRetomar();
+
+  copiaLeAntes(); // passou dos 7 dias, a agenda de antes some
+  if (!isEmptyStore(store)) copiaPedirParaNaoApagar();
 
   render();
 })();

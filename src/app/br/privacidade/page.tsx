@@ -14,7 +14,7 @@ export default function PrivacidadePage() {
   return (
     <PaginaLegal
       titulo="Política de privacidade"
-      atualizado="30 de dezembro de 2026"
+      atualizado="31 de dezembro de 2026"
       lingua="pt"
     >
       <section>
@@ -56,6 +56,14 @@ export default function PrivacidadePage() {
             um aparelho avisar do que você marcou em outro. Cada horário é
             apagado quando o aviso sai, e desligar o lembrete apaga os que
             faltam.
+          </li>
+          <li>
+            <strong>Cópia da agenda:</strong> o arquivo ou o texto que você
+            guarda pelo app é feito no seu aparelho e não passa pelo nosso
+            servidor. Fica onde você puser. Quando você traz uma cópia de
+            volta, a agenda que estava no aparelho fica guardada nele por 7
+            dias, para dar para desfazer. No Pro, a agenda trazida também vai
+            para a sua conta.
           </li>
           <li>
             <strong>Pagamento, quando houver:</strong> status da assinatura,
@@ -171,7 +179,11 @@ export default function PrivacidadePage() {
         <ul>
           <li>confirmação de que tratamos seus dados e acesso a eles;</li>
           <li>correção de dados incompletos ou desatualizados;</li>
-          <li>exportação dos seus dados em formato aberto (portabilidade);</li>
+          <li>
+            exportação dos seus dados em formato aberto (portabilidade). A
+            agenda você mesmo exporta, no botão Cópia e exportar do app, com ou
+            sem conta;
+          </li>
           <li>
             exclusão da conta e dos dados, salvo o que a lei obriga a guardar;
           </li>
@@ -218,7 +230,9 @@ export default function PrivacidadePage() {
           digita: do formulário, só o nome do campo (por exemplo,
           &quot;e-mail&quot;). Serve para descobrirmos em que ponto a página
           confunde e quem desiste, e fica no painel interno da Lab2AppZ. Dentro
-          do app ele também não recebe as telas que você abre.
+          do app ele também não recebe as telas que você abre: além do
+          cadastro e do clique para assinar, conta só o toque em Guardar
+          sozinho, na cópia da agenda.
         </p>
         <p>
           Um cookie nosso guarda, por 90 dias, só de onde veio a sua primeira

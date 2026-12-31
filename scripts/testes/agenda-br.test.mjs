@@ -6,6 +6,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { gerarAgendaBr, lerDicionario } from "../agenda-br.mjs";
+import { PRO_BR_CENTAVOS } from "../../src/lib/billing/preco-br.ts";
 
 const en = readFileSync(new URL("../../public/agenda.html", import.meta.url), "utf8");
 const pares = lerDicionario(readFileSync(new URL("../agenda-br/dicionario.txt", import.meta.url), "utf8"));
@@ -68,6 +69,12 @@ test("a agenda BR aponta para a versão BR e pede tudo em português", () => {
   for (const ingles of ["Reply in English", "/forgot-password", "No tasks yet", "Every week on ", " AM\""]) {
     assert.ok(!br.includes(ingles), `ainda em inglês: ${ingles}`);
   }
+});
+
+test("o preço escrito na cópia da agenda é o que o Pro cobra", () => {
+  const escritos = [...br.matchAll(/R\$(?:\\u00a0| )(\d+,\d{2})\/mês/g)].map((m) => m[1]);
+  assert.ok(escritos.length >= 1);
+  for (const valor of escritos) assert.equal(valor, (PRO_BR_CENTAVOS / 100).toFixed(2).replace(".", ","));
 });
 
 test("a repetição da agenda BR cai nos mesmos dias que a da agenda em inglês", () => {

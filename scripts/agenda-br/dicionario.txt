@@ -38,13 +38,13 @@
       <button data-view="report"><span class="tx-ico"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg></span> Relatório <span class="tab-lock" id="reportLock"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg></span></button>
 
 «« en
-      <button class="icon-btn lockable" id="exportBtn" title="Export"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span class="mini-lock" id="exportLock"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg></span></button>
+      <button class="icon-btn" id="exportBtn" title="Copy and export" aria-label="Copy and export"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg></button>
       <button class="icon-btn" id="lembBtn" title="Reminders" aria-label="Reminders"><svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg></button>
       <button class="icon-btn" id="profileBtn" title="Your profile" aria-label="Your profile"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg></button>
       <button class="icon-btn" id="installBtn" title="Install the app" aria-label="Install the app" hidden><svg class="ico" aria-hidden="true"><use href="#i-install"/></svg></button>
       <button class="icon-btn settings-btn" id="settingsBtn" title="Customize theme"><svg class="ico" aria-hidden="true"><use href="#i-gear"/></svg></button>
 «« pt
-      <button class="icon-btn lockable" id="exportBtn" title="Exportar"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span class="mini-lock" id="exportLock"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg></span></button>
+      <button class="icon-btn" id="exportBtn" title="Cópia e exportar" aria-label="Cópia e exportar"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg></button>
       <button class="icon-btn" id="lembBtn" title="Lembretes" aria-label="Lembretes"><svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg></button>
       <button class="icon-btn" id="profileBtn" title="Seu perfil" aria-label="Seu perfil"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg></button>
       <button class="icon-btn" id="installBtn" title="Instalar o app" aria-label="Instalar o app" hidden><svg class="ico" aria-hidden="true"><use href="#i-install"/></svg></button>
@@ -246,11 +246,11 @@
       <button class="btn-ghost" id="moveClose">Fechar</button>
 
 «« en
-    <h3>Export <span class="theme-pro-badge">PRO</span></h3>
-    <p class="theme-sub">Exports the <b id="exportCtxName">Personal</b> planner (events and tasks).</p>
+      <h4>Export <span class="theme-pro-badge">PRO</span></h4>
+      <p class="theme-sub">Exports the <b id="exportCtxName">Personal</b> planner (events and tasks).</p>
 «« pt
-    <h3>Exportar <span class="theme-pro-badge">PRO</span></h3>
-    <p class="theme-sub">Exporta o contexto <b id="exportCtxName">Pessoal</b> (compromissos e tarefas).</p>
+      <h4>Exportar <span class="theme-pro-badge">PRO</span></h4>
+      <p class="theme-sub">Exporta o contexto <b id="exportCtxName">Pessoal</b> (compromissos e tarefas).</p>
 
 «« en
       <span class="eo-txt"><b>Calendar (.ics)</b><small>Import into Google, Apple, or Outlook</small></span>
@@ -991,9 +991,9 @@
     installPrompt = null; installBtn.hidden = true; toast("SmartDayZ instalado. Abra pelo ícone na tela inicial.");
 
 «« en
-    if (isIOS) toast("In Safari, tap Share, then \"Add to Home Screen\".");
+isIOS) toast("In Safari, tap Share, then \"Add to Home Screen\".");
 «« pt
-    if (isIOS) toast("No Safari, toque em Compartilhar e depois em \"Adicionar à Tela de Início\".");
+isIOS) toast("No Safari, toque em Compartilhar e depois em \"Adicionar à Tela de Início\".");
 
 
 «« # Parte 2: textos escritos depois da troca para o inglês, links da versão BR e o código que muda com a língua.
@@ -1501,9 +1501,9 @@ function horaRot(h) { return (h === 24 ? 24 : h % 24) + "h"; }
 "<b>Nenhuma tarefa ainda</b><span>Anote o que está na sua cabeça. Marque como Importante ou Urgente e ela vai direto para o lugar certo da sua Matriz.</span>" +
 
 «« en
-id="emptyAddTask">+ Add your first task</button></div>
+id="emptyAddTask">+ Add your first task</button>
 «« pt
-id="emptyAddTask">+ Adicionar a primeira tarefa</button></div>
+id="emptyAddTask">+ Adicionar a primeira tarefa</button>
 
 «« en
 <p class="task-vazia">Nothing on your list today. Your repeating tasks show up on their days.</p>
@@ -1927,3 +1927,223 @@ s === "ligado" ? "Ligado neste aparelho." : s === "desligado" ? "Desligado neste
 s === "ligado" ? "Turn off" : "Turn on"
 «« pt
 s === "ligado" ? "Desligar" : "Ligar"
+
+«« # cópia da agenda
+«« en
+<p>Your planner is only in this browser. Want to save a copy?</p>
+«« pt
+<p>Sua agenda está só neste navegador. Quer guardar uma cópia?</p>
+
+«« en
+id="copiaNao">Not now<
+«« pt
+id="copiaNao">Agora não<
+
+«« en
+id="copiaSim">Save a copy<
+«« pt
+id="copiaSim">Guardar uma cópia<
+
+«« en
+<h3 id="copiaTitulo">A copy of your planner</h3>
+«« pt
+<h3 id="copiaTitulo">Cópia da sua agenda</h3>
+
+«« en
+      <p><b>The installed app opens empty: it can't see what you did in Safari. Take your planner along.</b></p>
+      <ol>
+        <li>Tap Copy my planner, below.</li>
+        <li>In Safari, tap Share, then Add to Home Screen.</li>
+        <li>Open SmartDayZ from its icon, tap Bring my copy, and paste.</li>
+      </ol>
+      <button class="btn-ghost" id="copiaLevar">Copy my planner</button>
+      <p class="copia-msg" id="copiaLevou" role="status"></p>
+«« pt
+      <p><b>O app instalado abre vazio: ele não enxerga o que você fez no Safari. Leve sua agenda junto.</b></p>
+      <ol>
+        <li>Toque em Copiar minha agenda, aqui embaixo.</li>
+        <li>No Safari, toque em Compartilhar e depois em Adicionar à Tela de Início.</li>
+        <li>Abra o SmartDayZ pelo ícone, toque em Trazer minha cópia e cole.</li>
+      </ol>
+      <button class="btn-ghost" id="copiaLevar">Copiar minha agenda</button>
+      <p class="copia-msg" id="copiaLevou" role="status"></p>
+
+«« en
+      <button class="btn" id="copiaGuardar">Save a copy</button>
+      <button class="btn-ghost" id="copiaTexto">Copy as text</button>
+«« pt
+      <button class="btn" id="copiaGuardar">Guardar uma cópia</button>
+      <button class="btn-ghost" id="copiaTexto">Copiar como texto</button>
+
+«« en
+aria-controls="copiaTrazerBox">Bring my copy</button>
+«« pt
+aria-controls="copiaTrazerBox">Trazer minha cópia</button>
+
+«« en
+id="copiaEscolher">Choose the file</button>
+«« pt
+id="copiaEscolher">Escolher o arquivo</button>
+
+«« en
+<label for="copiaColar">Or paste the text of your copy here</label>
+«« pt
+<label for="copiaColar">Ou cole aqui o texto da cópia</label>
+
+«« en
+id="copiaLer">Read the copy</button>
+«« pt
+id="copiaLer">Ler a cópia</button>
+
+«« en
+id="copiaConfirma">Bring this copy</button>
+«« pt
+id="copiaConfirma">Trazer esta cópia</button>
+
+«« en
+id="copiaCancela">Cancel</button>
+«« pt
+id="copiaCancela">Cancelar</button>
+
+«« en
+id="copiaDesfaz" hidden>Undo the last copy I brought</button>
+«« pt
+id="copiaDesfaz" hidden>Desfazer a última cópia que eu trouxe</button>
+
+«« en
+id="copiaSozinho">Save it for me</button>
+«« pt
+id="copiaSozinho">Guardar sozinho</button>
+
+«« en
+id="lembLevar" hidden>Take my planner along</button>
+«« pt
+id="lembLevar" hidden>Levar minha agenda junto</button>
+
+«« en
+    if (n.agendas > 1) partes.push(n.agendas + " planners");
+    if (n.compromissos) partes.push(n.compromissos + (n.compromissos === 1 ? " event" : " events"));
+    if (n.tarefas) partes.push(n.tarefas + (n.tarefas === 1 ? " task" : " tasks"));
+    if (n.repetidos) partes.push(n.repetidos + (n.repetidos === 1 ? " repeating item" : " repeating items"));
+    if (!n.total) return "nothing planned yet";
+    return partes.length === 1 ? partes[0] : partes.slice(0, -1).join(", ") + " and " + partes[partes.length - 1];
+«« pt
+    if (n.agendas > 1) partes.push(n.agendas + " agendas");
+    if (n.compromissos) partes.push(n.compromissos + (n.compromissos === 1 ? " compromisso" : " compromissos"));
+    if (n.tarefas) partes.push(n.tarefas + (n.tarefas === 1 ? " tarefa" : " tarefas"));
+    if (n.repetidos) partes.push(n.repetidos + (n.repetidos === 1 ? " item que se repete" : " itens que se repetem"));
+    if (!n.total) return "nada marcado ainda";
+    return partes.length === 1 ? partes[0] : partes.slice(0, -1).join(", ") + " e " + partes[partes.length - 1];
+
+«« en
+toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })
+«« pt
+toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })
+
+«« en
+"Your planner is already saved to your account. The copy is an extra that stays with you."
+«« pt
+"Sua agenda já fica guardada na conta. A cópia é um extra, que fica com você."
+
+«« en
+"Your planner exists only in this browser. Clearing its data or switching devices erases everything, and a copy brings it back."
+«« pt
+"Sua agenda existe só neste navegador: limpar os dados dele ou trocar de aparelho apaga tudo. Uma cópia sua traz de volta."
+
+«« en
+" On iPhone, Safari also erases on its own the data of a site you don't use for 7 days."
+«« pt
+" No iPhone, o Safari também apaga sozinho os dados de um site que fica 7 dias sem uso."
+
+«« en
+"Last copy: " + copiaDia(ultima) + "." : "You haven't saved a copy yet."
+«« pt
+"Última cópia: " + copiaDia(ultima) + "." : "Você ainda não guardou nenhuma cópia."
+
+«« en
+"Don't want to remember this? With Pro, your planner saves itself and opens on your other devices" + (cobranca.preco ? ", for " + cobranca.preco.replace(" ", "\u00a0") : "")
+«« pt
+"Não quer lembrar disso? No Pro, a agenda se guarda sozinha e abre nos seus outros aparelhos" + (cobranca.preco ? ", por " + cobranca.preco.replace(" ", "\u00a0") : ", por R$\u00a019,90/mês")
+
+«« en
+"Copy downloaded. Send the file to your email or your cloud: if it's only on this device, it goes away with it."
+«« pt
+"Cópia baixada. Mande o arquivo para o seu e-mail ou para a sua nuvem: só neste aparelho, ela some junto com ele."
+
+«« en
+aviso = "Copy saved."
+«« pt
+aviso = "Cópia guardada."
+
+«« en
+"Couldn't copy. Use Save a copy."
+«« pt
+"Não deu para copiar. Use Guardar uma cópia."
+
+«« en
+      vazia: "Nothing came through. Choose the file or paste the whole text.",
+      ilegivel: "I couldn't read this copy. The text may have been cut off: copy it again, from start to finish.",
+      outra: "This copy is from another app.",
+      nova: "This copy is from a newer version of SmartDayZ. Refresh the page and try again.",
+      grande: "This file is too big to be a SmartDayZ copy."
+«« pt
+      vazia: "Não veio nada. Escolha o arquivo ou cole o texto inteiro.",
+      ilegivel: "Não consegui ler esta cópia. O texto pode ter vindo cortado: copie de novo, do começo ao fim.",
+      outra: "Esta cópia é de outro app.",
+      nova: "Esta cópia é de uma versão mais nova do SmartDayZ. Atualize a página e tente de novo.",
+      grande: "Este arquivo é grande demais para ser uma cópia do SmartDayZ."
+
+«« en
+"Copy from " + copiaDia(l.feitaEm) + " at " + copiaHora(l.feitaEm) + ": " : "This copy has: "
+«« pt
+"Cópia de " + copiaDia(l.feitaEm) + ", às " + copiaHora(l.feitaEm) + ": " : "Esta cópia tem: "
+
+«« en
+" Damaged items left out: "
+«« pt
+" Itens com defeito que ficam de fora: "
+
+«« en
+"It replaces what's on this device: " + copiaResumo(store) + ". You can undo it for 7 days."
+«« pt
+"Ela entra no lugar do que está neste aparelho: " + copiaResumo(store) + ". Dá para desfazer por 7 dias."
+
+«« en
+" Your other devices get this copy too."
+«« pt
+" Ela vai também para os seus outros aparelhos."
+
+«« en
+"There's no room in this browser for this copy. Nothing was changed."
+«« pt
+"Não há espaço neste navegador para esta cópia. Nada foi mudado."
+
+«« en
+"Done. Your planner is on this device."
+«« pt
+"Pronto. Sua agenda está neste aparelho."
+
+«« en
+"Undone. Your planner is back to how it was."
+«« pt
+"Desfeito. Sua agenda voltou a ser como era."
+
+«« en
+"Copied. Paste it into an email or a note of yours."
+«« pt
+"Copiado. Cole num e-mail ou numa nota sua."
+
+«« en
+"Copied. Now step 2."
+«« pt
+"Copiado. Agora o passo 2."
+
+«« en
+"Used SmartDayZ in Safari? The installed app opens empty, but you can bring your planner." : "Already have a copy of your planner?"
+«« pt
+"Já usava o SmartDayZ no Safari? O app instalado abre vazio, mas dá para trazer sua agenda." : "Já tem uma cópia da sua agenda?"
+
+«« en
+trazer.textContent = "Bring my copy";
+«« pt
+trazer.textContent = "Trazer minha cópia";
