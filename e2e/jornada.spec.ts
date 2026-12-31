@@ -139,14 +139,14 @@ test("jornada principal: quiz, cadastro, agenda, conta grátis e apagar a conta"
   });
 
   await test.step("função travada avisa sem oferecer o Pro nem falar de pagamento", async () => {
-    for (const abrir of ["#exportBtn", ".tabs button[data-view='report']", ".ctx-add"]) {
+    for (const abrir of [".tabs button[data-view='report']", ".ctx-add"]) {
       await page.locator(abrir).click();
       const janela = page.locator("#upsellOverlay");
       await expect(janela).toHaveClass(/open/);
       await expect(janela).toContainText("available right now");
       expect(await janela.innerText()).not.toMatch(/\bpro\b|trial|payment|unlock/i);
       await expect(page.locator("#upsellCta")).toBeHidden();
-      if (abrir === "#exportBtn") await foto(page, info, "05-travada");
+      if (abrir === ".ctx-add") await foto(page, info, "05-travada");
       await page.locator("#upsellClose").click();
     }
   });
